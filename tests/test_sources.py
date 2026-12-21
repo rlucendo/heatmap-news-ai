@@ -158,11 +158,22 @@ def test_daily_papers():
 def test_daily_papers_are_dated_by_listing_not_by_arxiv_date():
     data = json.loads((FIXTURES / "hugging-face-daily-papers.json").read_text())
     items = hf_papers.parse(data, listed_on=date(2026, 12, 21))
-    # Listing time from the response, ignoring publishedAt (the arXiv date).
-    assert items[0].published == datetime(2026, 12, 21, 9, 15, tzinfo=UTC)
-    # No listing time: the end of the day that was asked for.
-    assert items[3].published == datetime(2026, 12, 21, 23, 59, 59, tzinfo=UTC)
+    end_of_21 = datetime(2026, 12, 21, 23, 59, 59, tzinfo=UTC)
+    # The listing day from the response, ignoring publishedAt (the arXiv date).
+    assert items[0].published == end_of_21
+    assert items[2].published == datetime(2026, 12, 19, 23, 59, 59, tzinfo=UTC)
+    # No listing time: the day that was asked for.
+    assert items[3].published == end_of_21
     assert hf_papers.parse(data)[3].published is None
+
+
+def test_a_day_list_enters_the_next_morning_edition_once():
+    data = [{"paper": {"id": "2612.09999", "submittedOnDailyAt": "2026-12-21T00:00:00.000Z"}, "title": "T"}]
+    listed = hf_papers.parse(data)[0].published
+    morning_of_21 = FetchWindow(datetime(2026, 12, 20, 7, tzinfo=UTC), datetime(2026, 12, 21, 7, tzinfo=UTC))
+    morning_of_22 = FetchWindow(datetime(2026, 12, 21, 7, tzinfo=UTC), datetime(2026, 12, 22, 7, tzinfo=UTC))
+    assert not morning_of_21.contains(listed)
+    assert morning_of_22.contains(listed)
 
 
 def test_daily_papers_asks_for_every_day_in_the_window_and_dedupes():
