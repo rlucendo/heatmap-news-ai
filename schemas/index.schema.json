@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Index",
+  "description": "Lightweight index of every item in every edition (data/index.json or data/index-YYYY.json), schema v1. Used by the archive and the search.",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "generated_at": {
+      "description": "ISO 8601 timestamp with a UTC offset.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "items": {
+      "description": "One record per item and edition.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/record"}
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "id", "edition_id", "date", "short_name", "title", "org", "type", "horizon",
+        "entities", "tags", "relevance", "summary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64},
+        "edition_id": {"$ref": "#/$defs/date"},
+        "date": {"$ref": "#/$defs/date"},
+        "short_name": {"$ref": "#/$defs/text", "maxLength": 48},
+        "title": {"$ref": "#/$defs/text", "maxLength": 160},
+        "org": {"$ref": "#/$defs/text", "maxLength": 80},
+        "type": {"enum": ["tool", "model", "research", "source", "news", "lab"]},
+        "horizon": {"enum": ["H1", "H2", "H3"]},
+        "entities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/text", "maxLength": 80}
+        },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/text", "maxLength": 60}
+        },
+        "relevance": {"type": "number", "minimum": 0, "maximum": 100},
+        "summary": {
+          "description": "The first 160 characters of the item's summary.",
+          "$ref": "#/$defs/text",
+          "maxLength": 160
+        }
+      }
+    }
+  }
+}
