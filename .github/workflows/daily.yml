@@ -1,6 +1,7 @@
 name: Daily edition
 
-# Builds the edition every morning and publishes it.
+# Builds the edition every morning and publishes it. Twice more a day it adds what's new
+# to that edition, which keeps growing until the next morning.
 # - build: runs the pipeline. It is the only step that gets the Claude API key, and its
 #   token can only read the repo.
 # - publish: commits the edition to main. It can write, but has no key and runs no
@@ -11,9 +12,13 @@ name: Daily edition
 # and not published, to see the effect of a change.
 on:
   schedule:
-    # Shortly before 08:00 in Madrid, all year round. GitHub can delay runs at the top
-    # of the hour, so this avoids it.
-    - cron: "47 7 * * *"
+    # Ready by 08:00, 13:30 and 20:30 in Madrid, all year round. An edition takes about
+    # ten minutes. GitHub can delay runs at the top of the hour, so these avoid it.
+    - cron: "43 7 * * *"
+      timezone: "Europe/Madrid"
+    - cron: "13 13 * * *"
+      timezone: "Europe/Madrid"
+    - cron: "13 20 * * *"
       timezone: "Europe/Madrid"
   workflow_dispatch:
     inputs:
@@ -25,6 +30,10 @@ on:
         description: "Publish the edition. Off: a rehearsal that calls the API and only shows the result"
         type: boolean
         default: true
+      update:
+        description: "Add what's new to today's edition instead of building it again"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -60,26 +69,31 @@ jobs:
         env:
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
           REHEARSAL: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish }}
+          # The first run of the day builds the edition; the others add to it.
+          UPDATE: ${{ github.event_name == 'schedule' && github.event.schedule != '43 7 * * *' || inputs.update == true }}
         run: |
           dry_run=$([ "$DRY_RUN" = "true" ] && echo true || echo false)
           publish=$([ "$DRY_RUN" = "true" ] || [ "$REHEARSAL" = "true" ] && echo false || echo true)
           echo "dry_run=$dry_run" >> "$GITHUB_OUTPUT"
           echo "publish=$publish" >> "$GITHUB_OUTPUT"
+          echo "update=$([ "$UPDATE" = "true" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       - name: Build the edition
         id: pipeline
         env:
           DRY_RUN: ${{ steps.mode.outputs.dry_run }}
+          UPDATE: ${{ steps.mode.outputs.update }}
+          # A dollar a day between the three runs. The first one has the most to read.
+          MAX_DAILY_USD: ${{ steps.mode.outputs.update == 'true' && '0.25' || '0.50' }}
           # Read-only token, for the GitHub search API.
           GITHUB_TOKEN: ${{ github.token }}
           # The key goes only to real runs.
           ANTHROPIC_API_KEY: ${{ steps.mode.outputs.dry_run != 'true' && secrets.ANTHROPIC_API_KEY || '' }}
         run: |
-          if [ "$DRY_RUN" = "true" ]; then
-            python -m pipeline run --dry-run --summary "$GITHUB_STEP_SUMMARY"
-          else
-            python -m pipeline run --summary "$GITHUB_STEP_SUMMARY"
-          fi
+          options=(--summary "$GITHUB_STEP_SUMMARY")
+          if [ "$DRY_RUN" = "true" ]; then options+=(--dry-run); fi
+          if [ "$UPDATE" = "true" ]; then options+=(--update); fi
+          python -m pipeline run "${options[@]}"
 
       - name: Show the edition of a rehearsal
         if: steps.mode.outputs.dry_run != 'true' && steps.mode.outputs.publish != 'true'

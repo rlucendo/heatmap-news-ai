@@ -57,7 +57,14 @@ def test_only_the_daily_build_step_gets_the_claude_key():
 
 def test_daily_runs_in_madrid_time_and_defaults_to_a_dry_run():
     daily = _load(ROOT / ".github" / "workflows" / "daily.yml")
-    assert daily["on"]["schedule"] == [{"cron": "47 7 * * *", "timezone": "Europe/Madrid"}]
+    schedule = daily["on"]["schedule"]
+    assert [entry["cron"] for entry in schedule] == ["43 7 * * *", "13 13 * * *", "13 20 * * *"]
+    assert {entry["timezone"] for entry in schedule} == {"Europe/Madrid"}
+    # Every run but the first adds to the edition, and they share a dollar a day.
+    steps = {step["name"]: step for step in daily["jobs"]["build"]["steps"] if "name" in step}
+    assert f"github.event.schedule != '{schedule[0]['cron']}'" in steps["Mode"]["env"]["UPDATE"]
+    update, first = re.findall(r"'(\d\.\d+)'", steps["Build the edition"]["env"]["MAX_DAILY_USD"])
+    assert float(first) + 2 * float(update) <= 1
     assert daily["on"]["workflow_dispatch"]["inputs"]["dry_run"]["default"] is True
     # The job that can write runs no pipeline code.
     publish = daily["jobs"]["publish"]
@@ -90,4 +97,4 @@ def test_a_dry_run_or_a_rehearsal_never_publishes():
             "PATH": "/usr/bin:/bin",
         }
         output = subprocess.run(["bash", "-c", mode], env=env, capture_output=True, text=True, check=True)
-        assert output.stdout.split() == [f"dry_run={dry_run}", f"publish={expected}"]
+        assert output.stdout.split() == [f"dry_run={dry_run}", f"publish={expected}", "update=false"]

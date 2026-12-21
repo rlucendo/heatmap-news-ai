@@ -10,8 +10,8 @@
    Readers only see its answers. If it can't answer one, the triage's is used.
 
 In both stages a failed batch is split in two and retried, down to single clusters. Every
-answer is checked: enums, score range, text length. A text that copies an excerpt is asked
-for again once.
+answer is checked: enums, score range, text length. A text to publish that copies an
+excerpt is asked for again once.
 
 Titles and excerpts come from external websites, so the prompt tells Claude to treat them
 as data. The excerpts are only sent to Claude; the published text is Claude's own.
@@ -465,8 +465,13 @@ def ask(
     system: str,
     rubric: dict[str, Any],
     history: History,
+    *,
+    publish: bool = True,
 ) -> Answers:
-    """Send the clusters in batches to one model and check its answers."""
+    """Send the clusters in batches to one model and check its answers.
+
+    Without `publish` the texts are only a draft for the next stage, so copies are fine.
+    """
     schema = enrichment_schema(rubric)
     stage = client.stage
     result = Answers()
@@ -515,7 +520,7 @@ def ask(
                 result.repeated.append(
                     {"title": cluster.lead.title, "id": item["follow_up_of"], "sources": item["sources"]}
                 )
-            elif is_copied(f"{item['summary']} {item['why']}", [i.excerpt for i in cluster.items]):
+            elif publish and copies_an_excerpt(item, cluster):
                 if rewrite:
                     result.failed[cluster.id] = "its text copied an excerpt twice"
                 else:
@@ -533,6 +538,10 @@ def ask(
     for batch in make_batches(clusters, stage):
         process(batch)
     return result
+
+
+def copies_an_excerpt(item: dict[str, Any], cluster: Cluster) -> bool:
+    return is_copied(f"{item['summary']} {item['why']}", [i.excerpt for i in cluster.items])
 
 
 def find_stories(client: ClaudeClient, budget: Budget, results: list[dict[str, Any]]) -> list[list[str]]:
@@ -581,7 +590,7 @@ def enrich(
         )
     budget = Budget(settings.max_daily_usd)
 
-    first = ask(triage, budget, clusters, system, rubric, history)
+    first = ask(triage, budget, clusters, system, rubric, history, publish=not settings.finalists)
     dropped, failed = first.dropped, first.failed
     repeated += first.repeated
     items = list(first.kept.values())
@@ -613,12 +622,17 @@ def enrich(
         last = ask(final, budget, [cluster for _, cluster, _ in finalists], system, rubric, history)
         dropped += last.dropped
         repeated += last.repeated
-        not_rewritten = last.failed
-        items = [
-            last.kept.get(cluster.id, item)
-            for _, cluster, item in finalists
-            if cluster.id in last.kept or cluster.id in last.failed
-        ]
+        items = []
+        for _, cluster, draft in finalists:
+            if cluster.id in last.kept:
+                items.append(last.kept[cluster.id])
+            elif cluster.id in last.failed:
+                # The draft of the triage takes its place, if it can be published.
+                if copies_an_excerpt(draft, cluster):
+                    failed[cluster.id] = last.failed[cluster.id]
+                else:
+                    not_rewritten[cluster.id] = last.failed[cluster.id]
+                    items.append(draft)
 
     for cluster_id, reason in {**failed, **not_rewritten}.items():
         log.warning("%s: %s", cluster_id, reason)
