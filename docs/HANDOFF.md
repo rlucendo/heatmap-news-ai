@@ -10,7 +10,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 
 1. **A treemap like Coin360's crypto map or Finviz's stock map.** Area is relevance, color is horizon (H1 ready now, H2 emerging, H3 long term) and blocks are type. The horizon is a maturity axis: it says what can be used now and what to leave the door open to in projects that are still being designed.
 2. **Relevance comes from a five-criterion rubric minus penalties** (`config/rubric.yaml`). Two criteria are measured (cross-coverage and traction) and the LLM scores three (development and architecture, applicability and impact). Without its own rubric it would be just another generic aggregator. Grouping duplicates is essential: a launch covered by 15 sites is a single large tile.
-3. **The `fit` criterion is generic on purpose.** The repo is public and the reader's focus will change over time, so it can't describe any person, company, client or project. The current definition (option B: development with AI and for AI, and solution architecture) is provisional. The alternative, A, is "agents, orchestration and enterprise integrations".
+3. **The `fit` criterion is generic on purpose, and it's settled: option B.** The repo is public and the reader's focus will change over time, so it can't describe any person, company, client or project. The owner chose option B on Dec 21, 2026: development with AI and for AI, and solution architecture. The discarded alternative, A, was "agents, orchestration and enterprise integrations".
 4. **One edition a day at 08:00 Madrid time.** Almost every major launch comes out during US business hours, which is late evening in Spain, so at 08:00 everything from the previous day is in. A second edition at 15:30 is left for later.
 5. **Everything static: GitHub Actions generates the JSON and GitHub Pages serves it.** That way the cost doesn't grow with traffic and nobody needs a key to view the site.
 6. **Claude Haiku 5.5 in batches under 100,000 tokens**, because above that it costs five times more. There's a daily spending cap in the code and a monthly one in the Console workspace.
@@ -38,7 +38,6 @@ To follow the AI industry visually and share it. It's not only news: also new to
 
 ## Still to decide
 
-- The final definition of `fit` (A or B).
 - The site's public name. "AI News Map" is a working title.
 - Whether to add the second daily edition.
 

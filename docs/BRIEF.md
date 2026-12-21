@@ -178,5 +178,4 @@ Each milestone is one branch and one PR. When one is done, stop and summarize wh
 
 ## Open decisions
 
-- The final definition of the `fit` criterion in `config/rubric.yaml` (it currently uses option B).
 - The site's public name. "AI News Map" is a working title.

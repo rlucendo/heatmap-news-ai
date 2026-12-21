@@ -19,7 +19,7 @@ criteria:
       Hugging Face and Product Hunt votes, as a percentile within each source.
 
   fit:
-    # PENDING: option B (recommended) applied.
+    # Option B, decided on 2026-12-21.
     label: Development and architecture
     weight: 0.25
     method: llm
