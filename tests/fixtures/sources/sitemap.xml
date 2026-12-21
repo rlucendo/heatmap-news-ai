@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://www.example.com</loc><lastmod>2026-12-22T06:00:00.000Z</lastmod></url>
+<url><loc>https://www.example.com/news/</loc><lastmod>2026-12-22T06:00:00.000Z</lastmod></url>
+<url><loc>https://www.example.com/news/new-model</loc><lastmod>2026-12-21T18:40:56.003Z</lastmod></url>
+<url><loc>https://www.example.com/news/old-post-with-an-edit</loc><lastmod>2026-12-22T05:10:00.000Z</lastmod></url>
+<url><loc>https://www.example.com/news/this-morning</loc><lastmod>2026-12-22T06:30:00.000Z</lastmod></url>
+<url><loc>https://www.example.com/news/without-a-date</loc><lastmod>2026-12-21T12:00:00.000Z</lastmod></url>
+<url><loc>https://www.example.com/news/early-yesterday</loc><lastmod>2026-12-21T04:00:00.000Z</lastmod></url>
+<url><loc>https://www.example.com/news/last-week</loc><lastmod>2026-12-15T10:00:00.000Z</lastmod></url>
+<url><loc>https://www.example.com/news/no-lastmod</loc></url>
+<url><loc>https://www.example.com/legal/terms</loc><lastmod>2026-12-22T06:00:00.000Z</lastmod></url>
+<url><loc>https://elsewhere.example.org/news/other-site</loc><lastmod>2026-12-22T06:00:00.000Z</lastmod></url>
+</urlset>

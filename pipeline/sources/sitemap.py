@@ -35,15 +35,16 @@ def fetch(source: SourceConfig, http: HttpGetter, window: FetchWindow) -> list[R
     sitemap_url, section = urldefrag(source.endpoint)
     # A page that gives only its day may have changed before the window starts.
     since = datetime.combine(window.start.astimezone(EDITION_TZ).date(), time.min, EDITION_TZ)
-    pages = changed_pages(http.get(sitemap_url), section, since)
+    # Only pages of the site itself: a sitemap can't send the client elsewhere.
+    host = urlsplit(sitemap_url).hostname
+    pages = [
+        url for url in changed_pages(http.get(sitemap_url), section, since) if urlsplit(url).hostname == host
+    ]
     if len(pages) > MAX_PAGES:
         log.warning("%s: %d pages changed, opening the last %d", source.name, len(pages), MAX_PAGES)
 
     items, errors = [], []
     for url in pages[:MAX_PAGES]:
-        # Only pages of the site itself: a sitemap can't send the client elsewhere.
-        if urlsplit(url).hostname != urlsplit(sitemap_url).hostname:
-            continue
         try:
             item = parse_page(http.get(url), url)
         except SourceError as error:

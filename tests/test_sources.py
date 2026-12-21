@@ -18,6 +18,7 @@ from pipeline.sources import (
     load_sources,
     parse_timestamp,
     rss,
+    sitemap,
     with_query,
 )
 from pipeline.validate import ROOT
@@ -227,3 +228,88 @@ def test_github_search_unexpected_response():
 def test_empty_but_valid_feed_has_no_items():
     body = b'<?xml version="1.0"?><rss version="2.0"><channel><title>Quiet</title></channel></rss>'
     assert rss.parse(body) == []
+
+
+# Sitemap
+
+
+class _Site:
+    """Serves the recorded sitemap and one made-up page per URL."""
+
+    pages = {
+        "new-model": ("Example Labs releases a model", "2026-12-21T00:00:00.000Z"),
+        "old-post-with-an-edit": ("An old post", "2026-08-27T00:00:00.000Z"),
+        "this-morning": ("Published this morning", "2026-12-22T00:00:00.000Z"),
+        "without-a-date": ("A page without a date", None),
+        "early-yesterday": ("Published with its time", "2026-12-21T03:55:00.000Z"),
+    }
+
+    def __init__(self, broken: tuple[str, ...] = ()) -> None:
+        self.broken = broken
+        self.requested: list[str] = []
+
+    def get(self, url: str, *, headers: dict[str, str] | None = None) -> bytes:
+        self.requested.append(url)
+        if url.endswith(".xml"):
+            return (FIXTURES / "sitemap.xml").read_bytes()
+        slug = url.rsplit("/", 1)[-1]
+        if slug in self.broken:
+            raise SourceError("HTTP 500 from www.example.com")
+        title, published = self.pages[slug]
+        date_tag = f'<meta property="article:published_time" content="{published}"/>' if published else ""
+        return f"""<html><head><meta property="og:title" content="{title}"/>{date_tag}
+            <meta name="description" content="Tools &amp; agents"/></head><body>Text</body></html>""".encode()
+
+
+SITEMAP_SOURCE = _source("Example · News", "sitemap", "https://www.example.com/sitemap.xml#/news/")
+
+
+def test_sitemap_opens_only_the_pages_of_the_section_that_changed():
+    site = _Site()
+    sitemap.fetch(SITEMAP_SOURCE, site, WINDOW)
+    assert site.requested == [
+        "https://www.example.com/sitemap.xml",
+        "https://www.example.com/news/this-morning",
+        "https://www.example.com/news/old-post-with-an-edit",
+        "https://www.example.com/news/new-model",
+        "https://www.example.com/news/without-a-date",
+        "https://www.example.com/news/early-yesterday",
+    ]
+
+
+def test_sitemap_dates_an_item_by_its_own_page():
+    items = {i.title: i for i in sitemap.fetch(SITEMAP_SOURCE, _Site(), WINDOW)}
+    assert "A page without a date" not in items
+    new = items["Example Labs releases a model"]
+    assert (new.url, new.excerpt) == ("https://www.example.com/news/new-model", "Tools & agents")
+    # Only the day is known: the end of Dec 21 in Madrid.
+    assert new.published == datetime(2026, 12, 21, 22, 59, 59, tzinfo=UTC)
+    assert items["Published with its time"].published == datetime(2026, 12, 21, 3, 55, tzinfo=UTC)
+    # An edited old post and a page of this morning (for tomorrow's edition) stay out.
+    assert [i.title for i in items.values() if WINDOW.contains(i.published)] == [new.title]
+
+
+def test_a_page_published_this_morning_enters_the_next_edition():
+    tomorrow = FetchWindow(start=WINDOW.end, end=datetime(2026, 12, 23, 7, tzinfo=UTC))
+    items = sitemap.fetch(SITEMAP_SOURCE, _Site(), tomorrow)
+    assert [i.title for i in items if tomorrow.contains(i.published)] == ["Published this morning"]
+
+
+def test_sitemap_goes_on_without_a_broken_page():
+    items = sitemap.fetch(SITEMAP_SOURCE, _Site(broken=("this-morning",)), WINDOW)
+    assert "Example Labs releases a model" in [i.title for i in items]
+    with pytest.raises(SourceError, match="HTTP 500"):
+        sitemap.fetch(SITEMAP_SOURCE, _Site(broken=tuple(_Site.pages)), WINDOW)
+
+
+def test_sitemap_limits_the_pages_it_opens(monkeypatch):
+    monkeypatch.setattr(sitemap, "MAX_PAGES", 2)
+    site = _Site()
+    sitemap.fetch(SITEMAP_SOURCE, site, WINDOW)
+    assert len(site.requested) == 3
+
+
+@pytest.mark.parametrize("body", [b"<html><p>Not found", b"<rss></rss>", b""])
+def test_not_a_sitemap(body):
+    with pytest.raises(SourceError):
+        sitemap.changed_pages(body, "/news/", WINDOW.start)
