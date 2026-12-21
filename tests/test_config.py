@@ -18,6 +18,7 @@ SOURCE_COLUMNS = [
     "provides",
     "url",
     "endpoint",
+    "adapter",
     "cost",
     "status",
     "notes",

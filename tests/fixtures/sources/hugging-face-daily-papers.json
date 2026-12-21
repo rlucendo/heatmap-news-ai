@@ -1,0 +1,74 @@
+[
+  {
+    "paper": {
+      "id": "2612.01234",
+      "authors": [
+        {
+          "name": "A. Example"
+        },
+        {
+          "name": "B. Example"
+        }
+      ],
+      "publishedAt": "2026-12-21T00:00:00.000Z",
+      "title": "Self-Correcting Tool Use for Small Language Models",
+      "summary": "We study how small language models can detect and repair failed tool calls without a larger supervisor. A simple retry policy driven by the model's own error messages closes most of the gap with models ten times larger.",
+      "upvotes": 54
+    },
+    "publishedAt": "2026-12-21T09:15:00.000Z",
+    "title": "Self-Correcting Tool Use for Small Language Models",
+    "thumbnail": "https://example.com/thumbnails/2612.01234.png",
+    "numComments": 6,
+    "submittedBy": {
+      "user": "example-curator"
+    }
+  },
+  {
+    "paper": {
+      "id": "2612.01301",
+      "authors": [
+        {
+          "name": "A. Example"
+        },
+        {
+          "name": "B. Example"
+        }
+      ],
+      "publishedAt": "2026-12-21T00:00:00.000Z",
+      "title": "A Benchmark for Long-Horizon Web Agents",
+      "summary": "We introduce a benchmark of 400 multi-step web tasks that take humans more than ten minutes each.",
+      "upvotes": 23
+    },
+    "publishedAt": "2026-12-21T13:40:00.000Z",
+    "title": "A Benchmark for Long-Horizon Web Agents",
+    "thumbnail": "https://example.com/thumbnails/2612.01301.png",
+    "numComments": 2,
+    "submittedBy": {
+      "user": "example-curator"
+    }
+  },
+  {
+    "paper": {
+      "id": "2612.00777",
+      "authors": [
+        {
+          "name": "A. Example"
+        },
+        {
+          "name": "B. Example"
+        }
+      ],
+      "publishedAt": "2026-12-19T00:00:00.000Z",
+      "title": "Sparse Attention Kernels for Commodity GPUs",
+      "summary": "Fast sparse attention on consumer hardware.",
+      "upvotes": 7
+    },
+    "publishedAt": "2026-12-19T08:00:00.000Z",
+    "title": "Sparse Attention Kernels for Commodity GPUs",
+    "thumbnail": "https://example.com/thumbnails/2612.00777.png",
+    "numComments": 0,
+    "submittedBy": {
+      "user": "example-curator"
+    }
+  }
+]

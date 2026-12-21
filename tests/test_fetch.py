@@ -1,0 +1,142 @@
+"""Fetching every source end to end, with fixtures instead of the network."""
+
+import csv
+import json
+from datetime import UTC, datetime
+
+import pytest
+
+from pipeline import cli, http
+from pipeline.fetch import fetch_all, summary_markdown
+from pipeline.http import FixtureClient
+from pipeline.sources import FetchWindow, SourceConfig, load_sources
+from pipeline.validate import ROOT
+
+FIXTURES = ROOT / "tests" / "fixtures" / "sources"
+WINDOW = FetchWindow(start=datetime(2026, 12, 21, 7, tzinfo=UTC), end=datetime(2026, 12, 22, 7, tzinfo=UTC))
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    def refuse(*args, **kwargs):
+        raise AssertionError("a test tried to use the network")
+
+    monkeypatch.setattr(http.urllib.request, "urlopen", refuse)
+
+
+def _fixtures_for(source: SourceConfig):
+    for extension in (".json", ".xml"):
+        path = FIXTURES / f"{source.slug}{extension}"
+        if path.is_file():
+            return FixtureClient(path)
+    return None
+
+
+def test_fetch_all_keeps_only_valid_items_in_the_window():
+    items, reports = fetch_all(load_sources(), _fixtures_for, WINDOW)
+    by_source = {r.source: r for r in reports}
+
+    assert len(items) == 13
+    assert all(WINDOW.contains(i.published_at) for i in items)
+    assert [i.published_at for i in items] == sorted((i.published_at for i in items), reverse=True)
+
+    techcrunch = by_source["TechCrunch · AI"]
+    assert (techcrunch.status, techcrunch.fetched, techcrunch.kept, techcrunch.invalid) == ("ok", 4, 2, 1)
+    assert by_source["Hacker News · front page"].kept == 3
+    assert by_source["GitHub Search API"].kept == 2
+    assert by_source["The Decoder"].status == "skipped"
+
+
+def test_disabled_sources_are_not_reported():
+    sources = [SourceConfig("Off", "C", 1, "", "https://example.com/feed", "to test")]
+    assert fetch_all(sources, _fixtures_for, WINDOW) == ([], [])
+
+
+def test_a_failing_source_does_not_stop_the_others(tmp_path):
+    broken = tmp_path / "broken.xml"
+    broken.write_bytes(b"<html>Service unavailable</html>")
+    sources = [
+        SourceConfig("Broken feed", "C", 1, "rss", "https://example.com/broken", "to test"),
+        SourceConfig("TechCrunch · AI", "C", 4, "rss", "https://example.com/feed", "to test"),
+    ]
+
+    def client_for(source):
+        return FixtureClient(broken) if source.name == "Broken feed" else _fixtures_for(source)
+
+    items, reports = fetch_all(sources, client_for, WINDOW)
+    assert [r.status for r in reports] == ["error", "ok"]
+    assert "not a valid feed" in reports[0].detail
+    assert len(items) == 2
+
+
+def test_duplicate_links_within_a_source_are_kept_once(tmp_path):
+    feed = (FIXTURES / "techcrunch-ai.xml").read_text(encoding="utf-8")
+    item = feed[feed.index("<item>") : feed.index("</item>") + len("</item>")]
+    duplicated = tmp_path / "dup.xml"
+    duplicated.write_text(feed.replace(item, item + item), encoding="utf-8")
+    sources = [SourceConfig("Dup", "C", 1, "rss", "https://example.com/feed", "to test")]
+    items, reports = fetch_all(sources, lambda s: FixtureClient(duplicated), WINDOW)
+    assert reports[0].fetched == 5
+    assert len(items) == 2
+
+
+def test_summary_markdown_has_one_row_per_source():
+    _, reports = fetch_all(load_sources(), _fixtures_for, WINDOW)
+    summary = summary_markdown(reports, WINDOW)
+    assert "window 2026-12-21 07:00 → 2026-12-22 07:00 UTC" in summary
+    # Header row, separator row and one row per source.
+    assert summary.count("\n| ") == len(reports) + 2
+
+
+def test_dry_run_command_writes_items_and_report(tmp_path, capsys):
+    summary_file = tmp_path / "summary.md"
+    assert cli.main(["fetch", "--dry-run", "--out", str(tmp_path), "--summary", str(summary_file)]) == 0
+
+    result = json.loads((tmp_path / "fetch" / "items.json").read_text(encoding="utf-8"))
+    assert result["window"] == {"from": "2026-12-21T07:00:00Z", "to": "2026-12-22T07:00:00Z"}
+    assert len(result["items"]) == 13
+    first = result["items"][0]
+    assert set(first) == {
+        "source",
+        "category",
+        "source_weight",
+        "title",
+        "url",
+        "published_at",
+        "excerpt",
+        "signals",
+        "discussion_url",
+    }
+    report = json.loads((tmp_path / "fetch" / "report.json").read_text(encoding="utf-8"))
+    assert {s["status"] for s in report["sources"]} == {"ok", "skipped"}
+    assert "| TechCrunch · AI | rss | ok |" in summary_file.read_text(encoding="utf-8")
+    assert "13 items in the window" in capsys.readouterr().out
+
+
+def test_dry_run_with_only_one_source(tmp_path):
+    assert cli.main(["fetch", "--dry-run", "--out", str(tmp_path), "--only", "Hacker News · Show HN"]) == 0
+    result = json.loads((tmp_path / "fetch" / "items.json").read_text(encoding="utf-8"))
+    assert {i["source"] for i in result["items"]} == {"Hacker News · Show HN"}
+
+
+def test_unknown_source_name_is_an_error(tmp_path):
+    assert cli.main(["fetch", "--dry-run", "--out", str(tmp_path), "--only", "Nope"]) == 2
+
+
+def test_command_fails_when_every_source_fails(tmp_path):
+    sources = tmp_path / "sources.csv"
+    with (ROOT / "config" / "sources.csv").open(newline="", encoding="utf-8") as f:
+        header = next(csv.reader(f))
+    with sources.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=header)
+        writer.writeheader()
+        writer.writerow(
+            dict.fromkeys(header, "")
+            | {"name": "Broken API", "weight": "1", "adapter": "hn", "endpoint": "https://example.com/api"}
+            | {"status": "to test"}
+        )
+    fixtures = tmp_path / "fixtures"
+    fixtures.mkdir()
+    (fixtures / "broken-api.json").write_text("not json")
+    args = ["fetch", "--dry-run", "--out", str(tmp_path), "--sources", str(sources)]
+    assert cli.main([*args, "--fixtures", str(fixtures)]) == 1

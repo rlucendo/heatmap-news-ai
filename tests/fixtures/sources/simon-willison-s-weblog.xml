@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fixture with invented content in the Atom format. -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Example weblog</title>
+  <link href="https://example.net/" rel="alternate"/>
+  <id>https://example.net/</id>
+  <updated>2026-12-22T05:00:00+00:00</updated>
+  <entry>
+    <title>Notes on running a 30B model on one GPU</title>
+    <link href="https://example.net/2026/Dec/21/30b-one-gpu/" rel="alternate"/>
+    <published>2026-12-21T21:40:00+00:00</published>
+    <updated>2026-12-21T21:45:00+00:00</updated>
+    <id>https://example.net/2026/Dec/21/30b-one-gpu/</id>
+    <summary type="html">&lt;p&gt;I tried a 30B open-weight model on a single consumer GPU. Here's what worked.&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>A long post about evaluating tool calls</title>
+    <link href="https://example.net/2026/Dec/22/tool-call-evals/" rel="alternate"/>
+    <published>2026-12-22T04:15:00+00:00</published>
+    <updated>2026-12-22T04:15:00+00:00</updated>
+    <id>https://example.net/2026/Dec/22/tool-call-evals/</id>
+    <content type="html">&lt;p&gt;This is a deliberately long entry. It goes on about evaluating tool calls in small and large models, retries, timeouts, idempotency keys, cancellation that propagates to every worker, and logging that makes failures easy to replay. It keeps going so that the excerpt has to be cut at a word boundary well before the end of this paragraph, which is longer than three hundred characters on purpose.&lt;/p&gt;</content>
+  </entry>
+</feed>

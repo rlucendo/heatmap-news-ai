@@ -39,7 +39,8 @@ GitHub Actions (daily cron, 08:00 Europe/Madrid)
 ## Repo structure
 
 ```
-pipeline/            fetch.py, normalize.py, dedupe.py, signals.py, enrich.py, score.py, build.py, cli.py
+pipeline/            fetch.py, normalize.py, window.py, dedupe.py, signals.py, enrich.py, score.py, build.py, cli.py,
+                     http.py, models.py, validate.py, build_site.py
 pipeline/sources/    one adapter per access type (rss.py, hn.py, hf_papers.py, github_search.py, …)
 site/                index.html, app.js, styles.css, treemap.js, format.js, search.js, fonts/
 data/editions/       one edition per day
@@ -48,7 +49,7 @@ data/entities.json   entities seen, with count and first appearance
 config/              sources.csv, rubric.yaml, entities.yaml
 tests/               tests and tests/fixtures/ (recorded responses from the sources and the LLM)
 schemas/             edition.schema.json, index.schema.json
-.github/workflows/   daily.yml, heartbeat.yml, ci.yml, pages.yml
+.github/workflows/   daily.yml, heartbeat.yml, ci.yml, pages.yml, sources-check.yml
 ```
 
 ## Data schema v1
@@ -84,6 +85,15 @@ Edition (`data/editions/YYYY-MM-DD.json`), as in the fixture:
 - `date_label`: the date as readers see it, in English format: `Dec 17`, `Dec 9–14`, `week of Dec 14`.
 
 Index (`data/index.json`): one lightweight record per item and edition (`id`, `edition_id`, `date`, `short_name`, `title`, `org`, `type`, `horizon`, `entities`, `tags`, `relevance` and the first 160 characters of `summary`). If it grows past 2 MB, split it by year (`index-2027.json`).
+
+## Sources and fetching
+
+- `config/sources.csv` has an `adapter` column: `rss` (any RSS or Atom feed), `hn` (Hacker News through Algolia), `hf_papers` (Hugging Face Daily Papers) or `github_search` (GitHub search API). A source is fetched only when it names an adapter and its status isn't `discarded` or `out of MVP`. Its `endpoint` must then be a plain https URL; the GitHub one holds a `DATE` placeholder for the start of the window.
+- `python -m pipeline fetch` runs steps 1 to 3. It writes `out/fetch/items.json`, the normalized items in the window, and `out/fetch/report.json`, one row per source with its status and counts. A source that fails is reported and skipped; the command fails only if every source fails.
+- Normalization keeps a clean, working link (no `utm_` or click-id parameters, no fragment), plain-text titles, UTC dates and an excerpt of at most 300 characters. The excerpt is only input for the LLM and is never published.
+- The window starts when the previous edition was published (the latest one dated before today in Madrid, so re-running today gives the same window) and ends now. Without a previous edition it covers one day, and it never goes back more than 7 days.
+- `--dry-run` reads `tests/fixtures/sources/<source-slug>.json` or `.xml` and pretends it's 08:00 in Madrid on Dec 22, 2026. The fixtures follow each API's real format with invented text, so no third-party articles end up in the repo. Sources without a fixture are skipped.
+- The manual "Check sources" workflow (`sources-check.yml`) fetches the real sources in Actions, with no secrets, and shows a table in the run summary. Use it to verify endpoints and to update the `status` column.
 
 ## Enrichment with Claude
 
@@ -153,7 +163,7 @@ Tests on every push and PR. No secrets.
 
 ## Testing
 
-- Source adapters tested with responses recorded in `tests/fixtures/`.
+- Source adapters tested with fixtures in `tests/fixtures/sources/` that follow the real formats with invented text. No test touches the network.
 - A simulated Claude client in `--dry-run` that returns recorded responses that validate against the schema.
 - JSON Schema validation of every edition and of the index.
 - Frontend tests in Chromium (Playwright for Python) that load edition 0 and check that the treemap draws 23 tiles, plus filters, detail, shareable URLs and that text from the data is never parsed as HTML.
