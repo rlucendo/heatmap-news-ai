@@ -1,5 +1,5 @@
 {
-  "total_count": 3,
+  "total_count": 4,
   "incomplete_results": false,
   "items": [
     {
@@ -27,6 +27,19 @@
       "topics": [
         "llm",
         "prompts"
+      ]
+    },
+    {
+      "id": 900004,
+      "full_name": "example/tool-tracer",
+      "html_url": "https://github.com/example/tool-tracer",
+      "description": "Trace every tool call an LLM agent makes.",
+      "stargazers_count": 120,
+      "created_at": "2026-12-21T19:00:00Z",
+      "language": "Rust",
+      "topics": [
+        "llm",
+        "observability"
       ]
     },
     {

@@ -36,14 +36,14 @@ def test_fetch_all_keeps_only_valid_items_in_the_window():
     items, reports = fetch_all(load_sources(), _fixtures_for, WINDOW)
     by_source = {r.source: r for r in reports}
 
-    assert len(items) == 14
+    assert len(items) == 18
     assert all(WINDOW.contains(i.published_at) for i in items)
     assert [i.published_at for i in items] == sorted((i.published_at for i in items), reverse=True)
 
     techcrunch = by_source["TechCrunch · AI"]
-    assert (techcrunch.status, techcrunch.fetched, techcrunch.kept, techcrunch.invalid) == ("ok", 4, 2, 1)
-    assert by_source["Hacker News · front page"].kept == 3
-    assert by_source["GitHub Search API"].kept == 2
+    assert (techcrunch.status, techcrunch.fetched, techcrunch.kept, techcrunch.invalid) == ("ok", 5, 3, 1)
+    assert by_source["Hacker News · front page"].kept == 4
+    assert by_source["GitHub Search API"].kept == 3
     assert by_source["Hugging Face Daily Papers"].kept == 3
     assert by_source["TechCrunch · AI"].latest == "2026-12-22T06:10:00Z"
     assert by_source["Hacker News · front page"].latest == "2026-12-21T19:42:00Z"
@@ -69,7 +69,7 @@ def test_a_failing_source_does_not_stop_the_others(tmp_path):
     items, reports = fetch_all(sources, client_for, WINDOW)
     assert [r.status for r in reports] == ["error", "ok"]
     assert "not a valid feed" in reports[0].detail
-    assert len(items) == 2
+    assert len(items) == 3
 
 
 def test_duplicate_links_within_a_source_are_kept_once(tmp_path):
@@ -79,8 +79,8 @@ def test_duplicate_links_within_a_source_are_kept_once(tmp_path):
     duplicated.write_text(feed.replace(item, item + item), encoding="utf-8")
     sources = [SourceConfig("Dup", "C", 1, "rss", "https://example.com/feed", "to test")]
     items, reports = fetch_all(sources, lambda s: FixtureClient(duplicated), WINDOW)
-    assert reports[0].fetched == 5
-    assert len(items) == 2
+    assert reports[0].fetched == 6
+    assert len(items) == 3
 
 
 def test_summary_markdown_has_one_row_per_source():
@@ -97,7 +97,7 @@ def test_dry_run_command_writes_items_and_report(tmp_path, capsys):
 
     result = json.loads((tmp_path / "fetch" / "items.json").read_text(encoding="utf-8"))
     assert result["window"] == {"from": "2026-12-21T07:00:00Z", "to": "2026-12-22T07:00:00Z"}
-    assert len(result["items"]) == 14
+    assert len(result["items"]) == 18
     first = result["items"][0]
     assert set(first) == {
         "source",
@@ -113,7 +113,7 @@ def test_dry_run_command_writes_items_and_report(tmp_path, capsys):
     report = json.loads((tmp_path / "fetch" / "report.json").read_text(encoding="utf-8"))
     assert {s["status"] for s in report["sources"]} == {"ok", "skipped"}
     assert "| TechCrunch · AI | rss | ok |" in summary_file.read_text(encoding="utf-8")
-    assert "14 items in the window" in capsys.readouterr().out
+    assert "18 items in the window" in capsys.readouterr().out
 
 
 def test_dry_run_with_only_one_source(tmp_path):
@@ -143,3 +143,40 @@ def test_command_fails_when_every_source_fails(tmp_path):
     (fixtures / "broken-api.json").write_text("not json")
     args = ["fetch", "--dry-run", "--out", str(tmp_path), "--sources", str(sources)]
     assert cli.main([*args, "--fixtures", str(fixtures)]) == 1
+
+
+def test_group_command_after_a_dry_run_fetch(tmp_path, capsys):
+    assert cli.main(["fetch", "--dry-run", "--out", str(tmp_path)]) == 0
+    assert cli.main(["group", "--out", str(tmp_path)]) == 0
+
+    result = json.loads((tmp_path / "group" / "clusters.json").read_text(encoding="utf-8"))
+    clusters = result["clusters"]
+    assert result["window"]["from"] == "2026-12-21T07:00:00Z"
+    assert len(clusters) == 15
+    assert sum(len(c["items"]) for c in clusters) == 18
+    grouped = {c["title"]: c for c in clusters if len(c["items"]) > 1}
+    assert set(grouped) == {
+        "Example Labs open-sources a small coding model",
+        "example/tool-tracer",
+        "Example Cloud cuts inference prices for open models & adds EU regions",
+    }
+    assert all(c["coverage"] == 40 for c in grouped.values())
+    assert len(result["doubtful"]) == 1
+    assert "18 items → 15 clusters, 3 with duplicates, 1 doubtful pairs" in capsys.readouterr().out
+
+
+def test_group_command_writes_a_summary(tmp_path):
+    summary = tmp_path / "summary.md"
+    assert cli.main(["fetch", "--dry-run", "--out", str(tmp_path)]) == 0
+    assert cli.main(["group", "--out", str(tmp_path), "--summary", str(summary)]) == 0
+    text = summary.read_text(encoding="utf-8")
+    assert "18 items → 15 clusters, 3 with duplicates, 1 doubtful pairs" in text
+    assert "| 2 | Hacker News, TechCrunch | 40 |" in text
+    assert (
+        "| 0.69 | New benchmark tests web agents on long tasks | A Benchmark for Long-Horizon Web Agents |"
+        in text
+    )
+
+
+def test_group_command_needs_a_fetch_first(tmp_path):
+    assert cli.main(["group", "--out", str(tmp_path)]) == 2

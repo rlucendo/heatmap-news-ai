@@ -48,3 +48,49 @@ class Item:
             "signals": self.signals,
             "discussion_url": self.discussion_url,
         }
+
+    @classmethod
+    def from_json(cls, data: dict[str, Any]) -> Item:
+        return cls(
+            source=data["source"],
+            category=data["category"],
+            source_weight=int(data["source_weight"]),
+            title=data["title"],
+            url=data["url"],
+            published_at=datetime.fromisoformat(data["published_at"].replace("Z", "+00:00")),
+            excerpt=data["excerpt"],
+            signals={key: float(value) for key, value in data["signals"].items()},
+            discussion_url=data.get("discussion_url"),
+        )
+
+
+@dataclass
+class Cluster:
+    """Items about the same news, with the signals measured for the group.
+
+    The lead item (the first) gives the cluster its title and link.
+    """
+
+    id: str
+    items: list[Item]
+    coverage: int = 0
+    traction: int = 0
+    traction_measured: bool = False
+    outlets: list[str] = field(default_factory=list)
+
+    @property
+    def lead(self) -> Item:
+        return self.items[0]
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "id": self.id,
+            "title": self.lead.title,
+            "url": self.lead.url,
+            "published_at": min(i.published_at for i in self.items).isoformat().replace("+00:00", "Z"),
+            "outlets": self.outlets,
+            "coverage": self.coverage,
+            "traction": self.traction,
+            "traction_measured": self.traction_measured,
+            "items": [item.to_json() for item in self.items],
+        }

@@ -95,6 +95,14 @@ Index (`data/index.json`): one lightweight record per item and edition (`id`, `e
 - `--dry-run` reads `tests/fixtures/sources/<source-slug>.json` or `.xml` and pretends it's 08:00 in Madrid on Dec 22, 2026. The fixtures follow each API's real format with invented text, so no third-party articles end up in the repo. Sources without a fixture are skipped.
 - The manual "Check sources" workflow (`sources-check.yml`) fetches the real sources in Actions, with no secrets, and shows a table in the run summary. Use it to verify endpoints and to update the `status` column.
 
+## Grouping and signals
+
+- `python -m pipeline group` reads `out/fetch/items.json` and writes `out/group/clusters.json`: one cluster per piece of news, with its items, outlets, coverage and traction, plus the doubtful pairs.
+- Two items are grouped when their links match once the variants are removed (`www.`, AMP pages, a final slash, the order of the query), when one is the Hacker News discussion of the other, or when their titles are very similar and they were published less than 48 hours apart. Title similarity is the mean of the word overlap and of how much of the shorter title is in the longer one, ignoring stopwords. At 0.75 or more the items merge. Between 0.5 and 0.75 they stay apart and are listed as a doubtful pair, for the LLM to confirm in the enrichment step. Titles with fewer than three meaningful words need 0.9 to merge.
+- The cluster's title and link come from its lead item: the article rather than a discussion of it, from the highest-weighted source, the earliest on a tie. Cluster ids (`c-` plus a hash of the lead link) are stable between steps.
+- Coverage counts distinct outlets (the part of the source name before " · ", so Hacker News' two feeds count once) and maps them through the rubric scale.
+- Traction is the percentile of each item's attention signal (Hacker News points, GitHub stars per day, Hugging Face upvotes) among the items of the same source in that run; a cluster takes its highest. Clusters with no measurable signal get the rubric's `neutral` value (50).
+
 ## Enrichment with Claude
 
 - **Model:** Claude Haiku 5.5 (`claude-haiku-5-5`) to classify and score; optionally Claude Sonnet 5.5 (`claude-sonnet-5-5`) only to write `why` for the top 10. Put the model names in config.

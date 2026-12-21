@@ -49,6 +49,22 @@
       ]
     },
     {
+      "objectID": "46100005",
+      "title": "New benchmark tests web agents on long tasks",
+      "url": "https://example.org/web-agents-benchmark",
+      "author": "example_user",
+      "points": 64,
+      "num_comments": 12,
+      "story_text": null,
+      "created_at": "2026-12-21T16:20:00Z",
+      "created_at_i": 1797870000,
+      "_tags": [
+        "story",
+        "author_example_user",
+        "story_46100005"
+      ]
+    },
+    {
       "objectID": "46100004",
       "title": "An older story outside the window",
       "url": "https://example.net/older",
@@ -65,7 +81,7 @@
       ]
     }
   ],
-  "nbHits": 4,
+  "nbHits": 5,
   "page": 0,
   "nbPages": 1,
   "hitsPerPage": 100,

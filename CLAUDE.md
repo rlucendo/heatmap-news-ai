@@ -44,6 +44,7 @@ Before starting any new task, read:
 - `make lint`: style and formatting checks (`make format` fixes them).
 - `python -m pipeline.validate [DIR]`: checks the editions and the index in `data/` (or `DIR`) against `schemas/` and the rubric.
 - `python -m pipeline fetch --dry-run`: fetches the enabled sources from `tests/fixtures/sources/`, normalizes them and keeps the window; writes `out/fetch/`.
+- `python -m pipeline group`: groups the fetched items that are the same news and measures coverage and traction; writes `out/group/`.
 - `python -m pipeline run --dry-run`: full pipeline with fixtures and a simulated Claude client; writes to `out/`, not to `data/`.
 - `python -m pipeline run`: real run (only in Actions; needs `ANTHROPIC_API_KEY`).
 - `make serve`: builds the site into `_site/` and serves it at http://127.0.0.1:8000/.
