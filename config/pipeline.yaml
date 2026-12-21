@@ -32,7 +32,7 @@ enrichment:
     max_tokens: 20000
     batch_size: 10
     max_input_tokens_per_request: 80000
-    estimated_output_tokens_per_item: 700
+    estimated_output_tokens_per_item: 450
     prices: {input: 2.00, output: 10.00, cache_write: 2.50, cache_read: 0.10}
 
 edition:

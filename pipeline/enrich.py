@@ -1,7 +1,8 @@
 """Step 6 of the pipeline: Claude classifies, scores and describes each cluster.
 
 0. Clusters whose links were all published before are dropped without asking.
-1. Forecast the cost (exact input tokens for the triage) and stop if it's over the cap.
+1. Forecast the cost (exact input tokens for the triage). If the triage alone is over the
+   cap, nothing is sent. The cap is also checked before every request.
 2. Triage, with a cheap model: every cluster, in batches. Off-topic clusters are dropped,
    and so are the stories of earlier editions, unless they add an important fact.
 3. Stories: the final model sees what is left together and groups the items that tell the
@@ -256,7 +257,8 @@ def forecast(
             cache_read_tokens=cached * (requests - 1),
         ).cost(stage.prices)
 
-    total = cost(triage, len(clusters), len(batches)) if batches else 0.0
+    triage_cost = cost(triage, len(clusters), len(batches)) if batches else 0.0
+    total = triage_cost
     requests = len(batches)
     finalists = min(settings.finalists, len(clusters))
     if finalists:
@@ -268,6 +270,7 @@ def forecast(
     return {
         "requests": requests,
         "input_tokens": messages + cached * len(batches),
+        "triage_usd": round(triage_cost, 6),
         "cost_usd": round(total, 6),
     }
 
@@ -580,9 +583,15 @@ def enrich(
     triage = ClaudeClient(sdk_client, settings.triage)
     system = system_prompt(rubric, entities, history)
     planned = forecast(triage, system, enrichment_schema(rubric), clusters, settings)
-    if planned["cost_usd"] > settings.max_daily_usd:
+    if planned["triage_usd"] > settings.max_daily_usd:
         raise BudgetExceeded(
-            f"forecast ${planned['cost_usd']:.4f} is over the cap of ${settings.max_daily_usd:.2f}"
+            f"forecast ${planned['triage_usd']:.4f} is over the cap of ${settings.max_daily_usd:.2f}"
+        )
+    if planned["cost_usd"] > settings.max_daily_usd:
+        # Better an edition with some drafts than none: the most relevant stories go first,
+        # and what doesn't fit under the cap keeps the text of the triage.
+        log.warning(
+            "the forecast of $%.2f is over the cap: the last stories may stay as drafts", planned["cost_usd"]
         )
     budget = Budget(settings.max_daily_usd)
 

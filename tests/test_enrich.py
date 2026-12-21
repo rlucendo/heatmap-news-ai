@@ -396,6 +396,25 @@ def test_the_final_stage_can_drop_an_item(rubric):
     assert [i["cluster_id"] for i in result.dropped] == ["c-002"]
 
 
+def test_a_forecast_over_the_cap_still_makes_an_edition(rubric):
+    # Room for the triage, the stories and the first batch of the final stage only.
+    settings = {"finalists": 4, "batch_size": 1}
+    client, _ = _scripted(_two_stages(), **settings)
+    planned = enrich(*client, [_cluster(n) for n in range(4)], rubric, ENTITIES).forecast
+    assert planned["triage_usd"] < planned["cost_usd"]
+
+    def one_final_batch(payload):
+        stop, data, _ = _two_stages()(payload)
+        return stop, data, 2_000 if payload["model"] == SONNET and "items" in payload else 0
+
+    cap = planned["cost_usd"] - 0.001
+    client, _ = _scripted(one_final_batch, max_daily_usd=cap, **settings)
+    result = enrich(*client, [_cluster(n) for n in range(4)], rubric, ENTITIES)
+    assert len(result.items) == 4
+    # The most relevant one is Sonnet's.
+    assert result.items[0]["title"] == "Final" and result.items[-1]["title"] == "Draft"
+
+
 def test_the_cap_covers_both_stages(rubric):
     def expensive(payload):
         stop, data, _ = _two_stages()(payload)
