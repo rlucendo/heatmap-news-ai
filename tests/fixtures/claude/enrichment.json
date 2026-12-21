@@ -275,5 +275,26 @@
     "impact": 0,
     "unverified_claims": false,
     "unconfirmed": false
+  },
+  "https://example.org/web-agents-benchmark": {
+    "in_scope": true,
+    "type": "research",
+    "horizon": "H2",
+    "short_name": "Web agents benchmark",
+    "title": "Researchers publish a benchmark of long web tasks for agents",
+    "org": "Independent research",
+    "summary": "Researchers published a benchmark with long tasks for web agents.",
+    "why": "Long tasks are where agents still fail, so this is a useful yardstick before relying on one.",
+    "tags": [
+      "Benchmark"
+    ],
+    "entities": [
+      "Long-horizon web agent benchmark"
+    ],
+    "fit": 60,
+    "applicability": 55,
+    "impact": 60,
+    "unverified_claims": false,
+    "unconfirmed": false
   }
 }

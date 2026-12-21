@@ -1,6 +1,7 @@
 """The rules every workflow must follow (see CLAUDE.md and BRIEF.md)."""
 
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -68,3 +69,25 @@ def test_commits_from_workflows_follow_the_commit_convention():
     for path in WORKFLOWS:
         for message in re.findall(r'git commit -m "([^"]+)"', path.read_text(encoding="utf-8")):
             assert re.match(r"^(feat|fix|docs|test|build|ci|refactor|chore)(\([a-z]+\))?: [a-z]", message)
+
+
+def test_a_dry_run_or_a_rehearsal_never_publishes():
+    daily = _load(ROOT / ".github" / "workflows" / "daily.yml")
+    for job in ("publish", "deploy"):
+        assert daily["jobs"][job]["if"] == "needs.build.outputs.publish == 'true'"
+    steps = {step["name"]: step for step in daily["jobs"]["build"]["steps"] if "name" in step}
+    mode = steps["Mode"]["run"]
+    for dry_run, rehearsal, expected in [
+        ("true", "false", "false"),
+        ("false", "true", "false"),
+        ("true", "true", "false"),
+        ("false", "false", "true"),
+    ]:
+        env = {
+            "DRY_RUN": dry_run,
+            "REHEARSAL": rehearsal,
+            "GITHUB_OUTPUT": "/dev/stdout",
+            "PATH": "/usr/bin:/bin",
+        }
+        output = subprocess.run(["bash", "-c", mode], env=env, capture_output=True, text=True, check=True)
+        assert output.stdout.split() == [f"dry_run={dry_run}", f"publish={expected}"]

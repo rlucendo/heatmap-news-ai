@@ -220,6 +220,12 @@ def test_github_search_fills_in_the_date_and_encodes_the_query():
     }
 
 
+def test_the_github_query_includes_the_first_day_of_the_window():
+    # "created:>DATE" would leave out the day itself, which is most of a morning's window.
+    source = next(s for s in load_sources() if s.adapter == "github_search")
+    assert "created:>=DATE" in source.endpoint
+
+
 def test_github_search_unexpected_response():
     with pytest.raises(SourceError):
         github_search.parse({"message": "API rate limit exceeded"}, WINDOW.end)

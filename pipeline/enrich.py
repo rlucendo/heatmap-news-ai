@@ -1,12 +1,18 @@
 """Step 6 of the pipeline: Claude classifies, scores and describes each cluster.
 
-1. Forecast the cost of every request (exact token counts) and stop if it's over the cap.
-2. Ask whether each doubtful pair is the same news; merge the ones that are.
-3. Send the clusters in batches. A failed batch is split in two and retried, down to
-   single clusters; a cluster that still fails is reported and left out of the edition.
-4. Check every answer: enums, score range, text length. Off-topic clusters are dropped,
-   and so are the stories of earlier editions, unless they add an important fact. A text
-   that copies an excerpt is asked for again once, and left out if it's still a copy.
+0. Clusters whose links were all published before are dropped without asking.
+1. Forecast the cost (exact input tokens for the triage). If the triage alone is over the
+   cap, nothing is sent. The cap is also checked before every request.
+2. Triage, with a cheap model: every cluster, in batches. Off-topic clusters are dropped,
+   and so are the stories of earlier editions, unless they add an important fact.
+3. Stories: the final model sees what is left together and groups the items that tell the
+   same story. They are merged, and coverage and traction are measured again.
+4. Final: the final model classifies, scores and writes the most relevant stories again.
+   Readers only see its answers. If it can't answer one, the triage's is used.
+
+In both stages a failed batch is split in two and retried, down to single clusters. Every
+answer is checked: enums, score range, text length. A text to publish that copies an
+excerpt is asked for again once.
 
 Titles and excerpts come from external websites, so the prompt tells Claude to treat them
 as data. The excerpts are only sent to Claude; the published text is Claude's own.
@@ -16,16 +22,18 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import re
 from dataclasses import dataclass, field
 from typing import Any
 
-from pipeline.claude import ClaudeClient, CompletionError, Settings, Usage
-from pipeline.dedupe import DoubtfulPair, merge
+from pipeline.claude import ClaudeClient, CompletionError, Settings, Stage, Usage
+from pipeline.dedupe import merge
 from pipeline.history import History
 from pipeline.models import Cluster
 from pipeline.normalize import clean_text
 from pipeline.originality import is_copied
+from pipeline.score import relevance, weights
 from pipeline.signals import score_clusters
 from pipeline.validate import ROOT
 from pipeline.window import EDITION_TZ
@@ -92,20 +100,20 @@ def enrichment_schema(rubric: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-DUPLICATES_SCHEMA: dict[str, Any] = {
+STORIES_SCHEMA: dict[str, Any] = {
     "type": "object",
     "properties": {
-        "pairs": {
+        "groups": {
             "type": "array",
             "items": {
                 "type": "object",
-                "properties": {"pair": {"type": "integer"}, "same_news": {"type": "boolean"}},
-                "required": ["pair", "same_news"],
+                "properties": {"ids": {"type": "array", "items": {"type": "string"}}},
+                "required": ["ids"],
                 "additionalProperties": False,
             },
         }
     },
-    "required": ["pairs"],
+    "required": ["groups"],
     "additionalProperties": False,
 }
 
@@ -144,7 +152,7 @@ REWRITE_NOTE = (
     "A previous answer about these items repeated their excerpts word for word. "
     "Write the summary and why from scratch, with different sentences."
 )
-DUPLICATES_PROMPT = (PROMPTS_DIR / "duplicates.txt").read_text(encoding="utf-8")
+STORIES_PROMPT = (PROMPTS_DIR / "stories.txt").read_text(encoding="utf-8")
 
 
 def cluster_payload(cluster: Cluster) -> dict[str, Any]:
@@ -178,30 +186,27 @@ def batch_message(batch: list[Cluster], rewrite: bool = False) -> str:
     return json.dumps(message, ensure_ascii=False)
 
 
-def pairs_message(pairs: list[DoubtfulPair], clusters: dict[str, Cluster]) -> str:
-    def side(cluster_id: str) -> dict[str, str]:
-        lead = clusters[cluster_id].lead
-        return {"title": lead.title, "url": lead.url, "excerpt": lead.excerpt}
-
-    return json.dumps(
-        {"pairs": [{"pair": n, "a": side(p.a), "b": side(p.b)} for n, p in enumerate(pairs, start=1)]},
-        ensure_ascii=False,
-    )
+def stories_message(results: list[dict[str, Any]]) -> str:
+    fields = ("title", "org", "summary")
+    stories = [
+        {"id": r["cluster_id"], **{f: r[f] for f in fields}, "url": r["sources"][0]["url"]} for r in results
+    ]
+    return json.dumps({"stories": stories}, ensure_ascii=False)
 
 
 # Batching and budget
 
 
-def make_batches(clusters: list[Cluster], settings: Settings) -> list[list[Cluster]]:
+def make_batches(clusters: list[Cluster], stage: Stage) -> list[list[Cluster]]:
     """Batches of at most batch_size clusters, each comfortably under the token limit."""
     # About four characters per token in English; the exact count comes later.
-    char_limit = settings.max_input_tokens_per_request * 3
+    char_limit = stage.max_input_tokens_per_request * 3
     batches: list[list[Cluster]] = []
     current: list[Cluster] = []
     size = 0
     for cluster in clusters:
         chars = len(json.dumps(cluster_payload(cluster), ensure_ascii=False))
-        if current and (len(current) >= settings.batch_size or size + chars > char_limit):
+        if current and (len(current) >= stage.batch_size or size + chars > char_limit):
             batches.append(current)
             current, size = [], 0
         current.append(cluster)
@@ -213,60 +218,60 @@ def make_batches(clusters: list[Cluster], settings: Settings) -> list[list[Clust
 
 @dataclass
 class Budget:
-    settings: Settings
-    usage: Usage = field(default_factory=Usage)
+    """What the run has spent, by model, against its cap."""
 
-    @property
-    def spent(self) -> float:
-        return self.usage.cost(self.settings.prices)
+    cap: float
+    spent: float = 0.0
+    usage: dict[str, Usage] = field(default_factory=dict)
 
-    def charge(self, usage: Usage) -> None:
-        self.usage.add(usage)
+    def charge(self, stage: Stage, usage: Usage) -> None:
+        self.usage.setdefault(stage.model, Usage()).add(usage)
+        self.spent += usage.cost(stage.prices)
 
-    def can_afford(self, items: int) -> bool:
+    def can_afford(self, stage: Stage, items: int) -> bool:
         """Is there room for a request about this many items, at the forecast rate?"""
-        estimate = (
-            items * self.settings.estimated_output_tokens_per_item * self.settings.prices["output"] / 1e6
-        )
-        return self.spent + estimate <= self.settings.max_daily_usd
+        estimate = items * stage.estimated_output_tokens_per_item * stage.prices["output"] / 1e6
+        return self.spent + estimate <= self.cap
 
 
 def forecast(
-    client: ClaudeClient,
-    system: str,
-    schema: dict[str, Any],
-    clusters: list[Cluster],
-    pairs: list[DoubtfulPair],
+    client: ClaudeClient, system: str, schema: dict[str, Any], clusters: list[Cluster], settings: Settings
 ) -> dict[str, Any]:
-    """Exact input tokens of every planned request, and the expected output, in USD."""
-    settings = client.settings
-    by_id = {c.id: c for c in clusters}
-    input_tokens = 0
-    requests = 0
+    """The expected cost in USD: exact input tokens for the triage, an estimate for the rest."""
+    triage, final = settings.triage, settings.final
     # The system prompt is cached: the first request writes it and the others read it.
-    batches = make_batches(clusters, settings)
+    batches = make_batches(clusters, triage)
     cached = client.count_tokens(system, "-", schema) if batches else 0
+    messages = 0
     for batch in batches:
         tokens = client.count_tokens(system, batch_message(batch), schema)
-        if tokens > settings.max_input_tokens_per_request:
+        if tokens > triage.max_input_tokens_per_request:
             raise BudgetExceeded(f"a batch has {tokens} input tokens, over the per-request limit")
-        input_tokens += max(0, tokens - cached)
-        requests += 1
-    if pairs:
-        input_tokens += client.count_tokens(DUPLICATES_PROMPT, pairs_message(pairs, by_id), DUPLICATES_SCHEMA)
-        requests += 1
-    output_tokens = (len(clusters) + len(pairs)) * settings.estimated_output_tokens_per_item
-    cost = Usage(
-        input_tokens=input_tokens,
-        output_tokens=output_tokens,
-        cache_write_tokens=cached,
-        cache_read_tokens=cached * max(0, len(batches) - 1),
-    ).cost(settings.prices)
+        messages += max(0, tokens - cached)
+
+    def cost(stage: Stage, items: int, requests: int) -> float:
+        return Usage(
+            input_tokens=round(messages * items / len(clusters)),
+            output_tokens=items * stage.estimated_output_tokens_per_item,
+            cache_write_tokens=cached,
+            cache_read_tokens=cached * (requests - 1),
+        ).cost(stage.prices)
+
+    triage_cost = cost(triage, len(clusters), len(batches)) if batches else 0.0
+    total = triage_cost
+    requests = len(batches)
+    finalists = min(settings.finalists, len(clusters))
+    if finalists:
+        final_requests = math.ceil(finalists / final.batch_size)
+        # Finding the stories: one request with the texts of the triage, much like its input.
+        stories = Usage(input_tokens=messages, output_tokens=final.estimated_output_tokens_per_item * 5)
+        total += cost(final, finalists, final_requests) + stories.cost(final.prices)
+        requests += final_requests + 1
     return {
         "requests": requests,
-        "input_tokens": input_tokens + cached * len(batches),
-        "output_tokens": output_tokens,
-        "cost_usd": round(cost, 6),
+        "input_tokens": messages + cached * len(batches),
+        "triage_usd": round(triage_cost, 6),
+        "cost_usd": round(total, 6),
     }
 
 
@@ -357,130 +362,136 @@ def check_answer(
 
 
 @dataclass
+class Answers:
+    """What one stage says about its clusters, by cluster id."""
+
+    kept: dict[str, dict[str, Any]] = field(default_factory=dict)
+    raw: dict[str, dict[str, Any]] = field(default_factory=dict)
+    dropped: list[dict[str, Any]] = field(default_factory=list)
+    repeated: list[dict[str, str]] = field(default_factory=list)
+    failed: dict[str, str] = field(default_factory=dict)
+
+
+@dataclass
 class EnrichResult:
+    # What can go on the map: the finalists, or everything in scope without a final stage.
     items: list[dict[str, Any]]
+    # Stories in scope after the triage, before choosing the finalists.
+    in_scope: int
     dropped: list[dict[str, Any]]
     failed: dict[str, str]
-    merged_pairs: list[tuple[str, str]]
+    # Titles of the items that told the same story and were merged.
+    stories: list[list[str]]
     # Stories already published that add nothing: title and id of the earlier item.
     repeated: list[dict[str, str]]
+    # Finalists that keep the text of the triage, and why.
+    not_rewritten: dict[str, str]
     forecast: dict[str, Any]
-    usage: Usage
+    spent: float
+    usage: dict[str, Usage]
 
     def to_json(self, settings: Settings) -> dict[str, Any]:
+        prices = {stage.model: stage.prices for stage in (settings.final, settings.triage)}
         return {
-            "model": settings.model,
             "forecast": self.forecast,
-            "usage": self.usage.to_json(settings.prices),
-            "merged_pairs": [list(pair) for pair in self.merged_pairs],
+            "cost_usd": round(self.spent, 6),
+            "usage": {model: usage.to_json(prices[model]) for model, usage in self.usage.items()},
+            "in_scope": self.in_scope,
+            "stories": self.stories,
             "repeated": self.repeated,
             "failed": self.failed,
+            "not_rewritten": self.not_rewritten,
             "items": self.items,
             "dropped": self.dropped,
         }
 
 
-def summary_markdown(result: EnrichResult, settings: Settings) -> str:
+def summary_markdown(result: EnrichResult, settings: Settings, rubric: dict[str, Any]) -> str:
     """Counts, cost and the items kept, for the run summary. No excerpts."""
-    spent = result.usage.cost(settings.prices)
+
+    def cell(text: str) -> str:
+        return text.replace("|", "\\|")
+
     lines = [
-        f"### Enrichment · {settings.model} · {len(result.items)} in scope, {len(result.dropped)} off-topic, "
+        f"### Enrichment · {result.in_scope} in scope, {len(result.dropped)} off-topic, "
         f"{len(result.repeated)} already published, {len(result.failed)} failed, "
-        f"{len(result.merged_pairs)} duplicates merged",
+        f"{len(result.stories)} stories merged",
         "",
-        f"Cost ${spent:.4f} in {result.usage.requests} requests "
-        f"(forecast ${result.forecast['cost_usd']:.4f}, cap ${settings.max_daily_usd:.2f}). "
-        f"Tokens: {result.usage.input_tokens} in, {result.usage.output_tokens} out, "
-        f"{result.usage.cache_read_tokens} read from cache.",
+        f"Cost ${result.spent:.4f} (forecast ${result.forecast['cost_usd']:.4f}, "
+        f"cap ${settings.max_daily_usd:.2f}).",
         "",
-        "| Type | Horizon | Fit | Appl. | Impact | Penalty | Short name |",
-        "| --- | --- | ---: | ---: | ---: | ---: | --- |",
+        "| Model | Requests | Input | Output | Cache written | Cache read |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
     ]
-    for item in sorted(result.items, key=lambda i: (i["type"], i["short_name"])):
-        s = item["scores"]
-        name = item["short_name"].replace("|", "\\|")
+    for model, u in result.usage.items():
         lines.append(
-            f"| {item['type']} | {item['horizon']} | {s['fit']} | {s['applicability']} | {s['impact']} "
-            f"| {item['penalty']} | {name} |"
+            f"| {model} | {u.requests} | {u.input_tokens} | {u.output_tokens} "
+            f"| {u.cache_write_tokens} | {u.cache_read_tokens} |"
         )
+    lines += [
+        "",
+        "| Relevance | Type | Horizon | Cover. | Tract. | Fit | Appl. | Impact | Penalty | Short name |",
+        "| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+    ]
+    ranked = [(_relevance(item, rubric), item) for item in result.items]
+    for value, item in sorted(ranked, key=lambda pair: -pair[0]):
+        s = item["scores"]
+        lines.append(
+            f"| {value} | {item['type']} | {item['horizon']} | {s['coverage']} | {s['traction']} "
+            f"| {s['fit']} | {s['applicability']} | {s['impact']} | {item['penalty']} "
+            f"| {cell(item['short_name'])} |"
+        )
+    if result.stories:
+        lines += ["", "Told by several items:", ""]
+        lines += [f"- {' · '.join(cell(title) for title in titles)}" for titles in result.stories]
     if result.repeated:
         lines += ["", "| Already published | Earlier item |", "| --- | --- |"]
-        for repeat in result.repeated:
-            title = repeat["title"].replace("|", "\\|")
-            lines.append(f"| {title} | {repeat['id']} |")
+        lines += [f"| {cell(repeat['title'])} | {repeat['id']} |" for repeat in result.repeated]
     for item in result.items:
         if item["follow_up_of"]:
             lines.append(f"\nFollow-up of {item['follow_up_of']}: {item['title']}")
     for cluster_id, reason in result.failed.items():
         lines.append(f"\nLeft out {cluster_id}: {reason}")
+    for cluster_id, reason in result.not_rewritten.items():
+        lines.append(f"\nWith the text of the triage {cluster_id}: {reason}")
     return "\n".join(lines) + "\n"
 
 
-def confirm_duplicates(
-    client: ClaudeClient, budget: Budget, pairs: list[DoubtfulPair], clusters: dict[str, Cluster]
-) -> list[tuple[str, str]]:
-    if not pairs or not budget.can_afford(len(pairs)):
-        return []
-    try:
-        completion = client.complete(DUPLICATES_PROMPT, pairs_message(pairs, clusters), DUPLICATES_SCHEMA)
-    except CompletionError as error:
-        budget.charge(error.usage)
-        log.warning("duplicate check failed, keeping the pairs apart: %s", error)
-        return []
-    budget.charge(completion.usage)
-    verdicts = {
-        answer.get("pair"): answer.get("same_news") is True
-        for answer in completion.data.get("pairs", [])
-        if isinstance(answer, dict)
-    }
-    return [(p.a, p.b) for n, p in enumerate(pairs, start=1) if verdicts.get(n)]
+def _relevance(item: dict[str, Any], rubric: dict[str, Any]) -> float:
+    return relevance(item["scores"], weights(rubric), item["penalty"])
 
 
-def enrich(
+def ask(
     client: ClaudeClient,
+    budget: Budget,
     clusters: list[Cluster],
-    doubtful: list[DoubtfulPair],
+    system: str,
     rubric: dict[str, Any],
-    entities: dict[str, Any],
-    history: History | None = None,
-) -> EnrichResult:
-    settings = client.settings
-    history = history or History()
-    titles = {c.id: c.lead.title for c in clusters}
-    clusters, known = history.split(clusters)
-    repeated = [{"title": titles[cluster_id], "id": story} for cluster_id, story in known.items()]
-    doubtful = [pair for pair in doubtful if pair.a not in known and pair.b not in known]
-    system = system_prompt(rubric, entities, history)
+    history: History,
+    *,
+    publish: bool = True,
+) -> Answers:
+    """Send the clusters in batches to one model and check its answers.
+
+    Without `publish` the texts are only a draft for the next stage, so copies are fine.
+    """
     schema = enrichment_schema(rubric)
-
-    planned = forecast(client, system, schema, clusters, doubtful)
-    if planned["cost_usd"] > settings.max_daily_usd:
-        raise BudgetExceeded(
-            f"forecast ${planned['cost_usd']:.4f} is over the cap of ${settings.max_daily_usd:.2f}"
-        )
-
-    budget = Budget(settings)
-    same = confirm_duplicates(client, budget, doubtful, {c.id: c for c in clusters})
-    if same:
-        clusters = score_clusters(merge(clusters, same), rubric)
-
-    items: list[dict[str, Any]] = []
-    dropped: list[dict[str, Any]] = []
-    failed: dict[str, str] = {}
+    stage = client.stage
+    result = Answers()
 
     def process(batch: list[Cluster], rewrite: bool = False) -> None:
-        if not budget.can_afford(len(batch)):
+        if not budget.can_afford(stage, len(batch)):
             for cluster in batch:
-                failed[cluster.id] = "spending cap reached"
+                result.failed[cluster.id] = "spending cap reached"
             return
         try:
             completion = client.complete(system, batch_message(batch, rewrite), schema)
         except CompletionError as error:
-            budget.charge(error.usage)
+            budget.charge(stage, error.usage)
             answers: dict[str, dict[str, Any]] = {}
             reason = str(error)
         else:
-            budget.charge(completion.usage)
+            budget.charge(stage, completion.usage)
             answers = {
                 a["id"]: a for a in completion.data.get("items", []) if isinstance(a, dict) and "id" in a
             }
@@ -493,7 +504,7 @@ def enrich(
                 process(batch[:middle], rewrite)
                 process(batch[middle:], rewrite)
             else:
-                failed[batch[0].id] = reason
+                result.failed[batch[0].id] = reason
             return
 
         missing, copies = [], []
@@ -502,39 +513,143 @@ def enrich(
                 missing.append(cluster)
                 continue
             try:
-                result = check_answer(cluster, answers[cluster.id], rubric, history)
+                item = check_answer(cluster, answers[cluster.id], rubric, history)
             except ValueError as error:
-                failed[cluster.id] = f"invalid answer: {error}"
+                result.failed[cluster.id] = f"invalid answer: {error}"
                 continue
-            if result["in_scope"] and not result["adds_news"]:
-                repeated.append({"title": cluster.lead.title, "id": result["follow_up_of"]})
-                continue
-            excerpts = [item.excerpt for item in cluster.items]
-            if result["in_scope"] and is_copied(f"{result['summary']} {result['why']}", excerpts):
+            if not item["in_scope"]:
+                result.dropped.append(item)
+            elif not item["adds_news"]:
+                result.repeated.append({"title": cluster.lead.title, "id": item["follow_up_of"]})
+            elif publish and copies_an_excerpt(item, cluster):
                 if rewrite:
-                    failed[cluster.id] = "its text copied an excerpt twice"
+                    result.failed[cluster.id] = "its text copied an excerpt twice"
                 else:
                     copies.append(cluster)
-                continue
-            (items if result["in_scope"] else dropped).append(result)
+            else:
+                result.kept[cluster.id] = item
+                result.raw[cluster.id] = answers[cluster.id]
         if missing:
             # Strictly fewer clusters than this batch, so this always ends.
             process(missing, rewrite)
         if copies:
-            # Only once: a second copy is left out above.
+            # Only once: a second copy fails above.
             process(copies, rewrite=True)
 
-    for batch in make_batches(clusters, settings):
+    for batch in make_batches(clusters, stage):
         process(batch)
+    return result
 
-    for cluster_id, reason in failed.items():
-        log.warning("%s left out: %s", cluster_id, reason)
+
+def copies_an_excerpt(item: dict[str, Any], cluster: Cluster) -> bool:
+    return is_copied(f"{item['summary']} {item['why']}", [i.excerpt for i in cluster.items])
+
+
+def find_stories(client: ClaudeClient, budget: Budget, results: list[dict[str, Any]]) -> list[list[str]]:
+    """Groups of cluster ids that tell the same story. None if the model can't answer."""
+    if len(results) < 2 or not budget.can_afford(client.stage, 5):
+        return []
+    try:
+        completion = client.complete(STORIES_PROMPT, stories_message(results), STORIES_SCHEMA)
+    except CompletionError as error:
+        budget.charge(client.stage, error.usage)
+        log.warning("couldn't look for repeated stories: %s", error)
+        return []
+    budget.charge(client.stage, completion.usage)
+    free = {r["cluster_id"] for r in results}
+    groups = []
+    for group in completion.data.get("groups", []):
+        # Each item belongs to one story, the first that claims it.
+        ids = [i for i in dict.fromkeys(group.get("ids", [])) if i in free]
+        if len(ids) > 1:
+            groups.append(ids)
+            free -= set(ids)
+    return groups
+
+
+def enrich(
+    sdk_client: Any,
+    settings: Settings,
+    clusters: list[Cluster],
+    rubric: dict[str, Any],
+    entities: dict[str, Any],
+    history: History | None = None,
+) -> EnrichResult:
+    history = history or History()
+    titles = {c.id: c.lead.title for c in clusters}
+    clusters, known = history.split(clusters)
+    repeated = [{"title": titles[cluster_id], "id": story} for cluster_id, story in known.items()]
+
+    triage = ClaudeClient(sdk_client, settings.triage)
+    system = system_prompt(rubric, entities, history)
+    planned = forecast(triage, system, enrichment_schema(rubric), clusters, settings)
+    if planned["triage_usd"] > settings.max_daily_usd:
+        raise BudgetExceeded(
+            f"forecast ${planned['triage_usd']:.4f} is over the cap of ${settings.max_daily_usd:.2f}"
+        )
+    if planned["cost_usd"] > settings.max_daily_usd:
+        # Better an edition with some drafts than none: the most relevant stories go first,
+        # and what doesn't fit under the cap keeps the text of the triage.
+        log.warning(
+            "the forecast of $%.2f is over the cap: the last stories may stay as drafts", planned["cost_usd"]
+        )
+    budget = Budget(settings.max_daily_usd)
+
+    first = ask(triage, budget, clusters, system, rubric, history, publish=not settings.finalists)
+    dropped, failed = first.dropped, first.failed
+    repeated += first.repeated
+    items = list(first.kept.values())
+    in_scope = len(items)
+    stories: list[list[str]] = []
+    not_rewritten: dict[str, str] = {}
+
+    if settings.finalists and items:
+        final = ClaudeClient(sdk_client, settings.final)
+        groups = find_stories(final, budget, items)
+        stories = [[titles[cluster_id] for cluster_id in group] for group in groups]
+        pairs = [(group[0], other) for group in groups for other in group[1:]]
+        merged = score_clusters(merge(clusters, pairs), rubric) if pairs else clusters
+
+        # The best answer of the triage for each story, with its new coverage and traction.
+        owner = {item.url: cluster for cluster in merged for item in cluster.items}
+        lead_url = {c.id: c.lead.url for c in clusters}
+        candidates: dict[str, tuple[float, Cluster, dict[str, Any]]] = {}
+        for cluster_id, answer in first.raw.items():
+            cluster = owner[lead_url[cluster_id]]
+            item = check_answer(cluster, answer, rubric, history)
+            value = _relevance(item, rubric)
+            if cluster.id not in candidates or value > candidates[cluster.id][0]:
+                candidates[cluster.id] = (value, cluster, item)
+        ranked = sorted(candidates.values(), key=lambda c: -c[0])
+        in_scope = len(ranked)
+        finalists = ranked[: settings.finalists]
+
+        last = ask(final, budget, [cluster for _, cluster, _ in finalists], system, rubric, history)
+        dropped += last.dropped
+        repeated += last.repeated
+        items = []
+        for _, cluster, draft in finalists:
+            if cluster.id in last.kept:
+                items.append(last.kept[cluster.id])
+            elif cluster.id in last.failed:
+                # The draft of the triage takes its place, if it can be published.
+                if copies_an_excerpt(draft, cluster):
+                    failed[cluster.id] = last.failed[cluster.id]
+                else:
+                    not_rewritten[cluster.id] = last.failed[cluster.id]
+                    items.append(draft)
+
+    for cluster_id, reason in {**failed, **not_rewritten}.items():
+        log.warning("%s: %s", cluster_id, reason)
     return EnrichResult(
         items=items,
+        in_scope=in_scope,
         dropped=dropped,
         failed=failed,
-        merged_pairs=same,
+        stories=stories,
         repeated=repeated,
+        not_rewritten=not_rewritten,
         forecast=planned,
+        spent=budget.spent,
         usage=budget.usage,
     )

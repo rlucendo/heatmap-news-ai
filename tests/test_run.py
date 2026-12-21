@@ -86,6 +86,7 @@ def test_ids_are_unique_slugs(rubric):
     edition = build_edition(items, now=NOW, window_start=WINDOW_START, rubric=rubric, settings=SETTINGS)
     assert sorted(i["id"] for i in edition["items"]) == ["gpt-6-1-terra", "gpt-6-1-terra-2"]
     assert slug("!!!") == "item"
+    assert slug("Claude's constitution") == slug("Claude’s constitution") == "claudes-constitution"
     assert len(slug("x" * 200)) <= 56
 
 

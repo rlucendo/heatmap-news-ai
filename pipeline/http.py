@@ -9,6 +9,7 @@ from __future__ import annotations
 import time
 import urllib.error
 import urllib.request
+import zlib
 from collections.abc import Callable
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
@@ -19,6 +20,7 @@ from urllib.parse import urlsplit
 # Says who asks and where to read about it. No personal contact details.
 USER_AGENT = "ai-news-map/0.1 (+https://rlucendo.github.io/heatmap-news-ai/about.html)"
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}
+GZIP_MAGIC = b"\x1f\x8b"
 # Seconds between two requests to the same host.
 HOST_INTERVAL = 1.0
 # If a site asks to wait longer than this, the source is skipped until the next edition.
@@ -98,10 +100,20 @@ class HttpClient:
                     continue
                 reason = getattr(error, "reason", error)
                 raise SourceError(f"couldn't reach {parts.hostname}: {reason}") from None
+            body = self._decompressed(body, parts.hostname)
             if len(body) > self.max_bytes:
                 raise SourceError(f"response from {parts.hostname} is larger than {self.max_bytes} bytes")
             return body
         raise AssertionError("unreachable")
+
+    def _decompressed(self, body: bytes, host: str) -> bytes:
+        """Some sites send gzip without being asked. It never grows past max_bytes + 1."""
+        if not body.startswith(GZIP_MAGIC):
+            return body
+        try:
+            return zlib.decompressobj(wbits=31).decompress(body, self.max_bytes + 1)
+        except zlib.error as error:
+            raise SourceError(f"invalid gzip from {host}: {error}") from None
 
 
 def _retry_after(error: urllib.error.HTTPError) -> float | None:

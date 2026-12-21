@@ -57,7 +57,9 @@ class EditionSettings:
 
 
 def slug(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:56].strip("-") or "item"
+    # "Claude's constitution" -> "claudes-constitution"
+    text = re.sub(r"['’]", "", text.lower())
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")[:56].strip("-") or "item"
 
 
 def _unique(base: str, taken: set[str]) -> str:
