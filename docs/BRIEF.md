@@ -31,7 +31,7 @@ GitHub Actions (daily cron, 08:00 Europe/Madrid)
        5. signals     coverage (number of sources per group) and traction (percentiles per source)
        6. enrich      Claude: type, horizon, entities, summary, why it matters, fit, applicability, impact, penalty
        7. score       relevance according to config/rubric.yaml
-       8. build       data/editions/YYYY-MM-DD.json, data/index.json, data/entities.json
+       8. build       data/editions/YYYY-MM-DD.json, data/index-YYYY.json, data/entities.json
   └─ commit data/ to main
   └─ deploy site/ + data/ to GitHub Pages
 ```
@@ -44,8 +44,8 @@ pipeline/            fetch.py, normalize.py, window.py, dedupe.py, signals.py, e
 pipeline/sources/    one adapter per access type (rss.py, hn.py, hf_papers.py, github_search.py, …)
 site/                index.html, app.js, styles.css, treemap.js, format.js, search.js, fonts/
 data/editions/       one edition per day
-data/index.json      lightweight index of every item (for the archive and the search)
-data/entities.json   entities seen, with count and first appearance
+data/index-YYYY.json lightweight index of every item, one file per year (for the archive and the search)
+data/entities.json   entities seen, with count and first and last appearance, plus the families
 config/              sources.csv, rubric.yaml, entities.yaml
 tests/               tests and tests/fixtures/ (recorded responses from the sources and the LLM)
 schemas/             edition.schema.json, index.schema.json
@@ -84,7 +84,11 @@ Edition (`data/editions/YYYY-MM-DD.json`), as in the fixture:
 - `horizon`: `H1` (Ready now), `H2` (Emerging) or `H3` (Long term).
 - `date_label`: the date as readers see it, in English format: `Dec 17`, `Dec 9–14`, `week of Dec 14`.
 
-Index (`data/index.json`): one lightweight record per item and edition (`id`, `edition_id`, `date`, `short_name`, `title`, `org`, `type`, `horizon`, `entities`, `tags`, `relevance` and the first 160 characters of `summary`). If it grows past 2 MB, split it by year (`index-2027.json`).
+Index (`data/index-YYYY.json`, schema in `schemas/index.schema.json`): one lightweight record per item and edition (`id`, `edition_id`, `date`, `short_name`, `title`, `org`, `type`, `horizon`, `entities`, `tags`, `relevance` and the first 160 characters of `summary`), newest edition first. It is split by year from the start (`index-2026.json`, `index-2027.json`…): at 30 items a day a single file would pass 2 MB in about six months. The site's manifest lists the files.
+
+Entities (`data/entities.json`, schema in `schemas/entities.schema.json`): every entity tagged on an item, with how many items carry it, when it was first and last seen and its family; and the families of `config/entities.yaml` with their aliases and how many items carry one of their entities. An entity belongs to a family when one of the family's aliases appears in its name as a whole word ("Claude Opus 5.5" → Claude).
+
+`python -m pipeline run` rebuilds both after writing the edition, and the daily workflow publishes them with it. `python -m pipeline archive` rebuilds them by hand.
 
 ## Sources and fetching
 
@@ -126,22 +130,24 @@ Mobile first and no build step: HTML, CSS and JavaScript with ES modules. Librar
 
 ### Views
 
-1. **Today:** the latest edition. Headline "Top three: A, B, and C." with the top items; treemap with blocks by type, area by relevance and color by horizon; filters by horizon and type; detail panel (bottom sheet on mobile, side column on desktop); ranking below; then the rubric and a generic "About this map" footer.
-2. **Week:** the last 7 days in a single treemap. Each item appears once, with its maximum relevance and "seen on N days".
+The two map views are tabs labelled **Day** and **Week** (Day rather than Today, because it also shows past editions).
+
+1. **Day** (the "Today" view): the latest edition, or the one in `?d=`. Headline "Top three: A, B, and C." with the top items; treemap with blocks by type, area by relevance and color by horizon; filters by horizon and type; detail panel (bottom sheet on mobile, side column on desktop); ranking below; then the rubric and a generic "About this map" footer.
+2. **Week** (`?view=week`): the 7 days that end on the edition shown, in a single treemap. Each item appears once (the same `id`, or the same main link on another day), with its maximum relevance and "seen on N days". Like a single edition, it shows the 30 most relevant items, and the headline says so when there were more.
 3. **Archive and search** (below).
 
 ### Navigating between editions
 
-- Previous and next arrows, and the ← and → keys.
-- A calendar strip with the latest editions: each day is a small square whose intensity is the day's total relevance and whose color is the dominant horizon. Tapping it opens that edition.
-- Shareable URLs: `?d=2026-12-21` for an edition, `?q=claude&type=model` for a search and `?item=perplexity-eng` for an item.
+- Previous and next arrows, and the ← and → keys. Each one is a link, so every view has its own address.
+- A calendar strip with the latest 28 editions: each day is a small square whose intensity is the day's total relevance and whose color is the dominant horizon (the horizon with the most relevance). Tapping it opens that edition. The site's manifest (`data/editions.json`, built at deploy time) carries what it needs.
+- Shareable URLs: `?d=2026-12-21` for an edition, `?view=week` for the week, `?q=claude&type=model` for a search and `?item=perplexity-eng` for an item.
 
 ### Search
 
 It has to be as visual as the map.
 
 - **Search box** at the top, with suggestions while typing: entities with their count ("Claude · 37", "Claude Opus 5.5 · 6"), organizations and tags.
-- **Search across the whole archive** over `data/index.json` with MiniSearch (full text, prefixes and typo tolerance). The query is expanded with the aliases in `config/entities.yaml`: "Claude" finds items tagged Claude Opus, Claude Haiku, Claude Code…
+- **Search across the whole archive** over the index files with MiniSearch (full text, prefixes and typo tolerance). The query is expanded with the aliases in `config/entities.yaml`: "Claude" finds items tagged Claude Opus, Claude Haiku, Claude Code…
 - **Results in three layers:**
   1. A header with the summary: "Claude · 37 items since Dec 21".
   2. A heatmap-style time strip (one cell per week, intensity by accumulated relevance) that filters the results to that period when a week is tapped.

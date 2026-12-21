@@ -1,10 +1,15 @@
-// Today view: the latest edition (or ?d=YYYY-MM-DD) as a treemap, with filters, detail and ranking.
+// The map: one edition (?d=YYYY-MM-DD, the latest by default) or the week that ends on it
+// (?view=week), as a treemap with filters, detail and ranking, plus the edition navigation.
 // All text from the data goes in through text nodes (el() below), never as HTML.
 
-import { formatDate, formatRange, topLine } from "./format.js";
+import { addDays, formatDate, formatRange, topLine } from "./format.js";
 import { squarify } from "./treemap.js";
 
 const HORIZONS = ["H1", "H2", "H3"];
+const WEEK_DAYS = 7;
+// Like edition.max_items in config/pipeline.yaml: more tiles than this can't be read.
+const WEEK_ITEMS = 30;
+const CALENDAR_DAYS = 28;
 const $ = (id) => document.getElementById(id);
 
 /** Create an element. Children can be nodes or strings; strings become text nodes. */
@@ -34,11 +39,122 @@ function showMessage(...content) {
   $("box").replaceChildren(el("p", { class: "msg" }, ...content));
 }
 
-class TodayView {
-  constructor(edition, rubric, number) {
+/** A shareable address for an edition, a view and optionally an item. */
+function pageUrl({ d, view, item }) {
+  const params = new URLSearchParams();
+  if (d) params.set("d", d);
+  if (view === "week") params.set("view", "week");
+  if (item) params.set("item", item);
+  const query = params.toString();
+  return query ? `?${query}` : "./";
+}
+
+/** Day / Week tabs, previous and next arrows (and the ← → keys), and the calendar strip. */
+function renderNav(manifest, id, view) {
+  const ids = manifest.editions.map((e) => e.edition_id);
+  const position = ids.indexOf(id);
+  const older = ids[position + 1];
+  const newer = ids[position - 1];
+  const latest = position === 0;
+
+  $("views").replaceChildren(
+    ...[
+      ["day", "Day"],
+      ["week", "Week"],
+    ].map(([name, label]) =>
+      el(
+        "a",
+        { href: pageUrl({ d: latest ? null : id, view: name }), "aria-current": view === name ? "page" : null },
+        label
+      )
+    )
+  );
+
+  const arrow = (link, target, text) => {
+    link.replaceChildren(text);
+    if (target) {
+      link.setAttribute("href", pageUrl({ d: target, view }));
+      link.removeAttribute("aria-disabled");
+    } else {
+      link.removeAttribute("href");
+      link.setAttribute("aria-disabled", "true");
+    }
+  };
+  arrow($("prev"), older, older ? `← ${formatDate(older, false)}` : "←");
+  arrow($("next"), newer, newer ? `${formatDate(newer, false)} →` : "→");
+
+  const strip = manifest.editions.slice(0, CALENDAR_DAYS).reverse();
+  const top = Math.max(1, ...strip.map((e) => e.relevance || 0));
+  $("cal").replaceChildren(
+    ...strip.map((e) =>
+      el(
+        "li",
+        {},
+        el("a", {
+          href: pageUrl({ d: e.edition_id, view }),
+          "data-h": e.horizon,
+          style: { "--level": String(0.35 + 0.65 * ((e.relevance || 0) / top)) },
+          title: `${formatDate(e.edition_id)}: ${e.items} ${e.items === 1 ? "item" : "items"}`,
+          "aria-label": `${formatDate(e.edition_id)}, ${e.items} ${e.items === 1 ? "item" : "items"}`,
+          "aria-current": e.edition_id === id ? "page" : null,
+        })
+      )
+    )
+  );
+  $("editions").hidden = false;
+
+  addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.("input, textarea, select")) return;
+    if (e.key === "ArrowLeft" && older) location.href = pageUrl({ d: older, view });
+    if (e.key === "ArrowRight" && newer) location.href = pageUrl({ d: newer, view });
+  });
+}
+
+/** The editions of the week that ends on `id`, merged: each item once, at its highest relevance. */
+async function loadWeek(manifest, id) {
+  const first = addDays(id, 1 - WEEK_DAYS);
+  const ids = manifest.editions.map((e) => e.edition_id).filter((d) => d >= first && d <= id);
+  const editions = await Promise.all(ids.map((d) => getJSON(`data/editions/${d}.json`)));
+  const merged = [];
+  const byKey = new Map();
+  for (const edition of editions) {
+    for (const item of edition.items) {
+      // The same id, or the same main link on another day. Within one edition, two items
+      // can share a link (a weekly roundup that covers both), so a link alone isn't enough.
+      const byUrl = byKey.get(`url:${item.sources[0]?.url}`);
+      const existing =
+        byKey.get(`id:${item.id}`) || (byUrl && !byUrl.days.has(edition.edition_id) ? byUrl : undefined);
+      if (existing) {
+        existing.days.add(edition.edition_id);
+        if (item.relevance > existing.item.relevance) existing.item = item;
+      } else {
+        const entry = { item, days: new Set([edition.edition_id]) };
+        merged.push(entry);
+        byKey.set(`id:${item.id}`, entry);
+        if (!byUrl) byKey.set(`url:${item.sources[0]?.url}`, entry);
+      }
+    }
+  }
+  const anchor = editions.find((e) => e.edition_id === id);
+  const items = merged
+    .map(({ item, days }) => ({ ...item, seen: days.size }))
+    .sort((a, b) => b.relevance - a.relevance);
+  return {
+    ...anchor,
+    window: { from: editions.map((e) => e.window.from).sort()[0], to: id },
+    note: undefined,
+    days: ids.length,
+    total: items.length,
+    items: items.slice(0, WEEK_ITEMS),
+  };
+}
+
+class MapView {
+  constructor(edition, rubric, { number, view }) {
     this.edition = edition;
     this.rubric = rubric;
     this.number = number;
+    this.view = view;
     this.items = edition.items.map((item) => ({ ...item, s: item.relevance }));
     this.horizonOn = Object.fromEntries(HORIZONS.map((h) => [h, true]));
     this.typeOn = Object.fromEntries(Object.keys(rubric.types).map((t) => [t, true]));
@@ -64,7 +180,8 @@ class TodayView {
 
   render(requestedItem) {
     const { edition } = this;
-    document.title = `AI News Map · ${formatDate(edition.edition_id)}`;
+    const when = formatDate(edition.edition_id);
+    document.title = this.view === "week" ? `AI News Map · Week to ${when}` : `AI News Map · ${when}`;
     $("json").setAttribute("href", `data/editions/${edition.edition_id}.json`);
     this.renderHeader();
     this.renderControls();
@@ -85,10 +202,20 @@ class TodayView {
     const ranked = [...items].sort((a, b) => b.s - a.s);
     const covers = formatRange(edition.window.from, edition.window.to);
     const top = topLine(ranked.slice(0, 3).map((i) => i.short_name));
+    const days = edition.days === 1 ? "1 edition" : `${edition.days} editions`;
+    const heading =
+      this.view === "week"
+        ? `Week to ${formatDate(edition.edition_id)} · ${days} · covers ${covers}.`
+        : `Edition ${this.number} · ${formatDate(edition.edition_id)} · covers ${covers}.`;
+    const shown =
+      this.view === "week" && edition.total > items.length
+        ? ` The ${items.length} most relevant of ${edition.total} items.`
+        : "";
     $("lede").replaceChildren(
-      el("span", { class: "ed" }, `Edition ${this.number} · ${formatDate(edition.edition_id)} · covers ${covers}.`),
+      el("span", { class: "ed" }, heading),
       " ",
-      top || "No items in this edition."
+      top || (this.view === "week" ? "No items this week." : "No items in this edition."),
+      shown
     );
     $("figs").replaceChildren(
       el("li", {}, el("b", {}, String(items.length)), el("span", {}, items.length === 1 ? "item" : "items")),
@@ -288,7 +415,7 @@ class TodayView {
               el(
                 "span",
                 { class: "mm" },
-                `${this.typeLabel(item.type)} · ${this.horizonLabel(item.horizon)} · ${item.date_label}`
+                `${this.typeLabel(item.type)} · ${this.horizonLabel(item.horizon)} · ${this.when(item)}`
               )
             ),
             el(
@@ -318,10 +445,13 @@ class TodayView {
   /** A tile or ranking row was chosen by the reader: show it and make the URL shareable. */
   select(id) {
     this.show(id, true);
-    const url = new URL(location.href);
-    url.searchParams.set("d", this.edition.edition_id);
-    url.searchParams.set("item", id);
-    history.replaceState(null, "", url);
+    history.replaceState(null, "", pageUrl({ d: this.edition.edition_id, view: this.view, item: id }));
+  }
+
+  /** Date, and in the Week view on how many days the item was on the map. */
+  when(item) {
+    if (this.view !== "week") return item.date_label;
+    return `${item.date_label} · seen on ${item.seen === 1 ? "1 day" : `${item.seen} days`}`;
   }
 
   show(id, open) {
@@ -353,7 +483,7 @@ class TodayView {
 
     this.detail.replaceChildren(
       el("button", { class: "x", "aria-label": "Close" }, "×"),
-      el("p", { class: "meta" }, `${this.typeLabel(item.type)} · ${item.org} · ${item.date_label}`),
+      el("p", { class: "meta" }, `${this.typeLabel(item.type)} · ${item.org} · ${this.when(item)}`),
       el("h3", {}, item.title),
       el(
         "div",
@@ -387,9 +517,11 @@ async function main() {
       return;
     }
     const id = requested || ids[0];
-    const edition = await getJSON(`data/editions/${id}.json`);
-    const view = new TodayView(edition, rubric, ids.length - 1 - ids.indexOf(id));
-    view.render(params.get("item"));
+    const view = params.get("view") === "week" ? "week" : "day";
+    renderNav(manifest, id, view);
+    const edition = view === "week" ? await loadWeek(manifest, id) : await getJSON(`data/editions/${id}.json`);
+    const map = new MapView(edition, rubric, { number: ids.length - 1 - ids.indexOf(id), view });
+    map.render(params.get("item"));
   } catch (error) {
     console.error(error);
     showMessage("The map couldn't be loaded. Try again in a few minutes.");

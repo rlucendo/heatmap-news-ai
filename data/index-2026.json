@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-21T22:01:37Z",
+  "items": [
+    {
+      "edition_id": "2026-12-21",
+      "id": "perplexity-eng",
+      "date": "2026-12-17",
+      "short_name": "Perplexity for Engineering",
+      "title": "Perplexity for Engineering: a multi-model coding agent",
+      "org": "Perplexity",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Perplexity",
+        "Perplexity for Engineering",
+        "Gemini 4 Carbon",
+        "Claude Opus 5.5",
+        "Artificial Analysis"
+      ],
+      "tags": [
+        "Paid (Pro, Max, Enterprise)",
+        "Mac and CLI"
+      ],
+      "relevance": 83.5,
+      "summary": "A workspace for coding agents that lets you switch models mid-task and spread persistent agents across a laptop, remote machines and the cloud. Its CLI tops…"
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "mistral5",
+      "date": "2026-12-17",
+      "short_name": "Mistral 5 Nano and Flash",
+      "title": "Mistral 5 Nano and Flash: European open weights with 1M context",
+      "org": "Mistral AI",
+      "type": "model",
+      "horizon": "H2",
+      "entities": [
+        "Mistral AI",
+        "Mistral 5 Nano",
+        "Mistral 5 Flash",
+        "NVIDIA"
+      ],
+      "tags": [
+        "Europe",
+        "Open weights (preview)",
+        "License with a $1B threshold"
+      ],
+      "relevance": 80.5,
+      "summary": "Two mixture-of-experts models in preview, built with NVIDIA: Nano (95B parameters, 6.7B active, fits on one H100) and Flash (422B, 24B active). The license is…"
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "freehand",
+      "date": "2026-12-01",
+      "short_name": "Freehand (Microsoft)",
+      "title": "Freehand: a minimal agent harness that beats the official ones",
+      "org": "Microsoft Research",
+      "type": "research",
+      "horizon": "H1",
+      "entities": [
+        "Microsoft Research",
+        "Freehand"
+      ],
+      "tags": [
+        "Open source (MIT)",
+        "Authors' figures"
+      ],
+      "relevance": 75.0,
+      "summary": "A paper and code that cut the harness down to a prompt of about 200 words, a bash tool and a context the model edits itself. According to the authors, it…"
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "gemini-agent",
+      "date": "2026-12-14",
+      "short_name": "Gemini agent + minis",
+      "title": "Gemini agent and “minis”: agents with their own identity and human approval",
+      "org": "Google",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "Google",
+        "Gemini",
+        "Gemini agent"
+      ],
+      "tags": [
+        "Phased rollout",
+        "Personal version: US, Canada, Australia and Korea",
+        "Minis in preview"
+      ],
+      "relevance": 74.8,
+      "summary": "Google is rolling out its agent for businesses inside Workspace, connectable to Microsoft 365, Salesforce, Slack, Jira or ServiceNow, with “minis” that work…"
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "agent-governance",
+      "date": "2026-12-14",
+      "short_name": "Agent governance",
+      "title": "Agent governance: dedicated identities and control over irreversible actions",
+      "org": "Various",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "HSBC",
+        "Amazon",
+        "Ory",
+        "Palo Alto Networks",
+        "Clutch Security"
+      ],
+      "tags": [
+        "Groups 4 items",
+        "Banking and finance"
+      ],
+      "relevance": 67.5,
+      "summary": "HSBC is blocking AI agents from accessing customer accounts; Amazon describes how its treasury team controls every irreversible action its agents take; a…"
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "openai-signals",
+      "date": "2026-12-15",
+      "short_name": "OpenAI Enterprise Signals",
+      "title": "Enterprise Signals: the gap between companies widens to 8.1×",
+      "org": "OpenAI",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "OpenAI",
+        "Enterprise Signals"
+      ],
+      "tags": [
+        "Vendor's own data",
+        "Free"
+      ],
+      "relevance": 66.2,
+      "summary": "A report with usage data from enterprise customers: the top 10% of companies by AI use generate 8.1 times more output tokens per user than a typical company…"
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "skydive",
+      "date": "2026-12-14",
+      "short_name": "OpenAI Skydive",
+      "title": "Skydive: ChatGPT drives your Mac in real time",
+      "org": "OpenAI",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "OpenAI",
+        "ChatGPT",
+        "Skydive",
+        "GPT-6.1 Terra"
+      ],
+      "tags": [
+        "Pro: not available in the EEA, UK or Switzerland",
+        "Mac only",
+        "Vendor's figures"
+      ],
+      "relevance": 63.0,
+      "summary": "Computer use by voice or text that watches the screen as video and clicks, types and jumps between apps. OpenAI says it keeps the accuracy of its previous…"
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "anthropic-safeguards",
+      "date": "2026-12-18",
+      "short_name": "Claude and model R&D",
+      "title": "Anthropic will limit Claude's help with model R&D",
+      "org": "Anthropic",
+      "type": "news",
+      "horizon": "H2",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Opus"
+      ],
+      "tags": [
+        "Starting with the next Opus"
+      ],
+      "relevance": 58.8,
+      "summary": "Starting with its next Opus, Claude will decline work on LLM pretraining, tokenizers, architectures, optimizers and scaling, and those requests will be routed…"
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "haltbench",
+      "date": "2026-12-14",
+      "short_name": "HaltBench",
+      "title": "HaltBench: canceling an agent doesn't always stop the action",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H1",
+      "entities": [
+        "HaltBench"
+      ],
+      "tags": [
+        "Open source",
+        "Small sample (16 tests)"
+      ],
+      "relevance": 57.0,
+      "summary": "An open framework that tests whether revoking an agent's permission prevents the action. In 16 experiments every original process stopped, but with a generic…"
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "deepseek-v41",
+      "date": "2026-12-15",
+      "short_name": "DeepSeek V4.1 Flash",
+      "title": "DeepSeek V4.1-Flash-1214: an open update also trained on Huawei Ascend",
+      "org": "DeepSeek",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "DeepSeek",
+        "DeepSeek V4.1"
+      ],
+      "tags": [
+        "Open weights"
+      ],
+      "relevance": 54.2,
+      "summary": "An open-weight update that improves at AI development and kernel writing, trained on NVIDIA GPUs and Huawei Ascend chips."
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "titanium",
+      "date": "2026-12-16",
+      "short_name": "Gemini Titanium",
+      "title": "Gemini Titanium: cyber defense with restricted access",
+      "org": "Google DeepMind",
+      "type": "model",
+      "horizon": "H3",
+      "entities": [
+        "Google DeepMind",
+        "Gemini",
+        "Gemini Titanium"
+      ],
+      "tags": [
+        "Verified partners only"
+      ],
+      "relevance": 53.5,
+      "summary": "A model specialized in finding and validating vulnerabilities, penetration testing and patching, available only to approved partners through the Fairwind…"
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "openbot",
+      "date": "2026-12-17",
+      "short_name": "OpenBot (CopilotKit)",
+      "title": "OpenBot: a self-hostable agent workspace where each bot gets its own computer",
+      "org": "CopilotKit",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "CopilotKit",
+        "OpenBot"
+      ],
+      "tags": [
+        "Open source",
+        "Kubernetes",
+        "License to be verified"
+      ],
+      "relevance": 53.0,
+      "summary": "An open workspace in which each bot gets an isolated computer. It self-hosts on Kubernetes, supports LangChain, ADK or Mastra agents and can be white-labeled."
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "salesforce-claude",
+      "date": "2026-12-15",
+      "short_name": "Salesforce in Claude",
+      "title": "Salesforce in Claude, available for Team and Enterprise",
+      "org": "Anthropic",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Salesforce"
+      ],
+      "tags": [
+        "Team and Enterprise"
+      ],
+      "relevance": 52.0,
+      "summary": "The Salesforce integration in Claude becomes generally available on the Team and Enterprise plans and adds marketing, Revenue Cloud and B2B Commerce skills to…"
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "glimmer",
+      "date": "2026-12-18",
+      "short_name": "Muse Glimmer 1.5",
+      "title": "Muse Glimmer 1.5: a 30B open-weight model for a consumer GPU",
+      "org": "Meta",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Meta",
+        "Muse Glimmer 1.5",
+        "Ollama"
+      ],
+      "tags": [
+        "Open weights",
+        "Already on Ollama",
+        "Vendor's figures"
+      ],
+      "relevance": 50.0,
+      "summary": "A 30B-parameter open-weight model that runs on a single consumer GPU, with big gains in agentic coding according to Meta. Ollama added it in version 0.40.25."
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "helium",
+      "date": "2026-12-18",
+      "short_name": "Gemini Helium",
+      "title": "Gemini Helium: a model for high volume and subagents",
+      "org": "Google",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Google",
+        "Gemini",
+        "Gemini Helium"
+      ],
+      "tags": [
+        "Coming to Workspace",
+        "Vendor's figures"
+      ],
+      "relevance": 49.0,
+      "summary": "A model designed for high-volume work and for acting as a helper under larger models. Google reports fewer output tokens and lower estimated cost on code than…"
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "inkling",
+      "date": "2026-12-17",
+      "short_name": "Inkling Interaction",
+      "title": "Inkling Interaction: voice, video and screen at once, with background agents",
+      "org": "Thinking Machines Lab",
+      "type": "lab",
+      "horizon": "H2",
+      "entities": [
+        "Thinking Machines Lab",
+        "Inkling Interaction"
+      ],
+      "tags": [
+        "Free demo, US only",
+        "API waitlist",
+        "Vendor's figures"
+      ],
+      "relevance": 48.5,
+      "summary": "A full-duplex model that listens, watches and talks at the same time while delegating long tasks to agents in parallel. It has a free web demo in the US with…"
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "conjectures",
+      "date": "2026-12-17",
+      "short_name": "Claude Conjectures",
+      "title": "Claude Conjectures: an open catalog of biological hypotheses",
+      "org": "Anthropic",
+      "type": "source",
+      "horizon": "H3",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Conjectures"
+      ],
+      "tags": [
+        "Open",
+        "Up to $100M in grants"
+      ],
+      "relevance": 47.8,
+      "summary": "A public catalog of several hundred biology hypotheses that Claude agents generated from public genome and protein data, with up to $100 million in grants for…"
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "claude-code-voice",
+      "date": "2026-12-15",
+      "short_name": "Voice in Claude Code",
+      "title": "Voice conversations in Claude Code (beta)",
+      "org": "Anthropic",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Code"
+      ],
+      "tags": [
+        "Beta",
+        "Pro, Max, Ultra and Team"
+      ],
+      "relevance": 45.2,
+      "summary": "Claude Code on the web and desktop accepts spoken requests and answers out loud while reporting progress."
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "claude-m365",
+      "date": "2026-12-16",
+      "short_name": "Claude in Microsoft 365",
+      "title": "Claude in Word, PowerPoint and Outlook: company templates and Outlook GA",
+      "org": "Anthropic",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Microsoft 365"
+      ],
+      "tags": [
+        "Microsoft 365",
+        "Single source"
+      ],
+      "relevance": 43.2,
+      "summary": "With the update, presentations follow the company's templates, Word edits are shown in one place, Outlook remembers writing feedback, and admins get limits…"
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "pi1",
+      "date": "2026-12-16",
+      "short_name": "π1 (Physical Intelligence)",
+      "title": "π1: robots that sustain tasks of almost 7 minutes",
+      "org": "Physical Intelligence",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Physical Intelligence",
+        "π1"
+      ],
+      "tags": [
+        "Beta API for partners",
+        "Vendor's figures"
+      ],
+      "relevance": 41.0,
+      "summary": "A foundation model for robots that trains actions alongside images, video and text from the start. The company measures a task horizon of almost 7 minutes…"
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "four-states",
+      "date": "2026-12-14",
+      "short_name": "4-state lawsuit",
+      "title": "Four US states sue the big AI labs",
+      "org": "Various",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "OpenAI",
+        "Anthropic",
+        "Google",
+        "Meta",
+        "SpaceX"
+      ],
+      "tags": [
+        "Regulation",
+        "US"
+      ],
+      "relevance": 39.8,
+      "summary": "Four states have sued OpenAI, Anthropic, Google, Meta and SpaceX to slow down the development of ever more powerful models."
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "micron",
+      "date": "2026-12-17",
+      "short_name": "Micron: HBM sold out",
+      "title": "Micron says its 2027 HBM memory is sold out",
+      "org": "Micron",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "Micron",
+        "HBM"
+      ],
+      "tags": [
+        "Business",
+        "Infrastructure"
+      ],
+      "relevance": 36.2,
+      "summary": "Micron reported record quarterly revenue, said its HBM supply for 2027 is sold out and announced a $25 billion HBM packaging plant in New York."
+    },
+    {
+      "edition_id": "2026-12-21",
+      "id": "deepseek-ipo",
+      "date": "2026-12-14",
+      "short_name": "DeepSeek IPO",
+      "title": "DeepSeek is reportedly preparing an IPO at around $250B",
+      "org": "DeepSeek",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "DeepSeek"
+      ],
+      "tags": [
+        "Unconfirmed"
+      ],
+      "relevance": 14.0,
+      "summary": "According to Reuters, citing two anonymous sources, DeepSeek is aiming for a valuation of around $250 billion on Shanghai's STAR Market, with a listing around…"
+    }
+  ]
+}

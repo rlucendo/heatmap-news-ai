@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-21T22:01:37Z",
+  "entities": [
+    {
+      "name": "Anthropic",
+      "count": 6,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Claude",
+      "count": 5,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "Claude"
+    },
+    {
+      "name": "Gemini",
+      "count": 3,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "Gemini"
+    },
+    {
+      "name": "Google",
+      "count": 3,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "OpenAI",
+      "count": 3,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "DeepSeek",
+      "count": 2,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "DeepSeek"
+    },
+    {
+      "name": "Meta",
+      "count": 2,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Amazon",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Artificial Analysis",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "ChatGPT",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "GPT"
+    },
+    {
+      "name": "Claude Code",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "Claude"
+    },
+    {
+      "name": "Claude Conjectures",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "Claude"
+    },
+    {
+      "name": "Claude Opus",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "Claude"
+    },
+    {
+      "name": "Claude Opus 5.5",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "Claude"
+    },
+    {
+      "name": "Clutch Security",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "CopilotKit",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "DeepSeek V4.1",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "DeepSeek"
+    },
+    {
+      "name": "Enterprise Signals",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Freehand",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Gemini 4 Carbon",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "Gemini"
+    },
+    {
+      "name": "Gemini agent",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "Gemini"
+    },
+    {
+      "name": "Gemini Helium",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "Gemini"
+    },
+    {
+      "name": "Gemini Titanium",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "Gemini"
+    },
+    {
+      "name": "Google DeepMind",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "GPT-6.1 Terra",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "GPT"
+    },
+    {
+      "name": "HaltBench",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "HBM",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "HSBC",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Inkling Interaction",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "Inkling"
+    },
+    {
+      "name": "Micron",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Microsoft 365",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Microsoft Research",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Mistral 5 Flash",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "Mistral"
+    },
+    {
+      "name": "Mistral 5 Nano",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "Mistral"
+    },
+    {
+      "name": "Mistral AI",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "Mistral"
+    },
+    {
+      "name": "Muse Glimmer 1.5",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "Muse"
+    },
+    {
+      "name": "NVIDIA",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Ollama",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "OpenBot",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Ory",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Palo Alto Networks",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Perplexity",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Perplexity for Engineering",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Physical Intelligence",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Salesforce",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Skydive",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": "GPT"
+    },
+    {
+      "name": "SpaceX",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Thinking Machines Lab",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "π1",
+      "count": 1,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21",
+      "family": null
+    }
+  ],
+  "families": [
+    {
+      "name": "Claude",
+      "org": "Anthropic",
+      "aliases": [
+        "Claude",
+        "Opus",
+        "Sonnet",
+        "Haiku",
+        "Fable",
+        "Mythos",
+        "Claude Code",
+        "Claude Conjectures"
+      ],
+      "count": 6
+    },
+    {
+      "name": "GPT",
+      "org": "OpenAI",
+      "aliases": [
+        "GPT",
+        "ChatGPT",
+        "Codex",
+        "Skydive",
+        "Dots",
+        "GPT-Live"
+      ],
+      "count": 1
+    },
+    {
+      "name": "Gemini",
+      "org": "Google",
+      "aliases": [
+        "Gemini",
+        "Gemini agent",
+        "Gemini Titanium",
+        "Gemini Helium",
+        "Nano Banana"
+      ],
+      "count": 4
+    },
+    {
+      "name": "Muse",
+      "org": "Meta",
+      "aliases": [
+        "Muse",
+        "Muse Glimmer",
+        "Llama"
+      ],
+      "count": 1
+    },
+    {
+      "name": "Mistral",
+      "org": "Mistral AI",
+      "aliases": [
+        "Mistral",
+        "NemoChonk",
+        "Mistral 5 Nano",
+        "Mistral 5 Flash"
+      ],
+      "count": 1
+    },
+    {
+      "name": "DeepSeek",
+      "org": "DeepSeek",
+      "aliases": [
+        "DeepSeek",
+        "DeepSeek V4.1"
+      ],
+      "count": 2
+    },
+    {
+      "name": "Inkling",
+      "org": "Thinking Machines Lab",
+      "aliases": [
+        "Inkling",
+        "Inkling Interaction"
+      ],
+      "count": 1
+    }
+  ]
+}

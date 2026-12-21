@@ -230,12 +230,15 @@ def test_latest_edition_is_shown_by_default(open_page, tmp_path_factory):
         ("topLine(['A', 'B'])", "Top two: A and B."),
         ("topLine(['A', 'B', 'C', 'D'])", "Top three: A, B, and C."),
         ("topLine([])", ""),
+        ("addDays('2026-12-22', -6)", "2026-12-16"),
+        ("addDays('2026-03-01', -1)", "2026-02-28"),
+        ("addDays('2026-12-31', 1)", "2027-01-01"),
     ],
 )
 def test_format_helpers(open_page, site_url, expression, expected):
     page = open_page(site_url)
     result = page.evaluate(
-        f"import('./format.js').then(({{formatDate, formatRange, topLine}}) => {expression})"
+        f"import('./format.js').then(({{addDays, formatDate, formatRange, topLine}}) => {expression})"
     )
     assert result == expected
 
@@ -252,3 +255,79 @@ def test_the_site_draws_an_edition_built_by_the_pipeline(open_page, tmp_path_fac
     first = built["items"][0]
     page.locator(f'.tile[data-id="{first["id"]}"]').click()
     assert page.locator("#det h3").inner_text() == first["title"]
+
+
+def _copy(edition_id: str, items: list[dict]) -> dict:
+    edition = copy.deepcopy(EDITION_0)
+    edition.update(edition_id=edition_id, published_at=f"{edition_id}T08:00:00+01:00", items=items)
+    edition["window"] = {"from": "2026-12-21", "to": edition_id}
+    return edition
+
+
+@pytest.fixture(scope="session")
+def two_editions_url(tmp_path_factory) -> str:
+    # Dec 22 repeats three items of Dec 21 (same ids) and nothing else.
+    return _site(
+        tmp_path_factory, "two-days", EDITION_0, _copy("2026-12-22", copy.deepcopy(EDITION_0["items"][:3]))
+    )
+
+
+def test_navigation_between_editions(open_page, two_editions_url):
+    page = open_page(two_editions_url)
+    assert page.locator("#box .tile").count() == 3
+    prev = page.locator("#prev")
+    assert prev.inner_text() == "← Dec 21" and prev.get_attribute("href") == "?d=2026-12-21"
+    assert page.locator("#next").get_attribute("aria-disabled") == "true"
+    squares = page.locator("#cal a")
+    assert squares.count() == 2
+    assert squares.nth(1).get_attribute("aria-current") == "page"
+    assert squares.nth(1).get_attribute("aria-label") == "Dec 22, 2026, 3 items"
+    assert squares.nth(0).get_attribute("data-h") == "H1"
+
+    page.keyboard.press("ArrowLeft")
+    page.wait_for_url("**?d=2026-12-21")
+    page.wait_for_function("document.querySelectorAll('#box .tile').length === 23")
+    assert page.locator("#next").inner_text() == "Dec 22 →"
+    assert page.locator("#prev").get_attribute("aria-disabled") == "true"
+    page.keyboard.press("ArrowRight")
+    page.wait_for_url("**?d=2026-12-22")
+
+
+def test_day_and_week_tabs(open_page, two_editions_url):
+    page = open_page(two_editions_url)
+    tabs = page.locator("#views a")
+    assert tabs.all_inner_texts() == ["Day", "Week"]
+    assert tabs.nth(0).get_attribute("aria-current") == "page"
+    assert tabs.nth(1).get_attribute("href") == "?view=week"
+    older = open_page(two_editions_url + "?d=2026-12-21")
+    assert older.locator("#views a").nth(1).get_attribute("href") == "?d=2026-12-21&view=week"
+
+
+def test_week_view_merges_the_days(open_page, two_editions_url):
+    page = open_page(two_editions_url + "?view=week")
+    assert page.locator("#box .tile").count() == 23
+    assert (
+        page.locator("#lede").inner_text().startswith("Week to Dec 22, 2026 · 2 editions · covers Dec 14–22.")
+    )
+    assert page.title() == "AI News Map · Week to Dec 22, 2026"
+    repeated = EDITION_0["items"][0]
+    page.locator(f'.tile[data-id="{repeated["id"]}"]').click()
+    assert page.locator("#det .meta").inner_text().endswith("seen on 2 days")
+    assert page.url.endswith(f"?d=2026-12-22&view=week&item={repeated['id']}")
+    once = EDITION_0["items"][-1]
+    page.locator(f'.tile[data-id="{once["id"]}"]').click()
+    assert page.locator("#det .meta").inner_text().endswith("seen on 1 day")
+
+
+def test_week_view_shows_the_30_most_relevant(open_page, tmp_path_factory):
+    def renamed(edition_id: str) -> dict:
+        items = copy.deepcopy(EDITION_0["items"])
+        for item in items:
+            item["id"] = f"{item['id']}-{edition_id[-2:]}"
+            item["sources"] = [{"name": "Example", "url": f"https://example.com/{item['id']}"}]
+        return _copy(edition_id, items)
+
+    url = _site(tmp_path_factory, "busy-week", EDITION_0, renamed("2026-12-22"), renamed("2026-12-23"))
+    page = open_page(url + "?view=week")
+    assert page.locator("#box .tile").count() == 30
+    assert "The 30 most relevant of 69 items." in page.locator("#lede").inner_text()

@@ -21,7 +21,7 @@ Before starting any new task, read:
 - **No real calls to the Claude API or to the sources from the Claude Code session.** The cloud environment has limited network access and Console keys are blocked there. Everything is tested with `--dry-run` and fixtures recorded in `tests/fixtures/`. Real runs happen only in GitHub Actions.
 - **One milestone, one branch, one PR.** The milestones are in `docs/BRIEF.md`. Don't mix milestones in one PR.
 - **Tests before every push:** `make lint test` (ruff, JSON Schema validation and pytest). CI runs the same.
-- **Don't hand-edit** `data/editions/*`, `data/index.json` or `data/entities.json`: the pipeline generates them. Edition 0 is the exception.
+- **Don't hand-edit** `data/editions/*`, `data/index-*.json` or `data/entities.json`: the pipeline generates them (`python -m pipeline archive` rebuilds the last two). Edition 0 is the exception.
 - **Versioned data schema.** If you change the schema, bump `schema_version` and keep the frontend able to read older editions.
 - **Copyright.** Store only the title, the link and an original 2–3 sentence summary. Never the full text of an article.
 - **Language.** Everything that is published is in English: the site UI, the content the pipeline generates (`title`, `summary`, `why`, `tags`, `date_label`), config (`sources.csv`, `rubric.yaml`, `entities.yaml`), docs (`CLAUDE.md`, `BRIEF.md`, `HANDOFF.md`, `README.md`), code, comments, commit messages, branch names, and PR titles and descriptions. Dates shown to readers use the English format (`Dec 17`). The only thing in Spanish is what you write to the repo owner in the Claude Code conversation.
@@ -48,4 +48,5 @@ Before starting any new task, read:
 - `python -m pipeline enrich --dry-run`: classifies, scores and describes each group with recorded Claude answers from `tests/fixtures/claude/`; writes `out/enrich/`. Without `--dry-run` it calls the Claude API, which only happens in Actions.
 - `python -m pipeline run --dry-run`: full pipeline with fixtures and recorded Claude answers; writes the edition to `out/data/editions/`, never to `data/`.
 - `python -m pipeline run`: real run, only in Actions (`daily.yml`, with `ANTHROPIC_API_KEY`); writes `data/editions/YYYY-MM-DD.json`.
+- `python -m pipeline archive`: rebuilds `data/index-YYYY.json` and `data/entities.json` from the editions in `data/`.
 - `make serve`: builds the site into `_site/` and serves it at http://127.0.0.1:8000/.
