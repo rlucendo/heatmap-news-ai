@@ -76,9 +76,9 @@ def test_published_at_must_be_on_the_edition_date(edition, rubric):
     _assert_one_error(check_edition(edition, rubric), "published_at")
 
 
-def test_follow_up_cant_point_to_itself(edition, rubric):
+def test_a_follow_up_keeps_the_id_of_its_story(edition, rubric):
     edition["items"][0]["follow_up_of"] = edition["items"][0]["id"]
-    _assert_one_error(check_edition(edition, rubric), "points to itself")
+    assert check_edition(edition, rubric) == []
 
 
 def test_schema_errors_are_reported_first(edition, rubric):

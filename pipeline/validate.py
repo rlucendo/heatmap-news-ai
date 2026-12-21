@@ -99,9 +99,6 @@ def check_edition(edition: Any, rubric: dict[str, Any], filename: str | None = N
             errors.append(f"{where}: duplicate id")
         seen_ids.add(item["id"])
 
-        if item.get("follow_up_of") == item["id"]:
-            errors.append(f"{where}: follow_up_of points to itself")
-
         item_date = _parse_date(item["date"], f"{where}.date", errors)
         if item_date and edition_date and item_date > edition_date:
             errors.append(f"{where}: date {item['date']} is after the edition")

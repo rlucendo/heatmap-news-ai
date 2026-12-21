@@ -1,6 +1,7 @@
 // The detail panel of an item, shared by the map and the search.
 
-import { el, isWebUrl, round, swatch } from "./dom.js";
+import { el, isWebUrl, pageUrl, round, swatch } from "./dom.js";
+import { formatDate } from "./format.js";
 
 function penaltyLabel(points, rubric) {
   const entries = Object.values(rubric.penalties);
@@ -12,6 +13,26 @@ function penaltyLabel(points, rubric) {
     }
   }
   return "";
+}
+
+/** "Earlier on the map": links to index records of earlier editions, or nothing without them. */
+export function earlierOnTheMap(records) {
+  if (!records.length) return [];
+  return [
+    el("b", { class: "earlier-title" }, "Earlier on the map"),
+    el(
+      "ul",
+      { class: "src earlier" },
+      ...records.map((r) =>
+        el(
+          "li",
+          {},
+          el("a", { href: pageUrl({ d: r.edition_id, item: r.id }) }, r.short_name),
+          el("span", { class: "w8" }, ` · ${formatDate(r.edition_id, false)}`)
+        )
+      )
+    ),
+  ];
 }
 
 /**

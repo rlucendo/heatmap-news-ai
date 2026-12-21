@@ -52,7 +52,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 
 - If GitHub rejects pushing files under `.github/workflows/` from the session because of permissions, put the content in the PR and the owner creates the file by hand on the GitHub website.
 - A feed can move or stop without an error, as AINews did in September 2026. The manual "Check sources" workflow in Actions shows the latest entry of each source; update the `status` column (`to test`, `tested`, `discarded`, `out of MVP`) when one goes quiet.
-- The pipeline doesn't know what earlier editions published, so a story that another outlet covers a day later can come back. That is also why Hugging Face's trending models are out: a model stays there for days, and the API only gives the date its repository was created.
+- Claude decides whether a story was already published and whether it adds something. The run summary lists what it leaves out for that reason: check it when a story is missing.
 
 ## Still to decide
 

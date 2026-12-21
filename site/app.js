@@ -2,7 +2,7 @@
 // (?view=week), as a treemap with filters, detail and ranking, plus the edition navigation.
 // All text from the data goes in through text nodes (el() below), never as HTML.
 
-import { renderDetail } from "./detail.js";
+import { earlierOnTheMap, renderDetail } from "./detail.js";
 import { $, HORIZONS, el, getJSON, pageUrl, round, swatch } from "./dom.js";
 import { addDays, formatDate, formatRange, topLine } from "./format.js";
 import { squarify } from "./treemap.js";
@@ -85,7 +85,7 @@ async function loadWeek(manifest, id) {
   const merged = [];
   const byKey = new Map();
   for (const edition of editions) {
-    for (const item of edition.items) {
+    for (const item of edition.items.map((i) => ({ ...i, edition_id: edition.edition_id }))) {
       // The same id, or the same main link on another day. Within one edition, two items
       // can share a link (a weekly roundup that covers both), so a link alone isn't enough.
       const byUrl = byKey.get(`url:${item.sources[0]?.url}`);
@@ -117,8 +117,9 @@ async function loadWeek(manifest, id) {
 }
 
 class MapView {
-  constructor(edition, rubric, { number, view }) {
+  constructor(edition, rubric, manifest, { number, view }) {
     this.edition = edition;
+    this.manifest = manifest;
     this.rubric = rubric;
     this.number = number;
     this.view = view;
@@ -384,6 +385,21 @@ class MapView {
 
     renderDetail(this.detail, item, { rubric: this.rubric, weights: this.edition.weights, when: this.when(item) });
     if (open) this.detail.classList.add("open");
+    if (item.follow_up_of) this.addEarlier(item).catch(console.warn);
+  }
+
+  /** For news about a story already on the map, links to the editions that told it before. */
+  async addEarlier(item) {
+    const before = item.edition_id ?? this.edition.edition_id;
+    const indexes = await Promise.all((this.manifest.index ?? []).map((file) => getJSON(`data/${file}`)));
+    const records = indexes
+      .flatMap((index) => index.items)
+      .filter((r) => r.id === item.follow_up_of && r.edition_id < before)
+      .sort((a, b) => b.edition_id.localeCompare(a.edition_id));
+    // The reader may have opened another item while the index was loading.
+    if (this.selected === item.id && !this.detail.querySelector(".earlier")) {
+      this.detail.append(...earlierOnTheMap(records));
+    }
   }
 }
 
@@ -452,7 +468,7 @@ async function main() {
     const view = params.get("view") === "week" ? "week" : "day";
     renderNav(manifest, id, view);
     const edition = view === "week" ? await loadWeek(manifest, id) : await getJSON(`data/editions/${id}.json`);
-    const map = new MapView(edition, rubric, { number: ids.length - 1 - ids.indexOf(id), view });
+    const map = new MapView(edition, rubric, manifest, { number: ids.length - 1 - ids.indexOf(id), view });
     map.render(params.get("item"));
   } catch (error) {
     console.error(error);

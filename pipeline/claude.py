@@ -48,6 +48,7 @@ class Settings:
     max_input_tokens_per_request: int
     max_daily_usd: float
     estimated_output_tokens_per_item: int
+    history_days: int
     prices: dict[str, float]
 
     @classmethod
@@ -67,6 +68,7 @@ class Settings:
             max_input_tokens_per_request=int(config["max_input_tokens_per_request"]),
             max_daily_usd=max_daily_usd,
             estimated_output_tokens_per_item=int(config["estimated_output_tokens_per_item"]),
+            history_days=int(config["history_days"]),
             prices={key: float(value) for key, value in config["prices"].items()},
         )
 
