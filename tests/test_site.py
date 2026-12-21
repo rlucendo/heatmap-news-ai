@@ -260,3 +260,18 @@ def test_week_view_shows_the_30_most_relevant(open_page, serve_site):
     page = open_page(url + "?view=week")
     assert page.locator("#box .tile").count() == 30
     assert "The 30 most relevant of 69 items." in page.locator("#lede").inner_text()
+
+
+def test_a_follow_up_links_to_the_edition_that_told_its_story(open_page, serve_site):
+    story = copy.deepcopy(EDITION_0["items"][0])
+    story.update(title="The story goes on", follow_up_of=story["id"])
+    url = serve_site("follow-up", EDITION_0, _copy("2026-12-22", [story]))
+    for view in ("", "&view=week"):
+        page = open_page(f"{url}?d=2026-12-22{view}&item={story['id']}")
+        link = page.locator("#det .earlier a")
+        link.wait_for()
+        assert link.count() == 1
+        assert link.get_attribute("href") == f"?d=2026-12-21&item={story['id']}"
+    # An item that isn't a follow-up has no such list.
+    older = open_page(f"{url}?d=2026-12-21&item={story['id']}")
+    assert older.locator("#det .earlier").count() == 0

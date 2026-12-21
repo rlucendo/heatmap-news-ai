@@ -47,6 +47,28 @@ def test_relevance_rounds_halves_up_and_matches_the_validator(rubric):
     assert relevance(scores, w, 50) == 0.0
 
 
+def test_a_follow_up_keeps_the_id_of_its_story_and_new_items_dont_reuse_ids(rubric):
+    items = [
+        {**_enriched(1, short_name="Big model is out"), "follow_up_of": "big-model"},
+        {**_enriched(2, short_name="Big model in the EU"), "follow_up_of": "big-model"},
+        {**_enriched(3, short_name="Old name"), "follow_up_of": None},
+    ]
+    edition = build_edition(
+        items,
+        now=NOW,
+        window_start=WINDOW_START,
+        rubric=rubric,
+        settings=SETTINGS,
+        published_ids=frozenset({"big-model", "old-name"}),
+    )
+    by_title = {i["title"]: (i["id"], i.get("follow_up_of")) for i in edition["items"]}
+    ids = [by_title["Title 1"], by_title["Title 2"]]
+    # Only one of the two can keep the id of the story.
+    assert ("big-model", "big-model") in ids and all(story == "big-model" for _, story in ids)
+    assert by_title["Title 3"] == ("old-name-2", None)
+    assert check_edition(edition, rubric, "2026-12-22.json") == []
+
+
 def test_edition_keeps_the_most_relevant_items(rubric):
     items = [_enriched(n, fit=10 * n) for n in range(6)]
     edition = build_edition(items, now=NOW, window_start=WINDOW_START, rubric=rubric, settings=SETTINGS)

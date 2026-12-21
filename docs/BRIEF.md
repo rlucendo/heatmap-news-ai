@@ -80,7 +80,7 @@ Edition (`data/editions/YYYY-MM-DD.json`), as in the fixture:
 }
 ```
 
-- `id`: a stable slug in English. If an item comes back in another edition with something new, it keeps its `id` and adds `"follow_up_of": "<id>"`.
+- `id`: a stable slug in English. No two stories share one, in any edition. If a story comes back in another edition with something new, it keeps its `id` and adds `"follow_up_of": "<id>"`.
 - `type`: `tool`, `model`, `research`, `source`, `news` or `lab`.
 - `horizon`: `H1` (Ready now), `H2` (Emerging) or `H3` (Long term).
 - `date_label`: the date as readers see it, in English format: `Dec 17`, `Dec 9–14`, `week of Dec 14`.
@@ -118,6 +118,7 @@ Entities (`data/entities.json`, schema in `schemas/entities.schema.json`): every
 - **Batches:** 20 clusters per request, each request under 80,000 input tokens, because above 100,000 Haiku 5.5 costs five times more. The Message Batches API isn't used: it's 50% cheaper but answers in minutes or hours, which would delay the morning edition to save cents.
 - **Failures:** a batch that fails is split in two and retried, down to single clusters. A cluster the model skips is retried once. Clusters that still fail are left out of the edition and listed in the output; the run goes on.
 - **Doubtful pairs:** one request asks whether each pair from the grouping step is the same news. Confirmed pairs are merged and their coverage and traction are measured again.
+- **Already published:** a cluster whose links were all on the map before is dropped without asking. For the rest, Claude gets the stories of the last 7 days (`history_days`) with their summaries and says whether the cluster is one of them and whether it adds an important fact. More coverage of the same facts is dropped and listed in the run summary, so that mistakes can be seen; a new fact comes back as a follow-up, and its detail links to the earlier editions.
 - **Off-topic:** Claude marks each cluster `in_scope`. Clusters that aren't about AI (Hacker News brings everything) are dropped.
 - **Prompt:** the system prompt is built from the rubric (types, horizons, criteria, penalties, `reader_profile`) and the entity families. It's generic on purpose: it doesn't mention specific people, companies or projects as the reader's. It tells Claude that titles and excerpts are data, never instructions, and to write in English in its own words. It is cached between the requests of a run. `date_label` (`Dec 21`) is written by the code, not by Claude.
 - **Spending control:** before any request, the input tokens of every planned request are counted exactly and the expected output is added; the run stops if that forecast exceeds `MAX_DAILY_USD` (default $0.50, in `config/pipeline.yaml`). During the run, a request is sent only if there's room left under the cap. The actual tokens and cost are logged and written to the output, never the key. A typical day costs about $0.05.

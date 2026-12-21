@@ -4,7 +4,8 @@
 2. Ask whether each doubtful pair is the same news; merge the ones that are.
 3. Send the clusters in batches. A failed batch is split in two and retried, down to
    single clusters; a cluster that still fails is reported and left out of the edition.
-4. Check every answer: enums, score range, text length. Off-topic clusters are dropped.
+4. Check every answer: enums, score range, text length. Off-topic clusters are dropped,
+   and so are the stories of earlier editions, unless they add an important fact.
 
 Titles and excerpts come from external websites, so the prompt tells Claude to treat them
 as data. The excerpts are only sent to Claude; the published text is Claude's own.
@@ -19,6 +20,7 @@ from typing import Any
 
 from pipeline.claude import ClaudeClient, CompletionError, Settings, Usage
 from pipeline.dedupe import DoubtfulPair, merge
+from pipeline.history import History
 from pipeline.models import Cluster
 from pipeline.normalize import clean_text
 from pipeline.signals import score_clusters
@@ -72,6 +74,8 @@ def enrichment_schema(rubric: dict[str, Any]) -> dict[str, Any]:
             "applicability": {"type": "integer"},
             "impact": {"type": "integer"},
             **{name: {"type": "boolean"} for name in rubric["penalties"]},
+            "already_published": string,
+            "adds_news": {"type": "boolean"},
         },
         "additionalProperties": False,
     }
@@ -105,7 +109,7 @@ DUPLICATES_SCHEMA: dict[str, Any] = {
 # Prompts
 
 
-def system_prompt(rubric: dict[str, Any], entities: dict[str, Any]) -> str:
+def system_prompt(rubric: dict[str, Any], entities: dict[str, Any], history: History | None = None) -> str:
     criteria = rubric["criteria"]
     types = "\n".join(f"- {key}: {t['description']}" for key, t in rubric["types"].items())
     horizons = "\n".join(
@@ -127,6 +131,7 @@ def system_prompt(rubric: dict[str, Any], entities: dict[str, Any]) -> str:
             scores=scores,
             flags=flags,
             families=families,
+            published=(history or History()).prompt_text(),
         )
     )
 
@@ -227,20 +232,28 @@ def forecast(
     by_id = {c.id: c for c in clusters}
     input_tokens = 0
     requests = 0
-    for batch in make_batches(clusters, settings):
+    # The system prompt is cached: the first request writes it and the others read it.
+    batches = make_batches(clusters, settings)
+    cached = client.count_tokens(system, "-", schema) if batches else 0
+    for batch in batches:
         tokens = client.count_tokens(system, batch_message(batch), schema)
         if tokens > settings.max_input_tokens_per_request:
             raise BudgetExceeded(f"a batch has {tokens} input tokens, over the per-request limit")
-        input_tokens += tokens
+        input_tokens += max(0, tokens - cached)
         requests += 1
     if pairs:
         input_tokens += client.count_tokens(DUPLICATES_PROMPT, pairs_message(pairs, by_id), DUPLICATES_SCHEMA)
         requests += 1
     output_tokens = (len(clusters) + len(pairs)) * settings.estimated_output_tokens_per_item
-    cost = Usage(input_tokens=input_tokens, output_tokens=output_tokens).cost(settings.prices)
+    cost = Usage(
+        input_tokens=input_tokens,
+        output_tokens=output_tokens,
+        cache_write_tokens=cached,
+        cache_read_tokens=cached * max(0, len(batches) - 1),
+    ).cost(settings.prices)
     return {
         "requests": requests,
-        "input_tokens": input_tokens,
+        "input_tokens": input_tokens + cached * len(batches),
         "output_tokens": output_tokens,
         "cost_usd": round(cost, 6),
     }
@@ -267,7 +280,9 @@ def _unique_texts(values: Any, limit: int, count: int) -> list[str]:
     return result[:count]
 
 
-def check_answer(cluster: Cluster, answer: dict[str, Any], rubric: dict[str, Any]) -> dict[str, Any]:
+def check_answer(
+    cluster: Cluster, answer: dict[str, Any], rubric: dict[str, Any], history: History | None = None
+) -> dict[str, Any]:
     """Turn Claude's answer into an edition item (without id and relevance), within limits."""
     if answer.get("type") not in rubric["types"] or answer.get("horizon") not in rubric["horizons"]:
         raise ValueError("type or horizon outside the rubric")
@@ -292,9 +307,15 @@ def check_answer(cluster: Cluster, answer: dict[str, Any], rubric: dict[str, Any
         if item.url not in {s["url"] for s in sources}:
             sources.append({"name": clean_text(item.source, 80), "url": item.url})
 
+    # An id that isn't in the list is a mistake: the item counts as new.
+    known = {story["id"] for story in history.recent} if history else set()
+    story = answer.get("already_published")
+    story = story if story in known else None
     return {
         "cluster_id": cluster.id,
         "in_scope": answer.get("in_scope") is True,
+        "follow_up_of": story,
+        "adds_news": story is None or answer.get("adds_news") is True,
         **texts,
         "date": day,
         "date_label": date_label(day),
@@ -320,6 +341,8 @@ class EnrichResult:
     dropped: list[dict[str, Any]]
     failed: dict[str, str]
     merged_pairs: list[tuple[str, str]]
+    # Stories already published that add nothing: title and id of the earlier item.
+    repeated: list[dict[str, str]]
     forecast: dict[str, Any]
     usage: Usage
 
@@ -329,6 +352,7 @@ class EnrichResult:
             "forecast": self.forecast,
             "usage": self.usage.to_json(settings.prices),
             "merged_pairs": [list(pair) for pair in self.merged_pairs],
+            "repeated": self.repeated,
             "failed": self.failed,
             "items": self.items,
             "dropped": self.dropped,
@@ -340,7 +364,8 @@ def summary_markdown(result: EnrichResult, settings: Settings) -> str:
     spent = result.usage.cost(settings.prices)
     lines = [
         f"### Enrichment · {settings.model} · {len(result.items)} in scope, {len(result.dropped)} off-topic, "
-        f"{len(result.failed)} failed, {len(result.merged_pairs)} duplicates merged",
+        f"{len(result.repeated)} already published, {len(result.failed)} failed, "
+        f"{len(result.merged_pairs)} duplicates merged",
         "",
         f"Cost ${spent:.4f} in {result.usage.requests} requests "
         f"(forecast ${result.forecast['cost_usd']:.4f}, cap ${settings.max_daily_usd:.2f}). "
@@ -357,6 +382,14 @@ def summary_markdown(result: EnrichResult, settings: Settings) -> str:
             f"| {item['type']} | {item['horizon']} | {s['fit']} | {s['applicability']} | {s['impact']} "
             f"| {item['penalty']} | {name} |"
         )
+    if result.repeated:
+        lines += ["", "| Already published | Earlier item |", "| --- | --- |"]
+        for repeat in result.repeated:
+            title = repeat["title"].replace("|", "\\|")
+            lines.append(f"| {title} | {repeat['id']} |")
+    for item in result.items:
+        if item["follow_up_of"]:
+            lines.append(f"\nFollow-up of {item['follow_up_of']}: {item['title']}")
     for cluster_id, reason in result.failed.items():
         lines.append(f"\nLeft out {cluster_id}: {reason}")
     return "\n".join(lines) + "\n"
@@ -388,9 +421,15 @@ def enrich(
     doubtful: list[DoubtfulPair],
     rubric: dict[str, Any],
     entities: dict[str, Any],
+    history: History | None = None,
 ) -> EnrichResult:
     settings = client.settings
-    system = system_prompt(rubric, entities)
+    history = history or History()
+    titles = {c.id: c.lead.title for c in clusters}
+    clusters, known = history.split(clusters)
+    repeated = [{"title": titles[cluster_id], "id": story} for cluster_id, story in known.items()]
+    doubtful = [pair for pair in doubtful if pair.a not in known and pair.b not in known]
+    system = system_prompt(rubric, entities, history)
     schema = enrichment_schema(rubric)
 
     planned = forecast(client, system, schema, clusters, doubtful)
@@ -442,9 +481,12 @@ def enrich(
                 missing.append(cluster)
                 continue
             try:
-                result = check_answer(cluster, answers[cluster.id], rubric)
+                result = check_answer(cluster, answers[cluster.id], rubric, history)
             except ValueError as error:
                 failed[cluster.id] = f"invalid answer: {error}"
+                continue
+            if result["in_scope"] and not result["adds_news"]:
+                repeated.append({"title": cluster.lead.title, "id": result["follow_up_of"]})
                 continue
             (items if result["in_scope"] else dropped).append(result)
         if missing:
@@ -461,6 +503,7 @@ def enrich(
         dropped=dropped,
         failed=failed,
         merged_pairs=same,
+        repeated=repeated,
         forecast=planned,
         usage=budget.usage,
     )

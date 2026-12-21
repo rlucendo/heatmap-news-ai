@@ -33,12 +33,13 @@ from pipeline.dedupe import summary_markdown as group_summary
 from pipeline.enrich import BudgetExceeded, enrich
 from pipeline.enrich import summary_markdown as enrich_summary
 from pipeline.fetch import fetch_all, summary_markdown
+from pipeline.history import History
 from pipeline.http import FixtureClient, HttpClient
 from pipeline.models import Cluster, Item
 from pipeline.signals import score_clusters
 from pipeline.sources import SOURCES_PATH, SourceConfig, load_sources
 from pipeline.validate import DEFAULT_DATA_DIR, ROOT, load_rubric, validate_data_dir
-from pipeline.window import window_for
+from pipeline.window import edition_id_for, window_for
 
 FIXTURES_DIR = ROOT / "tests" / "fixtures" / "sources"
 DEFAULT_OUT_DIR = ROOT / "out"
@@ -155,7 +156,9 @@ def enrich_command(args: argparse.Namespace) -> int:
     try:
         settings = Settings.load()
         client = recorded_client(settings) if args.dry_run else real_client(settings)
-        result = enrich(client, clusters, doubtful, load_rubric(), entities)
+        now = args.now or (DRY_RUN_NOW if args.dry_run else datetime.now(UTC))
+        history = History.load(args.data, edition_id_for(now), settings.history_days)
+        result = enrich(client, clusters, doubtful, load_rubric(), entities, history)
     except ConfigError as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
@@ -217,7 +220,13 @@ def run_command(args: argparse.Namespace) -> int:
         enriched = json.loads((out / "enrich" / "items.json").read_text(encoding="utf-8"))["items"]
     note = settings.failed_note if failure else None
     edition = build_edition(
-        enriched, now=now, window_start=window_start, rubric=rubric, settings=settings, note=note
+        enriched,
+        now=now,
+        window_start=window_start,
+        rubric=rubric,
+        settings=settings,
+        note=note,
+        published_ids=History.load(args.data, edition_id_for(now), days=0).ids,
     )
 
     data_dir = out / "data" if args.dry_run else args.data
@@ -282,7 +291,13 @@ def main(argv: list[str] | None = None) -> int:
 
     enrich_parser = commands.add_parser("enrich", help="classify, score and describe each group with Claude")
     enrich_parser.add_argument("--dry-run", action="store_true", help="answer from recorded fixtures, no API")
+    enrich_parser.add_argument(
+        "--now", type=_parse_now, help="pretend to run at this time (ISO 8601 with offset)"
+    )
     enrich_parser.add_argument("--out", type=Path, default=DEFAULT_OUT_DIR, help="output folder")
+    enrich_parser.add_argument(
+        "--data", type=Path, default=DEFAULT_DATA_DIR, help="published data (default: data)"
+    )
     enrich_parser.add_argument("--summary", help="append a Markdown summary to this file")
     enrich_parser.set_defaults(handler=enrich_command)
 

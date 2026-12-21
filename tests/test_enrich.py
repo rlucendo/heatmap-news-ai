@@ -23,6 +23,7 @@ from pipeline.enrich import (
     make_batches,
     system_prompt,
 )
+from pipeline.history import History
 from pipeline.models import Cluster, Item
 from pipeline.validate import ROOT
 
@@ -362,7 +363,10 @@ def test_enrich_command_dry_run(tmp_path, monkeypatch, capsys):
     assert result["usage"]["cost_usd"] <= result["forecast"]["cost_usd"]
     item = next(i for i in result["items"] if i["short_name"] == "Example Labs Coder Small")
     assert item["penalty"] == 10 and item["scores"]["coverage"] == 40
-    assert "13 in scope, 1 off-topic, 0 failed, 1 duplicates merged" in summary.read_text(encoding="utf-8")
+    assert (
+        "13 in scope, 1 off-topic, 0 already published, 0 failed, 1 duplicates merged"
+        in summary.read_text(encoding="utf-8")
+    )
     assert "Example Labs Coder Small" in capsys.readouterr().out
 
 
@@ -373,3 +377,78 @@ def test_enrich_command_without_key_or_groups(tmp_path, monkeypatch, capsys):
     assert cli.main(["group", "--out", str(tmp_path)]) == 0
     assert cli.main(["enrich", "--out", str(tmp_path)]) == 2
     assert "ANTHROPIC_API_KEY is not set" in capsys.readouterr().err
+
+
+# Stories already published
+
+
+PUBLISHED = {
+    "id": "example-model",
+    "date": "2026-12-20",
+    "title": "Example Labs announces a model",
+    "summary": "It arrives in January.",
+}
+
+
+def _history(**changes) -> History:
+    base = {"recent": [PUBLISHED], "ids": frozenset({"example-model"}), "links": {}}
+    return History(**{**base, **changes})
+
+
+def test_a_story_already_published_only_comes_back_with_news(rubric):
+    verdicts = {
+        "c-000": {"already_published": "example-model", "adds_news": False},
+        "c-001": {"already_published": "example-model", "adds_news": True},
+        "c-002": {"already_published": "", "adds_news": True},
+        # Not an id of the list: a mistake, so the item counts as new.
+        "c-003": {"already_published": "made-up", "adds_news": False},
+    }
+    client, _ = _scripted(
+        lambda payload: (
+            "end_turn",
+            {"items": [_answer(i["id"], **verdicts[i["id"]]) for i in payload["items"]]},
+            100,
+        )
+    )
+    result = enrich(client, [_cluster(n) for n in range(4)], [], rubric, ENTITIES, _history())
+    assert result.repeated == [{"title": "Story number 0 about agents", "id": "example-model"}]
+    assert [(i["cluster_id"], i["follow_up_of"]) for i in result.items] == [
+        ("c-001", "example-model"),
+        ("c-002", None),
+        ("c-003", None),
+    ]
+
+
+def test_clusters_with_only_published_links_are_dropped_without_asking(rubric):
+    asked = []
+
+    def answer(payload):
+        asked.extend(i["id"] for i in payload["items"])
+        return "end_turn", {"items": [_answer(i["id"]) for i in payload["items"]]}, 100
+
+    history = _history(links={"example.com/story-0": "example-model"})
+    pairs = [DoubtfulPair("c-000", "c-001", 0.6)]
+    client, _ = _scripted(answer)
+    result = enrich(client, [_cluster(0), _cluster(1)], pairs, rubric, ENTITIES, history)
+    assert asked == ["c-001"]
+    assert result.repeated == [{"title": "Story number 0 about agents", "id": "example-model"}]
+
+
+def test_the_prompt_holds_the_published_stories_as_data(rubric):
+    prompt = system_prompt(rubric, ENTITIES, _history())
+    assert json.dumps([PUBLISHED]) in prompt
+    assert "\n[]\n" in system_prompt(rubric, ENTITIES)
+
+
+def test_the_forecast_counts_the_cached_prompt_once(rubric):
+    client, _ = _scripted(
+        lambda payload: ("end_turn", {"items": [_answer(i["id"]) for i in payload["items"]]}, 100),
+        batch_size=1,
+    )
+    prices = client.settings.prices
+    result = enrich(client, [_cluster(n) for n in range(3)], [], rubric, ENTITIES)
+    # The scripted client counts 500 tokens for the system prompt, plus the messages.
+    messages = result.forecast["input_tokens"] - 3 * 500
+    expected = messages * prices["input"] + 500 * prices["cache_write"] + 2 * 500 * prices["cache_read"]
+    expected += result.forecast["output_tokens"] * prices["output"]
+    assert result.forecast["cost_usd"] == pytest.approx(expected / 1e6, abs=1e-6)

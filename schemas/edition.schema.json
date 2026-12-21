@@ -81,7 +81,10 @@
       "additionalProperties": false,
       "properties": {
         "id": {"$ref": "#/$defs/slug"},
-        "follow_up_of": {"$ref": "#/$defs/slug"},
+        "follow_up_of": {
+          "description": "The id of the story of an earlier edition that this item adds news to.",
+          "$ref": "#/$defs/slug"
+        },
         "short_name": {"$ref": "#/$defs/text", "maxLength": 48},
         "title": {"$ref": "#/$defs/text", "maxLength": 160},
         "org": {"$ref": "#/$defs/text", "maxLength": 80},

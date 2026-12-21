@@ -12,6 +12,8 @@ enrichment:
   max_input_tokens_per_request: 80000
   # Spending cap for one run; the MAX_DAILY_USD environment variable overrides it.
   max_daily_usd: 0.50
+  # Days of published stories that Claude checks each item against, so they don't come back.
+  history_days: 7
   # Used to forecast the cost before calling: JSON plus thinking per cluster.
   estimated_output_tokens_per_item: 600
   # USD per million tokens, for prompts of up to 100,000 tokens.

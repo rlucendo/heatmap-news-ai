@@ -77,20 +77,34 @@ def build_edition(
     rubric: dict[str, Any],
     settings: EditionSettings,
     note: str | None = None,
+    published_ids: frozenset[str] = frozenset(),
 ) -> dict[str, Any]:
-    """The edition document for `now`, with the top items by relevance."""
+    """The edition document for `now`, with the top items by relevance.
+
+    A follow-up keeps the id of its story, which joins its editions in the Week view and
+    the search. Any other item gets an id that no earlier edition used.
+    """
     rubric_weights = weights(rubric)
     scored = []
     for item in enriched:
         scored.append((relevance(item["scores"], rubric_weights, item["penalty"]), item))
     scored.sort(key=lambda pair: (-pair[0], pair[1]["short_name"].lower()))
 
-    taken: set[str] = set()
+    shown = scored[: settings.max_items]
+    taken = set(published_ids)
+    stories: set[str] = set()
     items = []
-    for value, item in scored[: settings.max_items]:
+    for value, item in shown:
+        story = item.get("follow_up_of")
+        if story and story not in stories:
+            item_id = story
+            stories.add(story)
+        else:
+            item_id = _unique(slug(item["short_name"]), taken)
         items.append(
             {
-                "id": _unique(slug(item["short_name"]), taken),
+                "id": item_id,
+                **({"follow_up_of": story} if story else {}),
                 **{name: item[name] for name in ITEM_FIELDS},
                 "scores": item["scores"],
                 "penalty": item["penalty"],

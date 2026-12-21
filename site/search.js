@@ -4,7 +4,7 @@
 // The archive (index files and entities) loads only when the search is used; an edition
 // only when one of its items is opened.
 
-import { renderDetail } from "./detail.js";
+import { earlierOnTheMap, renderDetail } from "./detail.js";
 import { $, HORIZONS, el, getJSON, round, swatch } from "./dom.js";
 import { addDays, formatDate } from "./format.js";
 import { squarify } from "./treemap.js";
@@ -540,14 +540,12 @@ class SearchView {
     );
   }
 
-  /** Items of earlier editions that share an entity with this one, newest first. */
+  /** Items of earlier editions that share an entity with this one or tell its story, newest first. */
   earlier(record) {
     const names = new Set(record.entities.map((e) => e.toLowerCase()));
-    if (!names.size) return [];
+    const related = (r) => r.id === record.id || r.entities.some((e) => names.has(e.toLowerCase()));
     return this.archive.records
-      .filter(
-        (r) => r.id !== record.id && r.edition_id < record.edition_id && r.entities.some((e) => names.has(e.toLowerCase()))
-      )
+      .filter((r) => r.edition_id < record.edition_id && related(r))
       .sort((a, b) => b.edition_id.localeCompare(a.edition_id) || b.relevance - a.relevance)
       .slice(0, EARLIER);
   }
@@ -560,30 +558,12 @@ class SearchView {
     const item = edition.items.find((i) => i.id === id);
     if (!item) return;
 
-    const earlier = this.earlier(record);
-    const extra = earlier.length
-      ? [
-          el("b", { class: "earlier-title" }, "Earlier on the map"),
-          el(
-            "ul",
-            { class: "src earlier" },
-            ...earlier.map((r) =>
-              el(
-                "li",
-                {},
-                el("a", { href: `?d=${r.edition_id}&item=${encodeURIComponent(r.id)}` }, r.short_name),
-                el("span", { class: "w8" }, ` · ${formatDate(r.edition_id, false)}`)
-              )
-            )
-          ),
-        ]
-      : [];
     const detail = $("det");
     renderDetail(detail, item, {
       rubric: this.rubric,
       weights: edition.weights,
       when: `${item.date_label} · edition of ${formatDate(editionId)}`,
-      extra,
+      extra: earlierOnTheMap(this.earlier(record)),
     });
     if (open) {
       detail.classList.add("open");
