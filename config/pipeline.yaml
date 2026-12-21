@@ -8,6 +8,8 @@ enrichment:
   # The most relevant stories of the triage, which the final stage scores and writes again.
   # More than the map shows, because some drop out. With 0 there is only the triage.
   finalists: 45
+  # An update of the day has less to read, and few of its stories reach the map.
+  finalists_update: 15
 
   # First stage: a cheap look at everything, to choose the finalists.
   triage:

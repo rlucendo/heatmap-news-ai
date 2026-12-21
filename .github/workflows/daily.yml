@@ -84,7 +84,7 @@ jobs:
           DRY_RUN: ${{ steps.mode.outputs.dry_run }}
           UPDATE: ${{ steps.mode.outputs.update }}
           # A dollar a day between the three runs. The first one has the most to read.
-          MAX_DAILY_USD: ${{ steps.mode.outputs.update == 'true' && '0.25' || '0.50' }}
+          MAX_DAILY_USD: ${{ steps.mode.outputs.update == 'true' && '0.20' || '0.60' }}
           # Read-only token, for the GitHub search API.
           GITHUB_TOKEN: ${{ github.token }}
           # The key goes only to real runs.

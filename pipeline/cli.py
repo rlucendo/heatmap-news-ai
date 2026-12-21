@@ -20,6 +20,7 @@ import logging
 import os
 import shutil
 import sys
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -158,8 +159,11 @@ def enrich_command(args: argparse.Namespace) -> int:
         settings = Settings.load()
         sdk_client = RecordedClaude() if args.dry_run else real_sdk()
         now = args.now or (DRY_RUN_NOW if args.dry_run else datetime.now(UTC))
-        # An update of the day also knows what today's edition tells.
-        before = now + timedelta(days=1) if getattr(args, "update", False) else now
+        before = now
+        if getattr(args, "update", False):
+            # It also knows what today's edition tells.
+            before = now + timedelta(days=1)
+            settings = replace(settings, finalists=settings.finalists_update)
         history = History.load(args.data, edition_id_for(before), settings.history_days)
         result = enrich(sdk_client, settings, clusters, load_rubric(), entities, history)
     except ConfigError as error:

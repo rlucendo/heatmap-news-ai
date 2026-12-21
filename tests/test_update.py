@@ -168,3 +168,22 @@ def test_a_failed_update_leaves_the_edition_as_it_was(tmp_path, edition, monkeyp
     assert _run(tmp_path, _data(tmp_path, edition, today), "--update") == today
     assert "degraded=true" in github_output.read_text()
     assert "left as it was" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(("options", "stories"), [((), False), (("--update",), True)])
+def test_an_update_asks_for_less_and_knows_the_stories_of_today(
+    tmp_path, edition, monkeypatch, options, stories
+):
+    asked = []
+    enrich = cli.enrich
+
+    def spy(sdk_client, settings, clusters, rubric, entities, history):
+        asked.append((settings.finalists, "of-today" in history.ids))
+        return enrich(sdk_client, settings, clusters, rubric, entities, history)
+
+    monkeypatch.setattr(cli, "enrich", spy)
+    today = _today(edition, [{**edition["items"][0], "id": "of-today"}])
+    today["published_at"] = "2026-12-22T00:00:00+01:00"
+    _run(tmp_path, _data(tmp_path, edition, today), *options)
+    settings = cli.Settings.load(env={})
+    assert asked == [(settings.finalists_update if stories else settings.finalists, stories)]

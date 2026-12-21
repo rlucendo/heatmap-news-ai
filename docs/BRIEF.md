@@ -177,7 +177,7 @@ How it behaves:
 ### `daily.yml`
 
 - Triggers: a `schedule` at 07:43, 13:13 and 20:13 with `timezone: "Europe/Madrid"`, so that the map is ready by 08:00, 13:30 and 20:30 (an edition takes about ten minutes; GitHub handles daylight saving time, and can delay runs at the top of the hour) and `workflow_dispatch` with a boolean `dry_run` input that defaults to `true`, and a `publish` one: with both off it's a rehearsal, a real edition that is shown in the log and not published. A dry run uses the fixtures and recorded answers and publishes nothing. `concurrency` keeps two runs from overlapping.
-- The first run of the day builds the edition. The other two run with `--update` and add what was published since the last one, so only the new items are paid for. The three share a dollar a day: $0.50 for the first and $0.25 for each update.
+- The first run of the day builds the edition. The other two run with `--update` and add what was published since the last one, so only the new items are paid for. The three share a dollar a day: $0.60 for the first and $0.20 for each update.
 - Three jobs keep the secret and the write access apart:
   - **build** (read-only token): `python -m pipeline run`. Only this step gets `ANTHROPIC_API_KEY`, and only on real runs. The edition goes to the next job as an artifact.
   - **publish** (`contents: write`, no secrets, no pipeline code): commits the edition to `main` as `github-actions[bot]`, with the message `chore(data): publish edition YYYY-MM-DD`.
