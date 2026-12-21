@@ -1,0 +1,113 @@
+"""Building the publishable site from site/ and data/."""
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from pipeline.build_site import SITE_DIR, BuildError, _check_out_dir, build
+from pipeline.validate import ROOT
+
+EDITION_0_PATH = ROOT / "data" / "editions" / "2026-12-21.json"
+
+
+def _data_dir(tmp_path: Path, *editions: dict) -> Path:
+    data = tmp_path / "data"
+    (data / "editions").mkdir(parents=True)
+    for edition in editions:
+        path = data / "editions" / f"{edition['edition_id']}.json"
+        path.write_text(json.dumps(edition), encoding="utf-8")
+    return data
+
+
+def _edition(edition_id: str) -> dict:
+    edition = json.loads(EDITION_0_PATH.read_text(encoding="utf-8"))
+    edition.update(edition_id=edition_id, published_at=f"{edition_id}T08:00:00+01:00")
+    edition["window"] = {"from": edition_id, "to": edition_id}
+    return edition
+
+
+def test_build_copies_the_site_and_the_data(tmp_path):
+    out = tmp_path / "out"
+    assert build(out) == ["2026-12-21"]
+
+    for path in SITE_DIR.rglob("*"):
+        if path.is_file():
+            assert (out / path.relative_to(SITE_DIR)).is_file(), path
+    assert (out / "data" / "editions" / "2026-12-21.json").read_bytes() == EDITION_0_PATH.read_bytes()
+
+
+def test_build_writes_the_manifest_newest_first(tmp_path):
+    data = _data_dir(tmp_path, _edition("2026-12-21"), _edition("2026-12-23"), _edition("2026-12-22"))
+    out = tmp_path / "out"
+    assert build(out, data) == ["2026-12-23", "2026-12-22", "2026-12-21"]
+
+    manifest = json.loads((out / "data" / "editions.json").read_text(encoding="utf-8"))
+    assert manifest["schema_version"] == 1
+    assert manifest["editions"][0] == {"edition_id": "2026-12-23", "items": 23}
+
+
+def test_build_exports_the_rubric_for_the_frontend(tmp_path, rubric):
+    out = tmp_path / "out"
+    build(out)
+    exported = json.loads((out / "data" / "rubric.json").read_text(encoding="utf-8"))
+    assert set(exported) == {"criteria", "penalties", "horizons", "types"}
+    assert exported["types"] == rubric["types"]
+    assert all(p["label"] for p in exported["penalties"].values())
+
+
+def test_build_replaces_an_earlier_build(tmp_path):
+    out = tmp_path / "out"
+    (out / "stale").mkdir(parents=True)
+    build(out)
+    assert not (out / "stale").exists()
+
+
+def test_build_stops_on_invalid_data(tmp_path):
+    edition = _edition("2026-12-22")
+    edition["items"][0]["relevance"] = 99
+    data = _data_dir(tmp_path, edition)
+    out = tmp_path / "out"
+    with pytest.raises(BuildError, match="relevance"):
+        build(out, data)
+    assert not out.exists()
+
+
+def test_build_handles_an_edition_without_items(tmp_path):
+    edition = _edition("2026-12-22")
+    edition["items"] = []
+    data = _data_dir(tmp_path, edition)
+    assert build(tmp_path / "out", data) == ["2026-12-22"]
+
+
+@pytest.mark.parametrize(
+    "path",
+    [ROOT, ROOT.parent, Path("/"), ROOT / "site", ROOT / "data", ROOT / "data" / "x", ROOT / ".git"],
+)
+def test_output_folder_cant_hold_sources(path):
+    with pytest.raises(BuildError, match="refusing"):
+        _check_out_dir(path)
+
+
+@pytest.mark.parametrize("path", [ROOT / "_site", Path("/tmp/heatmap-site")])
+def test_output_folder_can_be_a_build_folder(path):
+    _check_out_dir(path)
+
+
+def test_css_horizon_colors_match_the_rubric(rubric):
+    css = (SITE_DIR / "styles.css").read_text(encoding="utf-8")
+    for key, horizon in rubric["horizons"].items():
+        match = re.search(rf"--{key.lower()}:\s*light-dark\((#[0-9a-f]{{6}}),\s*(#[0-9a-f]{{6}})\)", css)
+        assert match, key
+        assert match.groups() == (horizon["color"], horizon["dark"]), key
+
+
+def test_fonts_are_self_hosted():
+    """No requests to Google Fonts: visitors' IPs don't leave for a third party just to get a font."""
+    for path in SITE_DIR.rglob("*"):
+        if path.suffix in {".html", ".css", ".js"}:
+            assert "fonts.googleapis.com" not in path.read_text(encoding="utf-8"), path
+    css = (SITE_DIR / "styles.css").read_text(encoding="utf-8")
+    for font in re.findall(r"url\((fonts/[^)]+)\)", css):
+        assert (SITE_DIR / font).is_file(), font

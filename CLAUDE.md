@@ -10,8 +10,8 @@ Before starting any new task, read:
 ## How it's built
 
 - `pipeline/` (Python 3.12): fetches the sources in `config/sources.csv`, normalizes them, groups duplicates, scores them with the Claude API according to `config/rubric.yaml` and writes JSON to `data/`.
-- `site/`: static frontend (HTML, CSS and JavaScript, with no framework and no build step). It reads the JSON in `data/` and is published on GitHub Pages.
-- `.github/workflows/`: `daily.yml` builds and publishes the edition; `heartbeat.yml` makes a weekly commit; `ci.yml` runs the tests.
+- `site/`: static frontend (HTML, CSS and JavaScript, with no framework and no build step). It reads the JSON in `data/` and is published on GitHub Pages. `python -m pipeline.build_site` puts `site/` and `data/` together in `_site/` and adds two generated files the frontend needs (`data/editions.json` and `data/rubric.json`); neither is committed.
+- `.github/workflows/`: `daily.yml` builds and publishes the edition; `heartbeat.yml` makes a weekly commit; `ci.yml` runs the tests; `pages.yml` deploys the site by hand.
 - `prototype/index.html`: edition 0, made by hand. It's the design reference for the frontend.
 - `data/editions/2026-12-21.json`: edition 0 in schema v1. It's used as a fixture.
 
@@ -30,9 +30,9 @@ Before starting any new task, read:
 ## Commands
 
 - `make install`: installs the pipeline in editable mode with the dev tools (pytest, ruff). Use a Python 3.12 virtualenv.
-- `make test`: validates `data/` and runs the tests.
+- `make test`: validates `data/` and runs the tests, including the browser tests (Chromium through Playwright; in a new machine run `python -m playwright install chromium` once).
 - `make lint`: style and formatting checks (`make format` fixes them).
 - `python -m pipeline.validate [DIR]`: checks the editions and the index in `data/` (or `DIR`) against `schemas/` and the rubric.
 - `python -m pipeline run --dry-run`: full pipeline with fixtures and a simulated Claude client; writes to `out/`, not to `data/`.
 - `python -m pipeline run`: real run (only in Actions; needs `ANTHROPIC_API_KEY`).
-- `python -m http.server -d site 8000`: serves the frontend locally.
+- `make serve`: builds the site into `_site/` and serves it at http://127.0.0.1:8000/.

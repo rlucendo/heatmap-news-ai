@@ -41,14 +41,14 @@ GitHub Actions (daily cron, 08:00 Europe/Madrid)
 ```
 pipeline/            fetch.py, normalize.py, dedupe.py, signals.py, enrich.py, score.py, build.py, cli.py
 pipeline/sources/    one adapter per access type (rss.py, hn.py, hf_papers.py, github_search.py, …)
-site/                index.html, app.js, styles.css, treemap.js, search.js
+site/                index.html, app.js, styles.css, treemap.js, format.js, search.js, fonts/
 data/editions/       one edition per day
 data/index.json      lightweight index of every item (for the archive and the search)
 data/entities.json   entities seen, with count and first appearance
 config/              sources.csv, rubric.yaml, entities.yaml
 tests/               tests and tests/fixtures/ (recorded responses from the sources and the LLM)
 schemas/             edition.schema.json, index.schema.json
-.github/workflows/   daily.yml, heartbeat.yml, ci.yml
+.github/workflows/   daily.yml, heartbeat.yml, ci.yml, pages.yml
 ```
 
 ## Data schema v1
@@ -96,11 +96,13 @@ Index (`data/index.json`): one lightweight record per item and edition (`id`, `e
 
 ## Frontend
 
-Mobile first and no build step: HTML, CSS and JavaScript with ES modules. Libraries are loaded from cdnjs or jsDelivr with an exact pinned version. Light and dark themes with the palette from `config/rubric.yaml` (validated for color blindness). Tile text in dark ink on teal and orange, and in white on violet in light mode.
+Mobile first and no build step: HTML, CSS and JavaScript with ES modules. Libraries are loaded from cdnjs or jsDelivr with an exact pinned version. The fonts (Inter and Space Grotesk, OFL) are self-hosted in `site/fonts/`, so no visitor request goes to Google Fonts. Light and dark themes with the palette from `config/rubric.yaml` (validated for color blindness). Tile text in dark ink on teal and orange, and in white on violet in light mode.
+
+`python -m pipeline.build_site` assembles what gets published: `site/`, the JSON in `data/`, and two files generated at build time and never committed: `data/editions.json` (the list of editions, newest first, which tells the site which one is the latest) and `data/rubric.json` (labels, weights and descriptions from `config/rubric.yaml`). It validates the editions first and stops if one is invalid.
 
 ### Views
 
-1. **Today:** the latest edition. Treemap with blocks by type, area by relevance and color by horizon; filters by horizon and type; detail panel (bottom sheet on mobile, side column on desktop); ranking below.
+1. **Today:** the latest edition. Headline "Top three: A, B, and C." with the top items; treemap with blocks by type, area by relevance and color by horizon; filters by horizon and type; detail panel (bottom sheet on mobile, side column on desktop); ranking below; then the rubric and a generic "About this map" footer.
 2. **Week:** the last 7 days in a single treemap. Each item appears once, with its maximum relevance and "seen on N days".
 3. **Archive and search** (below).
 
@@ -154,7 +156,7 @@ Tests on every push and PR. No secrets.
 - Source adapters tested with responses recorded in `tests/fixtures/`.
 - A simulated Claude client in `--dry-run` that returns recorded responses that validate against the schema.
 - JSON Schema validation of every edition and of the index.
-- A frontend test that loads edition 0 and checks that the treemap draws 23 tiles.
+- Frontend tests in Chromium (Playwright for Python) that load edition 0 and check that the treemap draws 23 tiles, plus filters, detail, shareable URLs and that text from the data is never parsed as HTML.
 - The Claude Code session has limited network access: no real calls from there. The real test is a manual run of `daily.yml` in Actions, first with `dry_run: true` and then with `false`.
 
 ## Milestones

@@ -1,0 +1,240 @@
+"""The Today view in a real browser (Chromium through Playwright), served from a built site."""
+
+import copy
+import functools
+import json
+import threading
+from collections.abc import Iterator
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+import pytest
+from playwright.sync_api import Browser, Page, sync_playwright
+
+from pipeline.build_site import build
+from pipeline.validate import DEFAULT_DATA_DIR, ROOT
+
+EDITION_0 = json.loads((ROOT / "data" / "editions" / "2026-12-21.json").read_text(encoding="utf-8"))
+TOP_LINE = "Top three: Perplexity for Engineering, Mistral 5 Nano and Flash, and Freehand (Microsoft)."
+DESKTOP = {"width": 1280, "height": 900}
+PHONE = {"width": 390, "height": 844}
+
+
+class _QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+@functools.cache
+def _serve(directory: str) -> str:
+    handler = functools.partial(_QuietHandler, directory=directory)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return f"http://127.0.0.1:{server.server_port}/"
+
+
+def _site(tmp_path_factory, name: str, *editions: dict) -> str:
+    """Build a site from the given editions (or the repo's data/) and serve it."""
+    root = tmp_path_factory.mktemp(name)
+    data_dir = None
+    if editions:
+        data_dir = root / "data"
+        (data_dir / "editions").mkdir(parents=True)
+        for edition in editions:
+            (data_dir / "editions" / f"{edition['edition_id']}.json").write_text(json.dumps(edition))
+    out = root / "site"
+    build(out, data_dir or DEFAULT_DATA_DIR)
+    return _serve(str(out))
+
+
+@pytest.fixture(scope="session")
+def site_url(tmp_path_factory) -> str:
+    return _site(tmp_path_factory, "repo")
+
+
+@pytest.fixture(scope="session")
+def browser() -> Iterator[Browser]:
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        yield browser
+        browser.close()
+
+
+@pytest.fixture
+def open_page(browser):
+    """Open a URL and collect console errors, which fail the test."""
+    pages: list[tuple[Page, list[str]]] = []
+
+    def _open(url: str, viewport: dict = DESKTOP, **options) -> Page:
+        page = browser.new_page(viewport=viewport, **options)
+        errors: list[str] = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+        page.goto(url)
+        page.wait_for_function("document.querySelector('#box').children.length > 0")
+        pages.append((page, errors))
+        return page
+
+    yield _open
+    for page, errors in pages:
+        page.close()
+        assert errors == []
+
+
+def test_today_view_draws_the_23_tiles_of_edition_0(open_page, site_url):
+    page = open_page(site_url)
+    assert page.locator("#box .tile").count() == 23
+    assert page.title() == "AI News Map · Dec 21, 2026"
+    assert page.locator("#lede").inner_text() == f"Edition 0 · Dec 21, 2026 · covers Dec 14–21. {TOP_LINE}"
+    figures = page.locator("#figs").inner_text().split()
+    assert figures == ["23", "items", "11", "ready", "now", "6", "emerging", "6", "long", "term"]
+    assert page.locator("#rank li").count() == 23
+    assert page.locator("#rank .tt").first.inner_text() == "Perplexity for Engineering"
+
+
+def test_tiles_stay_inside_the_map_and_dont_overlap(open_page, site_url):
+    page = open_page(site_url)
+    box = page.locator("#box").bounding_box()
+    rects = {tile.get_attribute("data-id"): tile.bounding_box() for tile in page.locator("#box .tile").all()}
+    for item_id, r in rects.items():
+        assert r["x"] >= box["x"] - 0.5 and r["y"] >= box["y"] - 0.5, item_id
+        assert r["x"] + r["width"] <= box["x"] + box["width"] + 0.5, item_id
+        assert r["y"] + r["height"] <= box["y"] + box["height"] + 0.5, item_id
+    items = list(rects.items())
+    for i, (id_a, a) in enumerate(items):
+        for id_b, b in items[i + 1 :]:
+            overlap_w = min(a["x"] + a["width"], b["x"] + b["width"]) - max(a["x"], b["x"])
+            overlap_h = min(a["y"] + a["height"], b["y"] + b["height"]) - max(a["y"], b["y"])
+            assert overlap_w <= 0.5 or overlap_h <= 0.5, (id_a, id_b)
+    largest = max(rects, key=lambda k: rects[k]["width"] * rects[k]["height"])
+    assert largest == "perplexity-eng"
+
+
+def test_tiles_are_grouped_by_type_and_colored_by_horizon(open_page, site_url):
+    page = open_page(site_url)
+    assert page.locator("#box .grp").all_inner_texts() == [
+        "Tools · 7",
+        "Models · 5",
+        "News · 5",
+        "Research · 3",
+        "Sources and reports · 2",
+    ]
+    for item in EDITION_0["items"]:
+        assert page.locator(f'.tile[data-id="{item["id"]}"]').get_attribute("data-h") == item["horizon"]
+
+
+def test_filters_hide_tiles_and_ranking_rows(open_page, site_url):
+    page = open_page(site_url)
+    h3 = page.locator('.chip[data-hz="H3"]')
+    h3.click()
+    assert h3.get_attribute("aria-pressed") == "false"
+    assert page.locator("#box .tile").count() == 17
+    assert page.locator("#rank li").count() == 17
+
+    page.locator('.chip[data-tp="tool"]').click()
+    assert page.locator("#box .tile").count() == 17 - 7
+
+    for horizon in ("H1", "H2"):
+        page.locator(f'.chip[data-hz="{horizon}"]').click()
+    assert page.locator("#box .tile").count() == 0
+    assert "No items match these filters" in page.locator("#box").inner_text()
+
+
+def test_detail_shows_the_item_and_a_shareable_url(open_page, site_url):
+    page = open_page(site_url)
+    freehand = next(i for i in EDITION_0["items"] if i["id"] == "freehand")
+    page.locator('.tile[data-id="freehand"]').click()
+    detail = page.locator("#det")
+    assert detail.locator("h3").inner_text() == freehand["title"]
+    assert detail.locator(".meta").inner_text() == "Research · Microsoft Research · Dec 1 · trending"
+    assert "−10" in detail.locator(".bd").inner_text()
+    assert "unverified figures" in detail.locator(".bd").inner_text()
+    assert detail.locator(".src a").count() == len(freehand["sources"])
+    assert page.url.endswith("?d=2026-12-21&item=freehand")
+
+    shared = open_page(page.url)
+    assert shared.locator("#det h3").inner_text() == freehand["title"]
+    assert shared.locator('.tile.on[data-id="freehand"]').count() == 1
+
+
+def test_detail_is_a_bottom_sheet_on_phones(open_page, site_url):
+    page = open_page(site_url, viewport=PHONE, is_mobile=True, has_touch=True)
+    detail = page.locator("#det")
+    assert "open" not in (detail.get_attribute("class") or "")
+    page.locator('.tile[data-id="mistral5"]').tap()
+    assert "open" in detail.get_attribute("class")
+    detail.locator(".x").tap()
+    assert "open" not in detail.get_attribute("class")
+
+
+def test_rubric_section_comes_from_the_rubric(open_page, site_url, rubric):
+    page = open_page(site_url)
+    text = page.locator(".rubric").inner_text()
+    for group in ("criteria", "horizons", "types"):
+        for entry in rubric[group].values():
+            assert entry["label"] in text
+    assert "−15 · Rumors or reports based on anonymous sources." in text
+
+
+def test_unknown_date_shows_a_message(open_page, site_url):
+    page = open_page(site_url + "?d=1999-01-01")
+    assert "There's no edition for that date." in page.locator("#box").inner_text()
+    assert page.locator("#box a").get_attribute("href") == "./"
+
+
+def test_text_from_the_data_is_never_parsed_as_html(open_page, tmp_path_factory):
+    edition = copy.deepcopy(EDITION_0)
+    payload = '<img src=x onerror="document.body.dataset.pwned=1">'
+    edition["items"][0]["short_name"] = f"Bad {payload}"[:48]
+    edition["items"][0]["title"] = f"Title {payload}"
+    edition["items"][0]["tags"] = [payload[:60]]
+    edition["items"][0]["sources"] = [{"name": payload[:80], "url": "https://example.com/"}]
+    page = open_page(_site(tmp_path_factory, "hostile", edition))
+    page.locator(f'.tile[data-id="{edition["items"][0]["id"]}"]').click()
+    assert page.locator("img").count() == 0
+    assert page.evaluate("document.body.dataset.pwned") is None
+    assert payload in page.locator("#det h3").inner_text()
+
+
+def test_an_edition_without_items_shows_a_notice(open_page, tmp_path_factory):
+    edition = copy.deepcopy(EDITION_0)
+    edition.update(items=[], note="No news today.")
+    page = open_page(_site(tmp_path_factory, "empty", edition))
+    assert page.locator("#lede").inner_text().endswith("No items in this edition.")
+    assert page.locator("#box").inner_text() == "No items in this edition."
+    assert page.locator("#figs b").first.inner_text() == "0"
+    assert "No news today." in page.locator("#note").inner_text()
+
+
+def test_latest_edition_is_shown_by_default(open_page, tmp_path_factory):
+    newer = copy.deepcopy(EDITION_0)
+    newer.update(edition_id="2026-12-22", published_at="2026-12-22T08:00:00+01:00")
+    newer["window"] = {"from": "2026-12-21", "to": "2026-12-22"}
+    newer["items"] = newer["items"][:5]
+    url = _site(tmp_path_factory, "two", EDITION_0, newer)
+    page = open_page(url)
+    assert page.locator("#box .tile").count() == 5
+    assert page.locator("#lede").inner_text().startswith("Edition 1 · Dec 22, 2026 · covers Dec 21–22.")
+    older = open_page(url + "?d=2026-12-21")
+    assert older.locator("#box .tile").count() == 23
+
+
+@pytest.mark.parametrize(
+    ("expression", "expected"),
+    [
+        ("formatDate('2026-12-21')", "Dec 21, 2026"),
+        ("formatRange('2026-12-14', '2026-12-21')", "Dec 14–21"),
+        ("formatRange('2026-11-30', '2026-12-07')", "Nov 30–Dec 7"),
+        ("formatRange('2026-12-28', '2027-01-03')", "Dec 28, 2026–Jan 3, 2027"),
+        ("formatRange('2026-12-21', '2026-12-21')", "Dec 21"),
+        ("topLine(['A'])", "Top item: A."),
+        ("topLine(['A', 'B'])", "Top two: A and B."),
+        ("topLine(['A', 'B', 'C', 'D'])", "Top three: A, B, and C."),
+        ("topLine([])", ""),
+    ],
+)
+def test_format_helpers(open_page, site_url, expression, expected):
+    page = open_page(site_url)
+    result = page.evaluate(
+        f"import('./format.js').then(({{formatDate, formatRange, topLine}}) => {expression})"
+    )
+    assert result == expected

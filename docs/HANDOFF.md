@@ -21,12 +21,14 @@ To follow the AI industry visually and share it. It's not only news: also new to
 11. **Edition 0** was compiled by hand on Dec 21, 2026 with web search. Its coverage and traction are estimates. It's the design reference (`prototype/`) and a fixture (`data/editions/`).
 12. **Everything that is published is in English**: the site UI, the content the pipeline generates (`title`, `summary`, `why`, `tags`, `date_label`), config, docs, code, comments, commit messages, branch names, and PR titles and descriptions. Dates shown to readers use the English format (`Dec 17`). The only thing in Spanish is the conversation with the repo owner in Claude Code. It was decided on Dec 21, 2026, before anything was published, so the whole kit was translated (edition 0 and the prototype included), the `type` values became `tool`, `model`, `research`, `source`, `news` and `lab`, and `schema_version` stays at 1.
 
+13. **The Today view** (approved on Dec 21, 2026): the headline is generated as "Top three: A, B, and C." from the top of the ranking; the rubric section stays below the ranking; the footer is a generic "About this map" (method, link to the repo, original summaries). The site uses the working title "AI News Map" until there's a public name.
+
 ## Setup status (Dec 21, 2026)
 
 - [x] Public repo `rlucendo/heatmap-news-ai`, branch `main`.
 - [x] `ANTHROPIC_API_KEY` secret created in Actions.
 - [ ] Monthly spending limit in the Console workspace: to be confirmed.
-- [x] GitHub Pages with "GitHub Actions" as the source. Nothing has been deployed yet.
+- [x] GitHub Pages with "GitHub Actions" as the source. Nothing has been deployed yet: the site goes public the first time someone runs the "Deploy site" workflow (`pages.yml`) by hand.
 - [x] GitHub connected to Claude Code. The Claude GitHub App isn't installed: a public repo doesn't need it to clone or push branches. Install it if a push fails or if PR Auto-fix is wanted.
 - [x] Starter kit uploaded (if you're reading this in the repo).
 - [ ] None of the endpoints in `config/sources.csv` has been tested.
@@ -46,5 +48,6 @@ To follow the AI industry visually and share it. It's not only news: also new to
 - The owner works from the Claude app (Claude Code in the cloud), on desktop and mobile: write short summaries that read well on a phone.
 - Write to the owner in Spanish in the Claude Code conversation. Everything else (code, docs, commits, branches, PRs, the site and generated content) is in English.
 - One milestone per branch and per PR. When a milestone is done, stop and explain what you did and how to test it.
+- The owner reviews every PR. When the owner says it's OK (in the conversation or with an approval on GitHub), Claude merges it. Never merge without that OK.
 - Technical decisions are yours. Product decisions (visual design, rubric, sources, public copy) need the owner's approval first.
 - `config/sources.csv` is the source of truth for the source catalog inside the repo.

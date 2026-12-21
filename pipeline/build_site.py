@@ -1,0 +1,132 @@
+"""Assemble the publishable site: site/ + data/, plus two files the frontend needs.
+
+The output folder (default: _site/) gets:
+- everything in site/;
+- every JSON file in data/ (editions, and later the index and entities);
+- data/editions.json: the list of editions, newest first;
+- data/rubric.json: labels, weights and descriptions from config/rubric.yaml.
+
+The editions are validated first, and an invalid one stops the build. Neither generated
+file is committed: they're rebuilt on every deploy, so they can't drift from data/.
+
+Usage: python -m pipeline.build_site [--out DIR] [--data DIR] [--serve [--port PORT]]
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import functools
+import json
+import shutil
+import sys
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+
+from pipeline.validate import DEFAULT_DATA_DIR, ROOT, load_json, load_rubric, validate_data_dir
+
+SITE_DIR = ROOT / "site"
+DEFAULT_OUT_DIR = ROOT / "_site"
+
+# Folders the output folder must never be, or be inside of: it's wiped on every build.
+SOURCE_DIRS = (
+    "site",
+    "data",
+    "config",
+    "pipeline",
+    "schemas",
+    "tests",
+    "docs",
+    "prototype",
+    ".git",
+    ".github",
+)
+
+# What the frontend reads from the rubric. reader_profile is only for the LLM.
+RUBRIC_KEYS = ("criteria", "penalties", "horizons", "types")
+
+
+class BuildError(Exception):
+    """The site can't be built from the current data."""
+
+
+def build(out_dir: Path = DEFAULT_OUT_DIR, data_dir: Path = DEFAULT_DATA_DIR) -> list[str]:
+    """Build the site into out_dir and return the edition ids, newest first."""
+    out_dir = out_dir.resolve()
+    _check_out_dir(out_dir)
+
+    rubric = load_rubric()
+    problems = {path: errors for path, errors in validate_data_dir(data_dir, rubric).items() if errors}
+    if problems:
+        lines = [f"{path}: {error}" for path, errors in problems.items() for error in errors]
+        raise BuildError("invalid data:\n  " + "\n  ".join(lines))
+
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    shutil.copytree(SITE_DIR, out_dir)
+
+    for path in sorted(data_dir.rglob("*.json")):
+        target = out_dir / "data" / path.relative_to(data_dir)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, target)
+
+    editions = sorted(
+        (load_json(path) for path in (data_dir / "editions").glob("*.json")),
+        key=lambda edition: edition["edition_id"],
+        reverse=True,
+    )
+    manifest = {
+        "schema_version": 1,
+        "editions": [{"edition_id": e["edition_id"], "items": len(e["items"])} for e in editions],
+    }
+    _write_json(out_dir / "data" / "editions.json", manifest)
+    _write_json(out_dir / "data" / "rubric.json", {key: rubric[key] for key in RUBRIC_KEYS})
+    return [entry["edition_id"] for entry in manifest["editions"]]
+
+
+def serve(out_dir: Path, port: int) -> None:
+    handler = functools.partial(SimpleHTTPRequestHandler, directory=str(out_dir))
+    with ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
+        print(f"Serving {out_dir} at http://127.0.0.1:{port}/ (Ctrl+C to stop)")
+        with contextlib.suppress(KeyboardInterrupt):
+            server.serve_forever()
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="python -m pipeline.build_site", description=__doc__.splitlines()[0]
+    )
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUT_DIR, help="output folder (default: _site)")
+    parser.add_argument("--data", type=Path, default=DEFAULT_DATA_DIR, help="data folder (default: data)")
+    parser.add_argument("--serve", action="store_true", help="serve the site locally after building it")
+    parser.add_argument("--port", type=int, default=8000)
+    args = parser.parse_args(argv)
+
+    try:
+        ids = build(args.out, args.data)
+    except BuildError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    print(f"Built {args.out} with {len(ids)} edition(s); latest: {ids[0] if ids else 'none'}")
+    if args.serve:
+        serve(args.out.resolve(), args.port)
+    return 0
+
+
+def _check_out_dir(out_dir: Path) -> None:
+    """Refuse to delete a folder that holds sources: the output folder is wiped on every build."""
+    if out_dir == ROOT or out_dir in ROOT.parents:
+        raise BuildError(f"refusing to build into {out_dir}: it would overwrite the repo")
+    for name in SOURCE_DIRS:
+        protected = ROOT / name
+        if out_dir == protected or protected in out_dir.parents:
+            raise BuildError(f"refusing to build into {out_dir}: it would overwrite {protected}")
+
+
+def _write_json(path: Path, document: Any) -> None:
+    path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

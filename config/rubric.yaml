@@ -44,9 +44,11 @@ criteria:
 
 penalties:
   unverified_claims:
+    label: Unverified figures
     points: 10
     description: Key figures that come only from the vendor or the authors, with no independent verification.
   unconfirmed:
+    label: Unconfirmed
     points: 15
     description: Rumors or reports based on anonymous sources.
 

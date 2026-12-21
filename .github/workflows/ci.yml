@@ -30,6 +30,9 @@ jobs:
       - name: Install
         run: make install
 
+      - name: Install Chromium for the browser tests
+        run: python -m playwright install --with-deps chromium
+
       - name: Lint
         run: make lint
 
