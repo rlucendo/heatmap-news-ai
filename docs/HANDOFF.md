@@ -35,7 +35,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 - [x] GitHub Pages with "GitHub Actions" as the source. Nothing has been deployed yet: the site goes public the first time someone runs the "Deploy site" workflow (`pages.yml`) by hand.
 - [x] GitHub connected to Claude Code. The Claude GitHub App isn't installed: a public repo doesn't need it to clone or push branches. Install it if a push fails or if PR Auto-fix is wanted.
 - [x] Starter kit uploaded (if you're reading this in the repo).
-- [ ] None of the endpoints in `config/sources.csv` has been tested.
+- [x] The 18 sources with an adapter were checked against the real feeds on Dec 21, 2026: 16 work. VentureBeat (HTTP 429) and Import AI (HTTP 403, now trying another feed) don't yet. The sources without an adapter haven't been tested.
 - [x] "Keep my email addresses private" turned on in the owner's GitHub account, so that merges made through GitHub don't expose the personal email.
 - [x] Only squash merges allowed, using the PR title and description; "Automatically delete head branches" turned on.
 - [x] A ruleset for `main` that blocks force pushes and deletion. It doesn't require PRs, because the daily workflow will commit to `main`.
