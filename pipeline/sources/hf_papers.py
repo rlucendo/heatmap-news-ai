@@ -1,8 +1,10 @@
 """Hugging Face Daily Papers: papers picked by the community, with their upvotes.
 
-An item's date is the moment the paper was listed on Daily Papers, not its arXiv date
-(`publishedAt`). When the response has no listing time, the end of the day that was
-asked for is used, so each day's list enters the edition of the following morning.
+Daily Papers is a list per day. An item is dated at the end of the day it was listed on
+(from `submittedOnDailyAt`, or else the day that was asked for), never by its arXiv date
+(`publishedAt`). Real responses stamp the listing at midnight, so using that stamp would
+lose the papers added to today's list after the morning edition. With the end of the day,
+each day's whole list enters the edition of the following morning, once.
 """
 
 from __future__ import annotations
@@ -43,11 +45,11 @@ def parse(data: Any, listed_on: date | None = None) -> list[RawItem]:
         paper_id = paper.get("id")
         if not paper_id:
             continue
-        listed = parse_timestamp(paper.get("submittedOnDailyAt")) or parse_timestamp(
+        stamp = parse_timestamp(paper.get("submittedOnDailyAt")) or parse_timestamp(
             entry.get("submittedOnDailyAt")
         )
-        if listed is None and listed_on is not None:
-            listed = datetime.combine(listed_on, time(23, 59, 59), UTC)
+        day = stamp.date() if stamp else listed_on
+        listed = datetime.combine(day, time(23, 59, 59), UTC) if day else None
         items.append(
             RawItem(
                 title=entry.get("title") or paper.get("title") or "",
