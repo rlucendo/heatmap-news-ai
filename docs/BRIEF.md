@@ -45,7 +45,7 @@ pipeline/            fetch.py, normalize.py, window.py, dedupe.py, signals.py, e
 pipeline/sources/    one adapter per access type (rss.py, hn.py, hf_papers.py, github_search.py, …)
 site/                index.html, about.html, about.js, app.js, search.js, detail.js, dom.js, treemap.js, format.js, styles.css,
                      fonts/, vendor/ (MiniSearch)
-data/editions/       one edition per day
+data/editions/       one edition per day, which its updates make grow
 data/index-YYYY.json lightweight index of every item, one file per year (for the archive and the search)
 data/entities.json   entities seen, with count and first and last appearance, plus the families
 config/              sources.csv, rubric.yaml, entities.yaml, pipeline.yaml, site.yaml, blocklist.yaml, prompts/
@@ -60,7 +60,7 @@ Edition (`data/editions/YYYY-MM-DD.json`), as in the fixture:
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "edition_id": "2026-12-21",
   "published_at": "2026-12-21T08:00:00+01:00",
   "window": {"from": "2026-12-14", "to": "2026-12-21"},
@@ -81,6 +81,7 @@ Edition (`data/editions/YYYY-MM-DD.json`), as in the fixture:
 }
 ```
 
+- `schema_version`: 2 since Dec 22, 2026. It adds the optional `added` of an item, the time of the update that put it on the map. Version 1 is still valid.
 - `id`: a stable slug in English. No two stories share one, in any edition. If a story comes back in another edition with something new, it keeps its `id` and adds `"follow_up_of": "<id>"`.
 - `type`: `tool`, `model`, `research`, `source`, `news` or `lab`.
 - `horizon`: `H1` (Ready now), `H2` (Emerging) or `H3` (Long term).
@@ -175,12 +176,14 @@ How it behaves:
 
 ### `daily.yml`
 
-- Triggers: a daily `schedule` at 07:47 with `timezone: "Europe/Madrid"` (GitHub supports time zones in schedules and handles daylight saving time; it can delay runs at the top of the hour, so the edition is built a few minutes before 08:00) and `workflow_dispatch` with a boolean `dry_run` input that defaults to `true`, and a `publish` one: with both off it's a rehearsal, a real edition that is shown in the log and not published. A dry run uses the fixtures and recorded answers and publishes nothing. `concurrency` keeps two runs from overlapping.
+- Triggers: a `schedule` at 07:43, 13:13 and 20:13 with `timezone: "Europe/Madrid"`, so that the map is ready by 08:00, 13:30 and 20:30 (an edition takes about ten minutes; GitHub handles daylight saving time, and can delay runs at the top of the hour) and `workflow_dispatch` with a boolean `dry_run` input that defaults to `true`, and a `publish` one: with both off it's a rehearsal, a real edition that is shown in the log and not published. A dry run uses the fixtures and recorded answers and publishes nothing. `concurrency` keeps two runs from overlapping.
+- The first run of the day builds the edition. The other two run with `--update` and add what was published since the last one, so only the new items are paid for. The three share a dollar a day: $0.50 for the first and $0.25 for each update.
 - Three jobs keep the secret and the write access apart:
   - **build** (read-only token): `python -m pipeline run`. Only this step gets `ANTHROPIC_API_KEY`, and only on real runs. The edition goes to the next job as an artifact.
   - **publish** (`contents: write`, no secrets, no pipeline code): commits the edition to `main` as `github-actions[bot]`, with the message `chore(data): publish edition YYYY-MM-DD`.
   - **deploy** (`pages: write`, `id-token: write`): calls `pages.yml`, which is also a reusable workflow, on `main`.
 - `python -m pipeline run` runs every step and builds the edition: relevance with the rubric formula (one decimal, halves rounded up), the 30 most relevant items (`edition.max_items` in `config/pipeline.yaml`), slug ids from `short_name`, the weights snapshot, and validation against the schema and the rubric before writing.
+- `python -m pipeline run --update` (`update.py`) adds to today's edition. Nothing leaves the map, so shared links keep working. A new story joins if it's among the 30 most relevant of the day, up to 40 (`edition.max_items_updated`), and carries `added` with the time of the update. More coverage of a story of the day adds its link and raises its coverage. If the update fails the edition stays as it was; if there is no edition to add to, it's built.
 - If there are no items, the edition is published empty with the notice "No AI news made the map today." If a step fails (every source, the grouping or the enrichment), it is published empty with "Today's edition couldn't be built; it will be back tomorrow.", and a last job marks the run as failed so that the owner gets GitHub's notification.
 
 ### `heartbeat.yml`
@@ -233,5 +236,4 @@ Each milestone is one branch and one PR. When one is done, stop and summarize wh
 ## Out of scope for phase 1
 
 - X (Twitter), because of the cost and limits of its API.
-- A second daily edition at 15:30. Leave it ready so that it only takes adding another cron.
 - User accounts, comments or any backend.
