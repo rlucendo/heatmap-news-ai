@@ -1,7 +1,7 @@
 """Source catalog and adapters, against the recorded fixtures in tests/fixtures/sources/."""
 
 import json
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
@@ -144,14 +144,25 @@ def test_hacker_news_unexpected_response():
 
 
 def test_daily_papers():
-    items = hf_papers.parse(json.loads((FIXTURES / "hugging-face-daily-papers.json").read_text()))
+    data = json.loads((FIXTURES / "hugging-face-daily-papers.json").read_text())
+    items = hf_papers.parse(data, listed_on=date(2026, 12, 21))
     assert [i.url for i in items] == [
         "https://huggingface.co/papers/2612.01234",
         "https://huggingface.co/papers/2612.01301",
         "https://huggingface.co/papers/2612.00777",
+        "https://huggingface.co/papers/2612.00412",
     ]
     assert items[0].signals == {"hf_upvotes": 54.0, "hf_comments": 6.0}
+
+
+def test_daily_papers_are_dated_by_listing_not_by_arxiv_date():
+    data = json.loads((FIXTURES / "hugging-face-daily-papers.json").read_text())
+    items = hf_papers.parse(data, listed_on=date(2026, 12, 21))
+    # Listing time from the response, ignoring publishedAt (the arXiv date).
     assert items[0].published == datetime(2026, 12, 21, 9, 15, tzinfo=UTC)
+    # No listing time: the end of the day that was asked for.
+    assert items[3].published == datetime(2026, 12, 21, 23, 59, 59, tzinfo=UTC)
+    assert hf_papers.parse(data)[3].published is None
 
 
 def test_daily_papers_asks_for_every_day_in_the_window_and_dedupes():
@@ -160,7 +171,9 @@ def test_daily_papers_asks_for_every_day_in_the_window_and_dedupes():
     items = hf_papers.fetch(source, client, WINDOW)
     dates = [parse_qs(urlsplit(url).query)["date"][0] for url in client.requested]
     assert dates == ["2026-12-21", "2026-12-22"]
-    assert len(items) == 3
+    assert len(items) == 4
+    # The same paper on both days keeps the first listing.
+    assert items[3].published == datetime(2026, 12, 21, 23, 59, 59, tzinfo=UTC)
 
 
 def test_daily_papers_unexpected_response():

@@ -1,9 +1,14 @@
-"""Hugging Face Daily Papers: papers picked by the community, with their upvotes."""
+"""Hugging Face Daily Papers: papers picked by the community, with their upvotes.
+
+An item's date is the moment the paper was listed on Daily Papers, not its arXiv date
+(`publishedAt`). When the response has no listing time, the end of the day that was
+asked for is used, so each day's list enters the edition of the following morning.
+"""
 
 from __future__ import annotations
 
 import json
-from datetime import timedelta
+from datetime import UTC, date, datetime, time, timedelta
 from typing import Any
 
 from pipeline.http import HttpGetter, SourceError
@@ -23,13 +28,13 @@ def fetch(source: SourceConfig, http: HttpGetter, window: FetchWindow) -> list[R
             data = json.loads(http.get(url, headers={"Accept": "application/json"}))
         except ValueError as error:
             raise SourceError(f"invalid JSON from Hugging Face: {error}") from None
-        for item in parse(data):
+        for item in parse(data, listed_on=day):
             items.setdefault(item.url, item)
         day += timedelta(days=1)
     return list(items.values())
 
 
-def parse(data: Any) -> list[RawItem]:
+def parse(data: Any, listed_on: date | None = None) -> list[RawItem]:
     if not isinstance(data, list):
         raise SourceError("unexpected Daily Papers response: not a list")
     items = []
@@ -38,8 +43,11 @@ def parse(data: Any) -> list[RawItem]:
         paper_id = paper.get("id")
         if not paper_id:
             continue
-        # The date it was listed on Daily Papers, not the arXiv date.
-        listed = parse_timestamp(entry.get("publishedAt")) or parse_timestamp(paper.get("publishedAt"))
+        listed = parse_timestamp(paper.get("submittedOnDailyAt")) or parse_timestamp(
+            entry.get("submittedOnDailyAt")
+        )
+        if listed is None and listed_on is not None:
+            listed = datetime.combine(listed_on, time(23, 59, 59), UTC)
         items.append(
             RawItem(
                 title=entry.get("title") or paper.get("title") or "",

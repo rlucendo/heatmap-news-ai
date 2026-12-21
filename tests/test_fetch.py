@@ -36,7 +36,7 @@ def test_fetch_all_keeps_only_valid_items_in_the_window():
     items, reports = fetch_all(load_sources(), _fixtures_for, WINDOW)
     by_source = {r.source: r for r in reports}
 
-    assert len(items) == 13
+    assert len(items) == 14
     assert all(WINDOW.contains(i.published_at) for i in items)
     assert [i.published_at for i in items] == sorted((i.published_at for i in items), reverse=True)
 
@@ -44,6 +44,9 @@ def test_fetch_all_keeps_only_valid_items_in_the_window():
     assert (techcrunch.status, techcrunch.fetched, techcrunch.kept, techcrunch.invalid) == ("ok", 4, 2, 1)
     assert by_source["Hacker News · front page"].kept == 3
     assert by_source["GitHub Search API"].kept == 2
+    assert by_source["Hugging Face Daily Papers"].kept == 3
+    assert by_source["TechCrunch · AI"].latest == "2026-12-22T06:10:00Z"
+    assert by_source["Hacker News · front page"].latest == "2026-12-21T19:42:00Z"
     assert by_source["The Decoder"].status == "skipped"
 
 
@@ -94,7 +97,7 @@ def test_dry_run_command_writes_items_and_report(tmp_path, capsys):
 
     result = json.loads((tmp_path / "fetch" / "items.json").read_text(encoding="utf-8"))
     assert result["window"] == {"from": "2026-12-21T07:00:00Z", "to": "2026-12-22T07:00:00Z"}
-    assert len(result["items"]) == 13
+    assert len(result["items"]) == 14
     first = result["items"][0]
     assert set(first) == {
         "source",
@@ -110,7 +113,7 @@ def test_dry_run_command_writes_items_and_report(tmp_path, capsys):
     report = json.loads((tmp_path / "fetch" / "report.json").read_text(encoding="utf-8"))
     assert {s["status"] for s in report["sources"]} == {"ok", "skipped"}
     assert "| TechCrunch · AI | rss | ok |" in summary_file.read_text(encoding="utf-8")
-    assert "13 items in the window" in capsys.readouterr().out
+    assert "14 items in the window" in capsys.readouterr().out
 
 
 def test_dry_run_with_only_one_source(tmp_path):
