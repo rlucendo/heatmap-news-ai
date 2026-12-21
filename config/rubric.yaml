@@ -1,0 +1,70 @@
+# Rúbrica de relevancia del Mapa de novedades IA.
+# Relevancia (0-100) = suma(peso x puntuación del criterio) - penalización.
+# Los pesos de los criterios suman 1. La relevancia es el área de cada casilla.
+
+criteria:
+  coverage:
+    label: Cobertura cruzada
+    weight: 0.25
+    method: computed
+    description: Cuántas fuentes independientes recogen la novedad, tras agrupar duplicados.
+    scale: {1: 0, 2: 40, 3: 60, 4: 80, 5: 100}   # número de fuentes distintas -> puntos (5 o más = 100)
+
+  traction:
+    label: Tracción
+    weight: 0.20
+    method: computed
+    description: >
+      Atención de la comunidad técnica: puntos en Hacker News, estrellas por día en GitHub,
+      votos en Hugging Face y Product Hunt, como percentil dentro de cada fuente.
+
+  fit:
+    # PENDIENTE DE ELEGIR. Opción B (recomendada) aplicada.
+    label: Desarrollo y arquitectura
+    weight: 0.25
+    method: llm
+    description: >
+      Utilidad para quien desarrolla con IA o para IA y diseña soluciones: modelos y APIs,
+      agentes y orquestación, herramientas de desarrollo, infraestructura y despliegue,
+      patrones de arquitectura, seguridad y gobierno.
+
+  applicability:
+    label: Aplicabilidad
+    weight: 0.15
+    method: rules+llm
+    description: >
+      Si se puede probar ya: disponible o GA, gratis, open source, API pública,
+      disponible en la UE.
+
+  impact:
+    label: Impacto estratégico
+    weight: 0.15
+    method: llm
+    description: Si cambia la hoja de ruta del sector o abre puertas a largo plazo.
+
+penalties:
+  unverified_claims:
+    points: 10
+    description: Cifras clave que solo dan el fabricante o los autores, sin verificación independiente.
+  unconfirmed:
+    points: 15
+    description: Rumores o informaciones con fuentes anónimas.
+
+horizons:
+  H1: {label: Aplicable ya, color: "#00b894", dark: "#00a888", description: Disponible y probado; se puede usar en proyectos actuales.}
+  H2: {label: Emergente, color: "#f47230", dark: "#e76624", description: "Preview, beta o despliegue limitado, con potencial claro a 6-18 meses."}
+  H3: {label: Largo plazo, color: "#6a4ce2", dark: "#9887ef", description: Investigación, acceso restringido, o mercado y regulación que marcan dirección.}
+
+types:
+  herramienta: {label: Herramientas, description: Producto, servicio o librería que se puede usar.}
+  modelo: {label: Modelos, description: Modelo nuevo o actualizado, cerrado o de pesos abiertos.}
+  investigacion: {label: Investigación, description: Paper, benchmark o estudio con resultados.}
+  fuente: {label: Fuentes e informes, description: Informe, dataset o fuente de información nueva.}
+  noticia: {label: Noticias, description: Negocio, regulación y mercado.}
+  lab: {label: Labs de prueba, description: Demos, previews y entornos para probar.}
+
+# Perfil del lector para el LLM juez (genérico a propósito: no describe a ninguna persona ni empresa).
+reader_profile: >
+  Profesional que desarrolla software con IA y para IA y diseña arquitecturas de soluciones.
+  Quiere una visión global del sector: qué se puede usar ya, qué conviene tener en cuenta
+  al diseñar sistemas que se construirán en los próximos meses y qué marca la dirección a largo plazo.
