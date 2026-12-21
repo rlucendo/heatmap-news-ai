@@ -17,6 +17,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from pipeline.dedupe import group
+from pipeline.dedupe import summary_markdown as group_summary
 from pipeline.fetch import fetch_all, summary_markdown
 from pipeline.http import FixtureClient, HttpClient
 from pipeline.models import Item
@@ -118,12 +119,12 @@ def group_command(args: argparse.Namespace) -> int:
     text = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
     (out / "clusters.json").write_text(text, encoding="utf-8")
 
-    grouped = [c for c in clusters if len(c.items) > 1]
-    print(f"{len(items)} items -> {len(clusters)} clusters ({len(grouped)} with duplicates)")
-    print(f"{len(doubtful)} doubtful pairs left for the LLM to confirm")
-    for cluster in sorted(clusters, key=lambda c: (c.coverage, c.traction), reverse=True)[:10]:
-        print(f"  coverage {cluster.coverage:3}  traction {cluster.traction:3}  {cluster.lead.title[:70]}")
+    summary = group_summary(clusters, doubtful)
+    print(summary)
     print(f"Written to {out / 'clusters.json'}")
+    if args.summary:
+        with open(args.summary, "a", encoding="utf-8") as f:
+            f.write(summary)
     return 0
 
 
@@ -144,6 +145,7 @@ def main(argv: list[str] | None = None) -> int:
 
     group_parser = commands.add_parser("group", help="group duplicates and measure coverage and traction")
     group_parser.add_argument("--out", type=Path, default=DEFAULT_OUT_DIR, help="output folder")
+    group_parser.add_argument("--summary", help="append a Markdown summary to this file")
     group_parser.set_defaults(handler=group_command)
 
     args = parser.parse_args(argv)

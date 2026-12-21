@@ -162,7 +162,20 @@ def test_group_command_after_a_dry_run_fetch(tmp_path, capsys):
     }
     assert all(c["coverage"] == 40 for c in grouped.values())
     assert len(result["doubtful"]) == 1
-    assert "18 items -> 15 clusters (3 with duplicates)" in capsys.readouterr().out
+    assert "18 items → 15 clusters, 3 with duplicates, 1 doubtful pairs" in capsys.readouterr().out
+
+
+def test_group_command_writes_a_summary(tmp_path):
+    summary = tmp_path / "summary.md"
+    assert cli.main(["fetch", "--dry-run", "--out", str(tmp_path)]) == 0
+    assert cli.main(["group", "--out", str(tmp_path), "--summary", str(summary)]) == 0
+    text = summary.read_text(encoding="utf-8")
+    assert "18 items → 15 clusters, 3 with duplicates, 1 doubtful pairs" in text
+    assert "| 2 | Hacker News, TechCrunch | 40 |" in text
+    assert (
+        "| 0.69 | New benchmark tests web agents on long tasks | A Benchmark for Long-Horizon Web Agents |"
+        in text
+    )
 
 
 def test_group_command_needs_a_fetch_first(tmp_path):

@@ -143,6 +143,28 @@ def group(items: list[Item]) -> tuple[list[Cluster], list[DoubtfulPair]]:
     return ordered, pairs
 
 
+def summary_markdown(clusters: list[Cluster], doubtful: list[DoubtfulPair]) -> str:
+    """Groups with duplicates and doubtful pairs, for the GitHub Actions run summary."""
+    grouped = sorted((c for c in clusters if len(c.items) > 1), key=lambda c: len(c.items), reverse=True)
+    titles = {c.id: c.lead.title for c in clusters}
+    lines = [
+        f"### Grouping · {sum(len(c.items) for c in clusters)} items → {len(clusters)} clusters, "
+        f"{len(grouped)} with duplicates, {len(doubtful)} doubtful pairs",
+        "",
+        "| Items | Outlets | Coverage | Traction | Lead title |",
+        "| ---: | --- | ---: | ---: | --- |",
+    ]
+    for c in grouped:
+        title = c.lead.title.replace("|", "\\|")
+        lines.append(f"| {len(c.items)} | {', '.join(c.outlets)} | {c.coverage} | {c.traction} | {title} |")
+    if doubtful:
+        lines += ["", "| Similarity | Title | Possible duplicate |", "| ---: | --- | --- |"]
+        for pair in doubtful:
+            a, b = (titles[pair.a].replace("|", "\\|"), titles[pair.b].replace("|", "\\|"))
+            lines.append(f"| {pair.similarity:.2f} | {a} | {b} |")
+    return "\n".join(lines) + "\n"
+
+
 def _cluster(items: list[Item]) -> Cluster:
     # The lead is the article itself rather than a discussion of it, from the
     # highest-weighted source, and the earliest on a tie.

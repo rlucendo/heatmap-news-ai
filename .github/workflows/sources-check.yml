@@ -2,7 +2,8 @@ name: Check sources
 
 # Manual check of the enabled sources against the real feeds and APIs. It uses no secrets,
 # only the automatic read-only token for the GitHub search API. The run summary shows one
-# row per source with counts and errors; no excerpts are stored.
+# row per source with counts and errors, then the groups of duplicates and the doubtful
+# pairs found among the real titles. No excerpts are stored.
 on:
   workflow_dispatch:
 
@@ -31,3 +32,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m pipeline fetch --out out --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Group duplicates
+        run: python -m pipeline group --out out --summary "$GITHUB_STEP_SUMMARY"
