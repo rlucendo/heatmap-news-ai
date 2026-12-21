@@ -1,5 +1,6 @@
 """The real HTTP client, with urlopen replaced so that no test touches the network."""
 
+import gzip
 import io
 import urllib.error
 
@@ -154,3 +155,14 @@ def test_a_very_long_wait_skips_the_source(fake_urlopen):
 def test_a_past_date_or_a_strange_value_doesnt_block(fake_urlopen, value):
     fake_urlopen(_http_error(429, **{"Retry-After": value}), b"ok")
     assert _client().get("https://example.com/") == b"ok"
+
+
+def test_gzip_that_nobody_asked_for_is_decompressed(fake_urlopen):
+    fake_urlopen(gzip.compress(b"<rss/>"), b"\x1f\x8bbroken", gzip.compress(b"x" * 5000))
+    client = _client(max_bytes=1000)
+    assert client.get("https://example.com/feed") == b"<rss/>"
+    with pytest.raises(SourceError, match="invalid gzip"):
+        client.get("https://example.com/feed")
+    # The size limit applies to the content, not to what travels.
+    with pytest.raises(SourceError, match="larger than 1000 bytes"):
+        client.get("https://example.com/feed")
