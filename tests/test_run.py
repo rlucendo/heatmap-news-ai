@@ -12,7 +12,7 @@ from pipeline.validate import DEFAULT_DATA_DIR, check_edition, expected_relevanc
 
 NOW = datetime(2026, 12, 22, 6, 47, tzinfo=UTC)
 WINDOW_START = datetime(2026, 12, 21, 7, tzinfo=UTC)
-SETTINGS = EditionSettings(max_items=3, empty_note="Empty.", failed_note="Failed.")
+SETTINGS = EditionSettings(max_items=3, max_items_updated=5, empty_note="Empty.", failed_note="Failed.")
 
 
 def _enriched(n: int, fit: int = 50, short_name: str | None = None, penalty: int = 0) -> dict:

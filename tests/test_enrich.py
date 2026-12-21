@@ -485,7 +485,10 @@ def test_a_story_already_published_only_comes_back_with_news(rubric):
         )
     )
     result = enrich(*client, [_cluster(n) for n in range(4)], rubric, ENTITIES, _history())
-    assert result.repeated == [{"title": "Story number 0 about agents", "id": "example-model"}]
+    # With its sources: an update of the day adds them to the story.
+    source = {"name": "TechCrunch · AI", "url": "https://example.com/story-0"}
+    repeat = {"title": "Story number 0 about agents", "id": "example-model", "sources": [source]}
+    assert result.repeated == [repeat]
     assert [(i["cluster_id"], i["follow_up_of"]) for i in result.items] == [
         ("c-001", "example-model"),
         ("c-002", None),
@@ -504,7 +507,8 @@ def test_clusters_with_only_published_links_are_dropped_without_asking(rubric):
     client, _ = _scripted(answer)
     result = enrich(*client, [_cluster(0), _cluster(1)], rubric, ENTITIES, history)
     assert asked == ["c-001"]
-    assert result.repeated == [{"title": "Story number 0 about agents", "id": "example-model"}]
+    repeat = {"title": "Story number 0 about agents", "id": "example-model", "sources": []}
+    assert result.repeated == [repeat]
 
 
 def test_the_prompt_holds_the_published_stories_as_data(rubric):

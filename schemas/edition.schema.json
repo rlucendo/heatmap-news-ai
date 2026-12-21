@@ -6,13 +6,12 @@
   "required": ["schema_version", "edition_id", "published_at", "window", "weights", "items"],
   "additionalProperties": false,
   "properties": {
-    "schema_version": {"const": 1},
-    "edition_id": {"$ref": "#/$defs/date"},
-    "published_at": {
-      "description": "ISO 8601 timestamp with a UTC offset.",
-      "type": "string",
-      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    "schema_version": {
+      "description": "2 adds the optional `added` to the items.",
+      "enum": [1, 2]
     },
+    "edition_id": {"$ref": "#/$defs/date"},
+    "published_at": {"$ref": "#/$defs/timestamp"},
     "window": {
       "description": "Publication dates covered by this edition.",
       "type": "object",
@@ -48,6 +47,11 @@
     }
   },
   "$defs": {
+    "timestamp": {
+      "description": "ISO 8601 timestamp with a UTC offset.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
     "date": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
@@ -84,6 +88,10 @@
         "follow_up_of": {
           "description": "The id of the story of an earlier edition that this item adds news to.",
           "$ref": "#/$defs/slug"
+        },
+        "added": {
+          "description": "When an update of the day added the item. The first edition of the day has none.",
+          "$ref": "#/$defs/timestamp"
         },
         "short_name": {"$ref": "#/$defs/text", "maxLength": 48},
         "title": {"$ref": "#/$defs/text", "maxLength": 160},

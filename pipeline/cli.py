@@ -39,7 +39,8 @@ from pipeline.http import FixtureClient, HttpClient
 from pipeline.models import Cluster, Item
 from pipeline.signals import score_clusters
 from pipeline.sources import SOURCES_PATH, SourceConfig, load_sources
-from pipeline.validate import DEFAULT_DATA_DIR, ROOT, load_rubric, validate_data_dir
+from pipeline.update import can_be_updated, update_edition
+from pipeline.validate import DEFAULT_DATA_DIR, ROOT, load_json, load_rubric, validate_data_dir
 from pipeline.window import edition_id_for, window_for
 
 FIXTURES_DIR = ROOT / "tests" / "fixtures" / "sources"
@@ -85,7 +86,7 @@ def fetch_command(args: argparse.Namespace) -> int:
         def client_for(source):
             return http
 
-    window = window_for(now, args.data)
+    window = window_for(now, args.data, update=getattr(args, "update", False))
     items, reports = fetch_all(sources, client_for, window)
 
     out = args.out / "fetch"
@@ -157,7 +158,9 @@ def enrich_command(args: argparse.Namespace) -> int:
         settings = Settings.load()
         sdk_client = RecordedClaude() if args.dry_run else real_sdk()
         now = args.now or (DRY_RUN_NOW if args.dry_run else datetime.now(UTC))
-        history = History.load(args.data, edition_id_for(now), settings.history_days)
+        # An update of the day also knows what today's edition tells.
+        before = now + timedelta(days=1) if getattr(args, "update", False) else now
+        history = History.load(args.data, edition_id_for(before), settings.history_days)
         result = enrich(sdk_client, settings, clusters, load_rubric(), entities, history)
     except ConfigError as error:
         print(f"error: {error}", file=sys.stderr)
@@ -190,6 +193,10 @@ def run_command(args: argparse.Namespace) -> int:
     """
     now = args.now or (DRY_RUN_NOW if args.dry_run else datetime.now(UTC))
     out = args.out
+    current_path = args.data / "editions" / f"{edition_id_for(now)}.json"
+    current = load_json(current_path) if args.update and current_path.is_file() else None
+    # Without an edition to add to (it failed, or it was empty), build it from scratch.
+    updating = can_be_updated(current)
     steps = [
         (
             "fetching the sources",
@@ -202,7 +209,13 @@ def run_command(args: argparse.Namespace) -> int:
     failure = None
     for name, command, extra in steps:
         step_args = argparse.Namespace(
-            dry_run=args.dry_run, now=now, out=out, data=args.data, summary=args.summary, **extra
+            dry_run=args.dry_run,
+            now=now,
+            out=out,
+            data=args.data,
+            summary=args.summary,
+            update=updating,
+            **extra,
         )
         if command(step_args) != 0:
             failure = name
@@ -215,19 +228,33 @@ def run_command(args: argparse.Namespace) -> int:
     if fetched.is_file():
         window = json.loads(fetched.read_text(encoding="utf-8"))["window"]
         window_start = datetime.fromisoformat(window["from"].replace("Z", "+00:00"))
-    enriched = []
+    enriched, repeated = [], []
     if failure is None:
-        enriched = json.loads((out / "enrich" / "items.json").read_text(encoding="utf-8"))["items"]
+        answers = json.loads((out / "enrich" / "items.json").read_text(encoding="utf-8"))
+        enriched, repeated = answers["items"], answers["repeated"]
     note = settings.failed_note if failure else None
-    edition = build_edition(
-        enriched,
-        now=now,
-        window_start=window_start,
-        rubric=rubric,
-        settings=settings,
-        note=note,
-        published_ids=History.load(args.data, edition_id_for(now), days=0).ids,
-    )
+    published_ids = History.load(args.data, edition_id_for(now), days=0).ids
+    if updating:
+        # If a step failed there's nothing to add, and the edition stays as it was.
+        edition = update_edition(
+            current,
+            enriched,
+            repeated,
+            now=now,
+            rubric=rubric,
+            settings=settings,
+            published_ids=published_ids,
+        )
+    else:
+        edition = build_edition(
+            enriched,
+            now=now,
+            window_start=window_start,
+            rubric=rubric,
+            settings=settings,
+            note=note,
+            published_ids=published_ids,
+        )
 
     # A story taken down today must not come back when today's edition is built again.
     edition = Blocklist.load().clean(edition)
@@ -247,7 +274,12 @@ def run_command(args: argparse.Namespace) -> int:
     if archive_command(argparse.Namespace(data=data_dir, now=now)) != 0:
         return 1
 
-    status = f"failed while {failure}, published the notice" if failure else f"{len(edition['items'])} items"
+    status = f"{len(edition['items'])} items"
+    if updating:
+        added = len(edition["items"]) - len(current["items"])
+        status = f"update failed while {failure}, left as it was" if failure else f"{status}, {added} new"
+    elif failure:
+        status = f"failed while {failure}, published the notice"
     print(f"Edition {edition['edition_id']}: {status}. Written to {path}")
     if args.summary:
         with open(args.summary, "a", encoding="utf-8") as f:
@@ -310,6 +342,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     run_parser.add_argument(
         "--now", type=_parse_now, help="pretend to run at this time (ISO 8601 with offset)"
+    )
+    run_parser.add_argument(
+        "--update", action="store_true", help="add what's new to today's edition instead of building it again"
     )
     run_parser.add_argument("--out", type=Path, default=DEFAULT_OUT_DIR, help="working folder (default: out)")
     run_parser.add_argument(

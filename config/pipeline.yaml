@@ -38,6 +38,8 @@ enrichment:
 edition:
   # Most relevant clusters shown on the map; the rest are analysed but left out.
   max_items: 30
+  # The updates of the day add stories without taking any off, up to this many.
+  max_items_updated: 40
   # Notices shown when an edition has no items.
   empty_note: "No AI news made the map today."
   failed_note: "Today's edition couldn't be built; it will be back tomorrow."
