@@ -27,6 +27,16 @@ Before starting any new task, read:
 - **Language.** Everything that is published is in English: the site UI, the content the pipeline generates (`title`, `summary`, `why`, `tags`, `date_label`), config (`sources.csv`, `rubric.yaml`, `entities.yaml`), docs (`CLAUDE.md`, `BRIEF.md`, `HANDOFF.md`, `README.md`), code, comments, commit messages, branch names, and PR titles and descriptions. Dates shown to readers use the English format (`Dec 17`). The only thing in Spanish is what you write to the repo owner in the Claude Code conversation.
 - **Workflows.** Pin third-party actions to a commit SHA. Minimal permissions per job. No `pull_request_target` triggers.
 
+## Git and GitHub
+
+- **Commit messages** follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): summary`.
+  - Types: `feat`, `fix`, `docs`, `test`, `build`, `ci`, `refactor`, `chore`. Optional scopes: `pipeline`, `site`, `schemas`, `config`, `data`, `ci`, `docs`.
+  - The summary is imperative, lowercase, with no final period and at most 72 characters. It says what changes, without internal references such as milestone numbers or option letters.
+  - The body, wrapped at 72 characters, explains what changed and why.
+- **Authorship.** Commits are authored by the repo owner with the GitHub noreply address `rlucendo <25509487+rlucendo@users.noreply.github.com>` (set it with `git config user.name` and `git config user.email` in the clone). Never use the owner's personal email. Don't add `Co-authored-by` trailers, session links or "generated with" lines to commits or PR descriptions.
+- **Branches:** `type/short-description`, for example `feat/core-sources` or `fix/rubric-quotes`.
+- **Pull requests.** The title follows the commit format, because PRs are squash-merged and the title becomes the commit on `main`. The description has three sections: Summary, Changes and How to test. The owner reviews every PR; merge only after the owner says it's OK. GitHub deletes the branch on merge.
+
 ## Commands
 
 - `make install`: installs the pipeline in editable mode with the dev tools (pytest, ruff). Use a Python 3.12 virtualenv.

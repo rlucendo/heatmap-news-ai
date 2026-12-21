@@ -23,6 +23,8 @@ To follow the AI industry visually and share it. It's not only news: also new to
 
 13. **The Today view** (approved on Dec 21, 2026): the headline is generated as "Top three: A, B, and C." from the top of the ranking; the rubric section stays below the ranking; the footer is a generic "About this map" (method, link to the repo, original summaries). The site uses the working title "AI News Map" until there's a public name.
 
+14. **Git conventions** (Dec 21, 2026): Conventional Commits, `type/short-description` branches, squash merges, and commits authored with the owner's GitHub noreply address, with no AI attribution lines. The details are in `CLAUDE.md`. The history up to the Today view was rewritten to follow them.
+
 ## Setup status (Dec 21, 2026)
 
 - [x] Public repo `rlucendo/heatmap-news-ai`, branch `main`.
@@ -32,6 +34,9 @@ To follow the AI industry visually and share it. It's not only news: also new to
 - [x] GitHub connected to Claude Code. The Claude GitHub App isn't installed: a public repo doesn't need it to clone or push branches. Install it if a push fails or if PR Auto-fix is wanted.
 - [x] Starter kit uploaded (if you're reading this in the repo).
 - [ ] None of the endpoints in `config/sources.csv` has been tested.
+- [ ] "Keep my email addresses private" turned on in the owner's GitHub account, so that merges made through GitHub don't expose the personal email.
+- [ ] "Automatically delete head branches" turned on (Settings → General), so merged branches go away.
+- [ ] A ruleset for `main` that blocks force pushes and deletion.
 
 ## Known risks
 
@@ -48,6 +53,6 @@ To follow the AI industry visually and share it. It's not only news: also new to
 - The owner works from the Claude app (Claude Code in the cloud), on desktop and mobile: write short summaries that read well on a phone.
 - Write to the owner in Spanish in the Claude Code conversation. Everything else (code, docs, commits, branches, PRs, the site and generated content) is in English.
 - One milestone per branch and per PR. When a milestone is done, stop and explain what you did and how to test it.
-- The owner reviews every PR. When the owner says it's OK (in the conversation or with an approval on GitHub), Claude merges it. Never merge without that OK.
+- The owner reviews every PR. When the owner says it's OK (in the conversation or with an approval on GitHub), Claude squash-merges it. Never merge without that OK.
 - Technical decisions are yours. Product decisions (visual design, rubric, sources, public copy) need the owner's approval first.
 - `config/sources.csv` is the source of truth for the source catalog inside the repo.
