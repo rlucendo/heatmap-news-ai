@@ -1,12 +1,19 @@
-"""Shared fixtures: edition 0, the rubric and an index built from edition 0."""
+"""Shared fixtures: edition 0, the rubric, an index built from edition 0, and a browser
+(Chromium through Playwright) with built sites to open in it."""
 
 import copy
+import functools
 import json
+import threading
+from collections.abc import Callable, Iterator
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
+from playwright.sync_api import Browser, Page, sync_playwright
 
-from pipeline.validate import load_rubric
+from pipeline.build_site import build
+from pipeline.validate import DEFAULT_DATA_DIR, load_rubric
 
 ROOT = Path(__file__).resolve().parent.parent
 EDITION_0_PATH = ROOT / "data" / "editions" / "2026-12-21.json"
@@ -53,3 +60,78 @@ def index(_edition_0) -> dict:
         for item in _edition_0["items"]
     ]
     return {"schema_version": 1, "generated_at": "2026-12-21T08:00:00+01:00", "items": records}
+
+
+# Browser tests
+
+DESKTOP = {"width": 1280, "height": 900}
+PHONE = {"width": 390, "height": 844}
+
+
+class _QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+@functools.cache
+def _serve(directory: str) -> str:
+    handler = functools.partial(_QuietHandler, directory=directory)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return f"http://127.0.0.1:{server.server_port}/"
+
+
+@pytest.fixture(scope="session")
+def serve_site(tmp_path_factory) -> Callable[..., str]:
+    """Build a site from the given editions (or the repo's data/), serve it and return its URL."""
+
+    def _site(name: str, *editions: dict) -> str:
+        root = tmp_path_factory.mktemp(name)
+        data_dir = None
+        if editions:
+            data_dir = root / "data"
+            (data_dir / "editions").mkdir(parents=True)
+            for edition in editions:
+                (data_dir / "editions" / f"{edition['edition_id']}.json").write_text(json.dumps(edition))
+        out = root / "site"
+        build(out, data_dir or DEFAULT_DATA_DIR)
+        return _serve(str(out))
+
+    return _site
+
+
+@pytest.fixture(scope="session")
+def site_url(serve_site) -> str:
+    return serve_site("repo")
+
+
+@pytest.fixture(scope="session")
+def browser() -> Iterator[Browser]:
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        yield browser
+        browser.close()
+
+
+@pytest.fixture
+def open_page(browser):
+    """Open a URL (on a desktop or a phone) and collect console errors, which fail the test."""
+    pages: list[tuple[Page, list[str]]] = []
+
+    def _open(url: str, phone: bool = False) -> Page:
+        if phone:
+            page = browser.new_page(viewport=PHONE, is_mobile=True, has_touch=True)
+        else:
+            page = browser.new_page(viewport=DESKTOP)
+        errors: list[str] = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+        page.goto(url)
+        page.wait_for_function("document.querySelector('#box').children.length > 0")
+        pages.append((page, errors))
+        return page
+
+    yield _open
+    for page, errors in pages:
+        page.close()
+        assert errors == []

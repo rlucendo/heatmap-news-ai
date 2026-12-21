@@ -10,7 +10,7 @@ Before starting any new task, read:
 ## How it's built
 
 - `pipeline/` (Python 3.12): fetches the sources in `config/sources.csv`, normalizes them, groups duplicates, scores them with the Claude API according to `config/rubric.yaml` (settings in `config/pipeline.yaml`, prompts in `config/prompts/`) and writes JSON to `data/`.
-- `site/`: static frontend (HTML, CSS and JavaScript, with no framework and no build step). It reads the JSON in `data/` and is published on GitHub Pages. `python -m pipeline.build_site` puts `site/` and `data/` together in `_site/` and adds two generated files the frontend needs (`data/editions.json` and `data/rubric.json`); neither is committed.
+- `site/`: static frontend (HTML, CSS and JavaScript, with no framework and no build step). It reads the JSON in `data/` and is published on GitHub Pages. `python -m pipeline.build_site` puts `site/` and `data/` together in `_site/`, rebuilds the archive index and `data/entities.json` there from the editions, and adds two generated files the frontend needs (`data/editions.json` and `data/rubric.json`); neither is committed.
 - `.github/workflows/`: `daily.yml` builds and publishes the edition; `heartbeat.yml` makes a weekly commit; `ci.yml` runs the tests; `pages.yml` deploys the site by hand; `sources-check.yml` checks the real sources by hand.
 - `prototype/index.html`: edition 0, made by hand. It's the design reference for the frontend.
 - `data/editions/2026-12-21.json`: edition 0 in schema v1. It's used as a fixture.

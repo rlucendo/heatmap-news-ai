@@ -80,6 +80,45 @@ header h1 { font-size: clamp(34px, 5vw, 52px); }
 .figs li { display: flex; align-items: baseline; gap: 8px; }
 .figs b { font: 700 clamp(28px, 4vw, 40px)/1 var(--display); }
 
+/* Title and search box */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+header h1 a { text-decoration: none; }
+.search { position: relative; flex: 1 1 280px; max-width: 420px; }
+.search input {
+  width: 100%; min-height: 44px; padding: 0 16px; border: 1px solid currentColor; border-radius: 22px;
+  background: var(--bg); color: var(--ink); font: inherit; font-size: 15px;
+}
+#suggest {
+  position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px 0;
+  list-style: none; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+}
+#suggest[hidden] { display: none; }
+#suggest li { padding: 10px 16px; cursor: pointer; font-size: 15px; }
+#suggest li[aria-selected="true"], #suggest li:hover { background: var(--pan); }
+#suggest .count { color: var(--mut); }
+
+/* Search results: weeks, group toggle, treemap of results and list by month */
+#box.results { overflow: visible; }
+.weeks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+.weeks-label { font-size: 13px; color: var(--mut); }
+.weeks ol { display: flex; gap: 3px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.weeks ol button {
+  display: block; width: 18px; height: 18px; padding: 0; border-radius: 3px; cursor: pointer;
+  border: 1px solid var(--line); background: color-mix(in srgb, var(--h1) calc(var(--level, 0) * 100%), var(--bg));
+}
+.weeks ol button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.link { border: 0; background: none; padding: 0; text-decoration: underline; cursor: pointer; font-size: 13px; }
+.views.group { margin-bottom: 12px; }
+.views.group button { border: 0; background: transparent; padding: 6px 14px; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 36px; }
+.views.group button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.results-map { position: relative; width: 100%; border-radius: 10px; overflow: hidden; }
+.months section { margin-top: 24px; }
+.months .rk button .n { font-size: 13px; }
+.months .rk button { grid-template-columns: 4.2em minmax(0, 1fr) minmax(70px, 26%); }
+.earlier-title { display: block; margin-top: 16px; }
+
 /* Edition navigation: Day / Week, arrows and the calendar strip */
 .editions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 18px; }
 .editions[hidden] { display: none; }
@@ -111,6 +150,9 @@ header h1 { font-size: clamp(34px, 5vw, 52px); }
 }
 .chip[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
 .chip .sw { width: 10px; height: 10px; }
+/* The period is a choice of one, not a filter to switch off: the chosen one is filled. */
+.chip.period[aria-pressed="false"] { opacity: 1; text-decoration: none; }
+.chip.period[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .sep { width: 1px; flex: none; background: var(--line); margin: 4px 2px; }
 @media (max-width: 700px) {
   .ctl { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }

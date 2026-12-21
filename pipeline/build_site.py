@@ -2,13 +2,16 @@
 
 The output folder (default: _site/) gets:
 - everything in site/;
-- every JSON file in data/ (editions, and later the index and entities);
+- every JSON file in data/;
+- data/index-YYYY.json and data/entities.json rebuilt from the editions, so the search
+  never depends on the committed copies being current;
 - data/editions.json: the list of editions, newest first, with what the calendar strip
   needs (items, total relevance, dominant horizon) and the archive index files;
 - data/rubric.json: labels, weights and descriptions from config/rubric.yaml.
 
-The editions are validated first, and an invalid one stops the build. Neither generated
-file is committed: they're rebuilt on every deploy, so they can't drift from data/.
+The editions are validated first, and an invalid one stops the build. Neither
+editions.json nor rubric.json is committed: they're rebuilt on every deploy, so they
+can't drift from data/.
 
 Usage: python -m pipeline.build_site [--out DIR] [--data DIR] [--serve [--port PORT]]
 """
@@ -21,10 +24,12 @@ import functools
 import json
 import shutil
 import sys
+from datetime import UTC, datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
+from pipeline.archive import write_archive
 from pipeline.validate import DEFAULT_DATA_DIR, ROOT, load_json, load_rubric, validate_data_dir
 
 SITE_DIR = ROOT / "site"
@@ -71,6 +76,8 @@ def build(out_dir: Path = DEFAULT_OUT_DIR, data_dir: Path = DEFAULT_DATA_DIR) ->
         target = out_dir / "data" / path.relative_to(data_dir)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, target)
+    # Rebuilt from the editions, so the site never depends on the committed copies being current.
+    write_archive(out_dir / "data", datetime.now(UTC))
 
     editions = sorted(
         (load_json(path) for path in (data_dir / "editions").glob("*.json")),
@@ -80,7 +87,7 @@ def build(out_dir: Path = DEFAULT_OUT_DIR, data_dir: Path = DEFAULT_DATA_DIR) ->
     manifest = {
         "schema_version": 1,
         "editions": [_summary(edition) for edition in editions],
-        "index": sorted(path.name for path in data_dir.glob("index-*.json")),
+        "index": sorted(path.name for path in (out_dir / "data").glob("index-*.json")),
     }
     _write_json(out_dir / "data" / "editions.json", manifest)
     _write_json(out_dir / "data" / "rubric.json", {key: rubric[key] for key in RUBRIC_KEYS})

@@ -1,83 +1,14 @@
 """The Today view in a real browser (Chromium through Playwright), served from a built site."""
 
 import copy
-import functools
 import json
-import threading
-from collections.abc import Iterator
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
-from playwright.sync_api import Browser, Page, sync_playwright
 
-from pipeline.build_site import build
-from pipeline.validate import DEFAULT_DATA_DIR, ROOT
+from pipeline.validate import ROOT
 
 EDITION_0 = json.loads((ROOT / "data" / "editions" / "2026-12-21.json").read_text(encoding="utf-8"))
 TOP_LINE = "Top three: Perplexity for Engineering, Mistral 5 Nano and Flash, and Freehand (Microsoft)."
-DESKTOP = {"width": 1280, "height": 900}
-PHONE = {"width": 390, "height": 844}
-
-
-class _QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
-
-@functools.cache
-def _serve(directory: str) -> str:
-    handler = functools.partial(_QuietHandler, directory=directory)
-    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    return f"http://127.0.0.1:{server.server_port}/"
-
-
-def _site(tmp_path_factory, name: str, *editions: dict) -> str:
-    """Build a site from the given editions (or the repo's data/) and serve it."""
-    root = tmp_path_factory.mktemp(name)
-    data_dir = None
-    if editions:
-        data_dir = root / "data"
-        (data_dir / "editions").mkdir(parents=True)
-        for edition in editions:
-            (data_dir / "editions" / f"{edition['edition_id']}.json").write_text(json.dumps(edition))
-    out = root / "site"
-    build(out, data_dir or DEFAULT_DATA_DIR)
-    return _serve(str(out))
-
-
-@pytest.fixture(scope="session")
-def site_url(tmp_path_factory) -> str:
-    return _site(tmp_path_factory, "repo")
-
-
-@pytest.fixture(scope="session")
-def browser() -> Iterator[Browser]:
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
-        yield browser
-        browser.close()
-
-
-@pytest.fixture
-def open_page(browser):
-    """Open a URL and collect console errors, which fail the test."""
-    pages: list[tuple[Page, list[str]]] = []
-
-    def _open(url: str, viewport: dict = DESKTOP, **options) -> Page:
-        page = browser.new_page(viewport=viewport, **options)
-        errors: list[str] = []
-        page.on("pageerror", lambda error: errors.append(str(error)))
-        page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
-        page.goto(url)
-        page.wait_for_function("document.querySelector('#box').children.length > 0")
-        pages.append((page, errors))
-        return page
-
-    yield _open
-    for page, errors in pages:
-        page.close()
-        assert errors == []
 
 
 def test_today_view_draws_the_23_tiles_of_edition_0(open_page, site_url):
@@ -157,7 +88,7 @@ def test_detail_shows_the_item_and_a_shareable_url(open_page, site_url):
 
 
 def test_detail_is_a_bottom_sheet_on_phones(open_page, site_url):
-    page = open_page(site_url, viewport=PHONE, is_mobile=True, has_touch=True)
+    page = open_page(site_url, phone=True)
     detail = page.locator("#det")
     assert "open" not in (detail.get_attribute("class") or "")
     page.locator('.tile[data-id="mistral5"]').tap()
@@ -181,36 +112,36 @@ def test_unknown_date_shows_a_message(open_page, site_url):
     assert page.locator("#box a").get_attribute("href") == "./"
 
 
-def test_text_from_the_data_is_never_parsed_as_html(open_page, tmp_path_factory):
+def test_text_from_the_data_is_never_parsed_as_html(open_page, serve_site):
     edition = copy.deepcopy(EDITION_0)
     payload = '<img src=x onerror="document.body.dataset.pwned=1">'
     edition["items"][0]["short_name"] = f"Bad {payload}"[:48]
     edition["items"][0]["title"] = f"Title {payload}"
     edition["items"][0]["tags"] = [payload[:60]]
     edition["items"][0]["sources"] = [{"name": payload[:80], "url": "https://example.com/"}]
-    page = open_page(_site(tmp_path_factory, "hostile", edition))
+    page = open_page(serve_site("hostile", edition))
     page.locator(f'.tile[data-id="{edition["items"][0]["id"]}"]').click()
     assert page.locator("img").count() == 0
     assert page.evaluate("document.body.dataset.pwned") is None
     assert payload in page.locator("#det h3").inner_text()
 
 
-def test_an_edition_without_items_shows_a_notice(open_page, tmp_path_factory):
+def test_an_edition_without_items_shows_a_notice(open_page, serve_site):
     edition = copy.deepcopy(EDITION_0)
     edition.update(items=[], note="No news today.")
-    page = open_page(_site(tmp_path_factory, "empty", edition))
+    page = open_page(serve_site("empty", edition))
     assert page.locator("#lede").inner_text().endswith("No items in this edition.")
     assert page.locator("#box").inner_text() == "No items in this edition."
     assert page.locator("#figs b").first.inner_text() == "0"
     assert "No news today." in page.locator("#note").inner_text()
 
 
-def test_latest_edition_is_shown_by_default(open_page, tmp_path_factory):
+def test_latest_edition_is_shown_by_default(open_page, serve_site):
     newer = copy.deepcopy(EDITION_0)
     newer.update(edition_id="2026-12-22", published_at="2026-12-22T08:00:00+01:00")
     newer["window"] = {"from": "2026-12-21", "to": "2026-12-22"}
     newer["items"] = newer["items"][:5]
-    url = _site(tmp_path_factory, "two", EDITION_0, newer)
+    url = serve_site("two", EDITION_0, newer)
     page = open_page(url)
     assert page.locator("#box .tile").count() == 5
     assert page.locator("#lede").inner_text().startswith("Edition 1 · Dec 22, 2026 · covers Dec 21–22.")
@@ -243,13 +174,13 @@ def test_format_helpers(open_page, site_url, expression, expected):
     assert result == expected
 
 
-def test_the_site_draws_an_edition_built_by_the_pipeline(open_page, tmp_path_factory):
+def test_the_site_draws_an_edition_built_by_the_pipeline(open_page, serve_site, tmp_path):
     from pipeline import cli
 
-    work = tmp_path_factory.mktemp("pipeline")
+    work = tmp_path
     assert cli.main(["run", "--dry-run", "--out", str(work)]) == 0
     built = json.loads((work / "data" / "editions" / "2026-12-22.json").read_text(encoding="utf-8"))
-    page = open_page(_site(tmp_path_factory, "built", EDITION_0, built))
+    page = open_page(serve_site("built", EDITION_0, built))
     assert page.locator("#box .tile").count() == len(built["items"]) == 13
     assert page.locator("#lede").inner_text().startswith("Edition 1 · Dec 22, 2026 · covers Dec 21–22.")
     first = built["items"][0]
@@ -265,11 +196,9 @@ def _copy(edition_id: str, items: list[dict]) -> dict:
 
 
 @pytest.fixture(scope="session")
-def two_editions_url(tmp_path_factory) -> str:
+def two_editions_url(serve_site) -> str:
     # Dec 22 repeats three items of Dec 21 (same ids) and nothing else.
-    return _site(
-        tmp_path_factory, "two-days", EDITION_0, _copy("2026-12-22", copy.deepcopy(EDITION_0["items"][:3]))
-    )
+    return serve_site("two-days", EDITION_0, _copy("2026-12-22", copy.deepcopy(EDITION_0["items"][:3])))
 
 
 def test_navigation_between_editions(open_page, two_editions_url):
@@ -319,7 +248,7 @@ def test_week_view_merges_the_days(open_page, two_editions_url):
     assert page.locator("#det .meta").inner_text().endswith("seen on 1 day")
 
 
-def test_week_view_shows_the_30_most_relevant(open_page, tmp_path_factory):
+def test_week_view_shows_the_30_most_relevant(open_page, serve_site):
     def renamed(edition_id: str) -> dict:
         items = copy.deepcopy(EDITION_0["items"])
         for item in items:
@@ -327,7 +256,7 @@ def test_week_view_shows_the_30_most_relevant(open_page, tmp_path_factory):
             item["sources"] = [{"name": "Example", "url": f"https://example.com/{item['id']}"}]
         return _copy(edition_id, items)
 
-    url = _site(tmp_path_factory, "busy-week", EDITION_0, renamed("2026-12-22"), renamed("2026-12-23"))
+    url = serve_site("busy-week", EDITION_0, renamed("2026-12-22"), renamed("2026-12-23"))
     page = open_page(url + "?view=week")
     assert page.locator("#box .tile").count() == 30
     assert "The 30 most relevant of 69 items." in page.locator("#lede").inner_text()

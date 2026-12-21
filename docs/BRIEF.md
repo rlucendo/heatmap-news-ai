@@ -42,7 +42,8 @@ GitHub Actions (daily cron, 08:00 Europe/Madrid)
 pipeline/            fetch.py, normalize.py, window.py, dedupe.py, signals.py, enrich.py, score.py, build.py, cli.py,
                      http.py, models.py, validate.py, build_site.py
 pipeline/sources/    one adapter per access type (rss.py, hn.py, hf_papers.py, github_search.py, …)
-site/                index.html, app.js, styles.css, treemap.js, format.js, search.js, fonts/
+site/                index.html, app.js, search.js, detail.js, dom.js, treemap.js, format.js, styles.css,
+                     fonts/, vendor/ (MiniSearch)
 data/editions/       one edition per day
 data/index-YYYY.json lightweight index of every item, one file per year (for the archive and the search)
 data/entities.json   entities seen, with count and first and last appearance, plus the families
@@ -124,9 +125,9 @@ Entities (`data/entities.json`, schema in `schemas/entities.schema.json`): every
 
 ## Frontend
 
-Mobile first and no build step: HTML, CSS and JavaScript with ES modules. Libraries are loaded from cdnjs or jsDelivr with an exact pinned version. The fonts (Inter and Space Grotesk, OFL) are self-hosted in `site/fonts/`, so no visitor request goes to Google Fonts. Light and dark themes with the palette from `config/rubric.yaml` (validated for color blindness). Tile text in dark ink on teal and orange, and in white on violet in light mode.
+Mobile first and no build step: HTML, CSS and JavaScript with ES modules. Libraries are self-hosted in `site/vendor/` with the exact version in the file name and their license next to them (MiniSearch 7.2.0, MIT), and the fonts (Inter and Space Grotesk, OFL) in `site/fonts/`, so visitors make no third-party requests. Light and dark themes with the palette from `config/rubric.yaml` (validated for color blindness). Tile text in dark ink on teal and orange, and in white on violet in light mode.
 
-`python -m pipeline.build_site` assembles what gets published: `site/`, the JSON in `data/`, and two files generated at build time and never committed: `data/editions.json` (the list of editions, newest first, which tells the site which one is the latest) and `data/rubric.json` (labels, weights and descriptions from `config/rubric.yaml`). It validates the editions first and stops if one is invalid.
+`python -m pipeline.build_site` assembles what gets published: `site/`, the JSON in `data/` with the index files and `entities.json` rebuilt from the editions (so the site never depends on the committed copies being current), and two files generated at build time and never committed: `data/editions.json` (the list of editions, newest first, which tells the site which one is the latest) and `data/rubric.json` (labels, weights and descriptions from `config/rubric.yaml`). The manifest also lists the index files. It validates the editions first and stops if one is invalid.
 
 ### Views
 
@@ -140,7 +141,7 @@ The two map views are tabs labelled **Day** and **Week** (Day rather than Today,
 
 - Previous and next arrows, and the ← and → keys. Each one is a link, so every view has its own address.
 - A calendar strip with the latest 28 editions: each day is a small square whose intensity is the day's total relevance and whose color is the dominant horizon (the horizon with the most relevance). Tapping it opens that edition. The site's manifest (`data/editions.json`, built at deploy time) carries what it needs.
-- Shareable URLs: `?d=2026-12-21` for an edition, `?view=week` for the week, `?q=claude&type=model` for a search and `?item=perplexity-eng` for an item.
+- Shareable URLs: `?d=2026-12-21` for an edition, `?view=week` for the week, `?q=claude&type=model` for a search and `?item=perplexity-eng` for an item. A search keeps its filters in the URL too: `horizon` and `type` (comma-separated, only when some are off), `period` (`7`, `30` or `90`), `week` (the Monday of the week) and `group=type`.
 
 ### Search
 
@@ -155,6 +156,14 @@ It has to be as visual as the map.
 - **Filters** in one row: horizon, type and period (7 days, 30 days, 90 days, all).
 - **Detail** with "Earlier on the map": other items with the same entities, sorted by date.
 - **Loading:** the index loads only when the search is opened, and full editions only when their detail is opened.
+
+How it behaves:
+
+- Suggestions start at two letters: up to 8 families, entities, organizations and tags that contain the typed text, those that start with it first, then by count. Arrow keys move, Enter chooses, Escape closes the list and keeps the words.
+- A query that is a family's name or one of its aliases ("Claude", "opus") shows the whole family: items whose text has any alias as a whole word, plus items tagged with an entity of the family. Any other query is full text over the short name, title, organization, entities, tags and summary, with every word required, prefixes, and one typo in words of 4–5 letters or two from 6 letters ("agnets" finds agents).
+- Each item appears once, at its latest edition. The period counts back from the latest edition, not from today, so an old archive still has results.
+- The treemap shows the 40 most relevant results (the list below has them all). By entity, an item goes under the member of the family it names, or the entity that matches the words; items that only mention the family in their text go under "Other mentions".
+- The week strip covers up to the last 26 weeks. "Earlier on the map" lists up to 6 items from earlier editions that share an entity, newest first; each one links to its edition.
 
 ## GitHub Actions
 
@@ -189,7 +198,7 @@ Tests on every push and PR. No secrets.
 - Source adapters tested with fixtures in `tests/fixtures/sources/` that follow the real formats with invented text. No test touches the network.
 - A simulated Claude client in `--dry-run` that returns recorded responses that validate against the schema.
 - JSON Schema validation of every edition and of the index.
-- Frontend tests in Chromium (Playwright for Python) that load edition 0 and check that the treemap draws 23 tiles, plus filters, detail, shareable URLs and that text from the data is never parsed as HTML.
+- Frontend tests in Chromium (Playwright for Python) that load edition 0 and check that the treemap draws 23 tiles, plus filters, detail, shareable URLs, navigation between editions, the Week view, the search (suggestions, aliases, filters, weeks, "Earlier on the map") and that text from the data is never parsed as HTML.
 - The Claude Code session has limited network access: no real calls from there. The real test is a manual run of `daily.yml` in Actions, first with `dry_run: true` and then with `false`.
 
 ## Milestones

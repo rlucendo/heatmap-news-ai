@@ -2,51 +2,18 @@
 // (?view=week), as a treemap with filters, detail and ranking, plus the edition navigation.
 // All text from the data goes in through text nodes (el() below), never as HTML.
 
+import { renderDetail } from "./detail.js";
+import { $, HORIZONS, el, getJSON, pageUrl, round, swatch } from "./dom.js";
 import { addDays, formatDate, formatRange, topLine } from "./format.js";
 import { squarify } from "./treemap.js";
 
-const HORIZONS = ["H1", "H2", "H3"];
 const WEEK_DAYS = 7;
 // Like edition.max_items in config/pipeline.yaml: more tiles than this can't be read.
 const WEEK_ITEMS = 30;
 const CALENDAR_DAYS = 28;
-const $ = (id) => document.getElementById(id);
-
-/** Create an element. Children can be nodes or strings; strings become text nodes. */
-function el(tag, attrs = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [key, value] of Object.entries(attrs)) {
-    if (value === undefined || value === null || value === false) continue;
-    if (key === "class") node.className = value;
-    else if (key === "style") for (const [prop, v] of Object.entries(value)) node.style.setProperty(prop, v);
-    else node.setAttribute(key, String(value));
-  }
-  node.append(...children.flat().filter((c) => c !== undefined && c !== null && c !== false));
-  return node;
-}
-
-const swatch = (horizon) => el("span", { class: "sw", "data-h": horizon, "aria-hidden": "true" });
-const isWebUrl = (url) => /^https?:\/\//i.test(url);
-const round = (n) => String(Math.round(n));
-
-async function getJSON(url) {
-  const response = await fetch(url, { cache: "no-cache" });
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  return response.json();
-}
 
 function showMessage(...content) {
   $("box").replaceChildren(el("p", { class: "msg" }, ...content));
-}
-
-/** A shareable address for an edition, a view and optionally an item. */
-function pageUrl({ d, view, item }) {
-  const params = new URLSearchParams();
-  if (d) params.set("d", d);
-  if (view === "week") params.set("view", "week");
-  if (item) params.set("item", item);
-  const query = params.toString();
-  return query ? `?${query}` : "./";
 }
 
 /** Day / Week tabs, previous and next arrows (and the ← → keys), and the calendar strip. */
@@ -185,7 +152,7 @@ class MapView {
     $("json").setAttribute("href", `data/editions/${edition.edition_id}.json`);
     this.renderHeader();
     this.renderControls();
-    this.renderRubric();
+    renderRubric(this.rubric, this.edition.weights);
     if (edition.note) $("note").append(" ", edition.note);
     this.bindEvents();
 
@@ -239,39 +206,6 @@ class MapView {
       el("button", { class: "chip", "data-tp": t, "aria-pressed": String(this.typeOn[t]) }, this.typeLabel(t))
     );
     $("ctl").replaceChildren(...horizonChips, el("span", { class: "sep", "aria-hidden": "true" }), ...typeChips);
-  }
-
-  renderRubric() {
-    const { criteria, penalties, horizons, types } = this.rubric;
-    const weights = Object.fromEntries(
-      Object.entries(criteria).map(([k, c]) => [k, this.edition.weights[k] ?? c.weight])
-    );
-    const maxWeight = Math.max(...Object.values(weights));
-    $("rub").replaceChildren(
-      ...Object.entries(criteria).map(([k, c]) =>
-        el(
-          "div",
-          { class: "w" },
-          el("span", {}, el("b", {}, c.label), el("small", {}, c.description)),
-          el("span", { class: "bar" }, el("i", { style: { width: `${(weights[k] / maxWeight) * 100}%` } })),
-          el("span", {}, `${Math.round(weights[k] * 100)}%`)
-        )
-      )
-    );
-    $("pen").replaceChildren(
-      ...Object.values(penalties).map((p) => el("li", {}, `−${p.points} · ${p.description}`)),
-      el("li", {}, "An item already published in an earlier edition only comes back if it brings something new.")
-    );
-    $("horizons").replaceChildren(
-      ...HORIZONS.map((h) =>
-        el("li", {}, swatch(h), el("span", {}, el("b", {}, this.horizonLabel(h)), horizons[h].description))
-      )
-    );
-    $("types").replaceChildren(
-      ...Object.values(types).map((t) =>
-        el("li", {}, el("span", { class: "sw neutral" }), el("span", {}, el("b", {}, t.label), t.description))
-      )
-    );
   }
 
   bindEvents() {
@@ -430,18 +364,6 @@ class MapView {
     );
   }
 
-  penaltyLabel(points) {
-    const entries = Object.values(this.rubric.penalties);
-    // Find the combination of rubric penalties that adds up to these points.
-    for (let mask = 1; mask < 1 << entries.length; mask++) {
-      const chosen = entries.filter((_, i) => mask & (1 << i));
-      if (chosen.reduce((sum, p) => sum + p.points, 0) === points) {
-        return chosen.map((p) => p.label.toLowerCase()).join(" + ");
-      }
-    }
-    return "";
-  }
-
   /** A tile or ranking row was chosen by the reader: show it and make the URL shareable. */
   select(id) {
     this.show(id, true);
@@ -460,46 +382,41 @@ class MapView {
     this.selected = id;
     for (const tile of this.box.querySelectorAll(".tile")) tile.classList.toggle("on", tile.dataset.id === id);
 
-    const { criteria } = this.rubric;
-    const breakdown = Object.entries(criteria).flatMap(([k, c]) => [
-      el("span", {}, c.label, " ", el("span", { class: "w8" }, `${Math.round(this.edition.weights[k] * 100)}%`)),
-      el("span", { class: "bar" }, el("i", { style: { width: `${item.scores[k]}%` } })),
-      el("span", { class: "v" }, String(item.scores[k])),
-    ]);
-    if (item.penalty) {
-      breakdown.push(
-        el("span", {}, "Penalty"),
-        el("span", { class: "w8" }, this.penaltyLabel(item.penalty)),
-        el("span", { class: "v" }, `−${item.penalty}`)
-      );
-    }
-    const sources = item.sources.map((s) =>
-      el(
-        "li",
-        {},
-        isWebUrl(s.url) ? el("a", { href: s.url, target: "_blank", rel: "noopener noreferrer" }, s.name) : s.name
-      )
-    );
-
-    this.detail.replaceChildren(
-      el("button", { class: "x", "aria-label": "Close" }, "×"),
-      el("p", { class: "meta" }, `${this.typeLabel(item.type)} · ${item.org} · ${this.when(item)}`),
-      el("h3", {}, item.title),
-      el(
-        "div",
-        { class: "tags" },
-        el("span", { class: "tag hz" }, swatch(item.horizon), this.horizonLabel(item.horizon)),
-        ...item.tags.map((t) => el("span", { class: "tag" }, t))
-      ),
-      el("p", {}, item.summary),
-      el("p", { class: "why" }, el("b", {}, "Why it matters."), " ", item.why),
-      el("p", { class: "score" }, el("span", { class: "big" }, round(item.s)), " ", el("span", {}, "/ 100 relevance")),
-      el("div", { class: "bd" }, ...breakdown),
-      el("b", {}, "Sources"),
-      el("ul", { class: "src" }, ...sources)
-    );
+    renderDetail(this.detail, item, { rubric: this.rubric, weights: this.edition.weights, when: this.when(item) });
     if (open) this.detail.classList.add("open");
   }
+}
+
+/** The rubric section, with the weights of the edition shown (or the rubric's own). */
+function renderRubric(rubric, editionWeights = {}) {
+  const { criteria, penalties, horizons, types } = rubric;
+  const weights = Object.fromEntries(Object.entries(criteria).map(([k, c]) => [k, editionWeights[k] ?? c.weight]));
+  const maxWeight = Math.max(...Object.values(weights));
+  $("rub").replaceChildren(
+    ...Object.entries(criteria).map(([k, c]) =>
+      el(
+        "div",
+        { class: "w" },
+        el("span", {}, el("b", {}, c.label), el("small", {}, c.description)),
+        el("span", { class: "bar" }, el("i", { style: { width: `${(weights[k] / maxWeight) * 100}%` } })),
+        el("span", {}, `${Math.round(weights[k] * 100)}%`)
+      )
+    )
+  );
+  $("pen").replaceChildren(
+    ...Object.values(penalties).map((p) => el("li", {}, `−${p.points} · ${p.description}`)),
+    el("li", {}, "An item already published in an earlier edition only comes back if it brings something new.")
+  );
+  $("horizons").replaceChildren(
+    ...HORIZONS.map((h) =>
+      el("li", {}, swatch(h), el("span", {}, el("b", {}, `${h} · ${horizons[h].label}`), horizons[h].description))
+    )
+  );
+  $("types").replaceChildren(
+    ...Object.values(types).map((t) =>
+      el("li", {}, el("span", { class: "sw neutral" }), el("span", {}, el("b", {}, t.label), t.description))
+    )
+  );
 }
 
 async function main() {
@@ -507,8 +424,23 @@ async function main() {
   try {
     const [manifest, rubric] = await Promise.all([getJSON("data/editions.json"), getJSON("data/rubric.json")]);
     const ids = manifest.editions.map((e) => e.edition_id);
+    renderRubric(rubric);
     if (!ids.length) {
       showMessage("No editions published yet.");
+      return;
+    }
+    $("q").addEventListener(
+      "focus",
+      () => import("./search.js").then(({ attachSuggestions }) => attachSuggestions(manifest)),
+      { once: true }
+    );
+    if (params.has("q")) {
+      if (!params.get("q").trim()) {
+        showMessage("Type a name or a topic to search the archive.");
+        return;
+      }
+      const { openSearch } = await import("./search.js");
+      await openSearch(manifest, rubric, params);
       return;
     }
     const requested = params.get("d");
