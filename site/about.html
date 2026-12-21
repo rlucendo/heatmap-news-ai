@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · AI News Map</title>
+<meta name="description" content="What AI News Map is, how it's made, what it takes from its sources and how to ask for a removal.">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="about.js"></script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1><a href="./">AI News Map</a></h1>
+<p class="lede">What's new in artificial intelligence, drawn as a map. <a href="./">See the latest edition</a></p>
+</div>
+</header>
+
+<main class="band about">
+<div class="wrap">
+
+<h2>What it is</h2>
+<p>Each tile is a story. The bigger the tile, the more the story matters. Its color says how soon you can use it: now, soon or in the long term. The archive keeps every edition, and you can search it.</p>
+
+<h2>How it works</h2>
+<ol>
+<li>A program reads about two dozen public sources: the blogs of AI labs, news outlets, newsletters, Hacker News, GitHub and Hugging Face.</li>
+<li>It groups the entries that tell the same story, and measures how many sources cover it and how much attention it gets.</li>
+<li>An AI model classifies each story, scores it with a <a href="./#rubric">public rubric</a> and writes its title and summary.</li>
+<li>The most relevant stories make the map. A story that was already on it only comes back if there is something new.</li>
+</ol>
+<p>The <a href="https://github.com/rlucendo/heatmap-news-ai">source code</a> is open.</p>
+
+<h2 id="ai">Written by AI</h2>
+<p>The titles, summaries, tags and scores are written by an AI model, Claude. Nobody reviews them before they're published, so they can contain mistakes. Check the linked sources before you rely on anything you read here.</p>
+
+<h2>Source policy</h2>
+<ul>
+<li>For each story we publish a title and a short summary in our own words, the name of each source and a link to it.</li>
+<li>We don't publish images or text from the articles. An automatic check rejects summaries that repeat a passage of a source.</li>
+<li>We read feeds and official APIs. Where there is none, we read a few public pages and respect the site's <code>robots.txt</code>.</li>
+<li>Our program identifies itself as <code>ai-news-map</code> and sends a site one request per second at most.</li>
+</ul>
+<p>AI News Map isn't affiliated with the companies it mentions. Their names and trademarks belong to them.</p>
+
+<h2 id="removal">Removal requests</h2>
+<p>If you own content that is linked or summarized here, or a story is about you, you can ask us to correct it or take it down. Tell us the date of the edition, the story and what is wrong.</p>
+<p id="contact"><a href="https://github.com/rlucendo/heatmap-news-ai/issues">Open an issue on GitHub</a>. Issues are public, so don't include personal details.</p>
+<p>What we take down disappears from the map, the archive and the search, and isn't used again.</p>
+
+<h2>Reuse and privacy</h2>
+<p>You can reuse the data of the editions under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license, and the code under the MIT license. The linked articles belong to their publishers.</p>
+<p>This site has no cookies, analytics or ads. GitHub hosts it and may log visits.</p>
+
+</div>
+</main>
+
+</body>
+</html>

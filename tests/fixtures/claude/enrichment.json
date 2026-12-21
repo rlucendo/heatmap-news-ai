@@ -29,7 +29,7 @@
     "short_name": "Example Cloud price cut",
     "title": "Example Cloud cuts inference prices for open models and adds EU regions",
     "org": "Example Cloud",
-    "summary": "Example Cloud lowered the price of serving open-weight models and opened two new regions in the EU. The change applies to every hosted open model on the platform.",
+    "summary": "Example Cloud cut what it charges to serve open-weight models. It also has two new EU regions. The change applies to every hosted open model on the platform.",
     "why": "Cheaper hosting in the EU changes the cost of keeping data in the region for AI workloads.",
     "tags": [
       "EU",
@@ -72,7 +72,7 @@
     "short_name": "Long-horizon web agent benchmark",
     "title": "A benchmark for web agents on tasks that take people over ten minutes",
     "org": "Independent research",
-    "summary": "A new benchmark of 400 multi-step web tasks that take people more than ten minutes each. It measures how far current agents get on long tasks rather than short ones.",
+    "summary": "A new benchmark with 400 long web tasks, each of over ten minutes for a person. It measures how far current agents get on long tasks rather than short ones.",
     "why": "Long tasks are where agents still fail, so this is a useful yardstick before relying on one.",
     "tags": [
       "Benchmark"
@@ -93,7 +93,7 @@
     "short_name": "Self-correcting tool use",
     "title": "Small language models learn to repair their own failed tool calls",
     "org": "Independent research",
-    "summary": "A paper shows that small language models can detect and repair failed tool calls from their own error messages. A simple retry policy closes most of the gap with models ten times larger.",
+    "summary": "A paper on small language models that fix their own tool calls: they read the error and try again. That nearly matches the results of models with ten times the size.",
     "why": "It suggests cheaper models can run tool-heavy workflows if retries are designed in.",
     "tags": [
       "Authors' figures"
@@ -226,7 +226,7 @@
     "short_name": "30B model on one GPU",
     "title": "Notes on running a 30B open-weight model on one consumer GPU",
     "org": "Independent research",
-    "summary": "A hands-on account of running a 30B open-weight model on a single consumer GPU, with the settings that worked.",
+    "summary": "A developer runs a 30B open-weight model at home, with one consumer GPU, and shares the settings.",
     "why": "Shows what local deployment of mid-size open models takes today.",
     "tags": [
       "Open weights"

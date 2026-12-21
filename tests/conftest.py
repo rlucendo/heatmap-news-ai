@@ -13,7 +13,7 @@ import pytest
 from playwright.sync_api import Browser, Page, sync_playwright
 
 from pipeline.build_site import build
-from pipeline.validate import DEFAULT_DATA_DIR, load_rubric
+from pipeline.validate import load_rubric
 
 ROOT = Path(__file__).resolve().parent.parent
 EDITION_0_PATH = ROOT / "data" / "editions" / "2026-12-21.json"
@@ -83,26 +83,28 @@ def _serve(directory: str) -> str:
 
 @pytest.fixture(scope="session")
 def serve_site(tmp_path_factory) -> Callable[..., str]:
-    """Build a site from the given editions (or the repo's data/), serve it and return its URL."""
+    """Build a site from the given editions, serve it and return its URL.
+
+    Never from the repo's data/, which changes with every edition.
+    """
 
     def _site(name: str, *editions: dict) -> str:
         root = tmp_path_factory.mktemp(name)
-        data_dir = None
-        if editions:
-            data_dir = root / "data"
-            (data_dir / "editions").mkdir(parents=True)
-            for edition in editions:
-                (data_dir / "editions" / f"{edition['edition_id']}.json").write_text(json.dumps(edition))
+        data_dir = root / "data"
+        (data_dir / "editions").mkdir(parents=True)
+        for edition in editions:
+            (data_dir / "editions" / f"{edition['edition_id']}.json").write_text(json.dumps(edition))
         out = root / "site"
-        build(out, data_dir or DEFAULT_DATA_DIR)
+        build(out, data_dir)
         return _serve(str(out))
 
     return _site
 
 
 @pytest.fixture(scope="session")
-def site_url(serve_site) -> str:
-    return serve_site("repo")
+def site_url(serve_site, _edition_0) -> str:
+    """A site with edition 0 only."""
+    return serve_site("edition-0", _edition_0)
 
 
 @pytest.fixture(scope="session")

@@ -1,0 +1,13 @@
+# Content that was asked to be taken down. It's left out of new editions, and out of the
+# published site and archive from the next build. See "Removal requests" in docs/HANDOFF.md.
+#
+# This file is public: never write who asked for a removal, or why.
+
+# Sites whose articles are never used. A domain covers its subdomains.
+domains: []
+
+# Links to single articles.
+links: []
+
+# Items that must not be shown, as edition/id: 2026-12-22/some-item
+items: []

@@ -275,3 +275,31 @@ def test_a_follow_up_links_to_the_edition_that_told_its_story(open_page, serve_s
     # An item that isn't a follow-up has no such list.
     older = open_page(f"{url}?d=2026-12-21&item={story['id']}")
     assert older.locator("#det .earlier").count() == 0
+
+
+def test_every_view_says_that_ai_writes_the_texts(open_page, site_url):
+    for query in ("", "?view=week", "?q=Claude"):
+        note = open_page(site_url + query).locator("header .ai-note")
+        assert note.is_visible() and "Written by AI, without human review." in note.inner_text()
+        assert note.locator("a").get_attribute("href") == "about.html#ai"
+    page = open_page(site_url + "?item=freehand")
+    assert page.locator("#det .ai-note").inner_text().startswith("Written by AI.")
+    assert page.locator('footer a[href="about.html"]').count() == 1
+
+
+def test_about_page_sends_removal_requests_to_the_form_when_there_is_one(browser, site_url):
+    page = browser.new_page()
+    errors: list[str] = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    # Without a form, the issues of the repo.
+    page.goto(site_url + "about.html")
+    assert page.locator("#contact a").get_attribute("href").endswith("/heatmap-news-ai/issues")
+    assert page.locator("#ai").is_visible() and page.locator("#removal").is_visible()
+
+    page.route(
+        "**/data/site.json", lambda route: route.fulfill(json={"contact_form_url": "https://f.example/1"})
+    )
+    page.goto(site_url + "about.html?with-form")
+    page.locator('#contact a[href="https://f.example/1"]').wait_for()
+    assert errors == []
+    page.close()

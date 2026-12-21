@@ -40,14 +40,15 @@ GitHub Actions (daily cron, 08:00 Europe/Madrid)
 
 ```
 pipeline/            fetch.py, normalize.py, window.py, dedupe.py, signals.py, enrich.py, score.py, build.py, cli.py,
-                     http.py, models.py, validate.py, build_site.py
+                     http.py, robots.py, models.py, history.py, originality.py, blocklist.py, archive.py, claude.py,
+                     validate.py, build_site.py
 pipeline/sources/    one adapter per access type (rss.py, hn.py, hf_papers.py, github_search.py, …)
-site/                index.html, app.js, search.js, detail.js, dom.js, treemap.js, format.js, styles.css,
+site/                index.html, about.html, about.js, app.js, search.js, detail.js, dom.js, treemap.js, format.js, styles.css,
                      fonts/, vendor/ (MiniSearch)
 data/editions/       one edition per day
 data/index-YYYY.json lightweight index of every item, one file per year (for the archive and the search)
 data/entities.json   entities seen, with count and first and last appearance, plus the families
-config/              sources.csv, rubric.yaml, entities.yaml
+config/              sources.csv, rubric.yaml, entities.yaml, pipeline.yaml, site.yaml, blocklist.yaml, prompts/
 tests/               tests and tests/fixtures/ (recorded responses from the sources and the LLM)
 schemas/             edition.schema.json, index.schema.json
 .github/workflows/   daily.yml, heartbeat.yml, ci.yml, pages.yml, sources-check.yml
@@ -129,7 +130,7 @@ Entities (`data/entities.json`, schema in `schemas/entities.schema.json`): every
 
 Mobile first and no build step: HTML, CSS and JavaScript with ES modules. Libraries are self-hosted in `site/vendor/` with the exact version in the file name and their license next to them (MiniSearch 7.2.0, MIT), and the fonts (Inter and Space Grotesk, OFL) in `site/fonts/`, so visitors make no third-party requests. Light and dark themes with the palette from `config/rubric.yaml` (validated for color blindness). Tile text in dark ink on teal and orange, and in white on violet in light mode.
 
-`python -m pipeline.build_site` assembles what gets published: `site/`, the JSON in `data/` with the index files and `entities.json` rebuilt from the editions (so the site never depends on the committed copies being current), and two files generated at build time and never committed: `data/editions.json` (the list of editions, newest first, which tells the site which one is the latest) and `data/rubric.json` (labels, weights and descriptions from `config/rubric.yaml`). The manifest also lists the index files. It validates the editions first and stops if one is invalid.
+`python -m pipeline.build_site` assembles what gets published: `site/`, the JSON in `data/` with the index files and `entities.json` rebuilt from the editions (so the site never depends on the committed copies being current), and three files generated at build time and never committed: `data/editions.json` (the list of editions, newest first, which tells the site which one is the latest), `data/rubric.json` (labels, weights and descriptions from `config/rubric.yaml`) and `data/site.json` (the link of the contact form, from `config/site.yaml`). The manifest also lists the index files. It validates the editions first and stops if one is invalid.
 
 ### Views
 
@@ -195,6 +196,16 @@ Tests on every push and PR. No secrets.
 - The frontend escapes all text that comes from the JSON (use `textContent`; never `innerHTML` with unescaped data), because the titles come from external websites.
 - No personal data is stored.
 
+## Source policy
+
+What the About page promises, and where it's enforced:
+
+- **Our own text.** Summaries have up to 400 characters (`LIMITS` in `enrich.py`; the schema allows 600 because older editions may be longer). `originality.py` compares the summary and `why` with the excerpts: 8 words in a row in common are a copy. The item is asked for again once, and left out if it's still a copy.
+- **Polite requests.** `http.py` sends one request per second to a host at most, waits for what `Retry-After` asks (a source that asks for more than a minute is skipped until the next edition) and identifies itself as `ai-news-map` with a link to the About page.
+- **`robots.txt`.** Pages that aren't a feed or an official API are opened only if it allows them (`robots.py`, used by the sitemap adapter).
+- **Takedowns.** `config/blocklist.yaml` lists sites, links and items. They stay out of new editions, `python -m pipeline archive` removes them from `data/`, and `build_site` from the published site. The steps are in `docs/HANDOFF.md`.
+- **AI notice.** Every view, the detail of each item and the About page say that AI writes the texts without human review.
+
 ## Testing
 
 - Source adapters tested with fixtures in `tests/fixtures/sources/` that follow the real formats with invented text. No test touches the network.
@@ -221,7 +232,3 @@ Each milestone is one branch and one PR. When one is done, stop and summarize wh
 - X (Twitter), because of the cost and limits of its API.
 - A second daily edition at 15:30. Leave it ready so that it only takes adding another cron.
 - User accounts, comments or any backend.
-
-## Open decisions
-
-- The site's public name. "AI News Map" is a working title.

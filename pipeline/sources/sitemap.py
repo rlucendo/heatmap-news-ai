@@ -8,6 +8,8 @@ that gets an edit looks new. The sitemap only picks the pages worth opening; the
 an item is the one its own page declares (`article:published_time`), and a page without
 one is left out. Pages that give just the day are dated at the end of that day, like the
 Daily Papers: each one enters the edition of the following morning, once.
+
+Pages that robots.txt disallows are never opened.
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ from zoneinfo import ZoneInfo
 
 from pipeline.http import HttpGetter, SourceError
 from pipeline.models import RawItem
+from pipeline.robots import Robots
 from pipeline.sources import FetchWindow, SourceConfig, parse_timestamp
 
 log = logging.getLogger(__name__)
@@ -33,12 +36,17 @@ MAX_PAGES = 20
 
 def fetch(source: SourceConfig, http: HttpGetter, window: FetchWindow) -> list[RawItem]:
     sitemap_url, section = urldefrag(source.endpoint)
+    robots = Robots(sitemap_url, http)
+    if not robots.allows(sitemap_url):
+        raise SourceError("robots.txt doesn't allow the sitemap")
     # A page that gives only its day may have changed before the window starts.
     since = datetime.combine(window.start.astimezone(EDITION_TZ).date(), time.min, EDITION_TZ)
     # Only pages of the site itself: a sitemap can't send the client elsewhere.
     host = urlsplit(sitemap_url).hostname
     pages = [
-        url for url in changed_pages(http.get(sitemap_url), section, since) if urlsplit(url).hostname == host
+        url
+        for url in changed_pages(http.get(sitemap_url), section, since)
+        if urlsplit(url).hostname == host and robots.allows(url)
     ]
     if len(pages) > MAX_PAGES:
         log.warning("%s: %d pages changed, opening the last %d", source.name, len(pages), MAX_PAGES)

@@ -1,4 +1,4 @@
-"""Assemble the publishable site: site/ + data/, plus two files the frontend needs.
+"""Assemble the publishable site: site/ + data/, plus three files the frontend needs.
 
 The output folder (default: _site/) gets:
 - everything in site/;
@@ -7,11 +7,13 @@ The output folder (default: _site/) gets:
   never depends on the committed copies being current;
 - data/editions.json: the list of editions, newest first, with what the calendar strip
   needs (items, total relevance, dominant horizon) and the archive index files;
-- data/rubric.json: labels, weights and descriptions from config/rubric.yaml.
+- data/rubric.json: labels, weights and descriptions from config/rubric.yaml;
+- data/site.json: the link of the contact form, from config/site.yaml.
 
-The editions are validated first, and an invalid one stops the build. Neither
-editions.json nor rubric.json is committed: they're rebuilt on every deploy, so they
-can't drift from data/.
+What config/blocklist.yaml takes down is left out of the editions and the archive.
+
+The editions are validated first, and an invalid one stops the build. The last three
+files aren't committed: they're rebuilt on every deploy, so they can't drift from data/.
 
 Usage: python -m pipeline.build_site [--out DIR] [--data DIR] [--serve [--port PORT]]
 """
@@ -29,10 +31,13 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from pipeline.archive import write_archive
 from pipeline.validate import DEFAULT_DATA_DIR, ROOT, load_json, load_rubric, validate_data_dir
 
 SITE_DIR = ROOT / "site"
+SITE_CONFIG = ROOT / "config" / "site.yaml"
 DEFAULT_OUT_DIR = ROOT / "_site"
 
 # Folders the output folder must never be, or be inside of: it's wiped on every build.
@@ -57,6 +62,14 @@ class BuildError(Exception):
     """The site can't be built from the current data."""
 
 
+def load_site_config(path: Path = SITE_CONFIG) -> dict[str, str]:
+    """The public settings of the site. The form is optional, but must be an https link."""
+    url = yaml.safe_load(path.read_text(encoding="utf-8")).get("contact_form_url") or ""
+    if url and not url.startswith("https://"):
+        raise BuildError(f"contact_form_url must be an https link, got {url!r}")
+    return {"contact_form_url": url}
+
+
 def build(out_dir: Path = DEFAULT_OUT_DIR, data_dir: Path = DEFAULT_DATA_DIR) -> list[str]:
     """Build the site into out_dir and return the edition ids, newest first."""
     out_dir = out_dir.resolve()
@@ -77,10 +90,11 @@ def build(out_dir: Path = DEFAULT_OUT_DIR, data_dir: Path = DEFAULT_DATA_DIR) ->
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, target)
     # Rebuilt from the editions, so the site never depends on the committed copies being current.
+    # It also removes what the blocklist takes down.
     write_archive(out_dir / "data", datetime.now(UTC))
 
     editions = sorted(
-        (load_json(path) for path in (data_dir / "editions").glob("*.json")),
+        (load_json(path) for path in (out_dir / "data" / "editions").glob("*.json")),
         key=lambda edition: edition["edition_id"],
         reverse=True,
     )
@@ -91,6 +105,7 @@ def build(out_dir: Path = DEFAULT_OUT_DIR, data_dir: Path = DEFAULT_DATA_DIR) ->
     }
     _write_json(out_dir / "data" / "editions.json", manifest)
     _write_json(out_dir / "data" / "rubric.json", {key: rubric[key] for key in RUBRIC_KEYS})
+    _write_json(out_dir / "data" / "site.json", load_site_config())
     return [entry["edition_id"] for entry in manifest["editions"]]
 
 

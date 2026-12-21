@@ -81,6 +81,7 @@ export function renderDetail(container, item, { rubric, weights, when, extra = [
       el("span", {}, "/ 100 relevance")
     ),
     el("div", { class: "bd" }, ...breakdown),
+    el("p", { class: "ai-note" }, "Written by AI. Check the sources before you rely on it."),
     el("b", {}, "Sources"),
     el("ul", { class: "src" }, ...sources),
     ...extra
