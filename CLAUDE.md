@@ -1,35 +1,35 @@
-# Mapa de novedades IA
+# AI News Map
 
-Sitio estático que publica cada día un mapa (treemap) de novedades del sector de la IA: el área de cada casilla es su relevancia, el color su horizonte (H1, H2, H3) y los bloques su tipo. Tiene archivo histórico navegable y un buscador.
+A static site that publishes a daily map (treemap) of what's new in AI. Each tile's area is its relevance, its color is its horizon (H1, H2, H3) and the blocks are its type. It has a browsable archive and a search.
 
-Antes de empezar cualquier tarea nueva, lee:
+Before starting any new task, read:
 
-- `docs/HANDOFF.md`: por qué se tomó cada decisión, el estado de la configuración y cómo trabajar con el dueño del repo.
-- `docs/BRIEF.md`: qué construir: arquitectura, esquema de datos, frontend, buscador, workflows, seguridad e hitos.
+- `docs/HANDOFF.md`: why each decision was made, the state of the setup and how to work with the repo owner.
+- `docs/BRIEF.md`: what to build: architecture, data schema, frontend, search, workflows, security and milestones.
 
-## Cómo está montado
+## How it's built
 
-- `pipeline/` (Python 3.12): recoge las fuentes de `config/sources.csv`, normaliza, agrupa duplicados, puntúa con la API de Claude según `config/rubric.yaml` y escribe JSON en `data/`.
-- `site/`: frontend estático (HTML, CSS y JavaScript sin framework ni build). Lee los JSON de `data/`. Se publica en GitHub Pages.
-- `.github/workflows/`: `daily.yml` genera y publica la edición; `heartbeat.yml` hace un commit semanal; `ci.yml` pasa los tests.
-- `prototype/index.html`: la edición 0 hecha a mano. Es la referencia de diseño del frontend.
-- `data/editions/2026-12-21.json`: la edición 0 en el esquema v1. Sirve como fixture.
+- `pipeline/` (Python 3.12): fetches the sources in `config/sources.csv`, normalizes them, groups duplicates, scores them with the Claude API according to `config/rubric.yaml` and writes JSON to `data/`.
+- `site/`: static frontend (HTML, CSS and JavaScript, with no framework and no build step). It reads the JSON in `data/` and is published on GitHub Pages.
+- `.github/workflows/`: `daily.yml` builds and publishes the edition; `heartbeat.yml` makes a weekly commit; `ci.yml` runs the tests.
+- `prototype/index.html`: edition 0, made by hand. It's the design reference for the frontend.
+- `data/editions/2026-12-21.json`: edition 0 in schema v1. It's used as a fixture.
 
-## Reglas
+## Rules
 
-- **Secretos.** La única clave es `ANTHROPIC_API_KEY` y vive solo en los secrets de GitHub Actions. No la pidas, no la escribas en ningún fichero, no la imprimas en logs y no la pongas en variables de entorno de la sesión.
-- **Nada de llamadas reales a la API de Claude ni a las fuentes desde la sesión de Claude Code.** El entorno en la nube tiene la red limitada y las claves de la Console están bloqueadas allí. Todo se prueba con `--dry-run` y fixtures grabados en `tests/fixtures/`. Las ejecuciones reales ocurren solo en GitHub Actions.
-- **Un hito, una rama, un PR.** Los hitos están en `docs/BRIEF.md`. No mezcles hitos en un PR.
-- **Tests antes de cada push:** `make test` (pytest y la validación del esquema JSON).
-- **No edites a mano** `data/editions/*`, `data/index.json` ni `data/entities.json`: los genera el pipeline. La excepción es la edición 0.
-- **Esquema de datos versionado.** Si cambias el esquema, sube `schema_version` y mantén el frontend capaz de leer las ediciones antiguas.
-- **Derechos de autor.** Guarda solo título, enlace y un resumen propio de 2 o 3 frases. Nunca el texto completo de un artículo.
-- **Idiomas.** Código, nombres y comentarios en inglés. Textos de la interfaz y contenido generado en español.
-- **Workflows.** Fija las actions de terceros por SHA de commit. Permisos mínimos por job. Nada de disparadores `pull_request_target`.
+- **Secrets.** The only key is `ANTHROPIC_API_KEY` and it lives only in the GitHub Actions secrets. Don't ask for it, don't write it to any file, don't print it in logs and don't put it in the session's environment variables.
+- **No real calls to the Claude API or to the sources from the Claude Code session.** The cloud environment has limited network access and Console keys are blocked there. Everything is tested with `--dry-run` and fixtures recorded in `tests/fixtures/`. Real runs happen only in GitHub Actions.
+- **One milestone, one branch, one PR.** The milestones are in `docs/BRIEF.md`. Don't mix milestones in one PR.
+- **Tests before every push:** `make test` (pytest and JSON Schema validation).
+- **Don't hand-edit** `data/editions/*`, `data/index.json` or `data/entities.json`: the pipeline generates them. Edition 0 is the exception.
+- **Versioned data schema.** If you change the schema, bump `schema_version` and keep the frontend able to read older editions.
+- **Copyright.** Store only the title, the link and an original 2–3 sentence summary. Never the full text of an article.
+- **Language.** Everything that is published is in English: the site UI, the content the pipeline generates (`title`, `summary`, `why`, `tags`, `date_label`), config (`sources.csv`, `rubric.yaml`, `entities.yaml`), docs (`CLAUDE.md`, `BRIEF.md`, `HANDOFF.md`, `README.md`), code, comments, commit messages, branch names, and PR titles and descriptions. Dates shown to readers use the English format (`Dec 17`). The only thing in Spanish is what you write to the repo owner in the Claude Code conversation.
+- **Workflows.** Pin third-party actions to a commit SHA. Minimal permissions per job. No `pull_request_target` triggers.
 
-## Comandos
+## Commands
 
-- `make test`: tests y validación de esquema.
-- `python -m pipeline run --dry-run`: pipeline completo con fixtures y un cliente de Claude simulado; escribe en `out/`, no en `data/`.
-- `python -m pipeline run`: ejecución real (solo en Actions; necesita `ANTHROPIC_API_KEY`).
-- `python -m http.server -d site 8000`: sirve el frontend en local.
+- `make test`: tests and schema validation.
+- `python -m pipeline run --dry-run`: full pipeline with fixtures and a simulated Claude client; writes to `out/`, not to `data/`.
+- `python -m pipeline run`: real run (only in Actions; needs `ANTHROPIC_API_KEY`).
+- `python -m http.server -d site 8000`: serves the frontend locally.

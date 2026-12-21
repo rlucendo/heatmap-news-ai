@@ -1,70 +1,70 @@
-# Rúbrica de relevancia del Mapa de novedades IA.
-# Relevancia (0-100) = suma(peso x puntuación del criterio) - penalización.
-# Los pesos de los criterios suman 1. La relevancia es el área de cada casilla.
+# Relevance rubric for the AI News Map.
+# Relevance (0-100) = sum(weight x criterion score) - penalty.
+# The criterion weights add up to 1. Relevance is each tile's area.
 
 criteria:
   coverage:
-    label: Cobertura cruzada
+    label: Cross-coverage
     weight: 0.25
     method: computed
-    description: Cuántas fuentes independientes recogen la novedad, tras agrupar duplicados.
-    scale: {1: 0, 2: 40, 3: 60, 4: 80, 5: 100}   # número de fuentes distintas -> puntos (5 o más = 100)
+    description: How many independent sources cover the item, after grouping duplicates.
+    scale: {1: 0, 2: 40, 3: 60, 4: 80, 5: 100}   # number of distinct sources -> points (5 or more = 100)
 
   traction:
-    label: Tracción
+    label: Traction
     weight: 0.20
     method: computed
     description: >
-      Atención de la comunidad técnica: puntos en Hacker News, estrellas por día en GitHub,
-      votos en Hugging Face y Product Hunt, como percentil dentro de cada fuente.
+      Attention from the technical community: Hacker News points, GitHub stars per day,
+      Hugging Face and Product Hunt votes, as a percentile within each source.
 
   fit:
-    # PENDIENTE DE ELEGIR. Opción B (recomendada) aplicada.
-    label: Desarrollo y arquitectura
+    # Option B, decided on 2026-12-21.
+    label: Development and architecture
     weight: 0.25
     method: llm
     description: >
-      Utilidad para quien desarrolla con IA o para IA y diseña soluciones: modelos y APIs,
-      agentes y orquestación, herramientas de desarrollo, infraestructura y despliegue,
-      patrones de arquitectura, seguridad y gobierno.
+      Usefulness for people who build with AI or for AI and design solutions: models and APIs,
+      agents and orchestration, developer tools, infrastructure and deployment,
+      architecture patterns, security and governance.
 
   applicability:
-    label: Aplicabilidad
+    label: Applicability
     weight: 0.15
     method: rules+llm
     description: >
-      Si se puede probar ya: disponible o GA, gratis, open source, API pública,
-      disponible en la UE.
+      Whether it can be tried now: available or GA, free, open source, public API,
+      available in the EU.
 
   impact:
-    label: Impacto estratégico
+    label: Strategic impact
     weight: 0.15
     method: llm
-    description: Si cambia la hoja de ruta del sector o abre puertas a largo plazo.
+    description: Whether it changes the industry's roadmap or opens doors in the long term.
 
 penalties:
   unverified_claims:
     points: 10
-    description: Cifras clave que solo dan el fabricante o los autores, sin verificación independiente.
+    description: Key figures that come only from the vendor or the authors, with no independent verification.
   unconfirmed:
     points: 15
-    description: Rumores o informaciones con fuentes anónimas.
+    description: Rumors or reports based on anonymous sources.
 
 horizons:
-  H1: {label: Aplicable ya, color: "#00b894", dark: "#00a888", description: Disponible y probado; se puede usar en proyectos actuales.}
-  H2: {label: Emergente, color: "#f47230", dark: "#e76624", description: "Preview, beta o despliegue limitado, con potencial claro a 6-18 meses."}
-  H3: {label: Largo plazo, color: "#6a4ce2", dark: "#9887ef", description: Investigación, acceso restringido, o mercado y regulación que marcan dirección.}
+  H1: {label: Ready now, color: "#00b894", dark: "#00a888", description: "Available and proven; can be used in current projects."}
+  H2: {label: Emerging, color: "#f47230", dark: "#e76624", description: "Preview, beta or limited rollout, with clear potential within 6-18 months."}
+  H3: {label: Long term, color: "#6a4ce2", dark: "#9887ef", description: "Research, restricted access, or market and regulatory moves that set the direction."}
 
 types:
-  herramienta: {label: Herramientas, description: Producto, servicio o librería que se puede usar.}
-  modelo: {label: Modelos, description: Modelo nuevo o actualizado, cerrado o de pesos abiertos.}
-  investigacion: {label: Investigación, description: Paper, benchmark o estudio con resultados.}
-  fuente: {label: Fuentes e informes, description: Informe, dataset o fuente de información nueva.}
-  noticia: {label: Noticias, description: Negocio, regulación y mercado.}
-  lab: {label: Labs de prueba, description: Demos, previews y entornos para probar.}
+  tool: {label: Tools, description: "A product, service or library you can use."}
+  model: {label: Models, description: "A new or updated model, closed or open-weight."}
+  research: {label: Research, description: "A paper, benchmark or study with results."}
+  source: {label: Sources and reports, description: "A report, dataset or new source of information."}
+  news: {label: News, description: "Business, regulation and markets."}
+  lab: {label: Hands-on labs, description: "Demos, previews and environments to try things out."}
 
-# Perfil del lector para el LLM juez (genérico a propósito: no describe a ninguna persona ni empresa).
+# Reader profile for the LLM judge (generic on purpose: it doesn't describe any person or company).
 reader_profile: >
-  Profesional que desarrolla software con IA y para IA y diseña arquitecturas de soluciones.
-  Quiere una visión global del sector: qué se puede usar ya, qué conviene tener en cuenta
-  al diseñar sistemas que se construirán en los próximos meses y qué marca la dirección a largo plazo.
+  A professional who builds software with AI and for AI and designs solution architectures.
+  They want a global view of the industry: what can be used now, what to keep in mind
+  when designing systems that will be built in the coming months, and what sets the long-term direction.
