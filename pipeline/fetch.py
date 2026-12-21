@@ -26,7 +26,7 @@ class SourceReport:
     fetched: int = 0
     kept: int = 0
     invalid: int = 0
-    newest: str | None = None
+    latest: str | None = None  # newest valid entry fetched, in the window or not
     detail: str = ""
 
     def to_json(self) -> dict:
@@ -64,13 +64,13 @@ def fetch_all(
             if item is None:
                 report.invalid += 1
                 continue
+            published = item.published_at.isoformat().replace("+00:00", "Z")
+            report.latest = max(report.latest or published, published)
             if item.url in seen or not window.contains(item.published_at):
                 continue
             seen.add(item.url)
             items.append(item)
             report.kept += 1
-            newest = item.published_at.isoformat().replace("+00:00", "Z")
-            report.newest = max(report.newest or newest, newest)
         log.info("%s: %d fetched, %d in the window", source.name, report.fetched, report.kept)
 
     items.sort(key=lambda item: item.published_at, reverse=True)
@@ -83,11 +83,11 @@ def summary_markdown(reports: list[SourceReport], window: FetchWindow) -> str:
         f"### Sources · window {window.start.astimezone(UTC):%Y-%m-%d %H:%M} → "
         f"{window.end.astimezone(UTC):%Y-%m-%d %H:%M} UTC",
         "",
-        "| Source | Adapter | Status | Fetched | In window | Newest | Detail |",
+        "| Source | Adapter | Status | Fetched | In window | Latest entry | Detail |",
         "| --- | --- | --- | ---: | ---: | --- | --- |",
     ]
     for r in reports:
         detail = r.detail.replace("|", "\\|")
-        cells = [r.source, r.adapter, r.status, str(r.fetched), str(r.kept), r.newest or "", detail]
+        cells = [r.source, r.adapter, r.status, str(r.fetched), str(r.kept), r.latest or "", detail]
         lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines) + "\n"
