@@ -15,7 +15,7 @@ Publish every morning, with no manual work, a visual map of what's new in the AI
 | --- | --- |
 | `prototype/index.html` | Edition 0: a self-contained page with treemap, filters, detail, ranking and rubric. It embeds edition 0 in schema v1, but its code is a quick sketch: take it as the design, not as code to reuse as-is. |
 | `data/editions/2026-12-21.json` | Edition 0 in this brief's schema v1. It's the first fixture. |
-| `config/sources.csv` | 43 sources with category, weight, access type and endpoint. **No endpoint has been tested**: the ones marked "verify" may not exist. |
+| `config/sources.csv` | 43 sources with category, weight, access type, endpoint and status. Every one has been decided: `tested` sources are read each morning, and the notes say why the others are `discarded` or `out of MVP`. |
 | `config/rubric.yaml` | Weights, criteria, penalties, horizons, types and the reader profile for the LLM. |
 | `config/entities.yaml` | Entity families with aliases for the search. |
 
@@ -93,7 +93,8 @@ Entities (`data/entities.json`, schema in `schemas/entities.schema.json`): every
 
 ## Sources and fetching
 
-- `config/sources.csv` has an `adapter` column: `rss` (any RSS or Atom feed), `hn` (Hacker News through Algolia), `hf_papers` (Hugging Face Daily Papers) or `github_search` (GitHub search API). A source is fetched only when it names an adapter and its status isn't `discarded` or `out of MVP`. Its `endpoint` must then be a plain https URL; the GitHub one holds a `DATE` placeholder for the start of the window.
+- `config/sources.csv` has an `adapter` column: `rss` (any RSS or Atom feed), `hn` (Hacker News through Algolia), `hf_papers` (Hugging Face Daily Papers), `github_search` (GitHub search API) or `sitemap` (sites without a feed). A source is fetched only when it names an adapter and its status isn't `discarded` or `out of MVP`. Its `endpoint` must then be a plain https URL; the GitHub one holds a `DATE` placeholder for the start of the window, and the sitemap ones end with the section to follow (`#/news/`).
+- The `sitemap` adapter opens the pages of the section that changed since the day the window starts (20 at most) and reads the title, description and publication date from their metadata. The sitemap's own dates only say when a page was last edited, so they never date an item. A page that gives only its day counts from the end of that day, in Madrid time, like the Daily Papers.
 - `python -m pipeline fetch` runs steps 1 to 3. It writes `out/fetch/items.json`, the normalized items in the window, and `out/fetch/report.json`, one row per source with its status and counts. A source that fails is reported and skipped; the command fails only if every source fails.
 - Normalization keeps a clean, working link (no `utm_` or click-id parameters, no fragment), plain-text titles, UTC dates and an excerpt of at most 300 characters. The excerpt is only input for the LLM and is never published.
 - The window starts when the previous edition was published (the latest one dated before today in Madrid, so re-running today gives the same window) and ends now. Without a previous edition it covers one day, and it never goes back more than 7 days.
