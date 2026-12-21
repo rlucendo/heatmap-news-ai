@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Edition",
+  "description": "One daily edition of the AI News Map (data/editions/YYYY-MM-DD.json), schema v1.",
+  "type": "object",
+  "required": ["schema_version", "edition_id", "published_at", "window", "weights", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "edition_id": {"$ref": "#/$defs/date"},
+    "published_at": {
+      "description": "ISO 8601 timestamp with a UTC offset.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "window": {
+      "description": "Publication dates covered by this edition.",
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "from": {"$ref": "#/$defs/date"},
+        "to": {"$ref": "#/$defs/date"}
+      }
+    },
+    "weights": {
+      "description": "Snapshot of the rubric weights used to compute relevance in this edition.",
+      "type": "object",
+      "required": ["coverage", "traction", "fit", "applicability", "impact"],
+      "additionalProperties": false,
+      "properties": {
+        "coverage": {"$ref": "#/$defs/weight"},
+        "traction": {"$ref": "#/$defs/weight"},
+        "fit": {"$ref": "#/$defs/weight"},
+        "applicability": {"$ref": "#/$defs/weight"},
+        "impact": {"$ref": "#/$defs/weight"}
+      }
+    },
+    "note": {
+      "description": "Optional notice shown with the edition (for example, an empty day).",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "items": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/item"}
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "weight": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "id", "short_name", "title", "org", "date", "date_label", "type", "horizon",
+        "tags", "entities", "summary", "why", "scores", "penalty", "relevance",
+        "cluster_size", "sources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/slug"},
+        "follow_up_of": {"$ref": "#/$defs/slug"},
+        "short_name": {"$ref": "#/$defs/text", "maxLength": 48},
+        "title": {"$ref": "#/$defs/text", "maxLength": 160},
+        "org": {"$ref": "#/$defs/text", "maxLength": 80},
+        "date": {"$ref": "#/$defs/date"},
+        "date_label": {
+          "description": "The date as readers see it, in English format: Dec 17, Dec 9–14, week of Dec 14.",
+          "$ref": "#/$defs/text",
+          "maxLength": 32
+        },
+        "type": {"enum": ["tool", "model", "research", "source", "news", "lab"]},
+        "horizon": {"enum": ["H1", "H2", "H3"]},
+        "tags": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/text", "maxLength": 60}
+        },
+        "entities": {
+          "type": "array",
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/text", "maxLength": 80}
+        },
+        "summary": {
+          "description": "An original 2-3 sentence summary. Never the text of the article.",
+          "$ref": "#/$defs/text",
+          "maxLength": 600
+        },
+        "why": {"$ref": "#/$defs/text", "maxLength": 300},
+        "scores": {
+          "type": "object",
+          "required": ["coverage", "traction", "fit", "applicability", "impact"],
+          "additionalProperties": false,
+          "properties": {
+            "coverage": {"$ref": "#/$defs/score"},
+            "traction": {"$ref": "#/$defs/score"},
+            "fit": {"$ref": "#/$defs/score"},
+            "applicability": {"$ref": "#/$defs/score"},
+            "impact": {"$ref": "#/$defs/score"}
+          }
+        },
+        "penalty": {"$ref": "#/$defs/score"},
+        "relevance": {"$ref": "#/$defs/score"},
+        "cluster_size": {"type": "integer", "minimum": 1},
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "required": ["name", "url"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {"$ref": "#/$defs/text", "maxLength": 80},
+              "url": {"type": "string", "pattern": "^https?://\\S+$", "maxLength": 2048}
+            }
+          }
+        }
+      }
+    }
+  }
+}

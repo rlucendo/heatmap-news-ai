@@ -20,7 +20,7 @@ Before starting any new task, read:
 - **Secrets.** The only key is `ANTHROPIC_API_KEY` and it lives only in the GitHub Actions secrets. Don't ask for it, don't write it to any file, don't print it in logs and don't put it in the session's environment variables.
 - **No real calls to the Claude API or to the sources from the Claude Code session.** The cloud environment has limited network access and Console keys are blocked there. Everything is tested with `--dry-run` and fixtures recorded in `tests/fixtures/`. Real runs happen only in GitHub Actions.
 - **One milestone, one branch, one PR.** The milestones are in `docs/BRIEF.md`. Don't mix milestones in one PR.
-- **Tests before every push:** `make test` (pytest and JSON Schema validation).
+- **Tests before every push:** `make lint test` (ruff, JSON Schema validation and pytest). CI runs the same.
 - **Don't hand-edit** `data/editions/*`, `data/index.json` or `data/entities.json`: the pipeline generates them. Edition 0 is the exception.
 - **Versioned data schema.** If you change the schema, bump `schema_version` and keep the frontend able to read older editions.
 - **Copyright.** Store only the title, the link and an original 2–3 sentence summary. Never the full text of an article.
@@ -29,7 +29,10 @@ Before starting any new task, read:
 
 ## Commands
 
-- `make test`: tests and schema validation.
+- `make install`: installs the pipeline in editable mode with the dev tools (pytest, ruff). Use a Python 3.12 virtualenv.
+- `make test`: validates `data/` and runs the tests.
+- `make lint`: style and formatting checks (`make format` fixes them).
+- `python -m pipeline.validate [DIR]`: checks the editions and the index in `data/` (or `DIR`) against `schemas/` and the rubric.
 - `python -m pipeline run --dry-run`: full pipeline with fixtures and a simulated Claude client; writes to `out/`, not to `data/`.
 - `python -m pipeline run`: real run (only in Actions; needs `ANTHROPIC_API_KEY`).
 - `python -m http.server -d site 8000`: serves the frontend locally.
