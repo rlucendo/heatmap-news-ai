@@ -39,6 +39,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 23. **Source policy** (approved on Dec 22, 2026): title, link, source name and our own summary of up to 400 characters, never images or text of the articles. A summary that repeats 8 words in a row of an excerpt is asked for again once, and the item is left out if it happens again. Conditional requests (ETag) were discarded: each run starts from an empty machine, so they wouldn't save anything.
 24. **Sonnet writes what readers see** (approved on Dec 22, 2026): quality comes first, with up to $1 a day. Claude Haiku 5.5 looks at everything, and Claude Sonnet 5.6 groups the items that tell the same story and scores and writes the finalists.
 25. **Three moments a day** (approved on Dec 22, 2026): 08:00, 13:30 and 20:30 in Madrid. It's one map per day that grows, not three editions: nothing leaves it, and what the last update added is marked as new. Measured on the feeds, labs publish 19% of their weekday posts between 08:00 and 14:00 and 83% before 21:00; 13:30 is also breakfast time in New York.
+26. **A minimum of attention** (approved on Dec 22, 2026): what anyone can post, on Hacker News and GitHub, needs at least 5 points or 5 stars, and has 48 hours to get them.
 
 ## Setup status (Dec 21, 2026)
 
