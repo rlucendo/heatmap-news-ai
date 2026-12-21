@@ -1,5 +1,15 @@
 # Pipeline settings that aren't part of the rubric.
 
+community:
+  # Anyone can post on Hacker News or GitHub, and most posts go unnoticed. Theirs need some
+  # attention to be considered: at least this much of the signal of their adapter.
+  minimum:
+    hn: {signal: hn_points, at_least: 5}
+    github_search: {signal: github_stars, at_least: 5}
+  # Attention takes time, so these sources look further back than the last edition. What was
+  # already published doesn't come back (see enrichment.history_days).
+  lookback_hours: 48
+
 enrichment:
   # Spending cap for one run; the MAX_DAILY_USD environment variable overrides it.
   max_daily_usd: 1.00

@@ -2,12 +2,12 @@
 
 import csv
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
 from pipeline import cli, http
-from pipeline.fetch import fetch_all, summary_markdown
+from pipeline.fetch import CommunityRules, fetch_all, summary_markdown
 from pipeline.http import FixtureClient
 from pipeline.sources import FetchWindow, SourceConfig, load_sources
 from pipeline.validate import ROOT
@@ -44,10 +44,76 @@ def test_fetch_all_keeps_only_valid_items_in_the_window():
     assert (techcrunch.status, techcrunch.fetched, techcrunch.kept, techcrunch.invalid) == ("ok", 5, 3, 1)
     assert by_source["Hacker News · front page"].kept == 4
     assert by_source["GitHub Search API"].kept == 3
+    assert by_source["Hacker News · Show HN"].kept == 2 and by_source["Hacker News · Show HN"].unnoticed == 1
+    assert by_source["GitHub Search API"].unnoticed == 1
     assert by_source["Hugging Face Daily Papers"].kept == 3
     assert by_source["TechCrunch · AI"].latest == "2026-12-22T06:10:00Z"
     assert by_source["Hacker News · front page"].latest == "2026-12-21T19:42:00Z"
     assert by_source["The Decoder"].status == "skipped"
+
+
+class _Posts:
+    """Answers like Hacker News with posts of (hours before the end of the window, points, link)."""
+
+    def __init__(self, *posts: tuple[int, int | None, str]) -> None:
+        self.posts = posts
+        self.requested: list[str] = []
+
+    def get(self, url: str, *, headers: dict[str, str] | None = None) -> bytes:
+        self.requested.append(url)
+        hits = [
+            {
+                "objectID": str(n),
+                "title": f"Post {n}",
+                "url": f"https://example.com/{link}",
+                "points": points,
+                "created_at_i": int((WINDOW.end - timedelta(hours=hours)).timestamp()),
+            }
+            for n, (hours, points, link) in enumerate(self.posts)
+        ]
+        return json.dumps({"hits": hits}).encode()
+
+
+HN = SourceConfig("Hacker News", "C", 4, "hn", "https://example.com/api", "tested")
+RULES = CommunityRules(minimum={"hn": {"signal": "hn_points", "at_least": 5}}, lookback=timedelta(hours=48))
+
+
+def test_community_posts_need_some_attention():
+    posts = _Posts((1, 5, "enough"), (2, 4, "almost"), (3, None, "no-points"))
+    items, [report] = fetch_all([HN], lambda source: posts, WINDOW, RULES)
+    assert [i.url for i in items] == ["https://example.com/enough"]
+    assert (report.fetched, report.kept, report.unnoticed) == (3, 1, 2)
+
+
+def test_community_posts_have_time_to_get_attention():
+    # The window is of 24 hours: a post of 40 hours ago was in the one before.
+    posts = _Posts((40, 90, "slow-start"), (50, 900, "too-old"))
+    items, _ = fetch_all([HN], lambda source: posts, WINDOW, RULES)
+    assert [i.url for i in items] == ["https://example.com/slow-start"]
+    since = int((WINDOW.end - timedelta(hours=48)).timestamp())
+    assert f"created_at_i%3E{since}" in posts.requested[0]
+    # After several days without editions, the longer window stays.
+    week = FetchWindow(start=WINDOW.end - timedelta(days=7), end=WINDOW.end)
+    assert RULES.window_for(HN, week) == week
+
+
+def test_an_unnoticed_post_doesnt_hide_another_with_the_same_link():
+    posts = _Posts((1, 1, "same"), (2, 60, "same"))
+    items, _ = fetch_all([HN], lambda source: posts, WINDOW, RULES)
+    assert [i.signals["hn_points"] for i in items] == [60]
+
+
+def test_the_rules_only_affect_community_sources():
+    rules = CommunityRules.load()
+    sources = {s.adapter: s for s in load_sources() if s.enabled}
+    assert set(rules.minimum) == {"hn", "github_search"}
+    for adapter in ("rss", "sitemap", "hf_papers"):
+        assert rules.window_for(sources[adapter], WINDOW) == WINDOW
+    # Every rule names a signal that its adapter really gives.
+    items, _ = fetch_all(load_sources(), _fixtures_for, WINDOW)
+    for adapter, rule in rules.minimum.items():
+        names = {s.name for s in load_sources() if s.adapter == adapter}
+        assert all(rule["signal"] in i.signals for i in items if i.source in names)
 
 
 def test_disabled_sources_are_not_reported():
