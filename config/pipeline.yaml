@@ -1,27 +1,39 @@
 # Pipeline settings that aren't part of the rubric.
 
 enrichment:
-  model: claude-haiku-5-5
-  # Classification and short writing: low effort keeps thinking (and output tokens) small.
-  effort: low
-  # Room for thinking plus the JSON of a whole batch.
-  max_tokens: 16000
-  # Clusters per request.
-  batch_size: 20
-  # Prices change above 100,000 input tokens per request (five times more), so stay well below.
-  max_input_tokens_per_request: 80000
   # Spending cap for one run; the MAX_DAILY_USD environment variable overrides it.
-  max_daily_usd: 0.50
+  max_daily_usd: 1.00
   # Days of published stories that Claude checks each item against, so they don't come back.
   history_days: 7
-  # Used to forecast the cost before calling: JSON plus thinking per cluster.
-  estimated_output_tokens_per_item: 600
-  # USD per million tokens, for prompts of up to 100,000 tokens.
-  prices:
-    input: 0.10
-    output: 0.50
-    cache_write: 0.125
-    cache_read: 0.01
+  # The most relevant stories of the triage, which the final stage scores and writes again.
+  # More than the map shows, because some drop out. With 0 there is only the triage.
+  finalists: 45
+
+  # First stage: a cheap look at everything, to choose the finalists.
+  triage:
+    model: claude-haiku-5-5
+    # Low effort keeps thinking (and output tokens) small.
+    effort: low
+    # Room for thinking plus the JSON of a whole batch.
+    max_tokens: 16000
+    # Clusters per request.
+    batch_size: 20
+    # Prices change above 100,000 input tokens per request (five times more), so stay well below.
+    max_input_tokens_per_request: 80000
+    # Used to forecast the cost before calling: JSON plus thinking per cluster.
+    estimated_output_tokens_per_item: 350
+    # USD per million tokens, for prompts of up to 100,000 tokens.
+    prices: {input: 0.10, output: 0.50, cache_write: 0.125, cache_read: 0.01}
+
+  # Final stage: everything readers see. It also finds the items that tell the same story.
+  final:
+    model: claude-sonnet-5-6
+    effort: medium
+    max_tokens: 20000
+    batch_size: 10
+    max_input_tokens_per_request: 80000
+    estimated_output_tokens_per_item: 700
+    prices: {input: 2.00, output: 10.00, cache_write: 2.50, cache_read: 0.10}
 
 edition:
   # Most relevant clusters shown on the map; the rest are analysed but left out.

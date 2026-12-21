@@ -40,16 +40,38 @@ class CompletionError(Exception):
 
 
 @dataclass(frozen=True)
-class Settings:
+class Stage:
+    """One model and how to call it."""
+
     model: str
     effort: str
     max_tokens: int
     batch_size: int
     max_input_tokens_per_request: int
-    max_daily_usd: float
     estimated_output_tokens_per_item: int
-    history_days: int
     prices: dict[str, float]
+
+    @classmethod
+    def from_config(cls, config: dict[str, Any]) -> Stage:
+        return cls(
+            model=config["model"],
+            effort=config["effort"],
+            max_tokens=int(config["max_tokens"]),
+            batch_size=int(config["batch_size"]),
+            max_input_tokens_per_request=int(config["max_input_tokens_per_request"]),
+            estimated_output_tokens_per_item=int(config["estimated_output_tokens_per_item"]),
+            prices={key: float(value) for key, value in config["prices"].items()},
+        )
+
+
+@dataclass(frozen=True)
+class Settings:
+    triage: Stage
+    final: Stage
+    # How many stories go to the final stage; 0 leaves only the triage.
+    finalists: int
+    max_daily_usd: float
+    history_days: int
 
     @classmethod
     def load(cls, path: Path = CONFIG_PATH, env: dict[str, str] | None = None) -> Settings:
@@ -61,15 +83,11 @@ class Settings:
         except ValueError:
             raise ConfigError(f"MAX_DAILY_USD must be a number, got {cap!r}") from None
         return cls(
-            model=config["model"],
-            effort=config["effort"],
-            max_tokens=int(config["max_tokens"]),
-            batch_size=int(config["batch_size"]),
-            max_input_tokens_per_request=int(config["max_input_tokens_per_request"]),
+            triage=Stage.from_config(config["triage"]),
+            final=Stage.from_config(config["final"]),
+            finalists=int(config["finalists"]),
             max_daily_usd=max_daily_usd,
-            estimated_output_tokens_per_item=int(config["estimated_output_tokens_per_item"]),
             history_days=int(config["history_days"]),
-            prices={key: float(value) for key, value in config["prices"].items()},
         )
 
 
@@ -124,20 +142,23 @@ class Completion:
 
 
 class ClaudeClient:
-    """One structured-output request at a time, over the SDK client (or the recorded one)."""
+    """The model of one stage, over the SDK client (or the recorded one).
 
-    def __init__(self, sdk_client: Any, settings: Settings) -> None:
+    It sends one structured-output request at a time.
+    """
+
+    def __init__(self, sdk_client: Any, stage: Stage) -> None:
         self._client = sdk_client
-        self.settings = settings
+        self.stage = stage
 
     def _request(self, system: str, user: str, schema: dict[str, Any]) -> dict[str, Any]:
         return {
-            "model": self.settings.model,
+            "model": self.stage.model,
             # The system prompt is the same for every request of the run: cache it.
             "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": user}],
             "output_config": {
-                "effort": self.settings.effort,
+                "effort": self.stage.effort,
                 "format": {"type": "json_schema", "schema": schema},
             },
         }
@@ -152,7 +173,7 @@ class ClaudeClient:
     def complete(self, system: str, user: str, schema: dict[str, Any]) -> Completion:
         try:
             response = self._client.messages.create(
-                max_tokens=self.settings.max_tokens, **self._request(system, user, schema)
+                max_tokens=self.stage.max_tokens, **self._request(system, user, schema)
             )
         except anthropic.APIError as error:
             raise CompletionError(f"Claude API error: {_describe(error)}") from None
@@ -180,23 +201,20 @@ def _describe(error: anthropic.APIError) -> str:
     return f"HTTP {status} ({type(error).__name__})" if status else type(error).__name__
 
 
-def real_client(settings: Settings) -> ClaudeClient:
+def real_sdk() -> anthropic.Anthropic:
     """The SDK client. Needs ANTHROPIC_API_KEY, which only the daily workflow provides."""
     if not os.environ.get("ANTHROPIC_API_KEY"):
         raise ConfigError("ANTHROPIC_API_KEY is not set; use --dry-run outside GitHub Actions")
-    return ClaudeClient(anthropic.Anthropic(max_retries=2, timeout=180.0), settings)
-
-
-def recorded_client(settings: Settings, fixtures_dir: Path = FIXTURES_DIR) -> ClaudeClient:
-    return ClaudeClient(RecordedClaude(fixtures_dir), settings)
+    # A batch of the final stage can take a couple of minutes to write.
+    return anthropic.Anthropic(max_retries=2, timeout=600.0)
 
 
 class RecordedClaude:
     """Stands in for anthropic.Anthropic in --dry-run and tests, with hand-written answers.
 
-    enrichment.json maps a cluster's lead URL to its answer; duplicates.json lists pairs
-    of lead URLs with their verdict. Unknown items are left out of the answer, like a model
-    that skips one, and unknown pairs are "not the same news".
+    enrichment.json maps a cluster's lead URL to its answer, the same for both stages;
+    stories.json lists groups of lead URLs that tell the same story. Unknown items are left
+    out of the answer, like a model that skips one.
     """
 
     def __init__(self, fixtures_dir: Path = FIXTURES_DIR) -> None:
@@ -206,8 +224,7 @@ class RecordedClaude:
 class _RecordedMessages:
     def __init__(self, fixtures_dir: Path) -> None:
         self.enrichment = json.loads((fixtures_dir / "enrichment.json").read_text(encoding="utf-8"))
-        pairs = json.loads((fixtures_dir / "duplicates.json").read_text(encoding="utf-8"))
-        self.duplicates = {frozenset((p["a"], p["b"])): p["same_news"] for p in pairs}
+        self.stories = json.loads((fixtures_dir / "stories.json").read_text(encoding="utf-8"))
         self.created: list[dict[str, Any]] = []
 
     @staticmethod
@@ -221,18 +238,10 @@ class _RecordedMessages:
     def create(self, **request: Any) -> SimpleNamespace:
         self.created.append(request)
         payload = json.loads(request["messages"][-1]["content"])
-        if "pairs" in payload:
-            answer = {
-                "pairs": [
-                    {
-                        "pair": pair["pair"],
-                        "same_news": self.duplicates.get(
-                            frozenset((pair["a"]["url"], pair["b"]["url"])), False
-                        ),
-                    }
-                    for pair in payload["pairs"]
-                ]
-            }
+        if "stories" in payload:
+            ids = {story["url"]: story["id"] for story in payload["stories"]}
+            groups = [[ids[url] for url in urls if url in ids] for urls in self.stories]
+            answer = {"groups": [{"ids": group} for group in groups if len(group) > 1]}
         else:
             answer = {
                 "items": [

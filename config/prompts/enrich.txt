@@ -31,7 +31,7 @@ Text fields:
 - short_name: the name readers know it by, such as a product, model or paper name. At most 40 characters.
 - title: a plain, factual headline. At most 100 characters.
 - org: the organization behind it; "Various" if several, "Independent research" if none.
-- summary: two or three sentences of plain facts. At most 350 characters.
+- summary: two or three sentences of plain facts, only what the item says. At most 350 characters. When it says little, one short sentence is enough: never pad it, guess or explain where the item was posted.
 - why: one sentence on why it matters to the reader. At most 200 characters.
 - tags: up to 4 short labels about availability, price, region or caveats, such as "Open weights", "Beta", "EU only" or "Vendor's figures".
 - entities: up to 8 canonical names of the organizations, products and models involved. When they apply, use these canonical families: {families}.

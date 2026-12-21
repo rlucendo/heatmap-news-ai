@@ -12,11 +12,6 @@ from pipeline.claude import ClaudeClient, CompletionError, ConfigError, Settings
 SCHEMA = {"type": "object", "properties": {}, "additionalProperties": False}
 
 
-def _settings(**changes) -> Settings:
-    base = Settings.load(env={})
-    return Settings(**{**base.__dict__, **changes})
-
-
 class FakeMessages:
     def __init__(self, response=None, error=None):
         self.response, self.error, self.requests = response, error, []
@@ -49,14 +44,16 @@ def _text(text):
 
 
 def _client(messages):
-    return ClaudeClient(SimpleNamespace(messages=messages), _settings())
+    return ClaudeClient(SimpleNamespace(messages=messages), Settings.load(env={}).triage)
 
 
 def test_settings_come_from_config_and_the_environment():
     settings = Settings.load(env={})
-    assert settings.model == "claude-haiku-5-5"
-    assert settings.max_daily_usd == 0.5
-    assert settings.max_input_tokens_per_request < 100_000
+    assert settings.triage.model == "claude-haiku-5-5"
+    assert settings.triage.max_input_tokens_per_request < 100_000
+    assert settings.final.model == "claude-sonnet-5-6"
+    assert settings.finalists >= 30
+    assert settings.max_daily_usd == 1.0
     assert Settings.load(env={"MAX_DAILY_USD": "0.2"}).max_daily_usd == 0.2
     with pytest.raises(ConfigError):
         Settings.load(env={"MAX_DAILY_USD": "a lot"})
@@ -85,7 +82,7 @@ def test_request_shape():
         "effort": "low",
         "format": {"type": "json_schema", "schema": SCHEMA},
     }
-    # Haiku 5.5 rejects sampling parameters and prefill.
+    # Haiku 5.5 and Sonnet 5.6 reject sampling parameters and prefill.
     assert not {"temperature", "top_p", "top_k"} & set(request)
 
 
@@ -140,10 +137,9 @@ def test_count_tokens_sends_the_same_request():
 def test_real_client_needs_the_key(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     with pytest.raises(ConfigError, match="ANTHROPIC_API_KEY is not set"):
-        claude.real_client(_settings())
+        claude.real_sdk()
 
 
 def test_real_client_uses_the_sdk(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-real")
-    client = claude.real_client(_settings())
-    assert isinstance(client._client, anthropic.Anthropic)
+    assert isinstance(claude.real_sdk(), anthropic.Anthropic)

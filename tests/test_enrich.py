@@ -1,5 +1,6 @@
 """The enrichment step, with recorded or scripted answers instead of the API."""
 
+import dataclasses
 import json
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
@@ -9,10 +10,9 @@ import yaml
 from jsonschema import Draft202012Validator
 
 from pipeline import cli
-from pipeline.claude import ClaudeClient, RecordedClaude, Settings
-from pipeline.dedupe import DoubtfulPair
+from pipeline.claude import RecordedClaude, Settings
 from pipeline.enrich import (
-    DUPLICATES_SCHEMA,
+    STORIES_SCHEMA,
     BudgetExceeded,
     batch_message,
     check_answer,
@@ -33,9 +33,16 @@ UNSUPPORTED = {"minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "mu
 UNSUPPORTED |= {"maxLength", "pattern", "nullable", "minItems", "maxItems"}
 
 
-def _settings(**changes) -> Settings:
+def _settings(finalists: int = 0, max_daily_usd: float = 1.0, **stage) -> Settings:
+    """Only the triage unless there are finalists. `stage` changes both stages."""
     base = Settings.load(env={})
-    return Settings(**{**base.__dict__, **changes})
+    return dataclasses.replace(
+        base,
+        finalists=finalists,
+        max_daily_usd=max_daily_usd,
+        triage=dataclasses.replace(base.triage, **stage),
+        final=dataclasses.replace(base.final, **stage),
+    )
 
 
 def _item(n: int, **changes) -> Item:
@@ -81,7 +88,10 @@ def _answer(cluster_id: str, **changes) -> dict:
 
 
 class ScriptedMessages:
-    """Answers every request with answer(payload) -> (stop_reason, json or None, output tokens)."""
+    """Answers every request with answer(payload) -> (stop_reason, json or None, output tokens).
+
+    payload["model"] says which stage asks.
+    """
 
     def __init__(self, answer):
         self.answer = answer
@@ -91,7 +101,7 @@ class ScriptedMessages:
         return SimpleNamespace(input_tokens=len(request["messages"][-1]["content"]) // 4 + 500)
 
     def create(self, **request):
-        payload = json.loads(request["messages"][-1]["content"])
+        payload = {**json.loads(request["messages"][-1]["content"]), "model": request["model"]}
         self.created.append(payload)
         stop_reason, data, output_tokens = self.answer(payload)
         content = [SimpleNamespace(type="text", text=json.dumps(data))] if data is not None else []
@@ -105,8 +115,9 @@ class ScriptedMessages:
 
 
 def _scripted(answer, **settings):
+    """The client and settings that enrich() takes first, and the messages sent."""
     messages = ScriptedMessages(answer)
-    return ClaudeClient(SimpleNamespace(messages=messages), _settings(**settings)), messages
+    return (SimpleNamespace(messages=messages), _settings(**settings)), messages
 
 
 def _answer_all(payload):
@@ -126,9 +137,9 @@ def _walk(node):
             yield from _walk(value)
 
 
-@pytest.mark.parametrize("schema_name", ["enrichment", "duplicates"])
+@pytest.mark.parametrize("schema_name", ["enrichment", "stories"])
 def test_schemas_use_only_what_structured_outputs_support(rubric, schema_name):
-    schema = enrichment_schema(rubric) if schema_name == "enrichment" else DUPLICATES_SCHEMA
+    schema = enrichment_schema(rubric) if schema_name == "enrichment" else STORIES_SCHEMA
     Draft202012Validator.check_schema(schema)
     for node in _walk(schema):
         assert not UNSUPPORTED & set(node), node
@@ -168,9 +179,9 @@ def test_cluster_payload_is_short_and_has_the_signals():
 
 def test_batches_respect_size_and_token_limit():
     clusters = [_cluster(n) for n in range(45)]
-    assert [len(b) for b in make_batches(clusters, _settings(batch_size=20))] == [20, 20, 5]
+    assert [len(b) for b in make_batches(clusters, _settings(batch_size=20).triage)] == [20, 20, 5]
     small = _settings(batch_size=100, max_input_tokens_per_request=200)
-    assert all(len(batch_message(b)) <= 3 * 200 + 400 for b in make_batches(clusters, small))
+    assert all(len(batch_message(b)) <= 3 * 200 + 400 for b in make_batches(clusters, small.triage))
 
 
 def test_date_label():
@@ -199,7 +210,7 @@ def test_check_answer_clamps_trims_and_computes_the_penalty(rubric):
     )
     result = check_answer(cluster, answer, rubric)
     assert result["scores"] == {"coverage": 40, "traction": 73, "fit": 100, "applicability": 0, "impact": 40}
-    assert len(result["summary"]) <= 600 and result["summary"].endswith("…")
+    assert len(result["summary"]) <= 400 and result["summary"].endswith("…")
     assert result["tags"] == ["Beta", "EU"]
     assert result["penalties"] == ["unverified_claims", "unconfirmed"] and result["penalty"] == 25
     assert result["sources"] == [{"name": "TechCrunch · AI", "url": "https://example.com/story-1"}]
@@ -227,16 +238,16 @@ def test_check_answer_falls_back_to_the_lead_title(rubric):
 def test_forecast_over_the_cap_sends_nothing(rubric):
     client, messages = _scripted(_answer_all, max_daily_usd=0.000001)
     with pytest.raises(BudgetExceeded, match="over the cap"):
-        enrich(client, [_cluster(n) for n in range(10)], [], rubric, ENTITIES)
+        enrich(*client, [_cluster(n) for n in range(10)], rubric, ENTITIES)
     assert messages.created == []
 
 
 def test_all_clusters_enriched_in_batches(rubric):
     client, messages = _scripted(_answer_all, batch_size=4)
-    result = enrich(client, [_cluster(n) for n in range(10)], [], rubric, ENTITIES)
+    result = enrich(*client, [_cluster(n) for n in range(10)], rubric, ENTITIES)
     assert len(result.items) == 10 and not result.failed
     assert [len(p["items"]) for p in messages.created] == [4, 4, 2]
-    assert result.usage.requests == 3
+    assert result.usage["claude-haiku-5-5"].requests == 3
 
 
 def test_a_failed_batch_is_split_until_it_works(rubric):
@@ -246,7 +257,7 @@ def test_a_failed_batch_is_split_until_it_works(rubric):
         return _answer_all(payload)
 
     client, messages = _scripted(refuse_big_batches, batch_size=8)
-    result = enrich(client, [_cluster(n) for n in range(8)], [], rubric, ENTITIES)
+    result = enrich(*client, [_cluster(n) for n in range(8)], rubric, ENTITIES)
     assert len(result.items) == 8 and not result.failed
     assert sorted(len(p["items"]) for p in messages.created) == [2, 2, 2, 2, 4, 4, 8]
 
@@ -256,7 +267,7 @@ def test_a_skipped_item_is_retried_once_then_reported(rubric):
         return "end_turn", {"items": [_answer(i["id"]) for i in payload["items"] if i["id"] != "c-003"]}, 500
 
     client, messages = _scripted(skip_one)
-    result = enrich(client, [_cluster(n) for n in range(6)], [], rubric, ENTITIES)
+    result = enrich(*client, [_cluster(n) for n in range(6)], rubric, ENTITIES)
     assert len(result.items) == 5
     assert result.failed == {"c-003": "no answer for this item"}
     assert [len(p["items"]) for p in messages.created] == [6, 1]
@@ -264,7 +275,7 @@ def test_a_skipped_item_is_retried_once_then_reported(rubric):
 
 def test_answers_with_unknown_ids_never_loop(rubric):
     client, messages = _scripted(lambda p: ("end_turn", {"items": [_answer("c-unknown")]}, 100))
-    result = enrich(client, [_cluster(n) for n in range(4)], [], rubric, ENTITIES)
+    result = enrich(*client, [_cluster(n) for n in range(4)], rubric, ENTITIES)
     assert result.items == [] and len(result.failed) == 4
     assert len(messages.created) == 7  # 4, then 2 + 2, then 1 + 1 + 1 + 1
 
@@ -279,7 +290,7 @@ def test_off_topic_and_invalid_answers(rubric):
         )
 
     client, _ = _scripted(mixed)
-    result = enrich(client, [_cluster(n) for n in range(3)], [], rubric, ENTITIES)
+    result = enrich(*client, [_cluster(n) for n in range(3)], rubric, ENTITIES)
     assert [i["cluster_id"] for i in result.items] == ["c-002"]
     assert [i["cluster_id"] for i in result.dropped] == ["c-000"]
     assert result.failed["c-001"].startswith("invalid answer")
@@ -292,46 +303,110 @@ def test_spending_cap_stops_later_batches(rubric):
         batch_size=2,
         max_daily_usd=1.2,
     )
-    result = enrich(client, [_cluster(n) for n in range(6)], [], rubric, ENTITIES)
+    result = enrich(*client, [_cluster(n) for n in range(6)], rubric, ENTITIES)
     assert len(messages.created) == 2
     assert len(result.items) == 4
     assert set(result.failed.values()) == {"spending cap reached"}
 
 
-def test_confirmed_duplicates_are_merged_and_rescored(rubric):
-    a = Cluster(id="c-a", items=[_item(1)], outlets=["TechCrunch"])
-    b = Cluster(id="c-b", items=[_item(2, source="The Decoder", source_weight=3)], outlets=["The Decoder"])
-    c = Cluster(id="c-c", items=[_item(3)], outlets=["TechCrunch"])
+# Stories and the final stage
+
+
+HAIKU, SONNET = "claude-haiku-5-5", "claude-sonnet-5-6"
+
+
+def _two_stages(groups=(), final=None):
+    """The triage gives every cluster its number as fit; `final` changes Sonnet's answers."""
 
     def answer(payload):
-        if "pairs" in payload:
-            return (
-                "end_turn",
-                {"pairs": [{"pair": 1, "same_news": True}, {"pair": 2, "same_news": False}]},
-                50,
-            )
-        return _answer_all(payload)
+        if "stories" in payload:
+            assert payload["model"] == SONNET
+            return "end_turn", {"groups": [{"ids": list(group)} for group in groups]}, 50
+        if payload["model"] == HAIKU:
+            answers = [_answer(i["id"], fit=int(i["id"][-2:]), title="Draft") for i in payload["items"]]
+            return "end_turn", {"items": answers}, 100
+        if final:
+            return final(payload)
+        return "end_turn", {"items": [_answer(i["id"], title="Final") for i in payload["items"]]}, 100
 
-    client, _ = _scripted(answer)
-    pairs = [DoubtfulPair("c-a", "c-b", 0.6), DoubtfulPair("c-b", "c-c", 0.55)]
-    result = enrich(client, [a, b, c], pairs, rubric, ENTITIES)
-    assert result.merged_pairs == [("c-a", "c-b")]
-    merged = [i for i in result.items if i["cluster_size"] == 2]
-    assert len(merged) == 1 and merged[0]["scores"]["coverage"] == 40
-    assert len(result.items) == 2
+    return answer
 
 
-def test_a_failed_duplicate_check_keeps_the_pairs_apart(rubric):
+def test_readers_only_see_the_final_answers_of_the_best_items(rubric):
+    client, messages = _scripted(_two_stages(), finalists=3)
+    result = enrich(*client, [_cluster(n) for n in range(8)], rubric, ENTITIES)
+    assert result.in_scope == 8
+    assert [i["cluster_id"] for i in result.items] == ["c-007", "c-006", "c-005"]
+    assert {i["title"] for i in result.items} == {"Final"}
+    # Everything once to the triage, one look for stories, and only the best again.
+    sent = [(p["model"], len(p.get("items") or p["stories"])) for p in messages.created]
+    assert sent == [(HAIKU, 8), (SONNET, 8), (SONNET, 3)]
+    assert set(result.usage) == {HAIKU, SONNET}
+
+
+def test_items_of_one_story_are_merged_and_measured_again(rubric):
+    clusters = [
+        Cluster(id="c-001", items=[_item(1)], outlets=["TechCrunch"]),
+        Cluster(id="c-002", items=[_item(2, source="The Decoder", source_weight=3)], outlets=["The Decoder"]),
+        Cluster(id="c-003", items=[_item(3)], outlets=["TechCrunch"]),
+    ]
+    client, messages = _scripted(_two_stages(groups=[["c-001", "c-002"]]), finalists=10)
+    result = enrich(*client, clusters, rubric, ENTITIES)
+    assert result.stories == [["Story number 1 about agents", "Story number 2 about agents"]]
+    assert result.in_scope == 2 and len(result.items) == 2
+    merged = next(i for i in result.items if i["cluster_size"] == 2)
+    assert merged["scores"]["coverage"] == 40
+    assert [s["name"] for s in merged["sources"]] == ["TechCrunch · AI", "The Decoder"]
+
+
+def test_strange_story_groups_are_ignored(rubric):
+    groups = [["c-001"], ["c-001", "c-unknown"], ["c-002", "c-002"], ["c-001", "c-003"], ["c-003", "c-002"]]
+    client, _ = _scripted(_two_stages(groups=groups), finalists=10)
+    result = enrich(*client, [_cluster(n) for n in range(1, 5)], rubric, ENTITIES)
+    assert result.stories == [["Story number 1 about agents", "Story number 3 about agents"]]
+    assert len(result.items) == 3
+
+
+def test_a_failed_final_stage_keeps_the_answers_of_the_triage(rubric):
+    client, _ = _scripted(_two_stages(final=lambda payload: ("refusal", None, 0)), finalists=2)
+    result = enrich(*client, [_cluster(n) for n in range(4)], rubric, ENTITIES)
+    assert [(i["cluster_id"], i["title"]) for i in result.items] == [("c-003", "Draft"), ("c-002", "Draft")]
+    assert set(result.not_rewritten) == {"c-003", "c-002"} and not result.failed
+
+
+def test_a_failed_look_for_stories_keeps_the_items_apart(rubric):
     def answer(payload):
-        if "pairs" in payload:
+        if "stories" in payload:
             return "refusal", None, 0
-        return _answer_all(payload)
+        return _two_stages()(payload)
 
-    client, _ = _scripted(answer)
-    result = enrich(
-        client, [_cluster(1), _cluster(2)], [DoubtfulPair("c-001", "c-002", 0.6)], rubric, ENTITIES
-    )
-    assert result.merged_pairs == [] and len(result.items) == 2
+    client, _ = _scripted(answer, finalists=5)
+    result = enrich(*client, [_cluster(n) for n in range(3)], rubric, ENTITIES)
+    assert result.stories == [] and len(result.items) == 3
+
+
+def test_the_final_stage_can_drop_an_item(rubric):
+    def final(payload):
+        ids = [i["id"] for i in payload["items"]]
+        return "end_turn", {"items": [_answer(i, in_scope=i != "c-002") for i in ids]}, 100
+
+    client, _ = _scripted(_two_stages(final=final), finalists=5)
+    result = enrich(*client, [_cluster(n) for n in range(3)], rubric, ENTITIES)
+    assert [i["cluster_id"] for i in result.items] == ["c-001", "c-000"]
+    assert [i["cluster_id"] for i in result.dropped] == ["c-002"]
+
+
+def test_the_cap_covers_both_stages(rubric):
+    def expensive(payload):
+        stop, data, _ = _two_stages()(payload)
+        return stop, data, 2_000_000 if payload["model"] == HAIKU else 100
+
+    # The triage alone spends a dollar: the final stage has no room.
+    client, messages = _scripted(expensive, finalists=3, max_daily_usd=1.0)
+    result = enrich(*client, [_cluster(n) for n in range(5)], rubric, ENTITIES)
+    assert [p["model"] for p in messages.created] == [HAIKU]
+    assert {i["title"] for i in result.items} == {"Draft"} and len(result.items) == 3
+    assert set(result.not_rewritten.values()) == {"spending cap reached"}
 
 
 def test_recorded_answers_cover_the_dry_run(rubric, tmp_path):
@@ -339,12 +414,10 @@ def test_recorded_answers_cover_the_dry_run(rubric, tmp_path):
     assert cli.main(["group", "--out", str(tmp_path)]) == 0
     grouped = json.loads((tmp_path / "group" / "clusters.json").read_text(encoding="utf-8"))
     clusters = [Cluster.from_json(c) for c in grouped["clusters"]]
-    pairs = [DoubtfulPair(p["a"], p["b"], p["similarity"]) for p in grouped["doubtful"]]
-    client = ClaudeClient(RecordedClaude(), _settings())
-    result = enrich(client, clusters, pairs, rubric, ENTITIES)
+    result = enrich(RecordedClaude(), _settings(finalists=45), clusters, rubric, ENTITIES)
     assert len(result.items) == 13 and len(result.dropped) == 1 and not result.failed
     assert result.dropped[0]["title"] == "A field guide to restoring old bicycles"
-    assert len(result.merged_pairs) == 1
+    assert len(result.stories) == 1
 
 
 def test_enrich_command_dry_run(tmp_path, monkeypatch, capsys):
@@ -358,15 +431,15 @@ def test_enrich_command_dry_run(tmp_path, monkeypatch, capsys):
     assert cli.main(["enrich", "--dry-run", "--out", str(tmp_path), "--summary", str(summary)]) == 0
 
     result = json.loads((tmp_path / "enrich" / "items.json").read_text(encoding="utf-8"))
-    assert result["model"] == "claude-haiku-5-5"
+    assert set(result["usage"]) == {HAIKU, SONNET}
     assert len(result["items"]) == 13 and len(result["dropped"]) == 1
-    assert result["usage"]["requests"] == 2
-    assert result["usage"]["cost_usd"] <= result["forecast"]["cost_usd"]
+    # One batch for the triage; for the final model, the stories and two batches.
+    assert {model: usage["requests"] for model, usage in result["usage"].items()} == {HAIKU: 1, SONNET: 3}
+    assert 0 < result["cost_usd"] <= result["forecast"]["cost_usd"]
     item = next(i for i in result["items"] if i["short_name"] == "Example Labs Coder Small")
     assert item["penalty"] == 10 and item["scores"]["coverage"] == 40
-    assert (
-        "13 in scope, 1 off-topic, 0 already published, 0 failed, 1 duplicates merged"
-        in summary.read_text(encoding="utf-8")
+    assert "13 in scope, 1 off-topic, 0 already published, 0 failed, 1 stories merged" in summary.read_text(
+        encoding="utf-8"
     )
     assert "Example Labs Coder Small" in capsys.readouterr().out
 
@@ -411,7 +484,7 @@ def test_a_story_already_published_only_comes_back_with_news(rubric):
             100,
         )
     )
-    result = enrich(client, [_cluster(n) for n in range(4)], [], rubric, ENTITIES, _history())
+    result = enrich(*client, [_cluster(n) for n in range(4)], rubric, ENTITIES, _history())
     assert result.repeated == [{"title": "Story number 0 about agents", "id": "example-model"}]
     assert [(i["cluster_id"], i["follow_up_of"]) for i in result.items] == [
         ("c-001", "example-model"),
@@ -428,9 +501,8 @@ def test_clusters_with_only_published_links_are_dropped_without_asking(rubric):
         return "end_turn", {"items": [_answer(i["id"]) for i in payload["items"]]}, 100
 
     history = _history(links={"example.com/story-0": "example-model"})
-    pairs = [DoubtfulPair("c-000", "c-001", 0.6)]
     client, _ = _scripted(answer)
-    result = enrich(client, [_cluster(0), _cluster(1)], pairs, rubric, ENTITIES, history)
+    result = enrich(*client, [_cluster(0), _cluster(1)], rubric, ENTITIES, history)
     assert asked == ["c-001"]
     assert result.repeated == [{"title": "Story number 0 about agents", "id": "example-model"}]
 
@@ -446,12 +518,12 @@ def test_the_forecast_counts_the_cached_prompt_once(rubric):
         lambda payload: ("end_turn", {"items": [_answer(i["id"]) for i in payload["items"]]}, 100),
         batch_size=1,
     )
-    prices = client.settings.prices
-    result = enrich(client, [_cluster(n) for n in range(3)], [], rubric, ENTITIES)
+    prices = client[1].triage.prices
+    result = enrich(*client, [_cluster(n) for n in range(3)], rubric, ENTITIES)
     # The scripted client counts 500 tokens for the system prompt, plus the messages.
     messages = result.forecast["input_tokens"] - 3 * 500
     expected = messages * prices["input"] + 500 * prices["cache_write"] + 2 * 500 * prices["cache_read"]
-    expected += result.forecast["output_tokens"] * prices["output"]
+    expected += 3 * client[1].triage.estimated_output_tokens_per_item * prices["output"]
     assert result.forecast["cost_usd"] == pytest.approx(expected / 1e6, abs=1e-6)
 
 
@@ -488,7 +560,7 @@ def test_a_copied_summary_is_asked_for_again_once(rubric):
         return "end_turn", {"items": answers}, 100
 
     client, _ = _scripted(answer)
-    result = enrich(client, [_cluster(n, excerpt=EXCERPT) for n in range(3)], [], rubric, ENTITIES)
+    result = enrich(*client, [_cluster(n, excerpt=EXCERPT) for n in range(3)], rubric, ENTITIES)
     assert notes == [(False, ["c-000", "c-001", "c-002"]), (True, ["c-000", "c-001"])]
     assert sorted(i["cluster_id"] for i in result.items) == ["c-001", "c-002"]
     assert result.failed == {"c-000": "its text copied an excerpt twice"}

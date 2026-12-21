@@ -37,6 +37,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 21. **Stories don't come back without news** (approved on Dec 22, 2026): Claude compares each item with the stories of the last 7 days. More coverage of the same facts is left out; a new fact comes back linked to the earlier edition.
 22. **Written by AI, and it says so** (approved on Dec 22, 2026): every view and the detail of each item carry the notice, and the About page explains it. Article 50(4) of the EU AI Act asks for it since Aug 2, 2026, for texts that inform the public and that nobody reviews.
 23. **Source policy** (approved on Dec 22, 2026): title, link, source name and our own summary of up to 400 characters, never images or text of the articles. A summary that repeats 8 words in a row of an excerpt is asked for again once, and the item is left out if it happens again. Conditional requests (ETag) were discarded: each run starts from an empty machine, so they wouldn't save anything.
+24. **Sonnet writes what readers see** (approved on Dec 22, 2026): quality comes first, with up to $1 a day. Claude Haiku 5.5 looks at everything, and Claude Sonnet 5.6 groups the items that tell the same story and scores and writes the finalists.
 
 ## Setup status (Dec 21, 2026)
 

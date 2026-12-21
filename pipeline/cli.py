@@ -28,8 +28,8 @@ import yaml
 from pipeline.archive import write_archive
 from pipeline.blocklist import Blocklist
 from pipeline.build import EditionSettings, InvalidEdition, build_edition, write_edition
-from pipeline.claude import CompletionError, ConfigError, Settings, real_client, recorded_client
-from pipeline.dedupe import DoubtfulPair, group
+from pipeline.claude import CompletionError, ConfigError, RecordedClaude, Settings, real_sdk
+from pipeline.dedupe import group
 from pipeline.dedupe import summary_markdown as group_summary
 from pipeline.enrich import BudgetExceeded, enrich
 from pipeline.enrich import summary_markdown as enrich_summary
@@ -151,15 +151,14 @@ def enrich_command(args: argparse.Namespace) -> int:
         return 2
     grouped = json.loads(source.read_text(encoding="utf-8"))
     clusters = [Cluster.from_json(cluster) for cluster in grouped["clusters"]]
-    doubtful = [DoubtfulPair(p["a"], p["b"], p["similarity"]) for p in grouped["doubtful"]]
     entities = yaml.safe_load((ROOT / "config" / "entities.yaml").read_text(encoding="utf-8"))
 
     try:
         settings = Settings.load()
-        client = recorded_client(settings) if args.dry_run else real_client(settings)
+        sdk_client = RecordedClaude() if args.dry_run else real_sdk()
         now = args.now or (DRY_RUN_NOW if args.dry_run else datetime.now(UTC))
         history = History.load(args.data, edition_id_for(now), settings.history_days)
-        result = enrich(client, clusters, doubtful, load_rubric(), entities, history)
+        result = enrich(sdk_client, settings, clusters, load_rubric(), entities, history)
     except ConfigError as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
@@ -173,7 +172,7 @@ def enrich_command(args: argparse.Namespace) -> int:
     text = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
     (out / "items.json").write_text(text, encoding="utf-8")
 
-    summary = enrich_summary(result, settings)
+    summary = enrich_summary(result, settings, load_rubric())
     print(summary)
     print(f"Written to {out / 'items.json'}")
     if args.summary:
