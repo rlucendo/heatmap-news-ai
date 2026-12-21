@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI News Map</title>
+<meta name="description" content="A daily treemap of what's new in AI: each tile is an item, its area is its relevance and its color is its maturity horizon (ready now, emerging, long term).">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>AI News Map</h1>
+<p class="lede" id="lede"></p>
+<ul class="figs" id="figs"></ul>
+</div>
+</header>
+
+<main class="band mapsec">
+<div class="wrap">
+<div class="ctl" id="ctl" role="group" aria-label="Filters"></div>
+<div class="lay">
+<div>
+<div id="box" role="group" aria-label="Items: area by relevance, color by horizon"></div>
+<p class="note" id="note">Area = relevance (0–100). Color = horizon. Tap a tile to see the details.</p>
+</div>
+<aside id="det" aria-live="polite"></aside>
+</div>
+</div>
+</main>
+
+<section class="band ranking">
+<div class="wrap">
+<h2>Ranking</h2>
+<p class="sub">The same items as on the map, sorted by relevance. It follows the filters.</p>
+<ol class="rk" id="rank"></ol>
+</div>
+</section>
+
+<section class="band rubric">
+<div class="wrap">
+<h2>How items are scored and classified</h2>
+<p class="sub">Relevance = weighted sum of five criteria (0–100) minus penalties.</p>
+<div class="cols">
+<div>
+<h3 class="k">Rubric</h3>
+<div id="rub"></div>
+<p class="pen-title">Penalties</p>
+<ul class="pen" id="pen"></ul>
+</div>
+<div>
+<h3 class="k">Horizon (color)</h3>
+<ul class="tx" id="horizons"></ul>
+<h3 class="k types-title">Type (map blocks)</h3>
+<ul class="tx" id="types"></ul>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="band foot">
+<div class="wrap">
+<h2>About this map</h2>
+<p>Each edition is built by an open-source pipeline from public sources. It groups duplicate stories, measures how many sources cover each item and how much attention it gets, and an AI model classifies and scores it with the rubric above.</p>
+<p>Summaries are original. Follow the source links for the full stories.</p>
+<p><a href="https://github.com/rlucendo/heatmap-news-ai">Source code on GitHub</a> · <a id="json" href="data/editions.json">Edition data (JSON)</a></p>
+</div>
+</footer>
+
+<div id="tip" role="tooltip"></div>
+
+</body>
+</html>

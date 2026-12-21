@@ -1,6 +1,9 @@
 # Pipeline output from --dry-run
 out/
 
+# Site build output (python -m pipeline.build_site)
+_site/
+
 # Python
 __pycache__/
 *.py[cod]

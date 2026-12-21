@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: install test validate lint format
+.PHONY: install test validate lint format site serve
 
 # install: install the pipeline in editable mode with the dev tools
 install:
@@ -23,3 +23,11 @@ lint:
 format:
 	$(PYTHON) -m ruff check --fix .
 	$(PYTHON) -m ruff format .
+
+# site: build the publishable site (site/ + data/) into _site/
+site:
+	$(PYTHON) -m pipeline.build_site
+
+# serve: build the site and serve it at http://127.0.0.1:8000/
+serve:
+	$(PYTHON) -m pipeline.build_site --serve
