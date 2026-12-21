@@ -13,6 +13,11 @@ export function formatDate(isoDate, withYear = true) {
   return withYear ? `${month} ${day}, ${year}` : `${month} ${day}`;
 }
 
+/** "2026-12-22T13:30:00+01:00" -> "1:30 PM", in the reader's time zone. */
+export function formatTime(timestamp) {
+  return new Date(timestamp).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+}
+
 /** "2026-12-21", -6 -> "2026-12-15". Dates without time zones, as UTC days. */
 export function addDays(isoDate, days) {
   const [year, month, day] = isoDate.split("-").map(Number);

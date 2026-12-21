@@ -43,6 +43,7 @@ class InvalidEdition(Exception):
 @dataclass(frozen=True)
 class EditionSettings:
     max_items: int
+    max_items_updated: int
     empty_note: str
     failed_note: str
 
@@ -51,6 +52,7 @@ class EditionSettings:
         config = yaml.safe_load(path.read_text(encoding="utf-8"))["edition"]
         return cls(
             max_items=int(config["max_items"]),
+            max_items_updated=int(config["max_items_updated"]),
             empty_note=config["empty_note"],
             failed_note=config["failed_note"],
         )
@@ -71,32 +73,24 @@ def _unique(base: str, taken: set[str]) -> str:
     return candidate
 
 
-def build_edition(
+def edition_items(
     enriched: list[dict[str, Any]],
-    *,
-    now: datetime,
-    window_start: datetime,
-    rubric: dict[str, Any],
-    settings: EditionSettings,
-    note: str | None = None,
-    published_ids: frozenset[str] = frozenset(),
-) -> dict[str, Any]:
-    """The edition document for `now`, with the top items by relevance.
+    rubric_weights: dict[str, float],
+    published_ids: frozenset[str] | set[str] = frozenset(),
+    stories: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """The items as an edition holds them, the most relevant first.
 
     A follow-up keeps the id of its story, which joins its editions in the Week view and
-    the search. Any other item gets an id that no earlier edition used.
+    the search, unless that id is already in this edition (`stories`). Any other item gets
+    an id that no earlier edition used.
     """
-    rubric_weights = weights(rubric)
-    scored = []
-    for item in enriched:
-        scored.append((relevance(item["scores"], rubric_weights, item["penalty"]), item))
+    scored = [(relevance(i["scores"], rubric_weights, i["penalty"]), i) for i in enriched]
     scored.sort(key=lambda pair: (-pair[0], pair[1]["short_name"].lower()))
-
-    shown = scored[: settings.max_items]
     taken = set(published_ids)
-    stories: set[str] = set()
+    stories = set(stories or ())
     items = []
-    for value, item in shown:
+    for value, item in scored:
         story = item.get("follow_up_of")
         if story and story not in stories:
             item_id = story
@@ -115,10 +109,26 @@ def build_edition(
                 "sources": item["sources"],
             }
         )
+    return items
+
+
+def build_edition(
+    enriched: list[dict[str, Any]],
+    *,
+    now: datetime,
+    window_start: datetime,
+    rubric: dict[str, Any],
+    settings: EditionSettings,
+    note: str | None = None,
+    published_ids: frozenset[str] = frozenset(),
+) -> dict[str, Any]:
+    """The edition document for `now`, with the top items by relevance."""
+    rubric_weights = weights(rubric)
+    items = edition_items(enriched, rubric_weights, published_ids)[: settings.max_items]
 
     edition_id = edition_id_for(now)
     edition: dict[str, Any] = {
-        "schema_version": 1,
+        "schema_version": 2,
         "edition_id": edition_id,
         "published_at": now.astimezone(EDITION_TZ).isoformat(timespec="seconds"),
         "window": {"from": window_start.astimezone(EDITION_TZ).date().isoformat(), "to": edition_id},

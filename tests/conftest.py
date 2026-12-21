@@ -122,9 +122,9 @@ def open_page(browser):
 
     def _open(url: str, phone: bool = False) -> Page:
         if phone:
-            page = browser.new_page(viewport=PHONE, is_mobile=True, has_touch=True)
+            page = browser.new_page(viewport=PHONE, is_mobile=True, has_touch=True, timezone_id="UTC")
         else:
-            page = browser.new_page(viewport=DESKTOP)
+            page = browser.new_page(viewport=DESKTOP, timezone_id="UTC")
         errors: list[str] = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)

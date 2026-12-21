@@ -368,7 +368,7 @@ class Answers:
     kept: dict[str, dict[str, Any]] = field(default_factory=dict)
     raw: dict[str, dict[str, Any]] = field(default_factory=dict)
     dropped: list[dict[str, Any]] = field(default_factory=list)
-    repeated: list[dict[str, str]] = field(default_factory=list)
+    repeated: list[dict[str, Any]] = field(default_factory=list)
     failed: dict[str, str] = field(default_factory=dict)
 
 
@@ -382,8 +382,8 @@ class EnrichResult:
     failed: dict[str, str]
     # Titles of the items that told the same story and were merged.
     stories: list[list[str]]
-    # Stories already published that add nothing: title and id of the earlier item.
-    repeated: list[dict[str, str]]
+    # Stories already published that add nothing: title, sources and id of the earlier item.
+    repeated: list[dict[str, Any]]
     # Finalists that keep the text of the triage, and why.
     not_rewritten: dict[str, str]
     forecast: dict[str, Any]
@@ -520,7 +520,9 @@ def ask(
             if not item["in_scope"]:
                 result.dropped.append(item)
             elif not item["adds_news"]:
-                result.repeated.append({"title": cluster.lead.title, "id": item["follow_up_of"]})
+                result.repeated.append(
+                    {"title": cluster.lead.title, "id": item["follow_up_of"], "sources": item["sources"]}
+                )
             elif publish and copies_an_excerpt(item, cluster):
                 if rewrite:
                     result.failed[cluster.id] = "its text copied an excerpt twice"
@@ -578,7 +580,9 @@ def enrich(
     history = history or History()
     titles = {c.id: c.lead.title for c in clusters}
     clusters, known = history.split(clusters)
-    repeated = [{"title": titles[cluster_id], "id": story} for cluster_id, story in known.items()]
+    repeated: list[dict[str, Any]] = [
+        {"title": titles[cluster_id], "id": story, "sources": []} for cluster_id, story in known.items()
+    ]
 
     triage = ClaudeClient(sdk_client, settings.triage)
     system = system_prompt(rubric, entities, history)

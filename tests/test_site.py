@@ -303,3 +303,20 @@ def test_about_page_sends_removal_requests_to_the_form_when_there_is_one(browser
     page.locator('#contact a[href="https://f.example/1"]').wait_for()
     assert errors == []
     page.close()
+
+
+def test_an_update_of_the_day_marks_what_it_added(open_page, serve_site):
+    today = _copy("2026-12-22", copy.deepcopy(EDITION_0["items"][:5]))
+    today.update(schema_version=2, published_at="2026-12-22T20:30:00+01:00")
+    today["items"][1]["added"] = "2026-12-22T13:30:00+01:00"
+    today["items"][3]["added"] = today["items"][4]["added"] = "2026-12-22T20:30:00+01:00"
+    url = serve_site("updated", EDITION_0, today)
+    page = open_page(url)
+    # Only the last update is new.
+    assert "Updated at 7:30 PM: 2 new." in " ".join(page.locator("#lede").inner_text().split())
+    new = {tile.get_attribute("data-id") for tile in page.locator(".tile.new").all()}
+    assert new == {today["items"][3]["id"], today["items"][4]["id"]}
+    assert page.locator(".tile.new").first.get_attribute("aria-label").endswith(", new")
+    assert page.locator("#rank .badge").count() == 2
+    for other in ("?view=week", "?d=2026-12-21"):
+        assert open_page(url + other).locator(".tile.new, .updated, .badge").count() == 0

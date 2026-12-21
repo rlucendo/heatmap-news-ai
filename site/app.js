@@ -4,7 +4,7 @@
 
 import { earlierOnTheMap, renderDetail } from "./detail.js";
 import { $, HORIZONS, el, getJSON, pageUrl, round, swatch } from "./dom.js";
-import { addDays, formatDate, formatRange, topLine } from "./format.js";
+import { addDays, formatDate, formatRange, formatTime, topLine } from "./format.js";
 import { squarify } from "./treemap.js";
 
 const WEEK_DAYS = 7;
@@ -126,6 +126,10 @@ class MapView {
     this.items = edition.items.map((item) => ({ ...item, s: item.relevance }));
     this.horizonOn = Object.fromEntries(HORIZONS.map((h) => [h, true]));
     this.typeOn = Object.fromEntries(Object.keys(rubric.types).map((t) => [t, true]));
+    // In today's edition, what its last update added.
+    const added = edition.items.map((i) => i.added ?? "").sort().at(-1);
+    const isLatest = view === "day" && edition.edition_id === manifest.editions[0]?.edition_id;
+    this.lastUpdate = isLatest && added ? added : null;
     this.selected = null;
     this.box = $("box");
     this.detail = $("det");
@@ -179,9 +183,21 @@ class MapView {
       this.view === "week" && edition.total > items.length
         ? ` The ${items.length} most relevant of ${edition.total} items.`
         : "";
+    const fresh = items.filter((i) => this.isNew(i)).length;
     $("lede").replaceChildren(
       el("span", { class: "ed" }, heading),
       " ",
+      ...(this.lastUpdate
+        ? [
+            el(
+              "span",
+              { class: "updated" },
+              `Updated at ${formatTime(this.lastUpdate)}: `,
+              el("i", { class: "dot" }),
+              ` ${fresh} new. `
+            ),
+          ]
+        : []),
       top || (this.view === "week" ? "No items this week." : "No items in this edition."),
       shown
     );
@@ -293,11 +309,11 @@ class MapView {
     return el(
       "button",
       {
-        class: this.selected === item.id ? "tile on" : "tile",
+        class: ["tile", this.selected === item.id && "on", this.isNew(item) && "new"].filter(Boolean).join(" "),
         "data-id": item.id,
         "data-h": item.horizon,
         style: { left: `${rect.x + 1}px`, top: `${rect.y + 1}px`, width: `${w}px`, height: `${h}px` },
-        "aria-label": `${item.short_name}, ${this.horizonLabel(item.horizon)}, relevance ${round(item.s)}`,
+        "aria-label": `${item.short_name}, ${this.horizonLabel(item.horizon)}, relevance ${round(item.s)}${this.isNew(item) ? ", new" : ""}`,
       },
       showTitle &&
         el(
@@ -347,6 +363,7 @@ class MapView {
               "span",
               {},
               el("span", { class: "tt" }, item.short_name),
+              this.isNew(item) && el("span", { class: "badge" }, "New"),
               el(
                 "span",
                 { class: "mm" },
@@ -369,6 +386,10 @@ class MapView {
   select(id) {
     this.show(id, true);
     history.replaceState(null, "", pageUrl({ d: this.edition.edition_id, view: this.view, item: id }));
+  }
+
+  isNew(item) {
+    return this.lastUpdate !== null && item.added === this.lastUpdate;
   }
 
   /** Date, and in the Week view on how many days the item was on the map. */

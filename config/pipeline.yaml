@@ -8,6 +8,8 @@ enrichment:
   # The most relevant stories of the triage, which the final stage scores and writes again.
   # More than the map shows, because some drop out. With 0 there is only the triage.
   finalists: 45
+  # An update of the day has less to read, and few of its stories reach the map.
+  finalists_update: 15
 
   # First stage: a cheap look at everything, to choose the finalists.
   triage:
@@ -38,6 +40,8 @@ enrichment:
 edition:
   # Most relevant clusters shown on the map; the rest are analysed but left out.
   max_items: 30
+  # The updates of the day add stories without taking any off, up to this many.
+  max_items_updated: 40
   # Notices shown when an edition has no items.
   empty_note: "No AI news made the map today."
   failed_note: "Today's edition couldn't be built; it will be back tomorrow."

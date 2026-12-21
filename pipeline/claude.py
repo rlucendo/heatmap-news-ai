@@ -70,6 +70,7 @@ class Settings:
     final: Stage
     # How many stories go to the final stage; 0 leaves only the triage.
     finalists: int
+    finalists_update: int
     max_daily_usd: float
     history_days: int
 
@@ -86,6 +87,7 @@ class Settings:
             triage=Stage.from_config(config["triage"]),
             final=Stage.from_config(config["final"]),
             finalists=int(config["finalists"]),
+            finalists_update=int(config["finalists_update"]),
             max_daily_usd=max_daily_usd,
             history_days=int(config["history_days"]),
         )

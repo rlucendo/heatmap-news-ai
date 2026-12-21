@@ -47,7 +47,7 @@ def _first_item(edition):
 @pytest.mark.parametrize(
     ("description", "mutate"),
     [
-        ("schema_version 2", lambda e: e.update(schema_version=2)),
+        ("schema_version 3", lambda e: e.update(schema_version=3)),
         ("missing items", lambda e: e.pop("items")),
         ("unknown top-level field", lambda e: e.update(extra=True)),
         ("bad edition_id", lambda e: e.update(edition_id="21-12-2026")),
