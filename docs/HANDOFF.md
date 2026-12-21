@@ -25,6 +25,8 @@ To follow the AI industry visually and share it. It's not only news: also new to
 
 14. **Git conventions** (Dec 21, 2026): Conventional Commits, `type/short-description` branches, squash merges, and commits authored with the owner's GitHub noreply address, with no AI attribution lines. The details are in `CLAUDE.md`. The history up to the Today view was rewritten to follow them.
 
+15. **Licenses** (Dec 21, 2026): MIT for the code (`LICENSE`) and CC BY 4.0 for the data in `data/` (`data/LICENSE`). Article titles and links belong to their publishers. The fonts keep their own license, the SIL OFL.
+
 ## Setup status (Dec 21, 2026)
 
 - [x] Public repo `rlucendo/heatmap-news-ai`, branch `main`.
