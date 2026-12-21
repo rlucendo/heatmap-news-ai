@@ -566,6 +566,28 @@ def test_a_copied_summary_is_asked_for_again_once(rubric):
     assert result.failed == {"c-000": "its text copied an excerpt twice"}
 
 
+def test_the_draft_of_the_triage_can_copy_but_the_map_cant(rubric):
+    def answer(payload):
+        if "stories" in payload:
+            return "end_turn", {"groups": []}, 50
+        answers = []
+        for item in payload["items"]:
+            # The triage always copies; the final model only fails with two of the items.
+            copy = payload["model"] == HAIKU and item["id"] != "c-002"
+            answers.append(_answer(item["id"], **({"summary": EXCERPT} if copy else {})))
+        if payload["model"] == SONNET:
+            answers = [a for a in answers if a["id"] == "c-000"]
+        return "end_turn", {"items": answers}, 100
+
+    client, messages = _scripted(answer, finalists=5)
+    result = enrich(*client, [_cluster(n, excerpt=EXCERPT) for n in range(3)], rubric, ENTITIES)
+    assert [p["model"] for p in messages.created].count(HAIKU) == 1
+    # c-000 is Sonnet's; c-002 keeps a draft of its own; the draft of c-001 is a copy.
+    assert sorted(i["cluster_id"] for i in result.items) == ["c-000", "c-002"]
+    assert set(result.not_rewritten) == {"c-002"} and set(result.failed) == {"c-001"}
+    assert EXCERPT not in {i["summary"] for i in result.items}
+
+
 def test_a_long_summary_keeps_whole_sentences_within_400_characters(rubric):
     sentence = "This sentence has exactly fifty characters, or so."
     long = " ".join([sentence] * 12)
