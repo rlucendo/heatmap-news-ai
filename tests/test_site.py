@@ -238,3 +238,17 @@ def test_format_helpers(open_page, site_url, expression, expected):
         f"import('./format.js').then(({{formatDate, formatRange, topLine}}) => {expression})"
     )
     assert result == expected
+
+
+def test_the_site_draws_an_edition_built_by_the_pipeline(open_page, tmp_path_factory):
+    from pipeline import cli
+
+    work = tmp_path_factory.mktemp("pipeline")
+    assert cli.main(["run", "--dry-run", "--out", str(work)]) == 0
+    built = json.loads((work / "data" / "editions" / "2026-12-22.json").read_text(encoding="utf-8"))
+    page = open_page(_site(tmp_path_factory, "built", EDITION_0, built))
+    assert page.locator("#box .tile").count() == len(built["items"]) == 13
+    assert page.locator("#lede").inner_text().startswith("Edition 1 · Dec 22, 2026 · covers Dec 21–22.")
+    first = built["items"][0]
+    page.locator(f'.tile[data-id="{first["id"]}"]').click()
+    assert page.locator("#det h3").inner_text() == first["title"]

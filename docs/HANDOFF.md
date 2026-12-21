@@ -30,12 +30,15 @@ To follow the AI industry visually and share it. It's not only news: also new to
 
 17. **Enrichment** (approved on Dec 21, 2026): Claude Haiku 5.5 does all the writing, `why` included; Claude Sonnet isn't used for now. Clusters that Claude marks as not about AI are dropped from the map. The Message Batches API isn't used, because it would delay the morning edition to save cents.
 
+18. **The daily edition** (approved on Dec 21, 2026): at most the 30 most relevant items, built at 07:47 Madrid time so that it's ready by 08:00. Empty editions carry the notice "No AI news made the map today." and failed ones "Today's edition couldn't be built; it will be back tomorrow." (`config/pipeline.yaml`). Edition commits follow the commit convention (`chore(data): publish edition YYYY-MM-DD`) instead of the brief's original `edition: YYYY-MM-DD`.
+
 ## Setup status (Dec 21, 2026)
 
 - [x] Public repo `rlucendo/heatmap-news-ai`, branch `main`.
 - [x] `ANTHROPIC_API_KEY` secret created in Actions.
 - [ ] Monthly spending limit in the Console workspace: to be confirmed.
-- [x] GitHub Pages with "GitHub Actions" as the source. Nothing has been deployed yet: the site goes public the first time someone runs the "Deploy site" workflow (`pages.yml`) by hand.
+- [x] GitHub Pages with "GitHub Actions" as the source. The site is public at https://rlucendo.github.io/heatmap-news-ai/ since Dec 21, 2026, deployed by hand with edition 0.
+- [ ] First real run of `daily.yml`: by hand with `dry_run: true`, then with `false`. From then on it runs every morning.
 - [x] GitHub connected to Claude Code. The Claude GitHub App isn't installed: a public repo doesn't need it to clone or push branches. Install it if a push fails or if PR Auto-fix is wanted.
 - [x] Starter kit uploaded (if you're reading this in the repo).
 - [x] The 18 sources with an adapter were checked against the real feeds on Dec 21, 2026: 17 work, Import AI through the author's mirror of the newsletter. VentureBeat kept returning HTTP 429 and is discarded. The sources without an adapter haven't been tested.

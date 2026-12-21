@@ -1,8 +1,14 @@
 name: Deploy site
 
-# Manual deploy of site/ + data/ to GitHub Pages. The daily workflow will deploy on its own later.
+# Deploys site/ + data/ to GitHub Pages: by hand, or called by the daily edition.
 on:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: "Branch or commit to deploy (default: the one that triggered the run)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -19,6 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # The daily edition passes main, to deploy the commit it has just pushed.
+          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0

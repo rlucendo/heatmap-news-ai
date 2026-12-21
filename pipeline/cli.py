@@ -6,6 +6,8 @@ group   Group the fetched items that are the same news, and measure coverage
         and traction for each group. Reads what fetch wrote; no network.
 enrich  Ask Claude to classify, score and describe each group, within the spending
         cap. With --dry-run it answers from tests/fixtures/claude/ instead of the API.
+run     All the steps, then the edition: data/editions/<date>.json. With --dry-run it
+        uses the fixtures and writes the edition to out/data/ instead of data/.
 """
 
 from __future__ import annotations
@@ -15,11 +17,12 @@ import json
 import logging
 import os
 import sys
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import yaml
 
+from pipeline.build import EditionSettings, InvalidEdition, build_edition, write_edition
 from pipeline.claude import CompletionError, ConfigError, Settings, real_client, recorded_client
 from pipeline.dedupe import DoubtfulPair, group
 from pipeline.dedupe import summary_markdown as group_summary
@@ -171,6 +174,67 @@ def enrich_command(args: argparse.Namespace) -> int:
     return 1 if clusters and not result.items and result.failed else 0
 
 
+def run_command(args: argparse.Namespace) -> int:
+    """Every step in a row. A step that fails gives an empty edition with a notice.
+
+    Returns 1 only if the edition can't be written. In GitHub Actions it writes
+    `edition` and `degraded` to $GITHUB_OUTPUT, so the workflow can publish the notice
+    and still report the failure.
+    """
+    now = args.now or (DRY_RUN_NOW if args.dry_run else datetime.now(UTC))
+    out = args.out
+    steps = [
+        (
+            "fetching the sources",
+            fetch_command,
+            {"only": None, "sources": SOURCES_PATH, "fixtures": FIXTURES_DIR},
+        ),
+        ("grouping duplicates", group_command, {}),
+        ("enriching with Claude", enrich_command, {}),
+    ]
+    failure = None
+    for name, command, extra in steps:
+        step_args = argparse.Namespace(
+            dry_run=args.dry_run, now=now, out=out, data=args.data, summary=args.summary, **extra
+        )
+        if command(step_args) != 0:
+            failure = name
+            break
+
+    rubric = load_rubric()
+    settings = EditionSettings.load()
+    window_start = now - timedelta(days=1)
+    fetched = out / "fetch" / "items.json"
+    if fetched.is_file():
+        window = json.loads(fetched.read_text(encoding="utf-8"))["window"]
+        window_start = datetime.fromisoformat(window["from"].replace("Z", "+00:00"))
+    enriched = []
+    if failure is None:
+        enriched = json.loads((out / "enrich" / "items.json").read_text(encoding="utf-8"))["items"]
+    note = settings.failed_note if failure else None
+    edition = build_edition(
+        enriched, now=now, window_start=window_start, rubric=rubric, settings=settings, note=note
+    )
+
+    data_dir = out / "data" if args.dry_run else args.data
+    try:
+        path = write_edition(edition, data_dir, rubric)
+    except InvalidEdition as error:
+        print(f"error: the edition is invalid and was not written: {error}", file=sys.stderr)
+        return 1
+
+    status = f"failed while {failure}, published the notice" if failure else f"{len(edition['items'])} items"
+    print(f"Edition {edition['edition_id']}: {status}. Written to {path}")
+    if args.summary:
+        with open(args.summary, "a", encoding="utf-8") as f:
+            f.write(f"### Edition {edition['edition_id']} · {status}\n")
+    github_output = os.environ.get("GITHUB_OUTPUT")
+    if github_output:
+        with open(github_output, "a", encoding="utf-8") as f:
+            f.write(f"edition={edition['edition_id']}\ndegraded={'true' if failure else 'false'}\n")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -196,6 +260,20 @@ def main(argv: list[str] | None = None) -> int:
     enrich_parser.add_argument("--out", type=Path, default=DEFAULT_OUT_DIR, help="output folder")
     enrich_parser.add_argument("--summary", help="append a Markdown summary to this file")
     enrich_parser.set_defaults(handler=enrich_command)
+
+    run_parser = commands.add_parser("run", help="every step, then the edition file")
+    run_parser.add_argument(
+        "--dry-run", action="store_true", help="fixtures and recorded answers; writes to out/"
+    )
+    run_parser.add_argument(
+        "--now", type=_parse_now, help="pretend to run at this time (ISO 8601 with offset)"
+    )
+    run_parser.add_argument("--out", type=Path, default=DEFAULT_OUT_DIR, help="working folder (default: out)")
+    run_parser.add_argument(
+        "--data", type=Path, default=DEFAULT_DATA_DIR, help="published data (default: data)"
+    )
+    run_parser.add_argument("--summary", help="append a Markdown summary to this file")
+    run_parser.set_defaults(handler=run_command)
 
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")

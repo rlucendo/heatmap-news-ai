@@ -1,0 +1,139 @@
+name: Daily edition
+
+# Builds the edition every morning and publishes it.
+# - build: runs the pipeline. It is the only step that gets the Claude API key, and its
+#   token can only read the repo.
+# - publish: commits the edition to main. It can write, but has no key and runs no
+#   pipeline code.
+# - deploy: publishes site/ + data/ to GitHub Pages, through pages.yml.
+# A manual run is a dry run by default: fixtures and recorded answers, nothing published.
+on:
+  schedule:
+    # Shortly before 08:00 in Madrid, all year round. GitHub can delay runs at the top
+    # of the hour, so this avoids it.
+    - cron: "47 7 * * *"
+      timezone: "Europe/Madrid"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: fixtures and recorded answers, nothing published"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-edition
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      dry_run: ${{ steps.mode.outputs.dry_run }}
+      edition: ${{ steps.pipeline.outputs.edition }}
+      degraded: ${{ steps.pipeline.outputs.degraded }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: python -m pip install .
+
+      - name: Mode
+        id: mode
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: echo "dry_run=$([ "$DRY_RUN" = "true" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: Build the edition
+        id: pipeline
+        env:
+          DRY_RUN: ${{ steps.mode.outputs.dry_run }}
+          # Read-only token, for the GitHub search API.
+          GITHUB_TOKEN: ${{ github.token }}
+          # The key goes only to real runs.
+          ANTHROPIC_API_KEY: ${{ steps.mode.outputs.dry_run != 'true' && secrets.ANTHROPIC_API_KEY || '' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python -m pipeline run --dry-run --summary "$GITHUB_STEP_SUMMARY"
+          else
+            python -m pipeline run --summary "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Keep the edition for the publish job
+        if: steps.mode.outputs.dry_run != 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: edition
+          path: data/editions/${{ steps.pipeline.outputs.edition }}.json
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    needs: build
+    if: needs.build.outputs.dry_run != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: edition
+          path: data/editions
+
+      - name: Commit the edition
+        env:
+          EDITION: ${{ needs.build.outputs.edition }}
+        run: |
+          if ! [[ "$EDITION" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "::error::Unexpected edition id: $EDITION"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "data/editions/${EDITION}.json"
+          if git diff --cached --quiet; then
+            echo "The edition didn't change; nothing to commit."
+            exit 0
+          fi
+          git commit -m "chore(data): publish edition ${EDITION}"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+  deploy:
+    needs: [build, publish]
+    if: needs.build.outputs.dry_run != 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: main
+
+  report:
+    # The notice is published, but the run must still show up as failed.
+    needs: [build, deploy]
+    if: always() && needs.build.outputs.degraded == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail on a degraded edition
+        run: |
+          echo "::error::Today's edition couldn't be built; the notice was published. See the build job summary."
+          exit 1

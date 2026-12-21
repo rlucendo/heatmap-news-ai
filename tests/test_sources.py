@@ -159,10 +159,11 @@ def test_daily_papers():
 def test_daily_papers_are_dated_by_listing_not_by_arxiv_date():
     data = json.loads((FIXTURES / "hugging-face-daily-papers.json").read_text())
     items = hf_papers.parse(data, listed_on=date(2026, 12, 21))
-    end_of_21 = datetime(2026, 12, 21, 23, 59, 59, tzinfo=UTC)
+    # 23:59:59 in Madrid (UTC+1 in December).
+    end_of_21 = datetime(2026, 12, 21, 22, 59, 59, tzinfo=UTC)
     # The listing day from the response, ignoring publishedAt (the arXiv date).
     assert items[0].published == end_of_21
-    assert items[2].published == datetime(2026, 12, 19, 23, 59, 59, tzinfo=UTC)
+    assert items[2].published == datetime(2026, 12, 19, 22, 59, 59, tzinfo=UTC)
     # No listing time: the day that was asked for.
     assert items[3].published == end_of_21
     assert hf_papers.parse(data)[3].published is None
@@ -185,7 +186,7 @@ def test_daily_papers_asks_for_every_day_in_the_window_and_dedupes():
     assert dates == ["2026-12-21", "2026-12-22"]
     assert len(items) == 4
     # The same paper on both days keeps the first listing.
-    assert items[3].published == datetime(2026, 12, 21, 23, 59, 59, tzinfo=UTC)
+    assert items[3].published == datetime(2026, 12, 21, 22, 59, 59, tzinfo=UTC)
 
 
 def test_daily_papers_unexpected_response():

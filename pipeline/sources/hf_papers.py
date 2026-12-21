@@ -12,12 +12,15 @@ from __future__ import annotations
 import json
 from datetime import UTC, date, datetime, time, timedelta
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from pipeline.http import HttpGetter, SourceError
 from pipeline.models import RawItem
 from pipeline.sources import FetchWindow, SourceConfig, parse_timestamp, with_query
 
 PAPER_URL = "https://huggingface.co/papers/{}"
+# End of the listing day where editions are dated, so a paper keeps its day on the map.
+EDITION_TZ = ZoneInfo("Europe/Madrid")
 
 
 def fetch(source: SourceConfig, http: HttpGetter, window: FetchWindow) -> list[RawItem]:
@@ -49,7 +52,7 @@ def parse(data: Any, listed_on: date | None = None) -> list[RawItem]:
             entry.get("submittedOnDailyAt")
         )
         day = stamp.date() if stamp else listed_on
-        listed = datetime.combine(day, time(23, 59, 59), UTC) if day else None
+        listed = datetime.combine(day, time(23, 59, 59), EDITION_TZ).astimezone(UTC) if day else None
         items.append(
             RawItem(
                 title=entry.get("title") or paper.get("title") or "",

@@ -27,8 +27,9 @@ SCHEMAS_DIR = ROOT / "schemas"
 RUBRIC_PATH = ROOT / "config" / "rubric.yaml"
 DEFAULT_DATA_DIR = ROOT / "data"
 
-# Relevance is stored with one decimal, so allow for the rounding.
-RELEVANCE_TOLERANCE = 0.05
+# Relevance is stored with one decimal, so allow for the rounding (at most 0.05, plus
+# the error of binary floating point: 30.2 vs 30.25 differ by 0.0500000000000007).
+RELEVANCE_TOLERANCE = 0.05 + 1e-9
 
 
 def load_json(path: Path) -> Any:

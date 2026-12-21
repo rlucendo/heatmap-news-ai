@@ -1,0 +1,37 @@
+name: Heartbeat
+
+# GitHub disables scheduled workflows in a public repo after 60 days without activity.
+# The daily edition commits every day; this weekly commit covers stretches when it fails.
+on:
+  schedule:
+    - cron: "23 9 * * 1"
+      timezone: "Europe/Madrid"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Commit the date
+        run: |
+          date -u +%Y-%m-%d > data/heartbeat.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/heartbeat.txt
+          if git diff --cached --quiet; then
+            echo "Already up to date."
+            exit 0
+          fi
+          git commit -m "chore(data): weekly heartbeat"
+          git pull --rebase origin main
+          git push origin HEAD:main
