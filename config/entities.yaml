@@ -1,7 +1,7 @@
-# Entidades canónicas y alias para el buscador.
-# El LLM etiqueta cada novedad con nombres canónicos; el buscador expande la consulta con estos alias.
-# Buscar "Claude" debe encontrar Opus, Sonnet, Haiku, Claude Code, etc.
-# Lista inicial: el pipeline propone entidades nuevas en data/entities.json y aquí se consolidan.
+# Canonical entities and aliases for the search.
+# The LLM tags each item with canonical names; the search expands the query with these aliases.
+# Searching "Claude" must find Opus, Sonnet, Haiku, Claude Code, etc.
+# Starting list: the pipeline proposes new entities in data/entities.json and they are consolidated here.
 
 families:
   Claude:

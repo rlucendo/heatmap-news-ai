@@ -13,20 +13,20 @@
     "applicability": 0.15,
     "impact": 0.15
   },
-  "note": "Edición 0 compilada a mano: coverage y traction estimadas, no medidas.",
+  "note": "Edition 0, compiled by hand: coverage and traction are estimated, not measured.",
   "items": [
     {
       "id": "perplexity-eng",
       "short_name": "Perplexity for Engineering",
-      "title": "Perplexity for Engineering: agente de código multimodelo",
+      "title": "Perplexity for Engineering: a multi-model coding agent",
       "org": "Perplexity",
       "date": "2026-12-17",
-      "date_label": "17 dic",
-      "type": "herramienta",
+      "date_label": "Dec 17",
+      "type": "tool",
       "horizon": "H1",
       "tags": [
-        "De pago (Pro, Max, Enterprise)",
-        "Mac y CLI"
+        "Paid (Pro, Max, Enterprise)",
+        "Mac and CLI"
       ],
       "entities": [
         "Perplexity",
@@ -35,8 +35,8 @@
         "Claude Opus 5.5",
         "Artificial Analysis"
       ],
-      "summary": "Espacio de trabajo de agentes de código que permite cambiar de modelo a mitad de tarea y repartir agentes persistentes entre portátil, máquinas remotas y nube. Su CLI encabeza el Coding Agent Index de Artificial Analysis (60,2) con Gemini 4 Carbon escribiendo y Claude Opus 5.5 revisando.",
-      "why": "El patrón escritor + crítico con modelos de distintos proveedores es una idea de arquitectura reutilizable en cualquier sistema multiagente.",
+      "summary": "A workspace for coding agents that lets you switch models mid-task and spread persistent agents across a laptop, remote machines and the cloud. Its CLI tops Artificial Analysis's Coding Agent Index (60.2) with Gemini 4 Carbon writing and Claude Opus 5.5 reviewing.",
+      "why": "The writer + critic pattern with models from different vendors is an architecture idea you can reuse in any multi-agent system.",
       "scores": {
         "coverage": 90,
         "traction": 80,
@@ -64,17 +64,17 @@
     },
     {
       "id": "mistral5",
-      "short_name": "Mistral 5 Nano y Flash",
-      "title": "Mistral 5 Nano y Flash: pesos abiertos europeos con 1M de contexto",
+      "short_name": "Mistral 5 Nano and Flash",
+      "title": "Mistral 5 Nano and Flash: European open weights with 1M context",
       "org": "Mistral AI",
       "date": "2026-12-17",
-      "date_label": "17 dic",
-      "type": "modelo",
+      "date_label": "Dec 17",
+      "type": "model",
       "horizon": "H2",
       "tags": [
-        "Europa",
-        "Pesos abiertos (preview)",
-        "Licencia con umbral de 1.000 M$"
+        "Europe",
+        "Open weights (preview)",
+        "License with a $1B threshold"
       ],
       "entities": [
         "Mistral AI",
@@ -82,8 +82,8 @@
         "Mistral 5 Flash",
         "NVIDIA"
       ],
-      "summary": "Dos modelos mixture-of-experts en preview, hechos con NVIDIA: Nano (95B parámetros, 6,7B activos, cabe en una H100) y Flash (422B, 24B activos). La licencia es un MIT modificado: libre por debajo de 1.000 millones de dólares de facturación; por encima hace falta contrato.",
-      "why": "Opción europea y autoalojable cuando importa la soberanía de los datos; ojo con la licencia por encima de 1.000 M$ de facturación.",
+      "summary": "Two mixture-of-experts models in preview, built with NVIDIA: Nano (95B parameters, 6.7B active, fits on one H100) and Flash (422B, 24B active). The license is a modified MIT: free below $1 billion in revenue; above that, a contract is required.",
+      "why": "A European, self-hostable option when data sovereignty matters; watch the license above $1B in revenue.",
       "scores": {
         "coverage": 90,
         "traction": 75,
@@ -104,7 +104,7 @@
           "url": "https://www.infoworld.com/article/4263203/mistral-5-open-weight-models-put-a-1b-revenue-gate-on-enterprise-use.html"
         },
         {
-          "name": "Hugging Face · ficha",
+          "name": "Hugging Face · model card",
           "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
         }
       ]
@@ -112,22 +112,22 @@
     {
       "id": "freehand",
       "short_name": "Freehand (Microsoft)",
-      "title": "Freehand: un harness de agente mínimo que supera a los oficiales",
+      "title": "Freehand: a minimal agent harness that beats the official ones",
       "org": "Microsoft Research",
       "date": "2026-12-01",
-      "date_label": "1 dic · en tendencia",
-      "type": "investigacion",
+      "date_label": "Dec 1 · trending",
+      "type": "research",
       "horizon": "H1",
       "tags": [
         "Open source (MIT)",
-        "Cifras de los autores"
+        "Authors' figures"
       ],
       "entities": [
         "Microsoft Research",
         "Freehand"
       ],
-      "summary": "Paper y código que reducen el harness a un prompt de unas 200 palabras, una herramienta bash y un contexto que el propio modelo edita. Según los autores gana a los harness oficiales de cada modelo en los 11 escenarios probados y con menos coste; con modelos de gama baja la ventaja se invierte.",
-      "why": "Pone en duda las arquitecturas de agente cargadas de reglas: conviene una prueba controlada antes de añadir más orquestación.",
+      "summary": "A paper and code that cut the harness down to a prompt of about 200 words, a bash tool and a context the model edits itself. According to the authors, it beats each model's official harness in all 11 scenarios tested, at lower cost; with low-end models the advantage reverses.",
+      "why": "It calls rule-heavy agent architectures into question: run a controlled test before adding more orchestration.",
       "scores": {
         "coverage": 70,
         "traction": 95,
@@ -144,7 +144,7 @@
           "url": "https://arxiv.org/abs/2612.02442"
         },
         {
-          "name": "Web del proyecto",
+          "name": "Project website",
           "url": "https://microsoft.github.io/FreeHand/"
         },
         {
@@ -155,25 +155,25 @@
     },
     {
       "id": "gemini-agent",
-      "short_name": "Agente Gemini + minis",
-      "title": "Agente Gemini y «minis»: agentes con identidad propia y aprobación humana",
+      "short_name": "Gemini agent + minis",
+      "title": "Gemini agent and “minis”: agents with their own identity and human approval",
       "org": "Google",
       "date": "2026-12-14",
-      "date_label": "9–14 dic",
-      "type": "herramienta",
+      "date_label": "Dec 9–14",
+      "type": "tool",
       "horizon": "H2",
       "tags": [
-        "Despliegue por fases",
-        "Versión personal: EE. UU., Canadá, Australia y Corea",
-        "Minis en preview"
+        "Phased rollout",
+        "Personal version: US, Canada, Australia and Korea",
+        "Minis in preview"
       ],
       "entities": [
         "Google",
         "Gemini",
         "Gemini agent"
       ],
-      "summary": "Google despliega su agente para empresas dentro de Workspace, conectable a Microsoft 365, Salesforce, Slack, Jira o ServiceNow, con «minis» que trabajan con identidad propia, permisos restringidos y puntos de aprobación humana. La versión personal llegó el 14 de diciembre a cuatro países.",
-      "why": "Identidad por agente, permisos mínimos y checkpoints humanos: un patrón de gobierno a tener en cuenta al diseñar sistemas de agentes.",
+      "summary": "Google is rolling out its agent for businesses inside Workspace, connectable to Microsoft 365, Salesforce, Slack, Jira or ServiceNow, with “minis” that work with their own identity, restricted permissions and human approval checkpoints. The personal version reached four countries on Dec 14.",
+      "why": "Per-agent identity, least privilege and human checkpoints: a governance pattern to keep in mind when designing agent systems.",
       "scores": {
         "coverage": 85,
         "traction": 70,
@@ -200,17 +200,17 @@
       ]
     },
     {
-      "id": "gobierno-agentes",
-      "short_name": "Gobierno de agentes",
-      "title": "Gobierno de agentes: identidad propia y control de lo irreversible",
-      "org": "Varios",
+      "id": "agent-governance",
+      "short_name": "Agent governance",
+      "title": "Agent governance: dedicated identities and control over irreversible actions",
+      "org": "Various",
       "date": "2026-12-14",
-      "date_label": "semana del 14 dic",
-      "type": "noticia",
+      "date_label": "week of Dec 14",
+      "type": "news",
       "horizon": "H1",
       "tags": [
-        "Agrupa 4 novedades",
-        "Banca y finanzas"
+        "Groups 4 items",
+        "Banking and finance"
       ],
       "entities": [
         "HSBC",
@@ -219,8 +219,8 @@
         "Palo Alto Networks",
         "Clutch Security"
       ],
-      "summary": "HSBC impide a los agentes de IA acceder a cuentas de clientes; Amazon describe cómo su equipo de tesorería controla cada acción irreversible de sus agentes; un estudio encargado por Ory dice que casi la mitad de directivos dan a los agentes credenciales de una persona; y Palo Alto Networks comprará Clutch Security, que mapea esas credenciales no humanas.",
-      "why": "Credenciales propias por agente y aprobación humana en lo irreversible pasan a ser requisito de diseño, no un extra.",
+      "summary": "HSBC is blocking AI agents from accessing customer accounts; Amazon describes how its treasury team controls every irreversible action its agents take; a study commissioned by Ory says almost half of executives give agents a person's credentials; and Palo Alto Networks will buy Clutch Security, which maps those non-human credentials.",
+      "why": "Dedicated credentials per agent and human approval for irreversible actions become a design requirement, not an extra.",
       "scores": {
         "coverage": 60,
         "traction": 45,
@@ -233,7 +233,7 @@
       "cluster_size": 4,
       "sources": [
         {
-          "name": "AI News Brief · semana 51",
+          "name": "AI News Brief · week 51",
           "url": "https://www.ai-news-brief.info/ai-news-brief-roundup-week-51-2026-four-states-sue-ai-labs-as-skydive-and-chip-smuggling-dominate/"
         },
         {
@@ -245,22 +245,22 @@
     {
       "id": "openai-signals",
       "short_name": "OpenAI Enterprise Signals",
-      "title": "Enterprise Signals: la brecha entre empresas sube a 8,1×",
+      "title": "Enterprise Signals: the gap between companies widens to 8.1×",
       "org": "OpenAI",
       "date": "2026-12-15",
-      "date_label": "15 dic",
-      "type": "fuente",
+      "date_label": "Dec 15",
+      "type": "source",
       "horizon": "H1",
       "tags": [
-        "Datos del propio fabricante",
-        "Gratis"
+        "Vendor's own data",
+        "Free"
       ],
       "entities": [
         "OpenAI",
         "Enterprise Signals"
       ],
-      "summary": "Informe con datos de uso de clientes enterprise: el 10 % de empresas que más usa IA genera 8,1 veces más tokens de salida por usuario que una empresa típica (4,9× en mayo), y los productos de agentes ya suman el 76 % de esos tokens.",
-      "why": "Da contexto de adopción: el uso de agentes en empresa crece rápido, aunque el informe mide volumen de uso y no productividad.",
+      "summary": "A report with usage data from enterprise customers: the top 10% of companies by AI use generate 8.1 times more output tokens per user than a typical company (4.9× in May), and agent products already account for 76% of those tokens.",
+      "why": "Adoption context: enterprise use of agents is growing fast, although the report measures usage volume, not productivity.",
       "scores": {
         "coverage": 75,
         "traction": 60,
@@ -273,7 +273,7 @@
       "cluster_size": 1,
       "sources": [
         {
-          "name": "OpenAI · informe",
+          "name": "OpenAI · report",
           "url": "https://openai.com/index/enterprise-ai-in-2027/"
         },
         {
@@ -285,16 +285,16 @@
     {
       "id": "skydive",
       "short_name": "OpenAI Skydive",
-      "title": "Skydive: ChatGPT maneja el Mac en tiempo real",
+      "title": "Skydive: ChatGPT drives your Mac in real time",
       "org": "OpenAI",
       "date": "2026-12-14",
-      "date_label": "14 dic",
-      "type": "herramienta",
+      "date_label": "Dec 14",
+      "type": "tool",
       "horizon": "H2",
       "tags": [
-        "Pro: no disponible en el EEE, Reino Unido ni Suiza",
-        "Solo Mac",
-        "Cifras del fabricante"
+        "Pro: not available in the EEA, UK or Switzerland",
+        "Mac only",
+        "Vendor's figures"
       ],
       "entities": [
         "OpenAI",
@@ -302,8 +302,8 @@
         "Skydive",
         "GPT-6.1 Terra"
       ],
-      "summary": "Computer use por voz o texto que ve la pantalla en vídeo y hace clic, escribe y salta entre apps. OpenAI dice que mantiene la precisión de su computer use anterior y baja la tarea media de unos 11 a unos 2 minutos.",
-      "why": "Si el computer use es así de rápido, integrar sistemas sin API mediante agentes pasa a ser una opción de arquitectura real.",
+      "summary": "Computer use by voice or text that watches the screen as video and clicks, types and jumps between apps. OpenAI says it keeps the accuracy of its previous computer use and cuts the average task from about 11 minutes to about 2.",
+      "why": "If computer use is this fast, integrating systems that have no API through agents becomes a real architecture option.",
       "scores": {
         "coverage": 95,
         "traction": 85,
@@ -331,23 +331,23 @@
     },
     {
       "id": "anthropic-safeguards",
-      "short_name": "Claude y la I+D de modelos",
-      "title": "Anthropic limitará la ayuda de Claude en I+D de modelos",
+      "short_name": "Claude and model R&D",
+      "title": "Anthropic will limit Claude's help with model R&D",
       "org": "Anthropic",
       "date": "2026-12-18",
-      "date_label": "18 dic",
-      "type": "noticia",
+      "date_label": "Dec 18",
+      "type": "news",
       "horizon": "H2",
       "tags": [
-        "Desde el próximo Opus"
+        "Starting with the next Opus"
       ],
       "entities": [
         "Anthropic",
         "Claude",
         "Claude Opus"
       ],
-      "summary": "A partir de su próximo Opus, Claude rechazará el trabajo sobre preentrenamiento, tokenizadores, arquitecturas, optimizadores y escalado de LLM, y esas peticiones pasarán a un modelo anterior.",
-      "why": "Afecta a quien use Claude para investigar o ajustar modelos: conviene saberlo antes de elegir proveedor para I+D.",
+      "summary": "Starting with its next Opus, Claude will decline work on LLM pretraining, tokenizers, architectures, optimizers and scaling, and those requests will be routed to an earlier model.",
+      "why": "It affects anyone using Claude to research or fine-tune models: worth knowing before choosing a vendor for R&D.",
       "scores": {
         "coverage": 55,
         "traction": 60,
@@ -372,21 +372,21 @@
     {
       "id": "haltbench",
       "short_name": "HaltBench",
-      "title": "HaltBench: cancelar a un agente no siempre detiene la acción",
-      "org": "Investigación independiente",
+      "title": "HaltBench: canceling an agent doesn't always stop the action",
+      "org": "Independent research",
       "date": "2026-12-14",
-      "date_label": "semana del 14 dic",
-      "type": "investigacion",
+      "date_label": "week of Dec 14",
+      "type": "research",
       "horizon": "H1",
       "tags": [
         "Open source",
-        "Muestra pequeña (16 pruebas)"
+        "Small sample (16 tests)"
       ],
       "entities": [
         "HaltBench"
       ],
-      "summary": "Marco abierto que prueba si retirar el permiso a un agente impide la acción. En 16 experimentos todos los procesos originales se detuvieron, pero con un timeout genérico un trabajador de reemplazo completó la acción en 3 de 4 casos; con cancelación explícita, en ninguno.",
-      "why": "Para cualquier sistema con reintentos y workers: la cancelación tiene que ser explícita y propagarse; un timeout no basta.",
+      "summary": "An open framework that tests whether revoking an agent's permission prevents the action. In 16 experiments every original process stopped, but with a generic timeout a replacement worker completed the action in 3 of 4 cases; with explicit cancellation, in none.",
+      "why": "For any system with retries and workers: cancellation has to be explicit and propagate; a timeout isn't enough.",
       "scores": {
         "coverage": 25,
         "traction": 30,
@@ -403,7 +403,7 @@
           "url": "https://forum.effectivealtruism.org/posts/jz2ux4RvsarJeL7xF/how-reliably-can-humans-stop-autonomous-ai-agents"
         },
         {
-          "name": "AI News Brief · semana 51",
+          "name": "AI News Brief · week 51",
           "url": "https://www.ai-news-brief.info/ai-news-brief-roundup-week-51-2026-four-states-sue-ai-labs-as-skydive-and-chip-smuggling-dominate/"
         }
       ]
@@ -411,21 +411,21 @@
     {
       "id": "deepseek-v41",
       "short_name": "DeepSeek V4.1 Flash",
-      "title": "DeepSeek V4.1-Flash-1214: actualización abierta entrenada también en Huawei Ascend",
+      "title": "DeepSeek V4.1-Flash-1214: an open update also trained on Huawei Ascend",
       "org": "DeepSeek",
       "date": "2026-12-15",
-      "date_label": "15 dic",
-      "type": "modelo",
+      "date_label": "Dec 15",
+      "type": "model",
       "horizon": "H1",
       "tags": [
-        "Pesos abiertos"
+        "Open weights"
       ],
       "entities": [
         "DeepSeek",
         "DeepSeek V4.1"
       ],
-      "summary": "Actualización de pesos abiertos que mejora en desarrollo de IA y escritura de kernels, entrenada con GPU de NVIDIA y chips Huawei Ascend.",
-      "why": "Referencia de coste y rendimiento en abierto con la que comparar Mistral 5.",
+      "summary": "An open-weight update that improves at AI development and kernel writing, trained on NVIDIA GPUs and Huawei Ascend chips.",
+      "why": "An open-weight reference for cost and performance to compare Mistral 5 against.",
       "scores": {
         "coverage": 45,
         "traction": 50,
@@ -446,22 +446,22 @@
     {
       "id": "titanium",
       "short_name": "Gemini Titanium",
-      "title": "Gemini Titanium: ciberdefensa con acceso restringido",
+      "title": "Gemini Titanium: cyber defense with restricted access",
       "org": "Google DeepMind",
       "date": "2026-12-16",
-      "date_label": "16 dic",
-      "type": "modelo",
+      "date_label": "Dec 16",
+      "type": "model",
       "horizon": "H3",
       "tags": [
-        "Solo socios verificados"
+        "Verified partners only"
       ],
       "entities": [
         "Google DeepMind",
         "Gemini",
         "Gemini Titanium"
       ],
-      "summary": "Modelo especializado en descubrir y validar vulnerabilidades, pruebas de penetración y parches, disponible solo para socios aprobados a través del nivel Fairwind Beacon.",
-      "why": "Señal de que los modelos más capaces en ciberseguridad llegan con acceso controlado: lo veremos más en sectores regulados.",
+      "summary": "A model specialized in finding and validating vulnerabilities, penetration testing and patching, available only to approved partners through the Fairwind Beacon tier.",
+      "why": "A sign that the most capable cybersecurity models come with controlled access: expect more of this in regulated sectors.",
       "scores": {
         "coverage": 85,
         "traction": 65,
@@ -486,23 +486,23 @@
     {
       "id": "openbot",
       "short_name": "OpenBot (CopilotKit)",
-      "title": "OpenBot: espacio de agentes autoalojable, cada bot con su propio ordenador",
+      "title": "OpenBot: a self-hostable agent workspace where each bot gets its own computer",
       "org": "CopilotKit",
       "date": "2026-12-17",
-      "date_label": "17 dic",
-      "type": "herramienta",
+      "date_label": "Dec 17",
+      "type": "tool",
       "horizon": "H2",
       "tags": [
         "Open source",
         "Kubernetes",
-        "Licencia por verificar"
+        "License to be verified"
       ],
       "entities": [
         "CopilotKit",
         "OpenBot"
       ],
-      "summary": "Espacio de trabajo abierto en el que cada bot recibe un ordenador aislado. Se autoaloja en Kubernetes, admite agentes de LangChain, ADK o Mastra y se puede poner con marca propia.",
-      "why": "Sandbox por agente y autoalojamiento en Kubernetes: patrón útil cuando hay requisitos de aislamiento.",
+      "summary": "An open workspace in which each bot gets an isolated computer. It self-hosts on Kubernetes, supports LangChain, ADK or Mastra agents and can be white-labeled.",
+      "why": "A sandbox per agent and self-hosting on Kubernetes: a useful pattern when there are isolation requirements.",
       "scores": {
         "coverage": 30,
         "traction": 35,
@@ -519,30 +519,30 @@
           "url": "https://www.marktechpost.com/2026/12/17/copilotkit-openbot-open-source-grok-bot-alternative/"
         },
         {
-          "name": "Open Source AI · 20 dic",
+          "name": "Open Source AI · Dec 20",
           "url": "https://lucienengelen.com/blog/open-source-ai-daily-2026-12-20/"
         }
       ]
     },
     {
       "id": "salesforce-claude",
-      "short_name": "Salesforce en Claude",
-      "title": "Salesforce en Claude, disponible para Team y Enterprise",
+      "short_name": "Salesforce in Claude",
+      "title": "Salesforce in Claude, available for Team and Enterprise",
       "org": "Anthropic",
       "date": "2026-12-15",
-      "date_label": "15 dic",
-      "type": "herramienta",
+      "date_label": "Dec 15",
+      "type": "tool",
       "horizon": "H1",
       "tags": [
-        "Team y Enterprise"
+        "Team and Enterprise"
       ],
       "entities": [
         "Anthropic",
         "Claude",
         "Salesforce"
       ],
-      "summary": "La integración de Salesforce en Claude pasa a disponibilidad general en los planes Team y Enterprise y suma habilidades de marketing, Revenue Cloud y B2B Commerce a las de ventas.",
-      "why": "Integración directa con CRM sin conectores propios: dato útil al decidir dónde integrar un asistente.",
+      "summary": "The Salesforce integration in Claude becomes generally available on the Team and Enterprise plans and adds marketing, Revenue Cloud and B2B Commerce skills to the sales ones.",
+      "why": "Direct CRM integration without custom connectors: useful when deciding where to integrate an assistant.",
       "scores": {
         "coverage": 40,
         "traction": 40,
@@ -567,24 +567,24 @@
     {
       "id": "glimmer",
       "short_name": "Muse Glimmer 1.5",
-      "title": "Muse Glimmer 1.5: 30B en pesos abiertos para una GPU de consumo",
+      "title": "Muse Glimmer 1.5: a 30B open-weight model for a consumer GPU",
       "org": "Meta",
       "date": "2026-12-18",
-      "date_label": "18 dic",
-      "type": "modelo",
+      "date_label": "Dec 18",
+      "type": "model",
       "horizon": "H1",
       "tags": [
-        "Pesos abiertos",
-        "Ya en Ollama",
-        "Cifras del fabricante"
+        "Open weights",
+        "Already on Ollama",
+        "Vendor's figures"
       ],
       "entities": [
         "Meta",
         "Muse Glimmer 1.5",
         "Ollama"
       ],
-      "summary": "Modelo de pesos abiertos de 30B parámetros que corre en una sola GPU de consumo, con grandes mejoras en código agéntico según Meta. Ollama lo incorporó en su versión 0.40.25.",
-      "why": "Opción local para prototipos y demos sin coste de API ni datos que salgan de la máquina.",
+      "summary": "A 30B-parameter open-weight model that runs on a single consumer GPU, with big gains in agentic coding according to Meta. Ollama added it in version 0.40.25.",
+      "why": "A local option for prototypes and demos with no API cost and no data leaving the machine.",
       "scores": {
         "coverage": 45,
         "traction": 55,
@@ -609,23 +609,23 @@
     {
       "id": "helium",
       "short_name": "Gemini Helium",
-      "title": "Gemini Helium: modelo para alto volumen y subagentes",
+      "title": "Gemini Helium: a model for high volume and subagents",
       "org": "Google",
       "date": "2026-12-18",
-      "date_label": "18 dic",
-      "type": "modelo",
+      "date_label": "Dec 18",
+      "type": "model",
       "horizon": "H1",
       "tags": [
-        "Llegando a Workspace",
-        "Cifras del fabricante"
+        "Coming to Workspace",
+        "Vendor's figures"
       ],
       "entities": [
         "Google",
         "Gemini",
         "Gemini Helium"
       ],
-      "summary": "Modelo pensado para trabajo de alto volumen y para hacer de ayudante bajo modelos más grandes. Google reporta menos tokens de salida y menos coste estimado en código que su predecesor, y lo está llevando a Workspace, Sheets incluido.",
-      "why": "Candidato a subagente barato en pipelines donde el orquestador es un modelo grande.",
+      "summary": "A model designed for high-volume work and for acting as a helper under larger models. Google reports fewer output tokens and lower estimated cost on code than its predecessor, and is bringing it to Workspace, Sheets included.",
+      "why": "A candidate for a cheap subagent in pipelines where the orchestrator is a large model.",
       "scores": {
         "coverage": 50,
         "traction": 45,
@@ -650,23 +650,23 @@
     {
       "id": "inkling",
       "short_name": "Inkling Interaction",
-      "title": "Inkling Interaction: voz, vídeo y pantalla a la vez, con agentes de fondo",
+      "title": "Inkling Interaction: voice, video and screen at once, with background agents",
       "org": "Thinking Machines Lab",
       "date": "2026-12-17",
-      "date_label": "17 dic",
+      "date_label": "Dec 17",
       "type": "lab",
       "horizon": "H2",
       "tags": [
-        "Demo gratis solo en EE. UU.",
-        "API en lista de espera",
-        "Cifras del fabricante"
+        "Free demo, US only",
+        "API waitlist",
+        "Vendor's figures"
       ],
       "entities": [
         "Thinking Machines Lab",
         "Inkling Interaction"
       ],
-      "summary": "Modelo full-duplex que escucha, mira y habla a la vez mientras delega las tareas largas a agentes en paralelo. Tiene una demo web gratuita en EE. UU. con sesiones cortas; la API va por lista de espera.",
-      "why": "Anticipa asistentes en tiempo real que siguen conversando mientras agentes de fondo ejecutan tareas: un patrón de arquitectura nuevo.",
+      "summary": "A full-duplex model that listens, watches and talks at the same time while delegating long tasks to agents in parallel. It has a free web demo in the US with short sessions; the API is waitlisted.",
+      "why": "It anticipates real-time assistants that keep talking while background agents carry out tasks: a new architecture pattern.",
       "scores": {
         "coverage": 75,
         "traction": 55,
@@ -691,23 +691,23 @@
     {
       "id": "conjectures",
       "short_name": "Claude Conjectures",
-      "title": "Claude Conjectures: catálogo abierto de hipótesis biológicas",
+      "title": "Claude Conjectures: an open catalog of biological hypotheses",
       "org": "Anthropic",
       "date": "2026-12-17",
-      "date_label": "17 dic",
-      "type": "fuente",
+      "date_label": "Dec 17",
+      "type": "source",
       "horizon": "H3",
       "tags": [
-        "Abierto",
-        "Hasta 100 M$ en ayudas"
+        "Open",
+        "Up to $100M in grants"
       ],
       "entities": [
         "Anthropic",
         "Claude",
         "Claude Conjectures"
       ],
-      "summary": "Catálogo público de varios cientos de hipótesis de biología que agentes de Claude generaron a partir de datos públicos de genomas y proteínas, con hasta 100 millones de dólares en ayudas para que laboratorios las pongan a prueba.",
-      "why": "El patrón «los agentes proponen candidatos, las personas validan» sirve en cualquier dominio con mucha exploración.",
+      "summary": "A public catalog of several hundred biology hypotheses that Claude agents generated from public genome and protein data, with up to $100 million in grants for labs to test them.",
+      "why": "The “agents propose candidates, people validate” pattern works in any domain with a lot of exploration.",
       "scores": {
         "coverage": 50,
         "traction": 50,
@@ -730,25 +730,25 @@
       ]
     },
     {
-      "id": "claude-code-voz",
-      "short_name": "Voz en Claude Code",
-      "title": "Conversaciones de voz en Claude Code (beta)",
+      "id": "claude-code-voice",
+      "short_name": "Voice in Claude Code",
+      "title": "Voice conversations in Claude Code (beta)",
       "org": "Anthropic",
       "date": "2026-12-15",
-      "date_label": "15 dic",
-      "type": "herramienta",
+      "date_label": "Dec 15",
+      "type": "tool",
       "horizon": "H1",
       "tags": [
         "Beta",
-        "Pro, Max, Ultra y Team"
+        "Pro, Max, Ultra and Team"
       ],
       "entities": [
         "Anthropic",
         "Claude",
         "Claude Code"
       ],
-      "summary": "Claude Code en web y escritorio acepta peticiones habladas y contesta en voz alta mientras informa del progreso.",
-      "why": "Pequeña mejora de productividad para quien desarrolla con Claude Code.",
+      "summary": "Claude Code on the web and desktop accepts spoken requests and answers out loud while reporting progress.",
+      "why": "A small productivity boost for people who develop with Claude Code.",
       "scores": {
         "coverage": 30,
         "traction": 35,
@@ -768,24 +768,24 @@
     },
     {
       "id": "claude-m365",
-      "short_name": "Claude en Microsoft 365",
-      "title": "Claude en Word, PowerPoint y Outlook: plantillas de empresa y Outlook GA",
+      "short_name": "Claude in Microsoft 365",
+      "title": "Claude in Word, PowerPoint and Outlook: company templates and Outlook GA",
       "org": "Anthropic",
       "date": "2026-12-16",
-      "date_label": "16 dic",
-      "type": "herramienta",
+      "date_label": "Dec 16",
+      "type": "tool",
       "horizon": "H1",
       "tags": [
         "Microsoft 365",
-        "Una sola fuente"
+        "Single source"
       ],
       "entities": [
         "Anthropic",
         "Claude",
         "Microsoft 365"
       ],
-      "summary": "Con la actualización, las presentaciones siguen las plantillas de la empresa, las ediciones en Word se ven en un solo sitio, Outlook recuerda el feedback de redacción y los administradores ganan límites por etiquetas de Purview y claves gestionadas por el cliente.",
-      "why": "Generar documentos en la plantilla de la empresa sin pasos intermedios es un caso de uso inmediato.",
+      "summary": "With the update, presentations follow the company's templates, Word edits are shown in one place, Outlook remembers writing feedback, and admins get limits based on Purview labels and customer-managed keys.",
+      "why": "Generating documents in the company template with no intermediate steps is an immediate use case.",
       "scores": {
         "coverage": 30,
         "traction": 35,
@@ -806,22 +806,22 @@
     {
       "id": "pi1",
       "short_name": "π1 (Physical Intelligence)",
-      "title": "π1: robots que sostienen tareas de casi 7 minutos",
+      "title": "π1: robots that sustain tasks of almost 7 minutes",
       "org": "Physical Intelligence",
       "date": "2026-12-16",
-      "date_label": "16 dic",
-      "type": "investigacion",
+      "date_label": "Dec 16",
+      "type": "research",
       "horizon": "H3",
       "tags": [
-        "API beta para socios",
-        "Cifras del fabricante"
+        "Beta API for partners",
+        "Vendor's figures"
       ],
       "entities": [
         "Physical Intelligence",
         "π1"
       ],
-      "summary": "Modelo fundacional para robots que entrena las acciones junto a imágenes, vídeo y texto desde el principio. La empresa mide un horizonte de tarea de casi 7 minutos, frente a 39 segundos de su modelo anterior.",
-      "why": "Fuera del foco de software, pero marca hacia dónde van los agentes en el mundo físico.",
+      "summary": "A foundation model for robots that trains actions alongside images, video and text from the start. The company measures a task horizon of almost 7 minutes, compared with 39 seconds for its previous model.",
+      "why": "Outside the software focus, but it shows where agents in the physical world are heading.",
       "scores": {
         "coverage": 85,
         "traction": 60,
@@ -845,16 +845,16 @@
     },
     {
       "id": "four-states",
-      "short_name": "Demanda de 4 estados",
-      "title": "Cuatro estados de EE. UU. demandan a los grandes laboratorios",
-      "org": "Varios",
+      "short_name": "4-state lawsuit",
+      "title": "Four US states sue the big AI labs",
+      "org": "Various",
       "date": "2026-12-14",
-      "date_label": "semana del 14 dic",
-      "type": "noticia",
+      "date_label": "week of Dec 14",
+      "type": "news",
       "horizon": "H3",
       "tags": [
-        "Regulación",
-        "EE. UU."
+        "Regulation",
+        "US"
       ],
       "entities": [
         "OpenAI",
@@ -863,8 +863,8 @@
         "Meta",
         "SpaceX"
       ],
-      "summary": "Cuatro estados han demandado a OpenAI, Anthropic, Google, Meta y SpaceX para frenar el desarrollo de modelos cada vez más potentes.",
-      "why": "Riesgo regulatorio a vigilar: un fallo favorable podría retrasar lanzamientos de modelos.",
+      "summary": "Four states have sued OpenAI, Anthropic, Google, Meta and SpaceX to slow down the development of ever more powerful models.",
+      "why": "A regulatory risk to watch: a favorable ruling could delay model launches.",
       "scores": {
         "coverage": 50,
         "traction": 55,
@@ -877,30 +877,30 @@
       "cluster_size": 1,
       "sources": [
         {
-          "name": "AI News Brief · semana 51",
+          "name": "AI News Brief · week 51",
           "url": "https://www.ai-news-brief.info/ai-news-brief-roundup-week-51-2026-four-states-sue-ai-labs-as-skydive-and-chip-smuggling-dominate/"
         }
       ]
     },
     {
       "id": "micron",
-      "short_name": "Micron: HBM agotada",
-      "title": "Micron da por vendida su memoria HBM de 2027",
+      "short_name": "Micron: HBM sold out",
+      "title": "Micron says its 2027 HBM memory is sold out",
       "org": "Micron",
       "date": "2026-12-17",
-      "date_label": "17 dic",
-      "type": "noticia",
+      "date_label": "Dec 17",
+      "type": "news",
       "horizon": "H3",
       "tags": [
-        "Negocio",
-        "Infraestructura"
+        "Business",
+        "Infrastructure"
       ],
       "entities": [
         "Micron",
         "HBM"
       ],
-      "summary": "Micron presentó ingresos trimestrales récord, dio por vendida su oferta de HBM para 2027 y anunció una planta de empaquetado de HBM de 25.000 millones de dólares en Nueva York.",
-      "why": "Señal de cuello de botella en cómputo: mejor no dar por hecho que el coste por token seguirá bajando al mismo ritmo.",
+      "summary": "Micron reported record quarterly revenue, said its HBM supply for 2027 is sold out and announced a $25 billion HBM packaging plant in New York.",
+      "why": "A sign of a compute bottleneck: better not to assume the cost per token will keep falling at the same pace.",
       "scores": {
         "coverage": 40,
         "traction": 45,
@@ -913,32 +913,32 @@
       "cluster_size": 1,
       "sources": [
         {
-          "name": "Micron · resultados",
+          "name": "Micron · results",
           "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/"
         },
         {
-          "name": "Micron · planta",
+          "name": "Micron · plant",
           "url": "https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx"
         }
       ]
     },
     {
       "id": "deepseek-ipo",
-      "short_name": "OPV de DeepSeek",
-      "title": "DeepSeek prepararía una salida a bolsa de unos 250.000 M$",
+      "short_name": "DeepSeek IPO",
+      "title": "DeepSeek is reportedly preparing an IPO at around $250B",
       "org": "DeepSeek",
       "date": "2026-12-14",
-      "date_label": "semana del 14 dic",
-      "type": "noticia",
+      "date_label": "week of Dec 14",
+      "type": "news",
       "horizon": "H3",
       "tags": [
-        "Sin confirmar"
+        "Unconfirmed"
       ],
       "entities": [
         "DeepSeek"
       ],
-      "summary": "Según Reuters, con dos fuentes anónimas, DeepSeek apunta a una valoración de unos 250.000 millones de dólares en el STAR Market de Shanghái, con salida hacia mediados de 2027. La empresa no lo ha confirmado.",
-      "why": "Contexto de mercado, sin impacto directo en el desarrollo.",
+      "summary": "According to Reuters, citing two anonymous sources, DeepSeek is aiming for a valuation of around $250 billion on Shanghai's STAR Market, with a listing around mid-2027. The company hasn't confirmed it.",
+      "why": "Market context, with no direct impact on development.",
       "scores": {
         "coverage": 40,
         "traction": 55,
@@ -951,7 +951,7 @@
       "cluster_size": 1,
       "sources": [
         {
-          "name": "Resumen de GoRemy",
+          "name": "GoRemy summary",
           "url": "https://goremy.ai/blog/articles/deepseek-ipo-250-billion-valuation-shanghai"
         }
       ]

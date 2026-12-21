@@ -1,50 +1,51 @@
-# Handoff · de la conversación de diseño a Claude Code
+# Handoff · from the design conversation to Claude Code
 
-Este documento recoge lo que se decidió antes de que existiera el código, por qué se decidió y en qué punto está la configuración. `docs/BRIEF.md` dice qué construir; este documento dice de dónde viene cada decisión, para no reabrir lo que ya está cerrado.
+This document records what was decided before the code existed, why it was decided and where the setup stands. `docs/BRIEF.md` says what to build; this document says where each decision comes from, so that what is already settled isn't reopened.
 
-## Para qué existe
+## Why it exists
 
-Seguir el sector de la IA de forma visual y compartirlo. No se trata solo de noticias: también herramientas nuevas, modelos, investigación aplicable, labs para probar cosas y fuentes de información nuevas. Lo usará el dueño del repo y cualquiera con el enlace, así que es open source y un sitio público.
+To follow the AI industry visually and share it. It's not only news: also new tools, models, applicable research, labs to try things out and new information sources. The repo owner and anyone with the link will use it, so it's open source and a public site.
 
-## Decisiones tomadas
+## Decisions made
 
-1. **Treemap como el mapa de criptomonedas de Coin360 o el de bolsa de Finviz.** El área es la relevancia, el color el horizonte (H1 aplicable ya, H2 emergente, H3 largo plazo) y los bloques el tipo. El horizonte es un eje de madurez: dice qué se puede usar ya y a qué conviene dejarle la puerta abierta en proyectos que aún se están diseñando.
-2. **La relevancia sale de una rúbrica de cinco criterios menos penalizaciones** (`config/rubric.yaml`). Dos criterios se miden (cobertura cruzada y tracción) y tres los puntúa el LLM (desarrollo y arquitectura, aplicabilidad e impacto). Sin una rúbrica propia saldría un agregador genérico más. Agrupar duplicados es imprescindible: un lanzamiento que sale en 15 sitios es una sola casilla grande.
-3. **El criterio `fit` es genérico a propósito.** El repo es público y el foco del lector cambiará con el tiempo, así que no puede describir a ninguna persona, empresa, cliente ni proyecto. La definición actual (opción B: desarrollo con IA y para IA y arquitectura de soluciones) es provisional. La alternativa A es «agentes, orquestación e integraciones enterprise».
-4. **Una edición diaria a las 08:00 de Madrid.** Casi todos los grandes lanzamientos salen en horario de EE. UU., que es tarde-noche en España, así que a las 08:00 se recoge todo lo del día anterior. Una segunda edición a las 15:30 queda para más adelante.
-5. **Todo estático: GitHub Actions genera los JSON y GitHub Pages los sirve.** Así el coste no crece con las visitas y nadie necesita una clave para ver el sitio.
-6. **Claude Haiku 5.5 en lotes de menos de 100.000 tokens**, porque por encima cuesta cinco veces más. Hay un tope de gasto diario en el código y otro mensual en el workspace de la Console.
-7. **La API key solo vive en los secrets de GitHub Actions.** Claude Code desarrolla con fixtures y respuestas simuladas, y la ejecución real ocurre solo en Actions. Las sesiones de Claude Code en la nube bloquean las claves de la Console, y las variables de entorno del entorno las puede leer cualquiera que lo use.
-8. **Commit semanal de heartbeat**, porque GitHub desactiva los cron de un repo público tras 60 días sin actividad. El commit diario de cada edición ya lo evita; el heartbeat cubre las rachas en que falle el pipeline.
-9. **Archivo y buscador con el mismo lenguaje visual que el mapa.** El detalle está en `docs/BRIEF.md`. Buscar «Claude» tiene que encontrar Opus, Haiku, Claude Code…, gracias a los alias de `config/entities.yaml`.
-10. **Derechos de autor:** de cada novedad se guardan solo el título, el enlace y un resumen propio.
-11. **La edición 0** se compiló a mano el 21 de diciembre de 2026 con búsqueda web. Su cobertura y su tracción son estimaciones. Sirve como referencia de diseño (`prototype/`) y como fixture (`data/editions/`).
+1. **A treemap like Coin360's crypto map or Finviz's stock map.** Area is relevance, color is horizon (H1 ready now, H2 emerging, H3 long term) and blocks are type. The horizon is a maturity axis: it says what can be used now and what to leave the door open to in projects that are still being designed.
+2. **Relevance comes from a five-criterion rubric minus penalties** (`config/rubric.yaml`). Two criteria are measured (cross-coverage and traction) and the LLM scores three (development and architecture, applicability and impact). Without its own rubric it would be just another generic aggregator. Grouping duplicates is essential: a launch covered by 15 sites is a single large tile.
+3. **The `fit` criterion is generic on purpose.** The repo is public and the reader's focus will change over time, so it can't describe any person, company, client or project. The current definition (option B: development with AI and for AI, and solution architecture) is provisional. The alternative, A, is "agents, orchestration and enterprise integrations".
+4. **One edition a day at 08:00 Madrid time.** Almost every major launch comes out during US business hours, which is late evening in Spain, so at 08:00 everything from the previous day is in. A second edition at 15:30 is left for later.
+5. **Everything static: GitHub Actions generates the JSON and GitHub Pages serves it.** That way the cost doesn't grow with traffic and nobody needs a key to view the site.
+6. **Claude Haiku 5.5 in batches under 100,000 tokens**, because above that it costs five times more. There's a daily spending cap in the code and a monthly one in the Console workspace.
+7. **The API key lives only in the GitHub Actions secrets.** Claude Code develops with fixtures and simulated responses, and real runs happen only in Actions. Claude Code cloud sessions block Console keys, and anyone who uses the environment can read its environment variables.
+8. **A weekly heartbeat commit**, because GitHub disables cron schedules in a public repo after 60 days without activity. Each edition's daily commit already prevents that; the heartbeat covers stretches when the pipeline fails.
+9. **Archive and search share the map's visual language.** The details are in `docs/BRIEF.md`. Searching "Claude" has to find Opus, Haiku, Claude Code… thanks to the aliases in `config/entities.yaml`.
+10. **Copyright:** for each item only the title, the link and an original summary are stored.
+11. **Edition 0** was compiled by hand on Dec 21, 2026 with web search. Its coverage and traction are estimates. It's the design reference (`prototype/`) and a fixture (`data/editions/`).
+12. **Everything that is published is in English**: the site UI, the content the pipeline generates (`title`, `summary`, `why`, `tags`, `date_label`), config, docs, code, comments, commit messages, branch names, and PR titles and descriptions. Dates shown to readers use the English format (`Dec 17`). The only thing in Spanish is the conversation with the repo owner in Claude Code. It was decided on Dec 21, 2026, before anything was published, so the whole kit was translated (edition 0 and the prototype included), the `type` values became `tool`, `model`, `research`, `source`, `news` and `lab`, and `schema_version` stays at 1.
 
-## Estado de la configuración (21 dic 2026)
+## Setup status (Dec 21, 2026)
 
-- [x] Repo público `rlucendo/heatmap-news-ai`, rama `main`.
-- [x] Secret `ANTHROPIC_API_KEY` creado en Actions.
-- [ ] Límite de gasto mensual en el workspace de la Console: por confirmar.
-- [x] GitHub Pages con origen «GitHub Actions». Todavía no hay ningún despliegue.
-- [x] GitHub conectado a Claude Code. La Claude GitHub App no está instalada: en un repo público no hace falta para clonar ni para subir ramas. Instálala si falla un push o si se quiere Auto-fix de PR.
-- [x] Kit inicial subido (si estás leyendo esto en el repo).
-- [ ] Ningún endpoint de `config/sources.csv` está probado.
+- [x] Public repo `rlucendo/heatmap-news-ai`, branch `main`.
+- [x] `ANTHROPIC_API_KEY` secret created in Actions.
+- [ ] Monthly spending limit in the Console workspace: to be confirmed.
+- [x] GitHub Pages with "GitHub Actions" as the source. Nothing has been deployed yet.
+- [x] GitHub connected to Claude Code. The Claude GitHub App isn't installed: a public repo doesn't need it to clone or push branches. Install it if a push fails or if PR Auto-fix is wanted.
+- [x] Starter kit uploaded (if you're reading this in the repo).
+- [ ] None of the endpoints in `config/sources.csv` has been tested.
 
-## Riesgos conocidos
+## Known risks
 
-- Si GitHub rechaza desde la sesión el push de ficheros de `.github/workflows/` por permisos, deja el contenido en el PR y el dueño crea el fichero a mano desde la web de GitHub.
-- Algunos feeds de `config/sources.csv` están marcados «verificar» y pueden no existir. Prueba cada uno en Actions y actualiza su columna `status`.
+- If GitHub rejects pushing files under `.github/workflows/` from the session because of permissions, put the content in the PR and the owner creates the file by hand on the GitHub website.
+- Some feeds in `config/sources.csv` are marked "verify" and may not exist. Test each one in Actions and update its `status` column (`to test`, `tested`, `discarded`, `out of MVP`).
 
-## Pendiente de decidir
+## Still to decide
 
-- Definición final de `fit` (A o B).
-- Nombre público del sitio.
-- Si se añade la segunda edición diaria.
+- The final definition of `fit` (A or B).
+- The site's public name. "AI News Map" is a working title.
+- Whether to add the second daily edition.
 
-## Cómo trabajar con el dueño del repo
+## How to work with the repo owner
 
-- Trabaja desde la app de Claude (Claude Code en la nube), en escritorio y en móvil: escribe resúmenes cortos que se lean bien en el móvil.
-- Responde en español.
-- Un hito por rama y por PR. Al terminar cada hito, para y explica qué has hecho y cómo probarlo.
-- Las decisiones técnicas son tuyas. Las de producto (aspecto visual, rúbrica, fuentes, textos públicos) consúltalas antes.
-- `config/sources.csv` es la fuente de verdad del catálogo de fuentes dentro del repo.
+- The owner works from the Claude app (Claude Code in the cloud), on desktop and mobile: write short summaries that read well on a phone.
+- Write to the owner in Spanish in the Claude Code conversation. Everything else (code, docs, commits, branches, PRs, the site and generated content) is in English.
+- One milestone per branch and per PR. When a milestone is done, stop and explain what you did and how to test it.
+- Technical decisions are yours. Product decisions (visual design, rubric, sources, public copy) need the owner's approval first.
+- `config/sources.csv` is the source of truth for the source catalog inside the repo.
