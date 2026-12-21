@@ -43,7 +43,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 - [ ] First real run of `daily.yml`: by hand with `dry_run: true`, then with `false`. From then on it runs every morning.
 - [x] GitHub connected to Claude Code. The Claude GitHub App isn't installed: a public repo doesn't need it to clone or push branches. Install it if a push fails or if PR Auto-fix is wanted.
 - [x] Starter kit uploaded (if you're reading this in the repo).
-- [x] The 18 sources with an adapter were checked against the real feeds on Dec 21, 2026: 17 work, Import AI through the author's mirror of the newsletter. VentureBeat kept returning HTTP 429 and is discarded. The sources without an adapter haven't been tested.
+- [x] Every source in `config/sources.csv` was checked or decided on Dec 21, 2026: 24 are read each morning, 9 are discarded (covered by another source, blocked for automated clients or without a feed) and 10 are out of the MVP (they need a key, or they aren't daily news). The `notes` column gives each reason. Import AI is read through the author's mirror of the newsletter.
 - [x] "Keep my email addresses private" turned on in the owner's GitHub account, so that merges made through GitHub don't expose the personal email.
 - [x] Only squash merges allowed, using the PR title and description; "Automatically delete head branches" turned on.
 - [x] A ruleset for `main` that blocks force pushes and deletion. It doesn't require PRs, because the daily workflow will commit to `main`.
@@ -51,7 +51,8 @@ To follow the AI industry visually and share it. It's not only news: also new to
 ## Known risks
 
 - If GitHub rejects pushing files under `.github/workflows/` from the session because of permissions, put the content in the PR and the owner creates the file by hand on the GitHub website.
-- Some feeds in `config/sources.csv` are marked "verify" and may not exist. Test them with the manual "Check sources" workflow in Actions and update their `status` column (`to test`, `tested`, `discarded`, `out of MVP`).
+- A feed can move or stop without an error, as AINews did in September 2026. The manual "Check sources" workflow in Actions shows the latest entry of each source; update the `status` column (`to test`, `tested`, `discarded`, `out of MVP`) when one goes quiet.
+- The pipeline doesn't know what earlier editions published, so a story that another outlet covers a day later can come back. That is also why Hugging Face's trending models are out: a model stays there for days, and the API only gives the date its repository was created.
 
 ## Still to decide
 

@@ -14,7 +14,7 @@ OpenAI · News,Labs and vendors,5,RSS,"Launches, reports and product changes",ht
 Anthropic · News,Labs and vendors,5,Sitemap,"Launches, research and usage policies",https://www.anthropic.com/news,https://www.anthropic.com/sitemap.xml#/news/,sitemap,Free,tested,No feed. The sitemap says which pages changed and each page gives its own publication date.
 Google DeepMind · blog,Labs and vendors,5,RSS,Google DeepMind models and research,https://deepmind.google/discover/blog/,https://deepmind.google/blog/rss.xml,rss,Free,tested,
 Google · AI blog,Labs and vendors,4,RSS,"Product: Gemini, Workspace, Cloud",https://blog.google/technology/ai/,https://blog.google/technology/ai/rss/,rss,Free,tested,
-Meta AI · blog,Labs and vendors,4,Sitemap,Meta's open models and research,https://research.meta.ai/blog,https://research.meta.ai/sitemap.xml#/blog/,sitemap,Free,to test,"Meta's research blog. ai.meta.com/blog has no feed, sitemap or dates (checked on Dec 21, 2026)."
+Meta AI · blog,Labs and vendors,4,Sitemap,Meta's open models and research,https://research.meta.ai/blog,https://research.meta.ai/sitemap.xml#/blog/,sitemap,Free,tested,"Meta's research blog. ai.meta.com/blog has no feed, sitemap or dates (checked on Dec 21, 2026)."
 Mistral AI · news,Labs and vendors,4,RSS,The European leader in open weights,https://mistral.ai/news,https://mistral.ai/news/rss,rss,Free,tested,
 Microsoft Research · blog,Labs and vendors,3,RSS,Applied research and agents,https://www.microsoft.com/en-us/research/blog/,https://www.microsoft.com/en-us/research/feed/,rss,Free,tested,
 AWS Machine Learning blog,Labs and vendors,3,RSS,Bedrock news and enterprise cases,https://aws.amazon.com/blogs/machine-learning/,https://aws.amazon.com/blogs/machine-learning/feed/,rss,Free,tested,
