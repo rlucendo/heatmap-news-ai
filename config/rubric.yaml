@@ -51,17 +51,17 @@ penalties:
     description: Rumors or reports based on anonymous sources.
 
 horizons:
-  H1: {label: Ready now, color: "#00b894", dark: "#00a888", description: Available and proven; can be used in current projects.}
+  H1: {label: Ready now, color: "#00b894", dark: "#00a888", description: "Available and proven; can be used in current projects."}
   H2: {label: Emerging, color: "#f47230", dark: "#e76624", description: "Preview, beta or limited rollout, with clear potential within 6-18 months."}
-  H3: {label: Long term, color: "#6a4ce2", dark: "#9887ef", description: Research, restricted access, or market and regulatory moves that set the direction.}
+  H3: {label: Long term, color: "#6a4ce2", dark: "#9887ef", description: "Research, restricted access, or market and regulatory moves that set the direction."}
 
 types:
-  tool: {label: Tools, description: A product, service or library you can use.}
-  model: {label: Models, description: A new or updated model, closed or open-weight.}
-  research: {label: Research, description: A paper, benchmark or study with results.}
-  source: {label: Sources and reports, description: A report, dataset or new source of information.}
-  news: {label: News, description: Business, regulation and markets.}
-  lab: {label: Hands-on labs, description: Demos, previews and environments to try things out.}
+  tool: {label: Tools, description: "A product, service or library you can use."}
+  model: {label: Models, description: "A new or updated model, closed or open-weight."}
+  research: {label: Research, description: "A paper, benchmark or study with results."}
+  source: {label: Sources and reports, description: "A report, dataset or new source of information."}
+  news: {label: News, description: "Business, regulation and markets."}
+  lab: {label: Hands-on labs, description: "Demos, previews and environments to try things out."}
 
 # Reader profile for the LLM judge (generic on purpose: it doesn't describe any person or company).
 reader_profile: >
