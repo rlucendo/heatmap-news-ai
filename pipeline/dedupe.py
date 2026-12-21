@@ -143,6 +143,27 @@ def group(items: list[Item]) -> tuple[list[Cluster], list[DoubtfulPair]]:
     return ordered, pairs
 
 
+def merge(clusters: list[Cluster], same: list[tuple[str, str]]) -> list[Cluster]:
+    """Join the clusters confirmed to be the same news. Signals must be scored again."""
+    index = {cluster.id: n for n, cluster in enumerate(clusters)}
+    parent = list(range(len(clusters)))
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for a, b in same:
+        if a in index and b in index:
+            parent[find(index[a])] = find(index[b])
+    groups: dict[int, list[Item]] = {}
+    for n, cluster in enumerate(clusters):
+        groups.setdefault(find(n), []).extend(cluster.items)
+    merged = [_cluster(items) for items in groups.values()]
+    return sorted(merged, key=lambda c: c.lead.published_at, reverse=True)
+
+
 def summary_markdown(clusters: list[Cluster], doubtful: list[DoubtfulPair]) -> str:
     """Groups with duplicates and doubtful pairs, for the GitHub Actions run summary."""
     grouped = sorted((c for c in clusters if len(c.items) > 1), key=lambda c: len(c.items), reverse=True)

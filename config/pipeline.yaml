@@ -1,0 +1,22 @@
+# Pipeline settings that aren't part of the rubric.
+
+enrichment:
+  model: claude-haiku-5-5
+  # Classification and short writing: low effort keeps thinking (and output tokens) small.
+  effort: low
+  # Room for thinking plus the JSON of a whole batch.
+  max_tokens: 16000
+  # Clusters per request.
+  batch_size: 20
+  # Prices change above 100,000 input tokens per request (five times more), so stay well below.
+  max_input_tokens_per_request: 80000
+  # Spending cap for one run; the MAX_DAILY_USD environment variable overrides it.
+  max_daily_usd: 0.50
+  # Used to forecast the cost before calling: JSON plus thinking per cluster.
+  estimated_output_tokens_per_item: 600
+  # USD per million tokens, for prompts of up to 100,000 tokens.
+  prices:
+    input: 0.10
+    output: 0.50
+    cache_write: 0.125
+    cache_read: 0.01

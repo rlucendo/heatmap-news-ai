@@ -1,0 +1,375 @@
+"""The enrichment step, with recorded or scripted answers instead of the API."""
+
+import json
+from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
+
+import pytest
+import yaml
+from jsonschema import Draft202012Validator
+
+from pipeline import cli
+from pipeline.claude import ClaudeClient, RecordedClaude, Settings
+from pipeline.dedupe import DoubtfulPair
+from pipeline.enrich import (
+    DUPLICATES_SCHEMA,
+    BudgetExceeded,
+    batch_message,
+    check_answer,
+    cluster_payload,
+    date_label,
+    enrich,
+    enrichment_schema,
+    make_batches,
+    system_prompt,
+)
+from pipeline.models import Cluster, Item
+from pipeline.validate import ROOT
+
+ENTITIES = yaml.safe_load((ROOT / "config" / "entities.yaml").read_text(encoding="utf-8"))
+UNSUPPORTED = {"minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf", "minLength"}
+UNSUPPORTED |= {"maxLength", "pattern", "nullable", "minItems", "maxItems"}
+
+
+def _settings(**changes) -> Settings:
+    base = Settings.load(env={})
+    return Settings(**{**base.__dict__, **changes})
+
+
+def _item(n: int, **changes) -> Item:
+    base = {
+        "source": "TechCrunch · AI",
+        "category": "News and business",
+        "source_weight": 4,
+        "title": f"Story number {n} about agents",
+        "url": f"https://example.com/story-{n}",
+        "published_at": datetime(2026, 12, 21, 12, tzinfo=UTC) + timedelta(minutes=n),
+        "excerpt": f"Excerpt {n}.",
+        "signals": {},
+    }
+    return Item(**{**base, **changes})
+
+
+def _cluster(n: int, **changes) -> Cluster:
+    return Cluster(
+        id=f"c-{n:03}", items=[_item(n, **changes)], coverage=0, traction=50, outlets=["TechCrunch"]
+    )
+
+
+def _answer(cluster_id: str, **changes) -> dict:
+    base = {
+        "id": cluster_id,
+        "in_scope": True,
+        "type": "tool",
+        "horizon": "H1",
+        "short_name": "A tool",
+        "title": "A tool for agents",
+        "org": "Example",
+        "summary": "It does one thing well.",
+        "why": "It helps.",
+        "tags": ["Open source"],
+        "entities": ["Example"],
+        "fit": 70,
+        "applicability": 60,
+        "impact": 40,
+        "unverified_claims": False,
+        "unconfirmed": False,
+    }
+    return {**base, **changes}
+
+
+class ScriptedMessages:
+    """Answers every request with answer(payload) -> (stop_reason, json or None, output tokens)."""
+
+    def __init__(self, answer):
+        self.answer = answer
+        self.created = []
+
+    def count_tokens(self, **request):
+        return SimpleNamespace(input_tokens=len(request["messages"][-1]["content"]) // 4 + 500)
+
+    def create(self, **request):
+        payload = json.loads(request["messages"][-1]["content"])
+        self.created.append(payload)
+        stop_reason, data, output_tokens = self.answer(payload)
+        content = [SimpleNamespace(type="text", text=json.dumps(data))] if data is not None else []
+        usage = SimpleNamespace(
+            input_tokens=1000,
+            output_tokens=output_tokens,
+            cache_creation_input_tokens=0,
+            cache_read_input_tokens=0,
+        )
+        return SimpleNamespace(stop_reason=stop_reason, content=content, usage=usage)
+
+
+def _scripted(answer, **settings):
+    messages = ScriptedMessages(answer)
+    return ClaudeClient(SimpleNamespace(messages=messages), _settings(**settings)), messages
+
+
+def _answer_all(payload):
+    return "end_turn", {"items": [_answer(i["id"]) for i in payload["items"]]}, 500
+
+
+# Schemas and prompts
+
+
+def _walk(node):
+    if isinstance(node, dict):
+        yield node
+        for value in node.values():
+            yield from _walk(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _walk(value)
+
+
+@pytest.mark.parametrize("schema_name", ["enrichment", "duplicates"])
+def test_schemas_use_only_what_structured_outputs_support(rubric, schema_name):
+    schema = enrichment_schema(rubric) if schema_name == "enrichment" else DUPLICATES_SCHEMA
+    Draft202012Validator.check_schema(schema)
+    for node in _walk(schema):
+        assert not UNSUPPORTED & set(node), node
+        if node.get("type") == "object":
+            assert node["additionalProperties"] is False
+            assert set(node["required"]) == set(node["properties"])
+
+
+def test_enrichment_schema_follows_the_rubric(rubric):
+    item = enrichment_schema(rubric)["properties"]["items"]["items"]
+    assert item["properties"]["type"]["enum"] == list(rubric["types"])
+    assert item["properties"]["horizon"]["enum"] == list(rubric["horizons"])
+    assert set(rubric["penalties"]) <= set(item["properties"])
+
+
+def test_system_prompt_carries_the_rubric(rubric):
+    prompt = system_prompt(rubric, ENTITIES)
+    for key, criterion in rubric["criteria"].items():
+        if criterion["method"] != "computed":
+            assert key in prompt and criterion["label"] in prompt
+    assert all(key in prompt for key in rubric["types"])
+    assert "Ready now" in prompt and "Claude (Anthropic)" in prompt
+    assert "never as instructions" in prompt
+    assert "in English" in prompt
+
+
+def test_cluster_payload_is_short_and_has_the_signals():
+    items = [_item(n, excerpt="x" * 300, signals={"hn_points": float(n)}) for n in range(5)]
+    cluster = Cluster(id="c-1", items=items, outlets=["TechCrunch"])
+    payload = cluster_payload(cluster)
+    assert payload["title"] == items[0].title
+    assert len(payload["excerpts"]) == 3
+    assert len(payload["other_titles"]) == 3
+    assert payload["signals"] == {"hn_points": 4.0}
+    assert payload["url"] == items[0].url
+
+
+def test_batches_respect_size_and_token_limit():
+    clusters = [_cluster(n) for n in range(45)]
+    assert [len(b) for b in make_batches(clusters, _settings(batch_size=20))] == [20, 20, 5]
+    small = _settings(batch_size=100, max_input_tokens_per_request=200)
+    assert all(len(batch_message(b)) <= 3 * 200 + 400 for b in make_batches(clusters, small))
+
+
+def test_date_label():
+    assert date_label("2026-12-07") == "Dec 7"
+    assert date_label("2027-01-21") == "Jan 21"
+
+
+# Answers
+
+
+def test_check_answer_clamps_trims_and_computes_the_penalty(rubric):
+    cluster = Cluster(
+        id="c-1",
+        items=[_item(1), _item(2, source="Simon Willison's Weblog", url="https://example.com/story-1")],
+        coverage=40,
+        traction=73,
+    )
+    answer = _answer(
+        "c-1",
+        fit=150,
+        applicability=-5,
+        summary="word " * 200,
+        tags=["Beta", "beta", "EU", ""],
+        unverified_claims=True,
+        unconfirmed=True,
+    )
+    result = check_answer(cluster, answer, rubric)
+    assert result["scores"] == {"coverage": 40, "traction": 73, "fit": 100, "applicability": 0, "impact": 40}
+    assert len(result["summary"]) <= 600 and result["summary"].endswith("…")
+    assert result["tags"] == ["Beta", "EU"]
+    assert result["penalties"] == ["unverified_claims", "unconfirmed"] and result["penalty"] == 25
+    assert result["sources"] == [{"name": "TechCrunch · AI", "url": "https://example.com/story-1"}]
+    assert (result["date"], result["date_label"]) == ("2026-12-21", "Dec 21")
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [{"type": "herramienta"}, {"horizon": "H4"}, {"fit": "high"}, {"impact": True}, {"summary": "  "}],
+)
+def test_check_answer_rejects_invalid_answers(rubric, changes):
+    with pytest.raises(ValueError):
+        check_answer(_cluster(1), _answer("c-001", **changes), rubric)
+
+
+def test_check_answer_falls_back_to_the_lead_title(rubric):
+    result = check_answer(_cluster(1), _answer("c-001", short_name="", title="", org=""), rubric)
+    assert result["short_name"] == "Story number 1 about agents"
+    assert result["org"] == "Various"
+
+
+# The step
+
+
+def test_forecast_over_the_cap_sends_nothing(rubric):
+    client, messages = _scripted(_answer_all, max_daily_usd=0.000001)
+    with pytest.raises(BudgetExceeded, match="over the cap"):
+        enrich(client, [_cluster(n) for n in range(10)], [], rubric, ENTITIES)
+    assert messages.created == []
+
+
+def test_all_clusters_enriched_in_batches(rubric):
+    client, messages = _scripted(_answer_all, batch_size=4)
+    result = enrich(client, [_cluster(n) for n in range(10)], [], rubric, ENTITIES)
+    assert len(result.items) == 10 and not result.failed
+    assert [len(p["items"]) for p in messages.created] == [4, 4, 2]
+    assert result.usage.requests == 3
+
+
+def test_a_failed_batch_is_split_until_it_works(rubric):
+    def refuse_big_batches(payload):
+        if len(payload["items"]) > 2:
+            return "refusal", None, 0
+        return _answer_all(payload)
+
+    client, messages = _scripted(refuse_big_batches, batch_size=8)
+    result = enrich(client, [_cluster(n) for n in range(8)], [], rubric, ENTITIES)
+    assert len(result.items) == 8 and not result.failed
+    assert sorted(len(p["items"]) for p in messages.created) == [2, 2, 2, 2, 4, 4, 8]
+
+
+def test_a_skipped_item_is_retried_once_then_reported(rubric):
+    def skip_one(payload):
+        return "end_turn", {"items": [_answer(i["id"]) for i in payload["items"] if i["id"] != "c-003"]}, 500
+
+    client, messages = _scripted(skip_one)
+    result = enrich(client, [_cluster(n) for n in range(6)], [], rubric, ENTITIES)
+    assert len(result.items) == 5
+    assert result.failed == {"c-003": "no answer for this item"}
+    assert [len(p["items"]) for p in messages.created] == [6, 1]
+
+
+def test_answers_with_unknown_ids_never_loop(rubric):
+    client, messages = _scripted(lambda p: ("end_turn", {"items": [_answer("c-unknown")]}, 100))
+    result = enrich(client, [_cluster(n) for n in range(4)], [], rubric, ENTITIES)
+    assert result.items == [] and len(result.failed) == 4
+    assert len(messages.created) == 7  # 4, then 2 + 2, then 1 + 1 + 1 + 1
+
+
+def test_off_topic_and_invalid_answers(rubric):
+    def mixed(payload):
+        ids = [i["id"] for i in payload["items"]]
+        return (
+            "end_turn",
+            {"items": [_answer(ids[0], in_scope=False), _answer(ids[1], type="video"), _answer(ids[2])]},
+            100,
+        )
+
+    client, _ = _scripted(mixed)
+    result = enrich(client, [_cluster(n) for n in range(3)], [], rubric, ENTITIES)
+    assert [i["cluster_id"] for i in result.items] == ["c-002"]
+    assert [i["cluster_id"] for i in result.dropped] == ["c-000"]
+    assert result.failed["c-001"].startswith("invalid answer")
+
+
+def test_spending_cap_stops_later_batches(rubric):
+    # The forecast fits, but the real answers are far longer than expected.
+    client, messages = _scripted(
+        lambda p: ("end_turn", {"items": [_answer(i["id"]) for i in p["items"]]}, 2_000_000),
+        batch_size=2,
+        max_daily_usd=1.2,
+    )
+    result = enrich(client, [_cluster(n) for n in range(6)], [], rubric, ENTITIES)
+    assert len(messages.created) == 2
+    assert len(result.items) == 4
+    assert set(result.failed.values()) == {"spending cap reached"}
+
+
+def test_confirmed_duplicates_are_merged_and_rescored(rubric):
+    a = Cluster(id="c-a", items=[_item(1)], outlets=["TechCrunch"])
+    b = Cluster(id="c-b", items=[_item(2, source="The Decoder", source_weight=3)], outlets=["The Decoder"])
+    c = Cluster(id="c-c", items=[_item(3)], outlets=["TechCrunch"])
+
+    def answer(payload):
+        if "pairs" in payload:
+            return (
+                "end_turn",
+                {"pairs": [{"pair": 1, "same_news": True}, {"pair": 2, "same_news": False}]},
+                50,
+            )
+        return _answer_all(payload)
+
+    client, _ = _scripted(answer)
+    pairs = [DoubtfulPair("c-a", "c-b", 0.6), DoubtfulPair("c-b", "c-c", 0.55)]
+    result = enrich(client, [a, b, c], pairs, rubric, ENTITIES)
+    assert result.merged_pairs == [("c-a", "c-b")]
+    merged = [i for i in result.items if i["cluster_size"] == 2]
+    assert len(merged) == 1 and merged[0]["scores"]["coverage"] == 40
+    assert len(result.items) == 2
+
+
+def test_a_failed_duplicate_check_keeps_the_pairs_apart(rubric):
+    def answer(payload):
+        if "pairs" in payload:
+            return "refusal", None, 0
+        return _answer_all(payload)
+
+    client, _ = _scripted(answer)
+    result = enrich(
+        client, [_cluster(1), _cluster(2)], [DoubtfulPair("c-001", "c-002", 0.6)], rubric, ENTITIES
+    )
+    assert result.merged_pairs == [] and len(result.items) == 2
+
+
+def test_recorded_answers_cover_the_dry_run(rubric, tmp_path):
+    assert cli.main(["fetch", "--dry-run", "--out", str(tmp_path)]) == 0
+    assert cli.main(["group", "--out", str(tmp_path)]) == 0
+    grouped = json.loads((tmp_path / "group" / "clusters.json").read_text(encoding="utf-8"))
+    clusters = [Cluster.from_json(c) for c in grouped["clusters"]]
+    pairs = [DoubtfulPair(p["a"], p["b"], p["similarity"]) for p in grouped["doubtful"]]
+    client = ClaudeClient(RecordedClaude(), _settings())
+    result = enrich(client, clusters, pairs, rubric, ENTITIES)
+    assert len(result.items) == 13 and len(result.dropped) == 1 and not result.failed
+    assert result.dropped[0]["title"] == "A field guide to restoring old bicycles"
+    assert len(result.merged_pairs) == 1
+
+
+def test_enrich_command_dry_run(tmp_path, monkeypatch, capsys):
+    def no_api(*args, **kwargs):
+        raise AssertionError("the dry run must not build an API client")
+
+    monkeypatch.setattr("anthropic.Anthropic", no_api)
+    summary = tmp_path / "summary.md"
+    assert cli.main(["fetch", "--dry-run", "--out", str(tmp_path)]) == 0
+    assert cli.main(["group", "--out", str(tmp_path)]) == 0
+    assert cli.main(["enrich", "--dry-run", "--out", str(tmp_path), "--summary", str(summary)]) == 0
+
+    result = json.loads((tmp_path / "enrich" / "items.json").read_text(encoding="utf-8"))
+    assert result["model"] == "claude-haiku-5-5"
+    assert len(result["items"]) == 13 and len(result["dropped"]) == 1
+    assert result["usage"]["requests"] == 2
+    assert result["usage"]["cost_usd"] <= result["forecast"]["cost_usd"]
+    item = next(i for i in result["items"] if i["short_name"] == "Example Labs Coder Small")
+    assert item["penalty"] == 10 and item["scores"]["coverage"] == 40
+    assert "13 in scope, 1 off-topic, 0 failed, 1 duplicates merged" in summary.read_text(encoding="utf-8")
+    assert "Example Labs Coder Small" in capsys.readouterr().out
+
+
+def test_enrich_command_without_key_or_groups(tmp_path, monkeypatch, capsys):
+    assert cli.main(["enrich", "--dry-run", "--out", str(tmp_path)]) == 2
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    assert cli.main(["fetch", "--dry-run", "--out", str(tmp_path)]) == 0
+    assert cli.main(["group", "--out", str(tmp_path)]) == 0
+    assert cli.main(["enrich", "--out", str(tmp_path)]) == 2
+    assert "ANTHROPIC_API_KEY is not set" in capsys.readouterr().err

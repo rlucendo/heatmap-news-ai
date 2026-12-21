@@ -4,6 +4,8 @@ fetch   Fetch the enabled sources, normalize them and keep the current window.
         With --dry-run it reads tests/fixtures/sources/ instead of the network.
 group   Group the fetched items that are the same news, and measure coverage
         and traction for each group. Reads what fetch wrote; no network.
+enrich  Ask Claude to classify, score and describe each group, within the spending
+        cap. With --dry-run it answers from tests/fixtures/claude/ instead of the API.
 """
 
 from __future__ import annotations
@@ -16,11 +18,16 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
-from pipeline.dedupe import group
+import yaml
+
+from pipeline.claude import CompletionError, ConfigError, Settings, real_client, recorded_client
+from pipeline.dedupe import DoubtfulPair, group
 from pipeline.dedupe import summary_markdown as group_summary
+from pipeline.enrich import BudgetExceeded, enrich
+from pipeline.enrich import summary_markdown as enrich_summary
 from pipeline.fetch import fetch_all, summary_markdown
 from pipeline.http import FixtureClient, HttpClient
-from pipeline.models import Item
+from pipeline.models import Cluster, Item
 from pipeline.signals import score_clusters
 from pipeline.sources import SOURCES_PATH, SourceConfig, load_sources
 from pipeline.validate import DEFAULT_DATA_DIR, ROOT, load_rubric
@@ -128,6 +135,42 @@ def group_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def enrich_command(args: argparse.Namespace) -> int:
+    source = args.out / "group" / "clusters.json"
+    if not source.is_file():
+        print(f"error: {source} not found; run `python -m pipeline group` first", file=sys.stderr)
+        return 2
+    grouped = json.loads(source.read_text(encoding="utf-8"))
+    clusters = [Cluster.from_json(cluster) for cluster in grouped["clusters"]]
+    doubtful = [DoubtfulPair(p["a"], p["b"], p["similarity"]) for p in grouped["doubtful"]]
+    entities = yaml.safe_load((ROOT / "config" / "entities.yaml").read_text(encoding="utf-8"))
+
+    try:
+        settings = Settings.load()
+        client = recorded_client(settings) if args.dry_run else real_client(settings)
+        result = enrich(client, clusters, doubtful, load_rubric(), entities)
+    except ConfigError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    except (BudgetExceeded, CompletionError) as error:
+        print(f"error: enrichment not run: {error}", file=sys.stderr)
+        return 1
+
+    out = args.out / "enrich"
+    out.mkdir(parents=True, exist_ok=True)
+    document = {"window": grouped["window"], **result.to_json(settings)}
+    text = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+    (out / "items.json").write_text(text, encoding="utf-8")
+
+    summary = enrich_summary(result, settings)
+    print(summary)
+    print(f"Written to {out / 'items.json'}")
+    if args.summary:
+        with open(args.summary, "a", encoding="utf-8") as f:
+            f.write(summary)
+    return 1 if clusters and not result.items and result.failed else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -147,6 +190,12 @@ def main(argv: list[str] | None = None) -> int:
     group_parser.add_argument("--out", type=Path, default=DEFAULT_OUT_DIR, help="output folder")
     group_parser.add_argument("--summary", help="append a Markdown summary to this file")
     group_parser.set_defaults(handler=group_command)
+
+    enrich_parser = commands.add_parser("enrich", help="classify, score and describe each group with Claude")
+    enrich_parser.add_argument("--dry-run", action="store_true", help="answer from recorded fixtures, no API")
+    enrich_parser.add_argument("--out", type=Path, default=DEFAULT_OUT_DIR, help="output folder")
+    enrich_parser.add_argument("--summary", help="append a Markdown summary to this file")
+    enrich_parser.set_defaults(handler=enrich_command)
 
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
