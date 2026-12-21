@@ -20,3 +20,10 @@ enrichment:
     output: 0.50
     cache_write: 0.125
     cache_read: 0.01
+
+edition:
+  # Most relevant clusters shown on the map; the rest are analysed but left out.
+  max_items: 30
+  # Notices shown when an edition has no items.
+  empty_note: "No AI news made the map today."
+  failed_note: "Today's edition couldn't be built; it will be back tomorrow."

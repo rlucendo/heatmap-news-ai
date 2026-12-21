@@ -46,6 +46,6 @@ Before starting any new task, read:
 - `python -m pipeline fetch --dry-run`: fetches the enabled sources from `tests/fixtures/sources/`, normalizes them and keeps the window; writes `out/fetch/`.
 - `python -m pipeline group`: groups the fetched items that are the same news and measures coverage and traction; writes `out/group/`.
 - `python -m pipeline enrich --dry-run`: classifies, scores and describes each group with recorded Claude answers from `tests/fixtures/claude/`; writes `out/enrich/`. Without `--dry-run` it calls the Claude API, which only happens in Actions.
-- `python -m pipeline run --dry-run`: full pipeline with fixtures and a simulated Claude client; writes to `out/`, not to `data/`.
-- `python -m pipeline run`: real run (only in Actions; needs `ANTHROPIC_API_KEY`).
+- `python -m pipeline run --dry-run`: full pipeline with fixtures and recorded Claude answers; writes the edition to `out/data/editions/`, never to `data/`.
+- `python -m pipeline run`: real run, only in Actions (`daily.yml`, with `ANTHROPIC_API_KEY`); writes `data/editions/YYYY-MM-DD.json`.
 - `make serve`: builds the site into `_site/` and serves it at http://127.0.0.1:8000/.

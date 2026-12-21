@@ -154,10 +154,13 @@ It has to be as visual as the map.
 
 ### `daily.yml`
 
-- Triggers: a daily `schedule` at 08:00 with `timezone: "Europe/Madrid"` (check the syntax in the GitHub docs; if it isn't accepted, use the time in UTC) and `workflow_dispatch` with a boolean `dry_run` input that defaults to `true`.
-- Permissions: `contents: write`, `pages: write`, `id-token: write`. Use `concurrency` so that two runs never overlap.
-- Steps: checkout, Python 3.12 with pip cache, `python -m pipeline run` with `ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}`, commit of `data/` with the message `edition: YYYY-MM-DD` and Pages deploy with `actions/upload-pages-artifact` and `actions/deploy-pages`.
-- If there are no items on a given day, publish an empty edition with a notice instead of failing.
+- Triggers: a daily `schedule` at 07:47 with `timezone: "Europe/Madrid"` (GitHub supports time zones in schedules and handles daylight saving time; it can delay runs at the top of the hour, so the edition is built a few minutes before 08:00) and `workflow_dispatch` with a boolean `dry_run` input that defaults to `true`. A dry run uses the fixtures and recorded answers and publishes nothing. `concurrency` keeps two runs from overlapping.
+- Three jobs keep the secret and the write access apart:
+  - **build** (read-only token): `python -m pipeline run`. Only this step gets `ANTHROPIC_API_KEY`, and only on real runs. The edition goes to the next job as an artifact.
+  - **publish** (`contents: write`, no secrets, no pipeline code): commits the edition to `main` as `github-actions[bot]`, with the message `chore(data): publish edition YYYY-MM-DD`.
+  - **deploy** (`pages: write`, `id-token: write`): calls `pages.yml`, which is also a reusable workflow, on `main`.
+- `python -m pipeline run` runs every step and builds the edition: relevance with the rubric formula (one decimal, halves rounded up), the 30 most relevant items (`edition.max_items` in `config/pipeline.yaml`), slug ids from `short_name`, the weights snapshot, and validation against the schema and the rubric before writing.
+- If there are no items, the edition is published empty with the notice "No AI news made the map today." If a step fails (every source, the grouping or the enrichment), it is published empty with "Today's edition couldn't be built; it will be back tomorrow.", and a last job marks the run as failed so that the owner gets GitHub's notification.
 
 ### `heartbeat.yml`
 
