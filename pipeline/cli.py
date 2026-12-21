@@ -6,8 +6,10 @@ group   Group the fetched items that are the same news, and measure coverage
         and traction for each group. Reads what fetch wrote; no network.
 enrich  Ask Claude to classify, score and describe each group, within the spending
         cap. With --dry-run it answers from tests/fixtures/claude/ instead of the API.
-run     All the steps, then the edition: data/editions/<date>.json. With --dry-run it
-        uses the fixtures and writes the edition to out/data/ instead of data/.
+run     All the steps, then the edition (data/editions/<date>.json) and the archive
+        (data/index-YYYY.json, data/entities.json). With --dry-run it uses the
+        fixtures and writes to out/data/ instead of data/.
+archive Rebuild the archive files from the editions in data/.
 """
 
 from __future__ import annotations
@@ -16,12 +18,14 @@ import argparse
 import json
 import logging
 import os
+import shutil
 import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import yaml
 
+from pipeline.archive import write_archive
 from pipeline.build import EditionSettings, InvalidEdition, build_edition, write_edition
 from pipeline.claude import CompletionError, ConfigError, Settings, real_client, recorded_client
 from pipeline.dedupe import DoubtfulPair, group
@@ -33,7 +37,7 @@ from pipeline.http import FixtureClient, HttpClient
 from pipeline.models import Cluster, Item
 from pipeline.signals import score_clusters
 from pipeline.sources import SOURCES_PATH, SourceConfig, load_sources
-from pipeline.validate import DEFAULT_DATA_DIR, ROOT, load_rubric
+from pipeline.validate import DEFAULT_DATA_DIR, ROOT, load_rubric, validate_data_dir
 from pipeline.window import window_for
 
 FIXTURES_DIR = ROOT / "tests" / "fixtures" / "sources"
@@ -217,10 +221,18 @@ def run_command(args: argparse.Namespace) -> int:
     )
 
     data_dir = out / "data" if args.dry_run else args.data
+    if args.dry_run:
+        # Work on a copy of the published editions, so the archive covers them too.
+        (data_dir / "editions").mkdir(parents=True, exist_ok=True)
+        for published in (args.data / "editions").glob("*.json"):
+            if not (data_dir / "editions" / published.name).exists():
+                shutil.copy2(published, data_dir / "editions" / published.name)
     try:
         path = write_edition(edition, data_dir, rubric)
     except InvalidEdition as error:
         print(f"error: the edition is invalid and was not written: {error}", file=sys.stderr)
+        return 1
+    if archive_command(argparse.Namespace(data=data_dir, now=now)) != 0:
         return 1
 
     status = f"failed while {failure}, published the notice" if failure else f"{len(edition['items'])} items"
@@ -233,6 +245,19 @@ def run_command(args: argparse.Namespace) -> int:
         with open(github_output, "a", encoding="utf-8") as f:
             f.write(f"edition={edition['edition_id']}\ndegraded={'true' if failure else 'false'}\n")
     return 0
+
+
+def archive_command(args: argparse.Namespace) -> int:
+    """Rebuild data/index-YYYY.json and data/entities.json, then validate data/."""
+    written = write_archive(args.data, getattr(args, "now", None) or datetime.now(UTC))
+    problems = {
+        path: errors for path, errors in validate_data_dir(args.data, load_rubric()).items() if errors
+    }
+    for path, errors in problems.items():
+        print(f"error: {path}: {'; '.join(errors[:5])}", file=sys.stderr)
+    if not problems:
+        print(f"Archive rebuilt: {', '.join(path.name for path in written)}")
+    return 1 if problems else 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -274,6 +299,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     run_parser.add_argument("--summary", help="append a Markdown summary to this file")
     run_parser.set_defaults(handler=run_command)
+
+    archive_parser = commands.add_parser(
+        "archive", help="rebuild the index and entities files from the editions"
+    )
+    archive_parser.add_argument(
+        "--data", type=Path, default=DEFAULT_DATA_DIR, help="published data (default: data)"
+    )
+    archive_parser.set_defaults(handler=archive_command)
 
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")

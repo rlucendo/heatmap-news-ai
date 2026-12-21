@@ -45,7 +45,36 @@ def test_build_writes_the_manifest_newest_first(tmp_path):
 
     manifest = json.loads((out / "data" / "editions.json").read_text(encoding="utf-8"))
     assert manifest["schema_version"] == 1
-    assert manifest["editions"][0] == {"edition_id": "2026-12-23", "items": 23}
+    relevance = round(sum(i["relevance"] for i in _edition("2026-12-23")["items"]), 1)
+    assert manifest["editions"][0] == {
+        "edition_id": "2026-12-23",
+        "items": 23,
+        "relevance": relevance,
+        "horizon": "H1",
+    }
+    assert manifest["index"] == []
+
+
+def test_manifest_lists_the_archive_index_files(tmp_path):
+    out = tmp_path / "out"
+    build(out)
+    manifest = json.loads((out / "data" / "editions.json").read_text(encoding="utf-8"))
+    assert manifest["index"] == ["index-2026.json"]
+    assert (out / "data" / "index-2026.json").is_file() and (out / "data" / "entities.json").is_file()
+
+
+def test_an_empty_edition_has_no_dominant_horizon(tmp_path):
+    edition = _edition("2026-12-22")
+    edition["items"] = []
+    out = tmp_path / "out"
+    build(out, _data_dir(tmp_path, edition))
+    manifest = json.loads((out / "data" / "editions.json").read_text(encoding="utf-8"))
+    assert manifest["editions"][0] == {
+        "edition_id": "2026-12-22",
+        "items": 0,
+        "relevance": 0,
+        "horizon": None,
+    }
 
 
 def test_build_exports_the_rubric_for_the_frontend(tmp_path, rubric):

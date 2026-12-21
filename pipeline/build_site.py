@@ -3,7 +3,8 @@
 The output folder (default: _site/) gets:
 - everything in site/;
 - every JSON file in data/ (editions, and later the index and entities);
-- data/editions.json: the list of editions, newest first;
+- data/editions.json: the list of editions, newest first, with what the calendar strip
+  needs (items, total relevance, dominant horizon) and the archive index files;
 - data/rubric.json: labels, weights and descriptions from config/rubric.yaml.
 
 The editions are validated first, and an invalid one stops the build. Neither generated
@@ -78,7 +79,8 @@ def build(out_dir: Path = DEFAULT_OUT_DIR, data_dir: Path = DEFAULT_DATA_DIR) ->
     )
     manifest = {
         "schema_version": 1,
-        "editions": [{"edition_id": e["edition_id"], "items": len(e["items"])} for e in editions],
+        "editions": [_summary(edition) for edition in editions],
+        "index": sorted(path.name for path in data_dir.glob("index-*.json")),
     }
     _write_json(out_dir / "data" / "editions.json", manifest)
     _write_json(out_dir / "data" / "rubric.json", {key: rubric[key] for key in RUBRIC_KEYS})
@@ -122,6 +124,19 @@ def _check_out_dir(out_dir: Path) -> None:
         protected = ROOT / name
         if out_dir == protected or protected in out_dir.parents:
             raise BuildError(f"refusing to build into {out_dir}: it would overwrite {protected}")
+
+
+def _summary(edition: dict[str, Any]) -> dict[str, Any]:
+    """What the calendar strip needs: item count, total relevance, dominant horizon."""
+    by_horizon: dict[str, float] = {}
+    for item in edition["items"]:
+        by_horizon[item["horizon"]] = by_horizon.get(item["horizon"], 0.0) + item["relevance"]
+    return {
+        "edition_id": edition["edition_id"],
+        "items": len(edition["items"]),
+        "relevance": round(sum(by_horizon.values()), 1),
+        "horizon": max(sorted(by_horizon), key=by_horizon.get) if by_horizon else None,
+    }
 
 
 def _write_json(path: Path, document: Any) -> None:

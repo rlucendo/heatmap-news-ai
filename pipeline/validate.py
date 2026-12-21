@@ -133,13 +133,30 @@ def check_index(index: Any) -> list[str]:
     return errors
 
 
+def check_entities(entities: Any) -> list[str]:
+    """Return every problem found in entities.json; an empty list means it's valid."""
+    errors = schema_errors(entities, "entities")
+    if errors:
+        return errors
+    names = [entity["name"].lower() for entity in entities["entities"]]
+    if len(names) != len(set(names)):
+        errors.append("entities: duplicate names")
+    for entity in entities["entities"]:
+        if entity["first_seen"] > entity["last_seen"]:
+            errors.append(f"entities: {entity['name']!r} first seen after it was last seen")
+    return errors
+
+
 def validate_data_dir(data_dir: Path, rubric: dict[str, Any]) -> dict[Path, list[str]]:
-    """Validate every edition and index file under data_dir."""
+    """Validate every edition, index and entities file under data_dir."""
     results: dict[Path, list[str]] = {}
     for path in sorted((data_dir / "editions").glob("*.json")):
         results[path] = _check_file(path, lambda doc, p=path: check_edition(doc, rubric, p.name))
     for path in sorted(data_dir.glob("index*.json")):
         results[path] = _check_file(path, check_index)
+    entities = data_dir / "entities.json"
+    if entities.is_file():
+        results[entities] = _check_file(entities, check_entities)
     return results
 
 

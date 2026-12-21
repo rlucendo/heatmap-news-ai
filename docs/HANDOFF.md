@@ -32,6 +32,8 @@ To follow the AI industry visually and share it. It's not only news: also new to
 
 18. **The daily edition** (approved on Dec 21, 2026): at most the 30 most relevant items, built at 07:47 Madrid time so that it's ready by 08:00. Empty editions carry the notice "No AI news made the map today." and failed ones "Today's edition couldn't be built; it will be back tomorrow." (`config/pipeline.yaml`). Edition commits follow the commit convention (`chore(data): publish edition YYYY-MM-DD`) instead of the brief's original `edition: YYYY-MM-DD`.
 
+19. **Archive and navigation** (approved on Dec 21, 2026): the map views are tabs labelled Day and Week. The Week view, like an edition, shows only the 30 most relevant items. The index is split by year from the start. MiniSearch, for the search, is self-hosted like the fonts, so visitors make no third-party requests.
+
 ## Setup status (Dec 21, 2026)
 
 - [x] Public repo `rlucendo/heatmap-news-ai`, branch `main`.

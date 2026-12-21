@@ -13,6 +13,12 @@ export function formatDate(isoDate, withYear = true) {
   return withYear ? `${month} ${day}, ${year}` : `${month} ${day}`;
 }
 
+/** "2026-12-21", -6 -> "2026-12-15". Dates without time zones, as UTC days. */
+export function addDays(isoDate, days) {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
+}
+
 /** "2026-12-14", "2026-12-21" -> "Dec 14–21"; across months "Nov 30–Dec 7"; across years with both years. */
 export function formatRange(from, to) {
   if (from === to) return formatDate(from, false);
