@@ -14,7 +14,14 @@
 
 <header class="band">
 <div class="wrap">
-<h1>AI News Map</h1>
+<div class="top">
+<h1><a href="./">AI News Map</a></h1>
+<form class="search" id="search" role="search" action="./">
+<label class="vh" for="q">Search the archive</label>
+<input id="q" name="q" type="search" placeholder="Search: Claude, agents, open weights…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+<ul id="suggest" role="listbox" aria-label="Suggestions" hidden></ul>
+</form>
+</div>
 <p class="lede" id="lede"></p>
 <ul class="figs" id="figs"></ul>
 <nav class="editions" id="editions" aria-label="Editions" hidden>

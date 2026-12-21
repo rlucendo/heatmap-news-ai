@@ -52,7 +52,7 @@ def test_build_writes_the_manifest_newest_first(tmp_path):
         "relevance": relevance,
         "horizon": "H1",
     }
-    assert manifest["index"] == []
+    assert manifest["index"] == ["index-2026.json"]
 
 
 def test_manifest_lists_the_archive_index_files(tmp_path):
@@ -61,6 +61,28 @@ def test_manifest_lists_the_archive_index_files(tmp_path):
     manifest = json.loads((out / "data" / "editions.json").read_text(encoding="utf-8"))
     assert manifest["index"] == ["index-2026.json"]
     assert (out / "data" / "index-2026.json").is_file() and (out / "data" / "entities.json").is_file()
+
+
+def test_build_rebuilds_the_archive_from_the_editions(tmp_path):
+    # A data folder with a stale index (or none) still gets an archive that has every edition.
+    data = _data_dir(tmp_path, _edition("2026-12-21"), _edition("2027-01-04"))
+    stale = {"schema_version": 1, "generated_at": "2026-12-01T00:00:00Z", "items": []}
+    (data / "index-2026.json").write_text(json.dumps(stale), encoding="utf-8")
+    out = tmp_path / "out"
+    build(out, data)
+
+    manifest = json.loads((out / "data" / "editions.json").read_text(encoding="utf-8"))
+    assert manifest["index"] == ["index-2026.json", "index-2027.json"]
+    for year, edition_id in (("2026", "2026-12-21"), ("2027", "2027-01-04")):
+        index = json.loads((out / "data" / f"index-{year}.json").read_text(encoding="utf-8"))
+        assert {record["edition_id"] for record in index["items"]} == {edition_id}
+        assert len(index["items"]) == 23
+    entities = json.loads((out / "data" / "entities.json").read_text(encoding="utf-8"))
+    claude = next(e for e in entities["entities"] if e["name"] == "Claude")
+    assert (claude["first_seen"], claude["last_seen"]) == ("2026-12-21", "2027-01-04")
+    # The data folder itself is left as it was.
+    assert json.loads((data / "index-2026.json").read_text(encoding="utf-8"))["items"] == []
+    assert not (data / "entities.json").exists()
 
 
 def test_an_empty_edition_has_no_dominant_horizon(tmp_path):
