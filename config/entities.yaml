@@ -1,0 +1,37 @@
+# Entidades canónicas y alias para el buscador.
+# El LLM etiqueta cada novedad con nombres canónicos; el buscador expande la consulta con estos alias.
+# Buscar "Claude" debe encontrar Opus, Sonnet, Haiku, Claude Code, etc.
+# Lista inicial: el pipeline propone entidades nuevas en data/entities.json y aquí se consolidan.
+
+families:
+  Claude:
+    org: Anthropic
+    aliases: [Claude, Opus, Sonnet, Haiku, Fable, Mythos, Claude Code, Claude Conjectures]
+  GPT:
+    org: OpenAI
+    aliases: [GPT, ChatGPT, Codex, Skydive, Dots, GPT-Live]
+  Gemini:
+    org: Google
+    aliases: [Gemini, Gemini agent, Gemini Titanium, Gemini Helium, Nano Banana]
+  Muse:
+    org: Meta
+    aliases: [Muse, Muse Glimmer, Llama]
+  Mistral:
+    org: Mistral AI
+    aliases: [Mistral, NemoChonk, Mistral 5 Nano, Mistral 5 Flash]
+  DeepSeek:
+    org: DeepSeek
+    aliases: [DeepSeek, DeepSeek V4.1]
+  Inkling:
+    org: Thinking Machines Lab
+    aliases: [Inkling, Inkling Interaction]
+
+orgs:
+  Anthropic: [Anthropic]
+  OpenAI: [OpenAI]
+  Google: [Google, Google DeepMind, DeepMind]
+  Meta: [Meta, Meta AI]
+  Microsoft: [Microsoft, Microsoft Research]
+  Mistral AI: [Mistral AI]
+  DeepSeek: [DeepSeek]
+  Thinking Machines Lab: [Thinking Machines, Thinking Machines Lab]
