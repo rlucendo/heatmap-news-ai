@@ -28,6 +28,8 @@ To follow the AI industry visually and share it. It's not only news: also new to
 15. **Licenses** (Dec 21, 2026): MIT for the code (`LICENSE`) and CC BY 4.0 for the data in `data/` (`data/LICENSE`). Article titles and links belong to their publishers. The fonts keep their own license, the SIL OFL.
 16. **Traction without signal is neutral** (Dec 21, 2026): items that only come from feeds without points or votes get a traction of 50 (`neutral` in `config/rubric.yaml`) instead of 0, so that what can't be measured isn't treated as ignored. Looking up each link on Hacker News to measure it is a possible improvement.
 
+17. **Enrichment** (approved on Dec 21, 2026): Claude Haiku 5.5 does all the writing, `why` included; Claude Sonnet isn't used for now. Clusters that Claude marks as not about AI are dropped from the map. The Message Batches API isn't used, because it would delay the morning edition to save cents.
+
 ## Setup status (Dec 21, 2026)
 
 - [x] Public repo `rlucendo/heatmap-news-ai`, branch `main`.

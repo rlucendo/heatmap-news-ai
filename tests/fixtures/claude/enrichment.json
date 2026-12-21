@@ -1,0 +1,279 @@
+{
+  "https://example.com/blog/small-coding-model": {
+    "in_scope": true,
+    "type": "model",
+    "horizon": "H1",
+    "short_name": "Example Labs Coder Small",
+    "title": "Example Labs open-sources a small coding model",
+    "org": "Example Labs",
+    "summary": "Example Labs released a small open-weight model for code generation that runs on a single consumer GPU. The company reports results close to much larger models on common coding benchmarks.",
+    "why": "A local coding model makes private prototyping possible without sending code to an external API.",
+    "tags": [
+      "Open weights",
+      "Vendor's figures"
+    ],
+    "entities": [
+      "Example Labs",
+      "Example Labs Coder Small"
+    ],
+    "fit": 85,
+    "applicability": 85,
+    "impact": 65,
+    "unverified_claims": true,
+    "unconfirmed": false
+  },
+  "https://example.com/2026/12/21/inference-prices/": {
+    "in_scope": true,
+    "type": "news",
+    "horizon": "H1",
+    "short_name": "Example Cloud price cut",
+    "title": "Example Cloud cuts inference prices for open models and adds EU regions",
+    "org": "Example Cloud",
+    "summary": "Example Cloud lowered the price of serving open-weight models and opened two new regions in the EU. The change applies to every hosted open model on the platform.",
+    "why": "Cheaper hosting in the EU changes the cost of keeping data in the region for AI workloads.",
+    "tags": [
+      "EU",
+      "Pricing"
+    ],
+    "entities": [
+      "Example Cloud"
+    ],
+    "fit": 65,
+    "applicability": 80,
+    "impact": 55,
+    "unverified_claims": false,
+    "unconfirmed": false
+  },
+  "https://github.com/example/tool-tracer": {
+    "in_scope": true,
+    "type": "tool",
+    "horizon": "H1",
+    "short_name": "tool-tracer",
+    "title": "tool-tracer: open-source tracing for LLM tool calls",
+    "org": "Independent research",
+    "summary": "An open-source library that records every tool call an LLM agent makes, with its inputs, outputs and timing. It was presented on Show HN and gained stars quickly on its first day.",
+    "why": "Tracing tool calls is the first step to debugging and evaluating agents in production.",
+    "tags": [
+      "Open source"
+    ],
+    "entities": [
+      "tool-tracer"
+    ],
+    "fit": 80,
+    "applicability": 85,
+    "impact": 40,
+    "unverified_claims": false,
+    "unconfirmed": false
+  },
+  "https://huggingface.co/papers/2612.01301": {
+    "in_scope": true,
+    "type": "research",
+    "horizon": "H2",
+    "short_name": "Long-horizon web agent benchmark",
+    "title": "A benchmark for web agents on tasks that take people over ten minutes",
+    "org": "Independent research",
+    "summary": "A new benchmark of 400 multi-step web tasks that take people more than ten minutes each. It measures how far current agents get on long tasks rather than short ones.",
+    "why": "Long tasks are where agents still fail, so this is a useful yardstick before relying on one.",
+    "tags": [
+      "Benchmark"
+    ],
+    "entities": [
+      "Long-horizon web agent benchmark"
+    ],
+    "fit": 70,
+    "applicability": 55,
+    "impact": 60,
+    "unverified_claims": false,
+    "unconfirmed": false
+  },
+  "https://huggingface.co/papers/2612.01234": {
+    "in_scope": true,
+    "type": "research",
+    "horizon": "H2",
+    "short_name": "Self-correcting tool use",
+    "title": "Small language models learn to repair their own failed tool calls",
+    "org": "Independent research",
+    "summary": "A paper shows that small language models can detect and repair failed tool calls from their own error messages. A simple retry policy closes most of the gap with models ten times larger.",
+    "why": "It suggests cheaper models can run tool-heavy workflows if retries are designed in.",
+    "tags": [
+      "Authors' figures"
+    ],
+    "entities": [],
+    "fit": 80,
+    "applicability": 60,
+    "impact": 55,
+    "unverified_claims": true,
+    "unconfirmed": false
+  },
+  "https://huggingface.co/papers/2612.00412": {
+    "in_scope": true,
+    "type": "research",
+    "horizon": "H3",
+    "short_name": "Cheaper retrieval evaluation",
+    "title": "Estimating retrieval quality with a tenth of the labels",
+    "org": "Independent research",
+    "summary": "A sampling scheme that estimates the quality of retrieval pipelines with about a tenth of the human labels usually needed.",
+    "why": "Cheaper evaluation makes it practical to test retrieval changes more often.",
+    "tags": [],
+    "entities": [],
+    "fit": 60,
+    "applicability": 40,
+    "impact": 35,
+    "unverified_claims": false,
+    "unconfirmed": false
+  },
+  "https://github.com/example-org/agent-sandbox": {
+    "in_scope": true,
+    "type": "tool",
+    "horizon": "H1",
+    "short_name": "agent-sandbox",
+    "title": "agent-sandbox runs each AI agent in its own disposable VM",
+    "org": "Independent research",
+    "summary": "An open-source project that gives each agent its own short-lived virtual machine, so that agents can't affect each other or the host.",
+    "why": "Isolation per agent is becoming a design requirement for systems that run untrusted actions.",
+    "tags": [
+      "Open source"
+    ],
+    "entities": [
+      "agent-sandbox"
+    ],
+    "fit": 85,
+    "applicability": 75,
+    "impact": 45,
+    "unverified_claims": false,
+    "unconfirmed": false
+  },
+  "https://github.com/example-org/prompt-diff": {
+    "in_scope": true,
+    "type": "tool",
+    "horizon": "H1",
+    "short_name": "prompt-diff",
+    "title": "prompt-diff reviews prompt changes like code",
+    "org": "Independent research",
+    "summary": "A tool that shows the differences between versions of a prompt and lets a team review them like a code change.",
+    "why": "Treating prompts like code makes their changes reviewable and easier to roll back.",
+    "tags": [
+      "Open source"
+    ],
+    "entities": [
+      "prompt-diff"
+    ],
+    "fit": 70,
+    "applicability": 80,
+    "impact": 30,
+    "unverified_claims": false,
+    "unconfirmed": false
+  },
+  "https://example.com/voice-notes": {
+    "in_scope": true,
+    "type": "tool",
+    "horizon": "H1",
+    "short_name": "Offline voice notes",
+    "title": "Offline voice notes transcribed by a local model",
+    "org": "Independent research",
+    "summary": "A small app that records voice notes and transcribes them on the device with a local speech model.",
+    "why": "A working example of on-device speech recognition with no data leaving the machine.",
+    "tags": [
+      "Show HN"
+    ],
+    "entities": [],
+    "fit": 45,
+    "applicability": 70,
+    "impact": 20,
+    "unverified_claims": false,
+    "unconfirmed": false
+  },
+  "https://example.com/2026/12/22/agent-evals-seed/": {
+    "in_scope": true,
+    "type": "news",
+    "horizon": "H3",
+    "short_name": "Agent evaluation startup",
+    "title": "A startup raises a seed round for agent evaluation tools",
+    "org": "Various",
+    "summary": "A startup building evaluation and testing tools for AI agents raised a seed round. It plans to sell to teams that run agents in production.",
+    "why": "Investment in evaluation tooling shows that testing agents is becoming its own market.",
+    "tags": [
+      "Funding"
+    ],
+    "entities": [],
+    "fit": 45,
+    "applicability": 20,
+    "impact": 40,
+    "unverified_claims": false,
+    "unconfirmed": false
+  },
+  "https://example.net/2026/Dec/22/tool-call-evals/": {
+    "in_scope": true,
+    "type": "source",
+    "horizon": "H1",
+    "short_name": "Notes on tool-call evals",
+    "title": "Practical notes on evaluating tool calls in language models",
+    "org": "Independent research",
+    "summary": "A long blog post on how to evaluate tool calls: retries, timeouts, idempotency keys, cancellation and logs that make failures easy to replay.",
+    "why": "A practical checklist for anyone building systems where models call tools.",
+    "tags": [],
+    "entities": [],
+    "fit": 75,
+    "applicability": 70,
+    "impact": 30,
+    "unverified_claims": false,
+    "unconfirmed": false
+  },
+  "https://example.net/2026/Dec/21/30b-one-gpu/": {
+    "in_scope": true,
+    "type": "source",
+    "horizon": "H1",
+    "short_name": "30B model on one GPU",
+    "title": "Notes on running a 30B open-weight model on one consumer GPU",
+    "org": "Independent research",
+    "summary": "A hands-on account of running a 30B open-weight model on a single consumer GPU, with the settings that worked.",
+    "why": "Shows what local deployment of mid-size open models takes today.",
+    "tags": [
+      "Open weights"
+    ],
+    "entities": [],
+    "fit": 60,
+    "applicability": 75,
+    "impact": 30,
+    "unverified_claims": false,
+    "unconfirmed": false
+  },
+  "https://news.ycombinator.com/item?id=46100003": {
+    "in_scope": true,
+    "type": "source",
+    "horizon": "H1",
+    "short_name": "Evaluating agents in production",
+    "title": "A community discussion on how teams evaluate LLM agents in production",
+    "org": "Various",
+    "summary": "A Hacker News discussion where practitioners compare how they test and evaluate LLM agents that run behind queues and workers.",
+    "why": "Collects practical approaches to agent evaluation from teams that run them.",
+    "tags": [
+      "Discussion"
+    ],
+    "entities": [
+      "Hacker News"
+    ],
+    "fit": 55,
+    "applicability": 50,
+    "impact": 25,
+    "unverified_claims": false,
+    "unconfirmed": false
+  },
+  "https://example.org/bicycles": {
+    "in_scope": false,
+    "type": "news",
+    "horizon": "H3",
+    "short_name": "Restoring old bicycles",
+    "title": "A field guide to restoring old bicycles",
+    "org": "Various",
+    "summary": "A guide to restoring old bicycles.",
+    "why": "Not about AI.",
+    "tags": [],
+    "entities": [],
+    "fit": 0,
+    "applicability": 0,
+    "impact": 0,
+    "unverified_claims": false,
+    "unconfirmed": false
+  }
+}

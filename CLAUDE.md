@@ -9,7 +9,7 @@ Before starting any new task, read:
 
 ## How it's built
 
-- `pipeline/` (Python 3.12): fetches the sources in `config/sources.csv`, normalizes them, groups duplicates, scores them with the Claude API according to `config/rubric.yaml` and writes JSON to `data/`.
+- `pipeline/` (Python 3.12): fetches the sources in `config/sources.csv`, normalizes them, groups duplicates, scores them with the Claude API according to `config/rubric.yaml` (settings in `config/pipeline.yaml`, prompts in `config/prompts/`) and writes JSON to `data/`.
 - `site/`: static frontend (HTML, CSS and JavaScript, with no framework and no build step). It reads the JSON in `data/` and is published on GitHub Pages. `python -m pipeline.build_site` puts `site/` and `data/` together in `_site/` and adds two generated files the frontend needs (`data/editions.json` and `data/rubric.json`); neither is committed.
 - `.github/workflows/`: `daily.yml` builds and publishes the edition; `heartbeat.yml` makes a weekly commit; `ci.yml` runs the tests; `pages.yml` deploys the site by hand; `sources-check.yml` checks the real sources by hand.
 - `prototype/index.html`: edition 0, made by hand. It's the design reference for the frontend.
@@ -45,6 +45,7 @@ Before starting any new task, read:
 - `python -m pipeline.validate [DIR]`: checks the editions and the index in `data/` (or `DIR`) against `schemas/` and the rubric.
 - `python -m pipeline fetch --dry-run`: fetches the enabled sources from `tests/fixtures/sources/`, normalizes them and keeps the window; writes `out/fetch/`.
 - `python -m pipeline group`: groups the fetched items that are the same news and measures coverage and traction; writes `out/group/`.
+- `python -m pipeline enrich --dry-run`: classifies, scores and describes each group with recorded Claude answers from `tests/fixtures/claude/`; writes `out/enrich/`. Without `--dry-run` it calls the Claude API, which only happens in Actions.
 - `python -m pipeline run --dry-run`: full pipeline with fixtures and a simulated Claude client; writes to `out/`, not to `data/`.
 - `python -m pipeline run`: real run (only in Actions; needs `ANTHROPIC_API_KEY`).
 - `make serve`: builds the site into `_site/` and serves it at http://127.0.0.1:8000/.

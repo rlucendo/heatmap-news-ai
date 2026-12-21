@@ -82,6 +82,17 @@ class Cluster:
     def lead(self) -> Item:
         return self.items[0]
 
+    @classmethod
+    def from_json(cls, data: dict[str, Any]) -> Cluster:
+        return cls(
+            id=data["id"],
+            items=[Item.from_json(item) for item in data["items"]],
+            coverage=int(data["coverage"]),
+            traction=int(data["traction"]),
+            traction_measured=bool(data["traction_measured"]),
+            outlets=list(data["outlets"]),
+        )
+
     def to_json(self) -> dict[str, Any]:
         return {
             "id": self.id,

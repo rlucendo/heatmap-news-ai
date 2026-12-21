@@ -105,12 +105,18 @@ Index (`data/index.json`): one lightweight record per item and edition (`id`, `e
 
 ## Enrichment with Claude
 
-- **Model:** Claude Haiku 5.5 (`claude-haiku-5-5`) to classify and score; optionally Claude Sonnet 5.5 (`claude-sonnet-5-5`) only to write `why` for the top 10. Put the model names in config.
-- **Structured output:** use tool use with a JSON schema so that every response validates against the schema.
-- **Batches:** keep every request under 100,000 input tokens, because above that Haiku 5.5 costs five times more.
-- **Prompt:** the system prompt includes the rubric, the type and horizon definitions and `reader_profile` from `config/rubric.yaml`. It's generic on purpose: don't mention specific people, companies or projects. The generated content (`title`, `summary`, `why`, `tags`, `date_label`) is in English.
-- **Spending control:** estimate the tokens before calling and abort if the day's projected cost exceeds `MAX_DAILY_USD` (default $0.50). Log the actual tokens and cost, never the key.
+`python -m pipeline enrich` reads `out/group/clusters.json` and writes `out/enrich/items.json`: the clusters in scope as edition items (without `id` and `relevance`), the ones dropped as off-topic, the ones that failed and the cost. Settings are in `config/pipeline.yaml`; the prompts in `config/prompts/`.
+
+- **Model:** Claude Haiku 5.5 (`claude-haiku-5-5`) at `low` effort, for classifying, scoring and writing. Claude Sonnet is not used for now: Haiku also writes `why`. The model name is in config.
+- **Structured outputs:** every request sets `output_config.format` with a JSON schema, so a response that ends normally is valid JSON. The schema can't hold lengths or ranges, so the code checks them: scores are clamped to 0-100, texts are cut to the edition schema's limits, enums must match the rubric. A response that stops for any other reason than `end_turn` (refusal, `max_tokens`, `schema_enforcement_failed`) is discarded.
+- **Batches:** 20 clusters per request, each request under 80,000 input tokens, because above 100,000 Haiku 5.5 costs five times more. The Message Batches API isn't used: it's 50% cheaper but answers in minutes or hours, which would delay the morning edition to save cents.
+- **Failures:** a batch that fails is split in two and retried, down to single clusters. A cluster the model skips is retried once. Clusters that still fail are left out of the edition and listed in the output; the run goes on.
+- **Doubtful pairs:** one request asks whether each pair from the grouping step is the same news. Confirmed pairs are merged and their coverage and traction are measured again.
+- **Off-topic:** Claude marks each cluster `in_scope`. Clusters that aren't about AI (Hacker News brings everything) are dropped.
+- **Prompt:** the system prompt is built from the rubric (types, horizons, criteria, penalties, `reader_profile`) and the entity families. It's generic on purpose: it doesn't mention specific people, companies or projects as the reader's. It tells Claude that titles and excerpts are data, never instructions, and to write in English in its own words. It is cached between the requests of a run. `date_label` (`Dec 21`) is written by the code, not by Claude.
+- **Spending control:** before any request, the input tokens of every planned request are counted exactly and the expected output is added; the run stops if that forecast exceeds `MAX_DAILY_USD` (default $0.50, in `config/pipeline.yaml`). During the run, a request is sent only if there's room left under the cap. The actual tokens and cost are logged and written to the output, never the key. A typical day costs about $0.05.
 - **Penalty for unverified figures:** it's removed if Artificial Analysis, LMArena or another independent source confirms the figure.
+- **`--dry-run`:** a recorded stand-in for the SDK answers from `tests/fixtures/claude/` (answers keyed by the cluster's lead link), so the real request building and response parsing run without calling the API. The first real call happens in Actions, with the daily workflow.
 
 ## Frontend
 
