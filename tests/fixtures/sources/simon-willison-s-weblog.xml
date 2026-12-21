@@ -14,6 +14,14 @@
     <summary type="html">&lt;p&gt;I tried a 30B open-weight model on a single consumer GPU. Here's what worked.&lt;/p&gt;</summary>
   </entry>
   <entry>
+    <title>Example Cloud cuts inference prices for open models</title>
+    <link href="https://example.net/2026/Dec/21/example-cloud-prices/" rel="alternate"/>
+    <published>2026-12-21T18:00:00+00:00</published>
+    <updated>2026-12-21T18:00:00+00:00</updated>
+    <id>https://example.net/2026/Dec/21/example-cloud-prices/</id>
+    <summary type="html">&lt;p&gt;A short note on the same price cut, with a different link.&lt;/p&gt;</summary>
+  </entry>
+  <entry>
     <title>A long post about evaluating tool calls</title>
     <link href="https://example.net/2026/Dec/22/tool-call-evals/" rel="alternate"/>
     <published>2026-12-22T04:15:00+00:00</published>

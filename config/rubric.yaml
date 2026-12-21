@@ -17,6 +17,8 @@ criteria:
     description: >
       Attention from the technical community: Hacker News points, GitHub stars per day,
       Hugging Face and Product Hunt votes, as a percentile within each source.
+      Items with no measurable signal get the neutral value.
+    neutral: 50   # for items that only come from feeds without points or votes
 
   fit:
     # Option B, decided on 2026-12-21.

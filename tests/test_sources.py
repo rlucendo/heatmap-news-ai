@@ -82,7 +82,7 @@ def test_parse_timestamp():
 
 def test_rss_feed():
     items = rss.parse((FIXTURES / "techcrunch-ai.xml").read_bytes())
-    assert len(items) == 4
+    assert len(items) == 5
     first = items[0]
     assert first.title == "Example Cloud cuts inference prices for open models & adds EU regions"
     assert first.url.startswith("https://example.com/2026/12/21/inference-prices/?utm_source=rss")
@@ -94,9 +94,10 @@ def test_atom_feed_uses_content_when_there_is_no_summary():
     items = rss.parse((FIXTURES / "simon-willison-s-weblog.xml").read_bytes())
     assert [i.published for i in items] == [
         datetime(2026, 12, 21, 21, 40, tzinfo=UTC),
+        datetime(2026, 12, 21, 18, 0, tzinfo=UTC),
         datetime(2026, 12, 22, 4, 15, tzinfo=UTC),
     ]
-    assert "deliberately long entry" in items[1].excerpt
+    assert "deliberately long entry" in items[2].excerpt
 
 
 def test_rss_fetch_asks_for_the_endpoint():
@@ -117,7 +118,7 @@ def test_invalid_feed_is_a_source_error(body):
 def test_hacker_news_front_page():
     data = json.loads((FIXTURES / "hacker-news-front-page.json").read_text())
     items = hn.parse(data)
-    assert len(items) == 4
+    assert len(items) == 5
     story = items[0]
     assert story.signals == {"hn_points": 412.0, "hn_comments": 188.0}
     assert story.discussion_url == "https://news.ycombinator.com/item?id=46100001"
@@ -201,7 +202,7 @@ def test_github_search():
     assert items[0].title == "example-org/agent-sandbox"
     assert items[0].signals["github_stars"] == 640.0
     assert items[0].signals["github_stars_per_day"] == 640.0
-    assert items[2].excerpt == ""
+    assert items[3].excerpt == ""
 
 
 def test_github_search_fills_in_the_date_and_encodes_the_query():

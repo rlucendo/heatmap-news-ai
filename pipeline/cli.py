@@ -2,6 +2,8 @@
 
 fetch   Fetch the enabled sources, normalize them and keep the current window.
         With --dry-run it reads tests/fixtures/sources/ instead of the network.
+group   Group the fetched items that are the same news, and measure coverage
+        and traction for each group. Reads what fetch wrote; no network.
 """
 
 from __future__ import annotations
@@ -14,10 +16,13 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
+from pipeline.dedupe import group
 from pipeline.fetch import fetch_all, summary_markdown
 from pipeline.http import FixtureClient, HttpClient
+from pipeline.models import Item
+from pipeline.signals import score_clusters
 from pipeline.sources import SOURCES_PATH, SourceConfig, load_sources
-from pipeline.validate import DEFAULT_DATA_DIR, ROOT
+from pipeline.validate import DEFAULT_DATA_DIR, ROOT, load_rubric
 from pipeline.window import window_for
 
 FIXTURES_DIR = ROOT / "tests" / "fixtures" / "sources"
@@ -93,6 +98,35 @@ def fetch_command(args: argparse.Namespace) -> int:
     return 1 if attempted and all(r.status == "error" for r in attempted) else 0
 
 
+def group_command(args: argparse.Namespace) -> int:
+    source = args.out / "fetch" / "items.json"
+    if not source.is_file():
+        print(f"error: {source} not found; run `python -m pipeline fetch` first", file=sys.stderr)
+        return 2
+    fetched = json.loads(source.read_text(encoding="utf-8"))
+    items = [Item.from_json(item) for item in fetched["items"]]
+    clusters, doubtful = group(items)
+    score_clusters(clusters, load_rubric())
+
+    out = args.out / "group"
+    out.mkdir(parents=True, exist_ok=True)
+    result = {
+        "window": fetched["window"],
+        "clusters": [cluster.to_json() for cluster in clusters],
+        "doubtful": [pair.to_json() for pair in doubtful],
+    }
+    text = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+    (out / "clusters.json").write_text(text, encoding="utf-8")
+
+    grouped = [c for c in clusters if len(c.items) > 1]
+    print(f"{len(items)} items -> {len(clusters)} clusters ({len(grouped)} with duplicates)")
+    print(f"{len(doubtful)} doubtful pairs left for the LLM to confirm")
+    for cluster in sorted(clusters, key=lambda c: (c.coverage, c.traction), reverse=True)[:10]:
+        print(f"  coverage {cluster.coverage:3}  traction {cluster.traction:3}  {cluster.lead.title[:70]}")
+    print(f"Written to {out / 'clusters.json'}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -107,6 +141,10 @@ def main(argv: list[str] | None = None) -> int:
     fetch.add_argument("--fixtures", type=Path, default=FIXTURES_DIR, help=argparse.SUPPRESS)
     fetch.add_argument("--summary", help="append a Markdown summary to this file (e.g. $GITHUB_STEP_SUMMARY)")
     fetch.set_defaults(handler=fetch_command)
+
+    group_parser = commands.add_parser("group", help="group duplicates and measure coverage and traction")
+    group_parser.add_argument("--out", type=Path, default=DEFAULT_OUT_DIR, help="output folder")
+    group_parser.set_defaults(handler=group_command)
 
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
