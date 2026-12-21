@@ -36,14 +36,14 @@ To follow the AI industry visually and share it. It's not only news: also new to
 - [x] GitHub connected to Claude Code. The Claude GitHub App isn't installed: a public repo doesn't need it to clone or push branches. Install it if a push fails or if PR Auto-fix is wanted.
 - [x] Starter kit uploaded (if you're reading this in the repo).
 - [ ] None of the endpoints in `config/sources.csv` has been tested.
-- [ ] "Keep my email addresses private" turned on in the owner's GitHub account, so that merges made through GitHub don't expose the personal email.
-- [ ] "Automatically delete head branches" turned on (Settings → General), so merged branches go away.
-- [ ] A ruleset for `main` that blocks force pushes and deletion.
+- [x] "Keep my email addresses private" turned on in the owner's GitHub account, so that merges made through GitHub don't expose the personal email.
+- [x] Only squash merges allowed, using the PR title and description; "Automatically delete head branches" turned on.
+- [x] A ruleset for `main` that blocks force pushes and deletion. It doesn't require PRs, because the daily workflow will commit to `main`.
 
 ## Known risks
 
 - If GitHub rejects pushing files under `.github/workflows/` from the session because of permissions, put the content in the PR and the owner creates the file by hand on the GitHub website.
-- Some feeds in `config/sources.csv` are marked "verify" and may not exist. Test each one in Actions and update its `status` column (`to test`, `tested`, `discarded`, `out of MVP`).
+- Some feeds in `config/sources.csv` are marked "verify" and may not exist. Test them with the manual "Check sources" workflow in Actions and update their `status` column (`to test`, `tested`, `discarded`, `out of MVP`).
 
 ## Still to decide
 

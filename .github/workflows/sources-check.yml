@@ -1,0 +1,33 @@
+name: Check sources
+
+# Manual check of the enabled sources against the real feeds and APIs. It uses no secrets,
+# only the automatic read-only token for the GitHub search API. The run summary shows one
+# row per source with counts and errors; no excerpts are stored.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install
+        run: python -m pip install .
+
+      - name: Fetch every enabled source
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m pipeline fetch --out out --summary "$GITHUB_STEP_SUMMARY"

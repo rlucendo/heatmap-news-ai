@@ -1,0 +1,74 @@
+{
+  "hits": [
+    {
+      "objectID": "46100001",
+      "title": "Example Labs open-sources a small coding model",
+      "url": "https://Example.com/blog/small-coding-model?utm_source=hn&utm_medium=social#comments",
+      "author": "example_user",
+      "points": 412,
+      "num_comments": 188,
+      "story_text": null,
+      "created_at": "2026-12-21T15:30:00Z",
+      "created_at_i": 1797867000,
+      "_tags": [
+        "story",
+        "author_example_user",
+        "story_46100001"
+      ]
+    },
+    {
+      "objectID": "46100002",
+      "title": "A field guide to restoring old bicycles",
+      "url": "https://example.org/bicycles",
+      "author": "example_user",
+      "points": 220,
+      "num_comments": 97,
+      "story_text": null,
+      "created_at": "2026-12-21T11:05:00Z",
+      "created_at_i": 1797851100,
+      "_tags": [
+        "story",
+        "author_example_user",
+        "story_46100002"
+      ]
+    },
+    {
+      "objectID": "46100003",
+      "title": "Ask HN: How do you evaluate LLM agents in production?",
+      "url": null,
+      "author": "example_user",
+      "points": 150,
+      "num_comments": 203,
+      "story_text": "<p>We run a few agents&#x2F;workers behind a queue and want a repeatable way to test them.</p>",
+      "created_at": "2026-12-21T19:42:00Z",
+      "created_at_i": 1797882120,
+      "_tags": [
+        "story",
+        "author_example_user",
+        "story_46100003"
+      ]
+    },
+    {
+      "objectID": "46100004",
+      "title": "An older story outside the window",
+      "url": "https://example.net/older",
+      "author": "example_user",
+      "points": 530,
+      "num_comments": 301,
+      "story_text": null,
+      "created_at": "2026-12-20T10:00:00Z",
+      "created_at_i": 1797760800,
+      "_tags": [
+        "story",
+        "author_example_user",
+        "story_46100004"
+      ]
+    }
+  ],
+  "nbHits": 4,
+  "page": 0,
+  "nbPages": 1,
+  "hitsPerPage": 100,
+  "query": "",
+  "params": "tags=front_page"
+}
