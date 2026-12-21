@@ -5,7 +5,8 @@
 3. Send the clusters in batches. A failed batch is split in two and retried, down to
    single clusters; a cluster that still fails is reported and left out of the edition.
 4. Check every answer: enums, score range, text length. Off-topic clusters are dropped,
-   and so are the stories of earlier editions, unless they add an important fact.
+   and so are the stories of earlier editions, unless they add an important fact. A text
+   that copies an excerpt is asked for again once, and left out if it's still a copy.
 
 Titles and excerpts come from external websites, so the prompt tells Claude to treat them
 as data. The excerpts are only sent to Claude; the published text is Claude's own.
@@ -15,6 +16,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -23,6 +25,7 @@ from pipeline.dedupe import DoubtfulPair, merge
 from pipeline.history import History
 from pipeline.models import Cluster
 from pipeline.normalize import clean_text
+from pipeline.originality import is_copied
 from pipeline.signals import score_clusters
 from pipeline.validate import ROOT
 from pipeline.window import EDITION_TZ
@@ -34,7 +37,8 @@ PROMPTS_DIR = ROOT / "config" / "prompts"
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 # Limits of the edition schema (schemas/edition.schema.json). Structured outputs can't
 # enforce lengths or ranges, so the prompt asks for them and check_answer() makes sure.
-LIMITS = {"short_name": 48, "title": 160, "org": 80, "summary": 600, "why": 300, "tag": 60, "entity": 80}
+# The summary limit is stricter than the schema's, which has to accept older editions.
+LIMITS = {"short_name": 48, "title": 160, "org": 80, "summary": 400, "why": 300, "tag": 60, "entity": 80}
 MAX_TAGS = 8
 MAX_ENTITIES = 20
 MAX_SOURCES = 20
@@ -136,6 +140,10 @@ def system_prompt(rubric: dict[str, Any], entities: dict[str, Any], history: His
     )
 
 
+REWRITE_NOTE = (
+    "A previous answer about these items repeated their excerpts word for word. "
+    "Write the summary and why from scratch, with different sentences."
+)
 DUPLICATES_PROMPT = (PROMPTS_DIR / "duplicates.txt").read_text(encoding="utf-8")
 
 
@@ -163,8 +171,11 @@ def cluster_payload(cluster: Cluster) -> dict[str, Any]:
     }
 
 
-def batch_message(batch: list[Cluster]) -> str:
-    return json.dumps({"items": [cluster_payload(c) for c in batch]}, ensure_ascii=False)
+def batch_message(batch: list[Cluster], rewrite: bool = False) -> str:
+    message: dict[str, Any] = {"items": [cluster_payload(c) for c in batch]}
+    if rewrite:
+        message["note"] = REWRITE_NOTE
+    return json.dumps(message, ensure_ascii=False)
 
 
 def pairs_message(pairs: list[DoubtfulPair], clusters: dict[str, Cluster]) -> str:
@@ -271,6 +282,14 @@ def _text(value: Any, limit: int) -> str:
     return clean_text(value if isinstance(value, str) else "", limit)
 
 
+def _sentences(text: str, limit: int) -> str:
+    """The text, or as many whole sentences as fit in the limit."""
+    if len(text) <= limit:
+        return text
+    ends = [m.end() for m in re.finditer(r"[.!?](?=\s)", text[: limit + 1]) if m.end() <= limit]
+    return text[: ends[-1]] if ends else clean_text(text, limit)
+
+
 def _unique_texts(values: Any, limit: int, count: int) -> list[str]:
     result: list[str] = []
     for value in values if isinstance(values, list) else []:
@@ -287,6 +306,8 @@ def check_answer(
     if answer.get("type") not in rubric["types"] or answer.get("horizon") not in rubric["horizons"]:
         raise ValueError("type or horizon outside the rubric")
     texts = {name: _text(answer.get(name), LIMITS[name]) for name in TEXT_FIELDS}
+    for name in ("summary", "why"):
+        texts[name] = _sentences(_text(answer.get(name), 10 * LIMITS[name]), LIMITS[name])
     texts["short_name"] = texts["short_name"] or clean_text(cluster.lead.title, LIMITS["short_name"])
     texts["title"] = texts["title"] or clean_text(cluster.lead.title, LIMITS["title"])
     texts["org"] = texts["org"] or "Various"
@@ -447,13 +468,13 @@ def enrich(
     dropped: list[dict[str, Any]] = []
     failed: dict[str, str] = {}
 
-    def process(batch: list[Cluster]) -> None:
+    def process(batch: list[Cluster], rewrite: bool = False) -> None:
         if not budget.can_afford(len(batch)):
             for cluster in batch:
                 failed[cluster.id] = "spending cap reached"
             return
         try:
-            completion = client.complete(system, batch_message(batch), schema)
+            completion = client.complete(system, batch_message(batch, rewrite), schema)
         except CompletionError as error:
             budget.charge(error.usage)
             answers: dict[str, dict[str, Any]] = {}
@@ -469,13 +490,13 @@ def enrich(
             # Nothing usable: split the batch and try again, down to single clusters.
             if len(batch) > 1:
                 middle = len(batch) // 2
-                process(batch[:middle])
-                process(batch[middle:])
+                process(batch[:middle], rewrite)
+                process(batch[middle:], rewrite)
             else:
                 failed[batch[0].id] = reason
             return
 
-        missing = []
+        missing, copies = [], []
         for cluster in batch:
             if cluster.id not in answers:
                 missing.append(cluster)
@@ -488,10 +509,20 @@ def enrich(
             if result["in_scope"] and not result["adds_news"]:
                 repeated.append({"title": cluster.lead.title, "id": result["follow_up_of"]})
                 continue
+            excerpts = [item.excerpt for item in cluster.items]
+            if result["in_scope"] and is_copied(f"{result['summary']} {result['why']}", excerpts):
+                if rewrite:
+                    failed[cluster.id] = "its text copied an excerpt twice"
+                else:
+                    copies.append(cluster)
+                continue
             (items if result["in_scope"] else dropped).append(result)
         if missing:
             # Strictly fewer clusters than this batch, so this always ends.
-            process(missing)
+            process(missing, rewrite)
+        if copies:
+            # Only once: a second copy is left out above.
+            process(copies, rewrite=True)
 
     for batch in make_batches(clusters, settings):
         process(batch)

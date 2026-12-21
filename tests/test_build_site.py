@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from pipeline.build_site import SITE_DIR, BuildError, _check_out_dir, build
+from pipeline.build_site import SITE_DIR, BuildError, _check_out_dir, build, load_site_config
 from pipeline.validate import ROOT
 
 EDITION_0_PATH = ROOT / "data" / "editions" / "2026-12-21.json"
@@ -29,8 +29,10 @@ def _edition(edition_id: str) -> dict:
 
 
 def test_build_copies_the_site_and_the_data(tmp_path):
+    # The repo's own data: every edition in it can be built.
     out = tmp_path / "out"
-    assert build(out) == ["2026-12-21"]
+    published = sorted((p.stem for p in EDITION_0_PATH.parent.glob("*.json")), reverse=True)
+    assert build(out) == published
 
     for path in SITE_DIR.rglob("*"):
         if path.is_file():
@@ -57,7 +59,7 @@ def test_build_writes_the_manifest_newest_first(tmp_path):
 
 def test_manifest_lists_the_archive_index_files(tmp_path):
     out = tmp_path / "out"
-    build(out)
+    build(out, _data_dir(tmp_path, _edition("2026-12-21")))
     manifest = json.loads((out / "data" / "editions.json").read_text(encoding="utf-8"))
     assert manifest["index"] == ["index-2026.json"]
     assert (out / "data" / "index-2026.json").is_file() and (out / "data" / "entities.json").is_file()
@@ -162,3 +164,14 @@ def test_fonts_are_self_hosted():
     css = (SITE_DIR / "styles.css").read_text(encoding="utf-8")
     for font in re.findall(r"url\((fonts/[^)]+)\)", css):
         assert (SITE_DIR / font).is_file(), font
+
+
+def test_the_contact_form_must_be_an_https_link(tmp_path):
+    path = tmp_path / "site.yaml"
+    path.write_text('contact_form_url: "https://forms.example/abc"\n')
+    assert load_site_config(path) == {"contact_form_url": "https://forms.example/abc"}
+    path.write_text("contact_form_url:\n")
+    assert load_site_config(path) == {"contact_form_url": ""}
+    path.write_text('contact_form_url: "mailto:someone@example.com"\n')
+    with pytest.raises(BuildError, match="https"):
+        load_site_config(path)

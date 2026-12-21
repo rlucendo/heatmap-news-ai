@@ -38,8 +38,8 @@ def fake_urlopen(monkeypatch):
     return install
 
 
-def _http_error(code):
-    return urllib.error.HTTPError("https://example.com/", code, "error", {}, None)
+def _http_error(code, **headers):
+    return urllib.error.HTTPError("https://example.com/", code, "error", headers, None)
 
 
 def _client(**options):
@@ -102,3 +102,55 @@ def test_large_responses_are_refused(fake_urlopen):
     fake_urlopen(b"x" * 101)
     with pytest.raises(SourceError, match="larger than 100 bytes"):
         _client(max_bytes=100).get("https://example.com/")
+
+
+class _Clock:
+    """A clock that only moves when the client sleeps."""
+
+    def __init__(self) -> None:
+        self.now = 100.0
+        self.slept: list[float] = []
+
+    def __call__(self) -> float:
+        return self.now
+
+    def sleep(self, seconds: float) -> None:
+        self.slept.append(seconds)
+        self.now += seconds
+
+
+def test_one_request_per_second_and_host(fake_urlopen):
+    fake_urlopen(b"1", b"2", b"3", b"4")
+    clock = _Clock()
+    client = HttpClient(sleep=clock.sleep, clock=clock)
+    client.get("https://example.com/1")
+    client.get("https://other.example/1")
+    assert clock.slept == []
+    clock.now += 0.25
+    client.get("https://example.com/2")
+    assert clock.slept == [0.75]
+    clock.now += 5
+    client.get("https://example.com/3")
+    assert clock.slept == [0.75]
+
+
+def test_a_busy_site_decides_how_long_to_wait(fake_urlopen):
+    clock = _Clock()
+    fake_urlopen(_http_error(429, **{"Retry-After": "12"}), b"ok")
+    assert HttpClient(sleep=clock.sleep, clock=clock).get("https://example.com/") == b"ok"
+    assert clock.slept == [12.0]
+
+
+def test_a_very_long_wait_skips_the_source(fake_urlopen):
+    clock = _Clock()
+    calls = fake_urlopen(_http_error(503, **{"Retry-After": "3600"}))
+    with pytest.raises(SourceError, match="HTTP 503") as error:
+        HttpClient(sleep=clock.sleep, clock=clock).get("https://example.com/")
+    assert error.value.status == 503
+    assert len(calls) == 1 and clock.slept == []
+
+
+@pytest.mark.parametrize("value", ["Mon, 21 Dec 2020 07:00:00 GMT", "soon"])
+def test_a_past_date_or_a_strange_value_doesnt_block(fake_urlopen, value):
+    fake_urlopen(_http_error(429, **{"Retry-After": value}), b"ok")
+    assert _client().get("https://example.com/") == b"ok"

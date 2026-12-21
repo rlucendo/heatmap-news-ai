@@ -25,6 +25,7 @@ from pipeline.enrich import (
 )
 from pipeline.history import History
 from pipeline.models import Cluster, Item
+from pipeline.originality import is_copied
 from pipeline.validate import ROOT
 
 ENTITIES = yaml.safe_load((ROOT / "config" / "entities.yaml").read_text(encoding="utf-8"))
@@ -452,3 +453,51 @@ def test_the_forecast_counts_the_cached_prompt_once(rubric):
     expected = messages * prices["input"] + 500 * prices["cache_write"] + 2 * 500 * prices["cache_read"]
     expected += result.forecast["output_tokens"] * prices["output"]
     assert result.forecast["cost_usd"] == pytest.approx(expected / 1e6, abs=1e-6)
+
+
+# Text of our own
+
+
+EXCERPT = "The new model reads a whole repository and fixes failing tests in under a minute."
+
+
+@pytest.mark.parametrize(
+    ("text", "copied"),
+    [
+        (EXCERPT, True),
+        ("It says that THE new model reads a whole repository and fixes bugs.", True),
+        ("The new model reads a whole repository. It fixes tests.", False),
+        ("It repairs broken tests across a codebase quickly.", False),
+        ("", False),
+    ],
+)
+def test_eight_words_in_a_row_are_a_copy(text, copied):
+    assert is_copied(text, ["Something else.", EXCERPT]) is copied
+
+
+def test_a_copied_summary_is_asked_for_again_once(rubric):
+    notes = []
+
+    def answer(payload):
+        notes.append(("note" in payload, [i["id"] for i in payload["items"]]))
+        answers = []
+        for item in payload["items"]:
+            # c-000 is always a copy, c-001 only the first time.
+            copy = item["id"] == "c-000" or (item["id"] == "c-001" and "note" not in payload)
+            answers.append(_answer(item["id"], **({"summary": EXCERPT} if copy else {})))
+        return "end_turn", {"items": answers}, 100
+
+    client, _ = _scripted(answer)
+    result = enrich(client, [_cluster(n, excerpt=EXCERPT) for n in range(3)], [], rubric, ENTITIES)
+    assert notes == [(False, ["c-000", "c-001", "c-002"]), (True, ["c-000", "c-001"])]
+    assert sorted(i["cluster_id"] for i in result.items) == ["c-001", "c-002"]
+    assert result.failed == {"c-000": "its text copied an excerpt twice"}
+
+
+def test_a_long_summary_keeps_whole_sentences_within_400_characters(rubric):
+    sentence = "This sentence has exactly fifty characters, or so."
+    long = " ".join([sentence] * 12)
+    item = check_answer(_cluster(0), _answer("c-000", summary=long), rubric)
+    assert len(item["summary"]) <= 400 and item["summary"] == " ".join([sentence] * 7)
+    one = check_answer(_cluster(0), _answer("c-000", summary="word " * 200), rubric)
+    assert len(one["summary"]) <= 400 and one["summary"].endswith("…")

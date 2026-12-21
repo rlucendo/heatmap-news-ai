@@ -10,7 +10,7 @@ Before starting any new task, read:
 ## How it's built
 
 - `pipeline/` (Python 3.12): fetches the sources in `config/sources.csv`, normalizes them, groups duplicates, scores them with the Claude API according to `config/rubric.yaml` (settings in `config/pipeline.yaml`, prompts in `config/prompts/`) and writes JSON to `data/`.
-- `site/`: static frontend (HTML, CSS and JavaScript, with no framework and no build step). It reads the JSON in `data/` and is published on GitHub Pages. `python -m pipeline.build_site` puts `site/` and `data/` together in `_site/`, rebuilds the archive index and `data/entities.json` there from the editions, and adds two generated files the frontend needs (`data/editions.json` and `data/rubric.json`); neither is committed.
+- `site/`: static frontend (HTML, CSS and JavaScript, with no framework and no build step). It reads the JSON in `data/` and is published on GitHub Pages. `python -m pipeline.build_site` puts `site/` and `data/` together in `_site/`, rebuilds the archive index and `data/entities.json` there from the editions, and adds the generated files the frontend needs (`data/editions.json`, `data/rubric.json` and `data/site.json`); none of them is committed.
 - `.github/workflows/`: `daily.yml` builds and publishes the edition; `heartbeat.yml` makes a weekly commit; `ci.yml` runs the tests; `pages.yml` deploys the site by hand; `sources-check.yml` checks the real sources by hand.
 - `prototype/index.html`: edition 0, made by hand. It's the design reference for the frontend.
 - `data/editions/2026-12-21.json`: edition 0 in schema v1. It's used as a fixture.
@@ -48,5 +48,5 @@ Before starting any new task, read:
 - `python -m pipeline enrich --dry-run`: classifies, scores and describes each group with recorded Claude answers from `tests/fixtures/claude/`; writes `out/enrich/`. Without `--dry-run` it calls the Claude API, which only happens in Actions.
 - `python -m pipeline run --dry-run`: full pipeline with fixtures and recorded Claude answers; writes the edition to `out/data/editions/`, never to `data/`.
 - `python -m pipeline run`: real run, only in Actions (`daily.yml`, with `ANTHROPIC_API_KEY`); writes `data/editions/YYYY-MM-DD.json`.
-- `python -m pipeline archive`: rebuilds `data/index-YYYY.json` and `data/entities.json` from the editions in `data/`.
+- `python -m pipeline archive`: applies `config/blocklist.yaml` to the editions in `data/` and rebuilds `data/index-YYYY.json` and `data/entities.json` from them.
 - `make serve`: builds the site into `_site/` and serves it at http://127.0.0.1:8000/.

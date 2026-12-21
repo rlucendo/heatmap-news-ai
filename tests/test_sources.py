@@ -244,11 +244,16 @@ class _Site:
         "early-yesterday": ("Published with its time", "2026-12-21T03:55:00.000Z"),
     }
 
-    def __init__(self, broken: tuple[str, ...] = ()) -> None:
+    def __init__(self, broken: tuple[str, ...] = (), robots: str | SourceError = "") -> None:
         self.broken = broken
+        self.robots = robots
         self.requested: list[str] = []
 
     def get(self, url: str, *, headers: dict[str, str] | None = None) -> bytes:
+        if url == "https://www.example.com/robots.txt":
+            if isinstance(self.robots, SourceError):
+                raise self.robots
+            return self.robots.encode()
         self.requested.append(url)
         if url.endswith(".xml"):
             return (FIXTURES / "sitemap.xml").read_bytes()
@@ -313,3 +318,24 @@ def test_sitemap_limits_the_pages_it_opens(monkeypatch):
 def test_not_a_sitemap(body):
     with pytest.raises(SourceError):
         sitemap.changed_pages(body, "/news/", WINDOW.start)
+
+
+def test_sitemap_respects_robots_txt():
+    site = _Site(robots="User-agent: *\nDisallow: /news/new-model\n")
+    sitemap.fetch(SITEMAP_SOURCE, site, WINDOW)
+    assert "https://www.example.com/news/new-model" not in site.requested
+    assert "https://www.example.com/news/this-morning" in site.requested
+
+    # Rules for this program only, over the general ones.
+    ours = _Site(robots="User-agent: ai-news-map\nDisallow: /\n\nUser-agent: *\nAllow: /\n")
+    with pytest.raises(SourceError, match="robots.txt"):
+        sitemap.fetch(SITEMAP_SOURCE, ours, WINDOW)
+    assert ours.requested == []
+
+
+def test_a_site_without_robots_txt_can_be_read_but_not_one_that_fails():
+    missing = _Site(robots=SourceError("HTTP 404 from www.example.com", 404))
+    assert sitemap.fetch(SITEMAP_SOURCE, missing, WINDOW)
+    failing = _Site(robots=SourceError("HTTP 503 from www.example.com", 503))
+    with pytest.raises(SourceError, match="couldn't read robots.txt"):
+        sitemap.fetch(SITEMAP_SOURCE, failing, WINDOW)

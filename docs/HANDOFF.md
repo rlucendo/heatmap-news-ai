@@ -33,6 +33,10 @@ To follow the AI industry visually and share it. It's not only news: also new to
 18. **The daily edition** (approved on Dec 21, 2026): at most the 30 most relevant items, built at 07:47 Madrid time so that it's ready by 08:00. Empty editions carry the notice "No AI news made the map today." and failed ones "Today's edition couldn't be built; it will be back tomorrow." (`config/pipeline.yaml`). Edition commits follow the commit convention (`chore(data): publish edition YYYY-MM-DD`) instead of the brief's original `edition: YYYY-MM-DD`.
 
 19. **Archive and navigation** (approved on Dec 21, 2026): the map views are tabs labelled Day and Week. The Week view, like an edition, shows only the 30 most relevant items. The index is split by year from the start. MiniSearch, for the search, is self-hosted like the fonts, so visitors make no third-party requests.
+20. **Public name** (approved on Dec 22, 2026): AI News Map.
+21. **Stories don't come back without news** (approved on Dec 22, 2026): Claude compares each item with the stories of the last 7 days. More coverage of the same facts is left out; a new fact comes back linked to the earlier edition.
+22. **Written by AI, and it says so** (approved on Dec 22, 2026): every view and the detail of each item carry the notice, and the About page explains it. Article 50(4) of the EU AI Act asks for it since Aug 2, 2026, for texts that inform the public and that nobody reviews.
+23. **Source policy** (approved on Dec 22, 2026): title, link, source name and our own summary of up to 400 characters, never images or text of the articles. A summary that repeats 8 words in a row of an excerpt is asked for again once, and the item is left out if it happens again. Conditional requests (ETag) were discarded: each run starts from an empty machine, so they wouldn't save anything.
 
 ## Setup status (Dec 21, 2026)
 
@@ -40,7 +44,8 @@ To follow the AI industry visually and share it. It's not only news: also new to
 - [x] `ANTHROPIC_API_KEY` secret created in Actions.
 - [ ] Monthly spending limit in the Console workspace: to be confirmed.
 - [x] GitHub Pages with "GitHub Actions" as the source. The site is public at https://rlucendo.github.io/heatmap-news-ai/ since Dec 21, 2026, deployed by hand with edition 0.
-- [ ] First real run of `daily.yml`: by hand with `dry_run: true`, then with `false`. From then on it runs every morning.
+- [x] First real run of `daily.yml` on Dec 22, 2026: 30 items for $0.035. From then on it runs every morning.
+- [ ] Removal request form: the owner creates it and its link goes in `config/site.yaml`. Until then, the About page points to the issues of the repo.
 - [x] GitHub connected to Claude Code. The Claude GitHub App isn't installed: a public repo doesn't need it to clone or push branches. Install it if a push fails or if PR Auto-fix is wanted.
 - [x] Starter kit uploaded (if you're reading this in the repo).
 - [x] Every source in `config/sources.csv` was checked or decided on Dec 21, 2026: 24 are read each morning, 9 are discarded (covered by another source, blocked for automated clients or without a feed) and 10 are out of the MVP (they need a key, or they aren't daily news). The `notes` column gives each reason. Import AI is read through the author's mirror of the newsletter.
@@ -56,8 +61,17 @@ To follow the AI industry visually and share it. It's not only news: also new to
 
 ## Still to decide
 
-- The site's public name. "AI News Map" is a working title.
-- Whether to add the second daily edition.
+- The terms of use of each source, before earning any money with the site. Ask a lawyer about it.
+
+## Removal requests
+
+The form on the About page (or an issue) asks for the date of the edition, the story and what is wrong. To take something down:
+
+1. Add it to `config/blocklist.yaml`: a whole site in `domains`, an article in `links`, or an item in `items` as `2026-12-22/some-item`. For an item, add the links of its sources too, so that it doesn't come back. The repo is public: never write who asked for it, or why, in the file, the commit or the PR.
+2. Run `python -m pipeline archive`. It removes the item from the editions in `data/` and rebuilds the index. A test fails if this step is missing.
+3. Open a PR, merge it and run "Deploy site" (`pages.yml`), or wait for the next edition.
+
+An item goes away when its main source is blocked; if it's another source, only that link does. The old text stays in the Git history of the repo. If the request needs it gone from there too, tell the owner: it means rewriting `main`.
 
 ## How to work with the repo owner
 

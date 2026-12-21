@@ -19,6 +19,7 @@ from typing import Any
 
 import yaml
 
+from pipeline.blocklist import Blocklist
 from pipeline.normalize import clean_text
 from pipeline.validate import ROOT, load_json
 
@@ -116,7 +117,16 @@ def entities_document(
 
 
 def write_archive(data_dir: Path, now: datetime) -> list[Path]:
-    """Rewrite the index files and entities.json from the editions in data_dir."""
+    """Rewrite the index files and entities.json from the editions in data_dir.
+
+    What config/blocklist.yaml takes down is removed from the edition files first.
+    """
+    blocklist = Blocklist.load()
+    for path in (data_dir / "editions").glob("*.json"):
+        edition = load_json(path)
+        cleaned = blocklist.clean(edition)
+        if cleaned is not edition:
+            _write(path, cleaned)
     generated_at = now.isoformat(timespec="seconds").replace("+00:00", "Z")
     records = index_records(load_editions(data_dir))
     by_year: dict[str, list[dict[str, Any]]] = defaultdict(list)

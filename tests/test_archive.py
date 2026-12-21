@@ -144,7 +144,8 @@ def test_archive_command(tmp_path, capsys):
 
 
 def test_dry_run_builds_the_archive_with_the_published_editions(tmp_path):
-    assert cli.main(["run", "--dry-run", "--out", str(tmp_path)]) == 0
-    index = json.loads((tmp_path / "data" / "index-2026.json").read_text(encoding="utf-8"))
+    out = tmp_path / "out"
+    assert cli.main(["run", "--dry-run", "--out", str(out), "--data", str(_data(tmp_path, EDITION_0))]) == 0
+    index = json.loads((out / "data" / "index-2026.json").read_text(encoding="utf-8"))
     assert {r["edition_id"] for r in index["items"]} == {"2026-12-21", "2026-12-22"}
-    assert (tmp_path / "data" / "entities.json").is_file()
+    assert (out / "data" / "entities.json").is_file()

@@ -26,6 +26,7 @@ from pathlib import Path
 import yaml
 
 from pipeline.archive import write_archive
+from pipeline.blocklist import Blocklist
 from pipeline.build import EditionSettings, InvalidEdition, build_edition, write_edition
 from pipeline.claude import CompletionError, ConfigError, Settings, real_client, recorded_client
 from pipeline.dedupe import DoubtfulPair, group
@@ -228,6 +229,9 @@ def run_command(args: argparse.Namespace) -> int:
         note=note,
         published_ids=History.load(args.data, edition_id_for(now), days=0).ids,
     )
+
+    # A story taken down today must not come back when today's edition is built again.
+    edition = Blocklist.load().clean(edition)
 
     data_dir = out / "data" if args.dry_run else args.data
     if args.dry_run:

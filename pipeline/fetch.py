@@ -10,6 +10,7 @@ from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from datetime import UTC
 
+from pipeline.blocklist import Blocklist
 from pipeline.http import HttpGetter, SourceError
 from pipeline.models import Item
 from pipeline.normalize import normalize
@@ -39,6 +40,7 @@ def fetch_all(
     window: FetchWindow,
 ) -> tuple[list[Item], list[SourceReport]]:
     """Fetch the enabled sources. client_for returns None to skip a source (e.g. no fixture)."""
+    blocklist = Blocklist.load()
     items: list[Item] = []
     reports: list[SourceReport] = []
     for source in sources:
@@ -66,6 +68,8 @@ def fetch_all(
                 continue
             published = item.published_at.isoformat().replace("+00:00", "Z")
             report.latest = max(report.latest or published, published)
+            if blocklist.blocks(item.url):
+                continue
             if item.url in seen or not window.contains(item.published_at):
                 continue
             seen.add(item.url)
