@@ -1,0 +1,58 @@
+name: Clock
+
+# Asks for whatever today's edition needs, every twenty minutes. GitHub starts the runs of a
+# schedule hours late, but the ones that a workflow asks for start in seconds. So this
+# workflow waits, asks the daily edition to do what is due and starts itself again.
+#
+# The wait is the timer of the `clock` environment (Settings > Environments > clock > Wait
+# timer: 20 minutes). It doesn't use a runner. Without the timer the workflow doesn't start
+# itself again, and only the schedule below is left.
+#
+# To stop the clock, disable this workflow in the Actions tab. To start it, run it by hand.
+on:
+  workflow_dispatch:
+  schedule:
+    # In case the chain breaks. While it works, these runs only wait for their turn.
+    - cron: "23 7-22 * * *"
+      timezone: "Europe/Madrid"
+
+permissions:
+  contents: read
+
+# Only one clock at a time.
+concurrency:
+  group: clock
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: clock
+    permissions:
+      # To start the other runs. This job has no secrets and runs no pipeline code.
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Ask for what is due
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/dispatches" -f ref=main
+
+      - name: Start the next wait
+        if: ${{ !cancelled() }}
+        run: |
+          created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          waited=$(( ($(date +%s) - $(date -d "$created" +%s)) / 60 ))
+          # Without a real wait, a workflow that starts itself would never stop.
+          if [ "$waited" -lt 10 ]; then
+            echo "::warning::It waited $waited minutes. Set the wait timer of the clock environment to 20 minutes."
+            exit 0
+          fi
+          others=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/clock.yml/runs?per_page=20" \
+            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .status != \"completed\")] | length")
+          if [ "$others" -gt 0 ]; then
+            echo "Another run is already waiting."
+            exit 0
+          fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/clock.yml/dispatches" -f ref=main

@@ -51,7 +51,7 @@ data/entities.json   entities seen, with count and first and last appearance, pl
 config/              sources.csv, rubric.yaml, entities.yaml, pipeline.yaml, site.yaml, blocklist.yaml, prompts/
 tests/               tests and tests/fixtures/ (recorded responses from the sources and the LLM)
 schemas/             edition.schema.json, index.schema.json
-.github/workflows/   daily.yml, heartbeat.yml, ci.yml, pages.yml, sources-check.yml
+.github/workflows/   daily.yml, clock.yml, heartbeat.yml, ci.yml, pages.yml, sources-check.yml
 ```
 
 ## Data schema v1
@@ -178,8 +178,8 @@ How it behaves:
 
 ### `daily.yml`
 
-- Triggers: a `schedule` every half hour from 07:13 to 22:43 with `timezone: "Europe/Madrid"`, and `workflow_dispatch` with a boolean `dry_run` input that defaults to `true`, and a `publish` one: with both off it's a rehearsal, a real edition that is shown in the log and not published. A dry run uses the fixtures and recorded answers and publishes nothing. `concurrency` keeps two runs from overlapping.
-- **What is due.** GitHub can start a scheduled run hours late, or drop it: on Dec 22, 2026 the one of 07:43 started at 15:37. So a run doesn't trust the time it was planned for. `python -m pipeline due` (`schedule.py`) compares the clock and today's edition with the times in `config/pipeline.yaml` (07:43, 13:13 and 20:13, so that the map is ready around 08:00, 13:30 and 20:30) and answers `build`, `update` or `none`. Almost all runs answer `none` and end in seconds, without calling the API. If the first one is lost, the next builds the edition. A time that fails twice is left for the next one, because a run can spend money before failing.
+- Trigger: `workflow_dispatch`, from `clock.yml` or by hand. The form asks what to do with today's edition: what is due now (the default), add the latest news, build it again, a rehearsal (a real edition that is shown in the log and not published) or a dry run (fixtures and recorded answers, nothing published). `concurrency` keeps two runs from overlapping.
+- **What is due.** `python -m pipeline due` (`schedule.py`) compares the clock and today's edition with the times in `config/pipeline.yaml` (07:43, 13:13 and 20:13, so that the map is ready around 08:00, 13:30 and 20:30) and answers `build`, `update` or `none`. Almost all runs answer `none` and end in seconds, without calling the API. If the first one is lost, the next builds the edition. A time that fails twice is left for the next one, because a run can spend money before failing.
 - The first run that does something builds the edition. The others run with `--update` and add what was published since the last one, so only the new items are paid for. The three share a dollar a day: $0.60 for the first and $0.20 for each update.
 - Three jobs keep the secret and the write access apart:
   - **build** (read-only token): `python -m pipeline run`. Only this step gets `ANTHROPIC_API_KEY`, and only on real runs. The edition goes to the next job as an artifact.
@@ -188,6 +188,13 @@ How it behaves:
 - `python -m pipeline run` runs every step and builds the edition: relevance with the rubric formula (one decimal, halves rounded up), the 30 most relevant items (`edition.max_items` in `config/pipeline.yaml`), slug ids from `short_name`, the weights snapshot, and validation against the schema and the rubric before writing.
 - `python -m pipeline run --update` (`update.py`) adds to today's edition. Nothing leaves the map, so shared links keep working. A new story joins if it's among the 30 most relevant of the day, up to 40 (`edition.max_items_updated`), and carries `added` with the time of the update. More coverage of a story of the day adds its link and raises its coverage. If the update fails the edition stays as it was; if there is no edition to add to, it's built.
 - If there are no items, the edition is published empty with the notice "No AI news made the map today." If a step fails (every source, the grouping or the enrichment), it is published empty with "Today's edition couldn't be built; it will be back tomorrow.", and a last job marks the run as failed so that the owner gets GitHub's notification.
+
+### `clock.yml`
+
+- GitHub starts the runs of a `schedule` hours late, or drops them: on Dec 22, 2026 the one of 07:43 started at 15:37. The runs that a workflow asks for start in seconds. So the clock is a chain: a run waits twenty minutes, starts `daily.yml`, which does what is due, and starts the next run of the clock.
+- The wait is the timer of the `clock` environment (Settings → Environments), which uses no runner. A run that didn't wait doesn't start another one, so a missing timer can't make an endless loop.
+- `concurrency` and a check of the waiting runs keep a single chain. Its own hourly `schedule` starts the chain again if it breaks.
+- The job can start workflows (`actions: write`), so it has no secrets and runs no pipeline code.
 
 ### `heartbeat.yml`
 
@@ -222,7 +229,7 @@ What the About page promises, and where it's enforced:
 - A simulated Claude client in `--dry-run` that returns recorded responses that validate against the schema.
 - JSON Schema validation of every edition and of the index.
 - Frontend tests in Chromium (Playwright for Python) that load edition 0 and check that the treemap draws 23 tiles, plus filters, detail, shareable URLs, navigation between editions, the Week view, the search (suggestions, aliases, filters, weeks, "Earlier on the map") and that text from the data is never parsed as HTML.
-- The Claude Code session has limited network access: no real calls from there. The real test is a manual run of `daily.yml` in Actions, first with `dry_run: true` and then with `false`.
+- The Claude Code session has limited network access: no real calls from there. The real test is a manual run of `daily.yml` in Actions, first a dry run and then a rehearsal.
 
 ## Milestones
 

@@ -3,6 +3,7 @@
 import re
 import subprocess
 import tempfile
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -57,15 +58,12 @@ def test_only_the_daily_build_step_gets_the_claude_key():
     assert "write" not in daily["jobs"]["build"]["permissions"].values()
 
 
-def test_daily_runs_in_madrid_time_and_defaults_to_a_dry_run():
+def test_daily_does_what_is_due_unless_told_otherwise():
     daily = _load(ROOT / ".github" / "workflows" / "daily.yml")
-    [schedule] = daily["on"]["schedule"]
-    assert schedule["timezone"] == "Europe/Madrid"
-    # There is a run at every time of the day that config/pipeline.yaml plans.
-    minutes, hours = schedule["cron"].split()[:2]
-    first, last = map(int, hours.split("-"))
-    for slot in Schedule.load().slots:
-        assert str(slot.minute) in minutes.split(",") and first <= slot.hour <= last
+    # Only the clock starts it, or a person.
+    assert set(daily["on"]) == {"workflow_dispatch"}
+    what = daily["on"]["workflow_dispatch"]["inputs"]["what"]
+    assert what["default"] == what["options"][0] == "What is due now"
     # The three runs of a day that do something share a dollar.
     build = daily["jobs"]["build"]
     steps = {step["name"]: step for step in build["steps"] if "name" in step}
@@ -74,7 +72,6 @@ def test_daily_runs_in_madrid_time_and_defaults_to_a_dry_run():
     # A run that waited in the queue must see the edition that the one before published.
     assert build["steps"][0]["with"]["ref"] == "${{ github.ref }}"
     assert build["permissions"] == {"contents": "read", "actions": "read"}
-    assert daily["on"]["workflow_dispatch"]["inputs"]["dry_run"]["default"] is True
     # The job that can write runs no pipeline code.
     publish = daily["jobs"]["publish"]
     assert publish["permissions"] == {"contents": "write"}
@@ -93,26 +90,29 @@ def test_a_dry_run_or_a_rehearsal_never_publishes():
         assert daily["jobs"][job]["if"] == "needs.build.outputs.publish == 'true'"
     steps = {step["name"]: step for step in daily["jobs"]["build"]["steps"] if "name" in step}
     assert steps["Build the edition"]["if"] == "steps.mode.outputs.action != 'none'"
-    for dry_run, rehearsal, expected in [
-        ("true", "false", "false"),
-        ("false", "true", "false"),
-        ("true", "true", "false"),
-        ("false", "false", "true"),
-    ]:
-        output = _mode(steps["Mode"]["run"], DRY_RUN=dry_run, REHEARSAL=rehearsal)
-        assert output == {"dry_run": dry_run, "publish": expected, "action": "build"}
+    expected = {
+        "Add the latest news": {"dry_run": "false", "publish": "true", "action": "update"},
+        "Build it again": {"dry_run": "false", "publish": "true", "action": "build"},
+        "Rehearsal (not published)": {"dry_run": "false", "publish": "false", "action": "build"},
+        "Dry run (test data)": {"dry_run": "true", "publish": "false", "action": "build"},
+    }
+    options = daily["on"]["workflow_dispatch"]["inputs"]["what"]["options"]
+    assert options[1:] == list(expected)
+    for what, output in expected.items():
+        assert _mode(steps["Mode"]["run"], WHAT=what) == output
+    with pytest.raises(subprocess.CalledProcessError):
+        _mode(steps["Mode"]["run"], WHAT="something else")
 
 
 def _mode(script: str, path: str = "/usr/bin:/bin", **env) -> dict[str, str]:
     """Run the Mode step and return what it writes to $GITHUB_OUTPUT."""
     with tempfile.NamedTemporaryFile("r", encoding="utf-8") as output:
-        defaults = {"DRY_RUN": "false", "REHEARSAL": "false", "UPDATE": "false", "SCHEDULED": "false"}
-        environment = {**defaults, **env, "GITHUB_OUTPUT": output.name, "PATH": path}
+        environment = {**env, "GITHUB_OUTPUT": output.name, "PATH": path}
         subprocess.run(["bash", "-e", "-c", script], env=environment, capture_output=True, check=True)
         return dict(line.split("=", 1) for line in output.read().splitlines())
 
 
-def test_a_scheduled_run_does_only_what_is_due(tmp_path):
+def test_a_run_of_the_clock_does_only_what_is_due(tmp_path):
     daily = _load(ROOT / ".github" / "workflows" / "daily.yml")
     script = next(s["run"] for s in daily["jobs"]["build"]["steps"] if s.get("name") == "Mode")
     (tmp_path / "gh").write_text("#!/bin/sh\necho 2026-12-22T12:13:00Z\necho 2026-12-22T12:43:00Z\n")
@@ -120,16 +120,52 @@ def test_a_scheduled_run_does_only_what_is_due(tmp_path):
     path = f"{tmp_path}:/usr/bin:/bin"
     (tmp_path / "gh").chmod(0o755)
 
-    def scheduled(answer: str) -> dict[str, str]:
+    def due(answer: str) -> dict[str, str]:
         # It answers only if it gets the times of the failed runs from GitHub.
         python.write_text(f'#!/bin/sh\n[ "$(echo "$5" | wc -l)" = 2 ] && echo "{answer}"\n')
         python.chmod(0o755)
-        return _mode(script, path, SCHEDULED="true", GITHUB_REPOSITORY="owner/repo")
+        return _mode(script, path, WHAT="What is due now", GITHUB_REPOSITORY="owner/repo")
 
-    assert scheduled("action=build") == {"dry_run": "false", "publish": "true", "action": "build"}
-    assert scheduled("action=update") == {"dry_run": "false", "publish": "true", "action": "update"}
-    assert scheduled("action=none") == {"dry_run": "false", "publish": "false", "action": "none"}
+    assert due("action=build") == {"dry_run": "false", "publish": "true", "action": "build"}
+    assert due("action=update") == {"dry_run": "false", "publish": "true", "action": "update"}
+    assert due("action=none") == {"dry_run": "false", "publish": "false", "action": "none"}
     # Without a clear answer the run stops: it must never end in a paid edition.
     for strange in ("", "action=", "action=maybe"):
         with pytest.raises(subprocess.CalledProcessError):
-            scheduled(strange)
+            due(strange)
+
+
+def test_the_clock_never_runs_without_waiting(tmp_path):
+    clock = _load(ROOT / ".github" / "workflows" / "clock.yml")
+    assert clock["concurrency"] == {"group": "clock", "cancel-in-progress": False}
+    # If the chain breaks, the schedule starts it again after every time of the day we plan.
+    [schedule] = clock["on"]["schedule"]
+    assert schedule["timezone"] == "Europe/Madrid"
+    first, last = map(int, schedule["cron"].split()[1].split("-"))
+    assert all(first <= slot.hour < last for slot in Schedule.load().slots)
+    [job] = clock["jobs"].values()
+    assert job["environment"] == "clock" and job["if"] == "github.ref == 'refs/heads/main'"
+    # It can start runs, so it runs nothing but these two steps.
+    assert job["permissions"] == {"actions": "write"}
+    ask, wait = job["steps"]
+    assert "daily.yml/dispatches" in ask["run"]
+
+    def starts_again(minutes: int, others: int) -> bool:
+        created = (datetime.now(UTC) - timedelta(minutes=minutes)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        log = tmp_path / "log"
+        log.write_text("")
+        gh = tmp_path / "gh"
+        gh.write_text(
+            f'#!/bin/sh\necho "$*" >> {log}\n'
+            f'case "$*" in *actions/runs/1*) echo {created};; *per_page*) echo {others};; esac\n'
+        )
+        gh.chmod(0o755)
+        env = {"PATH": f"{tmp_path}:/usr/bin:/bin", "GITHUB_REPOSITORY": "owner/repo", "GITHUB_RUN_ID": "1"}
+        subprocess.run(["bash", "-e", "-c", wait["run"]], env=env, capture_output=True, check=True)
+        return "clock.yml/dispatches" in log.read_text()
+
+    assert starts_again(minutes=20, others=0)
+    # Without the timer of the environment it would never stop.
+    assert not starts_again(minutes=0, others=0)
+    # There is never more than one chain.
+    assert not starts_again(minutes=20, others=1)

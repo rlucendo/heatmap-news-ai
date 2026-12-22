@@ -1,37 +1,30 @@
 name: Daily edition
 
 # Builds the edition every morning and publishes it. Twice more a day it adds what's new
-# to that edition, which keeps growing until the next morning. Runs start every half hour
-# and do only what is due.
+# to that edition, which keeps growing until the next morning. clock.yml starts it every
+# twenty minutes, and each run does only what is due.
 # - build: runs the pipeline. It is the only step that gets the Claude API key, and its
 #   token can only read the repo.
 # - publish: commits the edition to main. It can write, but has no key and runs no
 #   pipeline code.
 # - deploy: publishes site/ + data/ to GitHub Pages, through pages.yml.
-# A manual run is a dry run by default: fixtures and recorded answers, nothing published.
-# With dry_run and publish off it's a rehearsal: a real edition that is shown in the log
-# and not published, to see the effect of a change.
 on:
-  schedule:
-    # Every half hour of the day in Madrid. GitHub can start a run hours late, or drop it,
-    # so each one checks what today's edition needs (schedule in config/pipeline.yaml) and
-    # almost all of them end there, without calling the API.
-    - cron: "13,43 7-22 * * *"
-      timezone: "Europe/Madrid"
   workflow_dispatch:
     inputs:
-      dry_run:
-        description: "Dry run: fixtures and recorded answers, nothing published"
-        type: boolean
-        default: true
-      publish:
-        description: "Publish the edition. Off: a rehearsal that calls the API and only shows the result"
-        type: boolean
-        default: true
-      update:
-        description: "Add what's new to today's edition instead of building it again"
-        type: boolean
-        default: false
+      what:
+        description: "What to do with today's edition"
+        type: choice
+        # What is due: today's edition is compared with the schedule in config/pipeline.yaml.
+        # Almost all runs end there, without calling the API.
+        # Rehearsal: a real edition that is shown in the log, to see the effect of a change.
+        # Dry run: fixtures and recorded answers.
+        options:
+          - What is due now
+          - Add the latest news
+          - Build it again
+          - Rehearsal (not published)
+          - Dry run (test data)
+        default: What is due now
 
 permissions:
   contents: read
@@ -72,23 +65,27 @@ jobs:
       - name: Mode
         id: mode
         env:
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
-          REHEARSAL: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish }}
-          UPDATE: ${{ github.event_name == 'workflow_dispatch' && inputs.update }}
-          SCHEDULED: ${{ github.event_name == 'schedule' }}
+          WHAT: ${{ inputs.what }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          action=$([ "$UPDATE" = "true" ] && echo update || echo build)
-          if [ "$SCHEDULED" = "true" ]; then
-            failed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/runs?event=schedule&status=failure&per_page=20" --jq '.workflow_runs[].run_started_at')
-            action=$(python -m pipeline due --failed "$failed" | sed -n 's/^action=//p')
-          fi
+          dry_run=false
+          publish=true
+          case "$WHAT" in
+            "What is due now")
+              failed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/runs?branch=main&status=failure&per_page=20" --jq '.workflow_runs[].run_started_at')
+              action=$(python -m pipeline due --failed "$failed" | sed -n 's/^action=//p')
+              ;;
+            "Add the latest news") action=update ;;
+            "Build it again") action=build ;;
+            "Rehearsal (not published)") action=build; publish=false ;;
+            "Dry run (test data)") action=build; publish=false; dry_run=true ;;
+            *) echo "::error::Unexpected request: '$WHAT'"; exit 1 ;;
+          esac
           case "$action" in
-            build|update|none) echo "Today's edition needs: $action" ;;
+            build|update) echo "Today's edition: $action" ;;
+            none) echo "Nothing is due."; publish=false ;;
             *) echo "::error::Unexpected action: '$action'"; exit 1 ;;
           esac
-          dry_run=$([ "$DRY_RUN" = "true" ] && echo true || echo false)
-          publish=$([ "$DRY_RUN" = "true" ] || [ "$REHEARSAL" = "true" ] || [ "$action" = "none" ] && echo false || echo true)
           echo "dry_run=$dry_run" >> "$GITHUB_OUTPUT"
           echo "publish=$publish" >> "$GITHUB_OUTPUT"
           echo "action=$action" >> "$GITHUB_OUTPUT"
