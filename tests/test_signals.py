@@ -50,7 +50,7 @@ def test_score_clusters(rubric):
         Cluster(
             "c-c", [_item(hn, "https://c", {"hn_points": 50}), _item("Hacker News · Show HN", "https://c2")]
         ),
-        # Only feeds without points or votes: neutral traction.
+        # Only feeds without points or votes, and not looked up: neutral traction.
         Cluster("c-d", [_item("The Decoder", "https://d"), _item("The Verge · AI", "https://d2")]),
     ]
     score_clusters(clusters, rubric)
@@ -59,7 +59,9 @@ def test_score_clusters(rubric):
     assert by_id["c-a"].outlets == ["Hacker News", "TechCrunch"]
     assert by_id["c-a"].coverage == 40
     assert by_id["c-c"].coverage == 0
-    assert (by_id["c-a"].traction, by_id["c-b"].traction, by_id["c-c"].traction) == (83, 17, 50)
+    assert (by_id["c-a"].traction, by_id["c-b"].traction, by_id["c-c"].traction) == (83, 30, 50)
+    # The percentile of c-b is 17, but nothing gets less than what nobody noticed.
+    assert rubric["criteria"]["traction"]["unnoticed"] == 30
     assert by_id["c-a"].traction_measured
     assert by_id["c-d"].traction == rubric["criteria"]["traction"]["neutral"] == 50
     assert not by_id["c-d"].traction_measured
@@ -93,5 +95,7 @@ def test_cluster_json(rubric):
         "coverage",
         "traction",
         "traction_measured",
+        "posts",
+        "candidates",
         "items",
     }

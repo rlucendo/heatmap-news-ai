@@ -26,7 +26,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 14. **Git conventions** (Dec 21, 2026): Conventional Commits, `type/short-description` branches, squash merges, and commits authored with the owner's GitHub noreply address, with no AI attribution lines. The details are in `CLAUDE.md`. The history up to the Today view was rewritten to follow them.
 
 15. **Licenses** (Dec 21, 2026): MIT for the code (`LICENSE`) and CC BY 4.0 for the data in `data/` (`data/LICENSE`). Article titles and links belong to their publishers. The fonts keep their own license, the SIL OFL.
-16. **Traction without signal is neutral** (Dec 21, 2026): items that only come from feeds without points or votes get a traction of 50 (`neutral` in `config/rubric.yaml`) instead of 0, so that what can't be measured isn't treated as ignored. Looking up each link on Hacker News to measure it is a possible improvement.
+16. **Traction without signal is neutral** (Dec 21, 2026): items that only come from feeds without points or votes get a traction of 50 (`neutral` in `config/rubric.yaml`) instead of 0, so that what can't be measured isn't treated as ignored. Since Dec 22, 2026 only what can't be looked up on Hacker News gets it (see 30).
 
 17. **Enrichment** (approved on Dec 21, 2026): Claude Haiku 5.5 does all the writing, `why` included; Claude Sonnet isn't used for now. Clusters that Claude marks as not about AI are dropped from the map. The Message Batches API isn't used, because it would delay the morning edition to save cents.
 
@@ -43,6 +43,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 27. **No commercial use for now** (approved on Dec 22, 2026). The site credits every source it reads on the About page and in each item. The Verge is no longer read, and only the headlines and links of TechCrunch are used, because of their terms of use.
 28. **Redesign** (approved on Dec 22, 2026). It replaces parts of 13 and of the first design of the map. The title is the date, and the top three are now a briefing in the side panel, with why each one matters; the rubric is a strip with the weights, and the rest of it is folded. Every name on the map can be read: what doesn't fit is folded in "+N" tiles, and the area exaggerates the differences in relevance instead of being proportional to it. A filter isolates a horizon or a type instead of switching it off. The icon is the map in miniature, and a button switches between the light and the dark theme.
 29. **Shared links show the map of the day** (Dec 22, 2026). The image has only the most relevant stories, on a light background, because in a chat it's seen at a quarter of its size. It's the same for every address of the site: one per story or per day would need a page for each.
+30. **Every story is looked up on Hacker News** (Dec 22, 2026), because a launch with 635 points there had the same neutral traction as a post that nobody had shared. A story that nobody noticed gets 30, not 0: Hacker News isn't the whole world, and the press covers things that it ignores. In a rehearsal with the news of that day, 6 of the 44 finalists were measured this way, without false matches. It cost the same.
 
 ## Setup status (Dec 21, 2026)
 

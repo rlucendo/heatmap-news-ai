@@ -180,9 +180,9 @@ def test_an_update_asks_for_less_and_knows_the_stories_of_today(
     asked = []
     enrich = cli.enrich
 
-    def spy(sdk_client, settings, clusters, rubric, entities, history):
+    def spy(sdk_client, settings, clusters, rubric, entities, history, attention):
         asked.append((settings.finalists, "of-today" in history.ids))
-        return enrich(sdk_client, settings, clusters, rubric, entities, history)
+        return enrich(sdk_client, settings, clusters, rubric, entities, history, attention)
 
     monkeypatch.setattr(cli, "enrich", spy)
     today = _today(edition, [{**edition["items"][0], "id": "of-today"}])

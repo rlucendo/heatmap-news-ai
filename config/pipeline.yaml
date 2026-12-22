@@ -7,6 +7,13 @@ schedule:
   # Runs that can fail for one of those times before leaving it for the next one.
   max_attempts: 2
 
+# Looks up on Hacker News the stories that come from sources without points or votes. One
+# request brings every post of the last days with at least these points.
+attention:
+  endpoint: https://hn.algolia.com/api/v1/search?tags=story
+  days: 4
+  at_least: 20
+
 community:
   # Anyone can post on Hacker News or GitHub, and most posts go unnoticed. Theirs need some
   # attention to be considered: at least this much of the signal of their adapter.

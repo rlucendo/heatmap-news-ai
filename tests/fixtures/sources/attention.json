@@ -1,0 +1,150 @@
+{
+  "hits": [
+    {
+      "objectID": "9001",
+      "title": "Running a 30B model on a single GPU",
+      "url": "https://www.example.net/2026/Dec/21/30b-one-gpu",
+      "points": 210
+    },
+    {
+      "objectID": "9002",
+      "title": "Agent evaluation startup raises $4M seed round",
+      "url": "https://example.org/news/seed-round",
+      "points": 340
+    },
+    {
+      "objectID": "9003",
+      "title": "Seed banks in the Arctic are running out of room",
+      "url": "https://example.org/seed-banks",
+      "points": 95
+    },
+    {
+      "objectID": "9004",
+      "title": "Why our database moved back to one server",
+      "url": "https://example.org/post-0",
+      "points": 20
+    },
+    {
+      "objectID": "9005",
+      "title": "The history of the pocket calculator",
+      "url": "https://example.org/post-1",
+      "points": 23
+    },
+    {
+      "objectID": "9006",
+      "title": "Show HN: A spreadsheet that runs in the terminal",
+      "url": "https://example.org/post-2",
+      "points": 32
+    },
+    {
+      "objectID": "9007",
+      "title": "Ask HN: What did you learn this year?",
+      "url": null,
+      "points": 47
+    },
+    {
+      "objectID": "9008",
+      "title": "A map of every lighthouse in Europe",
+      "url": "https://example.org/post-4",
+      "points": 68
+    },
+    {
+      "objectID": "9009",
+      "title": "How tides are predicted",
+      "url": "https://example.org/post-5",
+      "points": 95
+    },
+    {
+      "objectID": "9010",
+      "title": "Rewriting a parser in an afternoon",
+      "url": "https://example.org/post-6",
+      "points": 128
+    },
+    {
+      "objectID": "9011",
+      "title": "The last typewriter repair shop in town",
+      "url": "https://example.org/post-7",
+      "points": 167
+    },
+    {
+      "objectID": "9012",
+      "title": "Notes on writing a tiny compiler",
+      "url": "https://example.org/post-8",
+      "points": 212
+    },
+    {
+      "objectID": "9013",
+      "title": "A visual guide to sorting networks",
+      "url": "https://example.org/post-9",
+      "points": 263
+    },
+    {
+      "objectID": "9014",
+      "title": "Why bridges hum in the wind",
+      "url": "https://example.org/post-10",
+      "points": 320
+    },
+    {
+      "objectID": "9015",
+      "title": "Measuring the latency of keyboards",
+      "url": "https://example.org/post-11",
+      "points": 383
+    },
+    {
+      "objectID": "9016",
+      "title": "A field recording of a glacier",
+      "url": "https://example.org/post-12",
+      "points": 452
+    },
+    {
+      "objectID": "9017",
+      "title": "Show HN: Chess with only pawns",
+      "url": "https://example.org/post-13",
+      "points": 527
+    },
+    {
+      "objectID": "9018",
+      "title": "The mathematics of origami",
+      "url": "https://example.org/post-14",
+      "points": 608
+    },
+    {
+      "objectID": "9019",
+      "title": "An oral history of the floppy disk",
+      "url": "https://example.org/post-15",
+      "points": 695
+    },
+    {
+      "objectID": "9020",
+      "title": "How a mechanical watch works",
+      "url": "https://example.org/post-16",
+      "points": 788
+    },
+    {
+      "objectID": "9021",
+      "title": "Restoring a 1970s synthesizer",
+      "url": "https://example.org/post-17",
+      "points": 887
+    },
+    {
+      "objectID": "9022",
+      "title": "The case for boring technology",
+      "url": "https://example.org/post-18",
+      "points": 992
+    },
+    {
+      "objectID": "9023",
+      "title": "A font made from bus tickets",
+      "url": "https://example.org/post-19",
+      "points": 1103
+    },
+    {
+      "objectID": "9024",
+      "title": "What happens when you press a doorbell",
+      "url": "https://example.org/post-20",
+      "points": 1220
+    }
+  ],
+  "nbHits": 24,
+  "hitsPerPage": 1000
+}

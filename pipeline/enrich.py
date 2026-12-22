@@ -27,6 +27,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from pipeline.attention import Attention
 from pipeline.claude import ClaudeClient, CompletionError, Settings, Stage, Usage
 from pipeline.dedupe import merge
 from pipeline.history import History
@@ -86,6 +87,7 @@ def enrichment_schema(rubric: dict[str, Any]) -> dict[str, Any]:
             "applicability": {"type": "integer"},
             "impact": {"type": "integer"},
             **{name: {"type": "boolean"} for name in rubric["penalties"]},
+            "same_news": strings,
             "already_published": string,
             "adds_news": {"type": "boolean"},
         },
@@ -167,6 +169,8 @@ def cluster_payload(cluster: Cluster) -> dict[str, Any]:
     for item in cluster.items:
         for key, value in item.signals.items():
             signals[key] = max(signals.get(key, value), value)
+    # Without the points: they must not weigh in whether it's the same news.
+    posts = [{"id": post.id, "title": post.title, "site": post.site} for post in cluster.candidates]
     return {
         "id": cluster.id,
         "title": lead.title,
@@ -176,6 +180,7 @@ def cluster_payload(cluster: Cluster) -> dict[str, Any]:
         "outlets": cluster.outlets,
         "excerpts": excerpts,
         "signals": signals,
+        **({"hacker_news": posts} if posts else {}),
     }
 
 
@@ -319,7 +324,10 @@ def check_answer(
     if not texts["summary"] or not texts["why"]:
         raise ValueError("empty summary or why")
 
-    scores = {"coverage": cluster.coverage, "traction": cluster.traction}
+    same_news = answer.get("same_news") or []
+    confirmed = [post for post in cluster.candidates if post.id in same_news]
+    traction = max([cluster.traction, *(post.traction for post in confirmed)])
+    scores = {"coverage": cluster.coverage, "traction": traction}
     for name in SCORE_FIELDS:
         value = answer.get(name)
         if not isinstance(value, int) or isinstance(value, bool):
@@ -350,7 +358,8 @@ def check_answer(
         "tags": _unique_texts(answer.get("tags"), LIMITS["tag"], MAX_TAGS),
         "entities": _unique_texts(answer.get("entities"), LIMITS["entity"], MAX_ENTITIES),
         "scores": scores,
-        "traction_measured": cluster.traction_measured,
+        "traction_measured": cluster.traction_measured or bool(confirmed),
+        "posts": [{"title": post.title, "points": post.points} for post in [*cluster.posts, *confirmed]],
         "penalties": penalties,
         "penalty": sum(rubric["penalties"][name]["points"] for name in penalties),
         "cluster_size": len(cluster.items),
@@ -444,6 +453,10 @@ def summary_markdown(result: EnrichResult, settings: Settings, rubric: dict[str,
     if result.stories:
         lines += ["", "Told by several items:", ""]
         lines += [f"- {' · '.join(cell(title) for title in titles)}" for titles in result.stories]
+    noticed = [(item, post) for item in result.items for post in item["posts"]]
+    if noticed:
+        lines += ["", "| Looked up on Hacker News | Points | Post |", "| --- | ---: | --- |"]
+        lines += [f"| {cell(i['short_name'])} | {p['points']} | {cell(p['title'])} |" for i, p in noticed]
     if result.repeated:
         lines += ["", "| Already published | Earlier item |", "| --- | --- |"]
         lines += [f"| {cell(repeat['title'])} | {repeat['id']} |" for repeat in result.repeated]
@@ -576,6 +589,7 @@ def enrich(
     rubric: dict[str, Any],
     entities: dict[str, Any],
     history: History | None = None,
+    attention: Attention | None = None,
 ) -> EnrichResult:
     history = history or History()
     titles = {c.id: c.lead.title for c in clusters}
@@ -612,7 +626,7 @@ def enrich(
         groups = find_stories(final, budget, items)
         stories = [[titles[cluster_id] for cluster_id in group] for group in groups]
         pairs = [(group[0], other) for group in groups for other in group[1:]]
-        merged = score_clusters(merge(clusters, pairs), rubric) if pairs else clusters
+        merged = score_clusters(merge(clusters, pairs), rubric, attention) if pairs else clusters
 
         # The best answer of the triage for each story, with its new coverage and traction.
         owner = {item.url: cluster for cluster in merged for item in cluster.items}
