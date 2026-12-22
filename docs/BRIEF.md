@@ -96,6 +96,7 @@ Entities (`data/entities.json`, schema in `schemas/entities.schema.json`): every
 ## Sources and fetching
 
 - `config/sources.csv` has an `adapter` column: `rss` (any RSS or Atom feed), `hn` (Hacker News through Algolia), `hf_papers` (Hugging Face Daily Papers), `github_search` (GitHub search API) or `sitemap` (sites without a feed). A source is fetched only when it names an adapter and its status isn't `discarded` or `out of MVP`. Its `endpoint` must then be a plain https URL; the GitHub one holds a `DATE` placeholder for the start of the window, and the sitemap ones end with the section to follow (`#/news/`).
+- The `excerpt` column says whether the text that comes with each entry is used. With `no`, Claude only gets the headline and the link.
 - The `sitemap` adapter opens the pages of the section that changed since the day the window starts (20 at most) and reads the title, description and publication date from their metadata. The sitemap's own dates only say when a page was last edited, so they never date an item. A page that gives only its day counts from the end of that day, in Madrid time, like the Daily Papers.
 - `python -m pipeline fetch` runs steps 1 to 3. It writes `out/fetch/items.json`, the normalized items in the window, and `out/fetch/report.json`, one row per source with its status and counts. A source that fails is reported and skipped; the command fails only if every source fails.
 - Normalization keeps a clean, working link (no `utm_` or click-id parameters, no fragment), plain-text titles, UTC dates and an excerpt of at most 300 characters. The excerpt is only input for the LLM and is never published.
@@ -212,6 +213,7 @@ What the About page promises, and where it's enforced:
 - **Polite requests.** `http.py` sends one request per second to a host at most, waits for what `Retry-After` asks (a source that asks for more than a minute is skipped until the next edition) and identifies itself as `ai-news-map` with a link to the About page.
 - **`robots.txt`.** Pages that aren't a feed or an official API are opened only if it allows them (`robots.py`, used by the sitemap adapter).
 - **Takedowns.** `config/blocklist.yaml` lists sites, links and items. They stay out of new editions, `python -m pipeline archive` removes them from `data/`, and `build_site` from the published site. The steps are in `docs/HANDOFF.md`.
+- **Credits.** Each item names its sources and links to them. The About page lists every source that is read, from `config/sources.csv`, and the license of the ones that ask for it (the European Commission, CC BY 4.0).
 - **AI notice.** Every view, the detail of each item and the About page say that AI writes the texts without human review.
 
 ## Testing

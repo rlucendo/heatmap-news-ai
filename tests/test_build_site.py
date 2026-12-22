@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from pipeline.build_site import SITE_DIR, BuildError, _check_out_dir, build, load_site_config
+from pipeline.sources import load_sources
 from pipeline.validate import ROOT
 
 EDITION_0_PATH = ROOT / "data" / "editions" / "2026-12-21.json"
@@ -169,9 +170,17 @@ def test_fonts_are_self_hosted():
 def test_the_contact_form_must_be_an_https_link(tmp_path):
     path = tmp_path / "site.yaml"
     path.write_text('contact_form_url: "https://forms.example/abc"\n')
-    assert load_site_config(path) == {"contact_form_url": "https://forms.example/abc"}
+    assert load_site_config(path)["contact_form_url"] == "https://forms.example/abc"
     path.write_text("contact_form_url:\n")
-    assert load_site_config(path) == {"contact_form_url": ""}
+    assert load_site_config(path)["contact_form_url"] == ""
     path.write_text('contact_form_url: "mailto:someone@example.com"\n')
     with pytest.raises(BuildError, match="https"):
         load_site_config(path)
+
+
+def test_the_site_gets_the_sources_that_are_read():
+    sources = load_site_config()["sources"]
+    assert [s["name"] for s in sources] == sorted(
+        (s.name for s in load_sources() if s.enabled), key=str.lower
+    )
+    assert all(s["url"].startswith("https://") for s in sources)

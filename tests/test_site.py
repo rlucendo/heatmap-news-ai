@@ -5,6 +5,7 @@ import json
 
 import pytest
 
+from pipeline.sources import load_sources
 from pipeline.validate import ROOT
 
 EDITION_0 = json.loads((ROOT / "data" / "editions" / "2026-12-21.json").read_text(encoding="utf-8"))
@@ -295,9 +296,16 @@ def test_about_page_sends_removal_requests_to_the_form_when_there_is_one(browser
     page.goto(site_url + "about.html")
     assert page.locator("#contact a").get_attribute("href").endswith("/heatmap-news-ai/issues")
     assert page.locator("#ai").is_visible() and page.locator("#removal").is_visible()
+    # Every source we read is credited, with a link to it.
+    credited = page.locator("#source-list a")
+    credited.nth(1).wait_for()
+    read = {s.name: s.url for s in load_sources() if s.enabled}
+    assert {a.inner_text(): a.get_attribute("href") for a in credited.all()} == read
+    assert "© European Union" in page.locator(".about").inner_text()
 
     page.route(
-        "**/data/site.json", lambda route: route.fulfill(json={"contact_form_url": "https://f.example/1"})
+        "**/data/site.json",
+        lambda route: route.fulfill(json={"contact_form_url": "https://f.example/1", "sources": []}),
     )
     page.goto(site_url + "about.html?with-form")
     page.locator('#contact a[href="https://f.example/1"]').wait_for()

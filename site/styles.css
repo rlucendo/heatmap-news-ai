@@ -277,3 +277,4 @@ h3.k { font-size: 20px; }
 .about p, .about ul, .about ol { max-width: 72ch; margin: 0 0 12px; }
 .about ul, .about ol { padding-left: 22px; }
 .about li { margin-bottom: 6px; }
+.about .source-list { columns: 2 260px; column-gap: 28px; font-size: 15px; }

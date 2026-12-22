@@ -42,6 +42,9 @@ class SourceConfig:
     adapter: str
     endpoint: str
     status: str
+    url: str = ""
+    # Without it, only the headline and the link of each entry are used.
+    use_excerpt: bool = True
 
     @property
     def slug(self) -> str:
@@ -66,6 +69,8 @@ def load_sources(path: Path = SOURCES_PATH) -> list[SourceConfig]:
             adapter=row["adapter"],
             endpoint=row["endpoint"],
             status=row["status"],
+            url=row.get("url") or "",
+            use_excerpt=row.get("excerpt") != "no",
         )
         for row in rows
     ]

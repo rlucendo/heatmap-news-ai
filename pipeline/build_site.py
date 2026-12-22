@@ -8,7 +8,8 @@ The output folder (default: _site/) gets:
 - data/editions.json: the list of editions, newest first, with what the calendar strip
   needs (items, total relevance, dominant horizon) and the archive index files;
 - data/rubric.json: labels, weights and descriptions from config/rubric.yaml;
-- data/site.json: the link of the contact form, from config/site.yaml.
+- data/site.json: the link of the contact form, from config/site.yaml, and the sources that
+  are read, from config/sources.csv.
 
 What config/blocklist.yaml takes down is left out of the editions and the archive.
 
@@ -34,6 +35,7 @@ from typing import Any
 import yaml
 
 from pipeline.archive import write_archive
+from pipeline.sources import load_sources
 from pipeline.validate import DEFAULT_DATA_DIR, ROOT, load_json, load_rubric, validate_data_dir
 
 SITE_DIR = ROOT / "site"
@@ -62,12 +64,13 @@ class BuildError(Exception):
     """The site can't be built from the current data."""
 
 
-def load_site_config(path: Path = SITE_CONFIG) -> dict[str, str]:
-    """The public settings of the site. The form is optional, but must be an https link."""
+def load_site_config(path: Path = SITE_CONFIG) -> dict[str, Any]:
+    """What the About page needs: the contact form, which is optional, and the sources we read."""
     url = yaml.safe_load(path.read_text(encoding="utf-8")).get("contact_form_url") or ""
     if url and not url.startswith("https://"):
         raise BuildError(f"contact_form_url must be an https link, got {url!r}")
-    return {"contact_form_url": url}
+    sources = [{"name": s.name, "url": s.url} for s in load_sources() if s.enabled]
+    return {"contact_form_url": url, "sources": sorted(sources, key=lambda s: s["name"].lower())}
 
 
 def build(out_dir: Path = DEFAULT_OUT_DIR, data_dir: Path = DEFAULT_DATA_DIR) -> list[str]:

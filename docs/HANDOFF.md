@@ -40,6 +40,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 24. **Sonnet writes what readers see** (approved on Dec 22, 2026): quality comes first, with up to $1 a day. Claude Haiku 5.5 looks at everything, and Claude Sonnet 5.6 groups the items that tell the same story and scores and writes the finalists.
 25. **Three moments a day** (approved on Dec 22, 2026): 08:00, 13:30 and 20:30 in Madrid. It's one map per day that grows, not three editions: nothing leaves it, and what the last update added is marked as new. Measured on the feeds, labs publish 19% of their weekday posts between 08:00 and 14:00 and 83% before 21:00; 13:30 is also breakfast time in New York.
 26. **A minimum of attention** (approved on Dec 22, 2026): what anyone can post, on Hacker News and GitHub, needs at least 5 points or 5 stars, and has 48 hours to get them.
+27. **No commercial use for now** (approved on Dec 22, 2026). The site credits every source it reads on the About page and in each item. The Verge is no longer read, and only the headlines and links of TechCrunch are used, because of their terms of use.
 
 ## Setup status (Dec 21, 2026)
 
@@ -51,7 +52,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 - [ ] Removal request form: the owner creates it and its link goes in `config/site.yaml`. Until then, the About page points to the issues of the repo.
 - [x] GitHub connected to Claude Code. The Claude GitHub App isn't installed: a public repo doesn't need it to clone or push branches. Install it if a push fails or if PR Auto-fix is wanted.
 - [x] Starter kit uploaded (if you're reading this in the repo).
-- [x] Every source in `config/sources.csv` was checked or decided on Dec 21, 2026: 24 are read each morning, 9 are discarded (covered by another source, blocked for automated clients or without a feed) and 10 are out of the MVP (they need a key, or they aren't daily news). The `notes` column gives each reason. Import AI is read through the author's mirror of the newsletter.
+- [x] Every source in `config/sources.csv` was checked or decided on Dec 21, 2026: 24 were read at first, 9 discarded (covered by another source, blocked for automated clients or without a feed) and 10 out of the MVP (they need a key, or they aren't daily news). The `notes` column gives each reason. Import AI is read through the author's mirror of the newsletter.
 - [x] "Keep my email addresses private" turned on in the owner's GitHub account, so that merges made through GitHub don't expose the personal email.
 - [x] Only squash merges allowed, using the PR title and description; "Automatically delete head branches" turned on.
 - [x] A ruleset for `main` that blocks force pushes and deletion. It doesn't require PRs, because the daily workflow will commit to `main`.
