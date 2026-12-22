@@ -35,7 +35,7 @@ from pipeline.dedupe import group
 from pipeline.dedupe import summary_markdown as group_summary
 from pipeline.enrich import BudgetExceeded, enrich
 from pipeline.enrich import summary_markdown as enrich_summary
-from pipeline.fetch import fetch_all, summary_markdown
+from pipeline.fetch import CommunityRules, fetch_all, summary_markdown
 from pipeline.history import History
 from pipeline.http import FixtureClient, HttpClient, SourceError
 from pipeline.models import Cluster, Item
@@ -91,7 +91,11 @@ def fetch_command(args: argparse.Namespace) -> int:
         def client_for(source):
             return http
 
-    window = window_for(now, args.data, update=getattr(args, "update", False))
+    update = getattr(args, "update", False)
+    if update:
+        rules = CommunityRules.load()
+        sources = [s for s in sources if not rules.once_a_day(s)]
+    window = window_for(now, args.data, update=update)
     items, reports = fetch_all(sources, client_for, window)
     posts: list[dict] = []
     # Without it the edition is built all the same, with the neutral traction.

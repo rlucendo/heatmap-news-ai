@@ -20,6 +20,8 @@ community:
   minimum:
     hn: {signal: hn_points, at_least: 5}
     github_search: {signal: github_stars, at_least: 5}
+    # The score that Hugging Face sorts its trending list by. On Dec 22, 2026, 56 models had 100.
+    hf_trending: {signal: hf_trending, at_least: 100, once_a_day: true}
   # Attention takes time, so these sources look further back than the last edition. What was
   # already published doesn't come back (see enrichment.history_days).
   lookback_hours: 48

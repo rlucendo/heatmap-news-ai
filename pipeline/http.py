@@ -130,7 +130,10 @@ def _retry_after(error: urllib.error.HTTPError) -> float | None:
 
 
 class FixtureClient:
-    """Serves one recorded response for every request, and remembers the URLs asked for."""
+    """Serves one recorded response for every request, and remembers the URLs asked for.
+
+    A request for a Markdown file gets the one recorded next to it, with the same name.
+    """
 
     def __init__(self, path: Path) -> None:
         self.path = path
@@ -138,4 +141,7 @@ class FixtureClient:
 
     def get(self, url: str, *, headers: dict[str, str] | None = None) -> bytes:
         self.requested.append(url)
+        markdown = self.path.with_suffix(".md")
+        if urlsplit(url).path.endswith(".md") and markdown.is_file():
+            return markdown.read_bytes()
         return self.path.read_bytes()

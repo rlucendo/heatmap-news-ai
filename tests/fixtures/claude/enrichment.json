@@ -313,5 +313,29 @@
     "unverified_claims": false,
     "unconfirmed": false,
     "same_news": []
+  },
+  "https://huggingface.co/example-labs/Agent-9B": {
+    "in_scope": true,
+    "type": "model",
+    "horizon": "H1",
+    "short_name": "Agent 9B",
+    "title": "Example Labs opens a 9B model for agents",
+    "org": "Example Labs",
+    "summary": "Example Labs published an open-weight model of 9 billion parameters that plans tasks and calls tools. A laptop is enough to run it, and its license allows commercial use.",
+    "why": "Small agent models can work on a private machine, without an external API.",
+    "tags": [
+      "Open weights",
+      "Apache 2.0"
+    ],
+    "entities": [
+      "Example Labs",
+      "Agent 9B"
+    ],
+    "fit": 80,
+    "applicability": 85,
+    "impact": 45,
+    "unverified_claims": false,
+    "unconfirmed": false,
+    "same_news": []
   }
 }

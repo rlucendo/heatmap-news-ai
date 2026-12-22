@@ -159,7 +159,7 @@ def test_run_update_builds_the_edition_when_there_is_none_to_add_to(tmp_path, ed
     failed = _today(edition, [])
     failed["note"] = "Today's edition couldn't be built; it will be back tomorrow."
     built = _run(tmp_path, _data(tmp_path, edition, failed), "--update")
-    assert len(built["items"]) == 13 and "note" not in built
+    assert len(built["items"]) == 14 and "note" not in built
     assert not any("added" in i for i in built["items"])
 
 
@@ -190,3 +190,14 @@ def test_an_update_asks_for_less_and_knows_the_stories_of_today(
     _run(tmp_path, _data(tmp_path, edition, today), *options)
     settings = cli.Settings.load(env={})
     assert asked == [(settings.finalists_update if stories else settings.finalists, stories)]
+
+
+@pytest.mark.parametrize(("options", "read"), [([], True), (["--update"], False)])
+def test_an_update_doesnt_read_the_trending_models_again(tmp_path, edition, options, read):
+    today = _today(edition, edition["items"][:2])
+    today["published_at"] = "2026-12-22T00:00:00+01:00"
+    _run(tmp_path, _data(tmp_path, edition, today), *options)
+    [report] = tmp_path.rglob("fetch/report.json")
+    sources = {source["source"] for source in json.loads(report.read_text(encoding="utf-8"))["sources"]}
+    assert ("Hugging Face · trending models" in sources) == read
+    assert "Hacker News · Show HN" in sources
