@@ -28,25 +28,47 @@ STORIES = 3
 MAX_CAPTION = 1024
 AI_NOTICE = "Written by AI. Check the sources."
 BUTTON = "Open the full map"
+# What Telegram passes to the app in a link, at most.
+MAX_START = 64
 
 
-def compose(edition: dict[str, Any], rubric: dict[str, Any], site_url: str) -> dict[str, Any]:
+def link_to(edition_id: str, item_id: str | None, site_url: str, app_url: str) -> str:
+    """The address of an edition or of one of its stories, inside Telegram if there is an app."""
+    if not app_url:
+        query = {"d": edition_id, **({"item": item_id} if item_id else {})}
+        return f"{site_url}?{urlencode(query)}"
+    start = f"{edition_id}_{item_id}" if item_id else edition_id
+    # A longer one might not arrive: better the map of the day than nothing.
+    return f"{app_url}?startapp={start if len(start) <= MAX_START else edition_id}"
+
+
+def compose(
+    edition: dict[str, Any], rubric: dict[str, Any], site_url: str, app_url: str = ""
+) -> dict[str, Any]:
     """The caption and the button. All the links go to the site."""
-    link = f"{site_url}?{urlencode({'d': edition['edition_id']})}"
+    day = edition["edition_id"]
     top = sorted(edition["items"], key=lambda item: -item["relevance"])[:STORIES]
     # If it doesn't fit, the last stories lose their explanation. A sentence is never cut.
     for explained in range(len(top), 0, -1):
         stories = [
-            _story(item, n, rubric["horizons"][item["horizon"]]["label"], link, n < explained)
+            _story(
+                item,
+                n,
+                rubric["horizons"][item["horizon"]]["label"],
+                link_to(day, item["id"], site_url, app_url),
+                n < explained,
+            )
             for n, item in enumerate(top)
         ]
         plain = "\n\n".join([*(text for text, _ in stories), AI_NOTICE])
         if _length(plain) <= MAX_CAPTION:
             break
     return {
-        "edition": edition["edition_id"],
+        "edition": day,
         "caption": "\n\n".join([*(markup for _, markup in stories), AI_NOTICE]),
-        "button": {"text": BUTTON, "url": link},
+        "button": {"text": BUTTON, "url": link_to(day, None, site_url, app_url)},
+        # The bot whose main mini app the links open, if any.
+        "app": app_url,
         # Where to see that the edition is already published.
         "published_at": f"{site_url}data/editions.json",
     }
@@ -55,10 +77,9 @@ def compose(edition: dict[str, Any], rubric: dict[str, Any], site_url: str) -> d
 def _story(item: dict[str, Any], n: int, horizon: str, link: str, explained: bool) -> tuple[str, str]:
     """The plain text, to measure it, and the same with tags."""
     why = f" {item['why']}" if explained else ""
-    address = html.escape(f"{link}&{urlencode({'item': item['id']})}")
     return (
         f"{n + 1}. {item['short_name']}\n{horizon}.{why}",
-        f'<b>{n + 1}. <a href="{address}">{html.escape(item["short_name"])}</a></b>\n'
+        f'<b>{n + 1}. <a href="{html.escape(link)}">{html.escape(item["short_name"])}</a></b>\n'
         f"<b>{horizon}.</b>{html.escape(why)}",
     )
 
@@ -84,9 +105,11 @@ def main(argv: list[str] | None = None) -> int:
     if not editions.get(edition_id):
         print(f"error: there is no edition with stories for {edition_id or 'today'}", file=sys.stderr)
         return 1
-    site_url = yaml.safe_load(SITE_CONFIG.read_text(encoding="utf-8"))["url"]
+    config = yaml.safe_load(SITE_CONFIG.read_text(encoding="utf-8"))
     edition = load_json(site_dir / "data" / "editions" / f"{edition_id}.json")
-    post = compose(edition, load_json(site_dir / "data" / "rubric.json"), site_url)
+    post = compose(
+        edition, load_json(site_dir / "data" / "rubric.json"), config["url"], config["telegram_app"]
+    )
 
     # Only needed here, so the texts can be tested without it.
     from playwright.sync_api import sync_playwright

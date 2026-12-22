@@ -329,8 +329,27 @@ function bindSearchButton() {
   });
 }
 
-async function main() {
+/**
+ * What the address asks for. From a post of the Telegram channel, the edition and the story
+ * come in one word ("2026-12-22_pi-roam"), and Telegram adds details of the reader's account
+ * after a "#". Nothing here reads them, and they leave the address, so they can't be shared.
+ */
+function readAddress() {
   const params = new URLSearchParams(location.search);
+  const start = params.get("tgWebAppStartParam")?.match(/^(\d{4}-\d{2}-\d{2})(?:_([a-z0-9-]+))?$/);
+  if (start) {
+    params.set("d", start[1]);
+    if (start[2]) params.set("item", start[2]);
+  }
+  params.delete("tgWebAppStartParam");
+  if (start || location.hash.includes("tgWebApp")) {
+    history.replaceState(null, "", params.size ? `?${params}` : location.pathname);
+  }
+  return params;
+}
+
+async function main() {
+  const params = readAddress();
   bindSearchButton();
   try {
     const [manifest, rubric] = await Promise.all([getJSON("data/editions.json"), getJSON("data/rubric.json")]);

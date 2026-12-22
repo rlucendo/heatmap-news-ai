@@ -61,6 +61,20 @@ def form(fields: dict[str, str], photo: bytes) -> tuple[bytes, str]:
     return b"".join(parts) + f"--{boundary}--\r\n".encode(), f"multipart/form-data; boundary={boundary}"
 
 
+def check_app(post: dict[str, Any], token: str) -> None:
+    """Without a main mini app, the links would open a chat with the bot instead of the map."""
+    if not post.get("app"):
+        return
+    answer = _ask(urllib.request.Request(f"{API}/bot{token}/getMe"))
+    if not isinstance(answer, dict) or not answer.get("ok"):
+        raise SendError("Telegram didn't recognize the bot. Nothing was sent.")
+    bot = answer["result"]
+    if post["app"].lower() != f"https://t.me/{bot['username']}".lower():
+        raise SendError("telegram_app, in config/site.yaml, isn't the bot of the key. Nothing was sent.")
+    if not bot.get("has_main_web_app"):
+        raise SendError("The bot has no main mini app. Set it in @BotFather. Nothing was sent.")
+
+
 def send(post: dict[str, Any], photo: bytes, token: str, chat: str) -> int:
     """Send the post once and return its number in the channel."""
     fields = {
@@ -70,17 +84,11 @@ def send(post: dict[str, Any], photo: bytes, token: str, chat: str) -> int:
         "reply_markup": json.dumps({"inline_keyboard": [[post["button"]]]}),
     }
     body, content_type = form(fields, photo)
-    request = urllib.request.Request(
-        f"{API}/bot{token}/sendPhoto", data=body, headers={"Content-Type": content_type}
+    answer = _ask(
+        urllib.request.Request(
+            f"{API}/bot{token}/sendPhoto", data=body, headers={"Content-Type": content_type}
+        )
     )
-    try:
-        with urllib.request.urlopen(request, timeout=60) as response:
-            answer = json.load(response)
-    except urllib.error.HTTPError as error:
-        # Telegram explains here why it refused the post.
-        answer = _json(error)
-    except (OSError, ValueError):
-        answer = None
     if not isinstance(answer, dict) or "ok" not in answer:
         raise SendError(
             "Telegram didn't give a clear answer. The post may be in the channel: look before trying again."
@@ -91,9 +99,14 @@ def send(post: dict[str, Any], photo: bytes, token: str, chat: str) -> int:
     return int(answer["result"]["message_id"])
 
 
-def _json(response: Any) -> Any:
+def _ask(request: urllib.request.Request) -> Any:
+    """What Telegram answers, or None if it isn't clear."""
     try:
-        return json.load(response)
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            return json.load(error)  # Telegram explains here why it refused.
     except (OSError, ValueError):
         return None
 
@@ -110,6 +123,7 @@ def main(argv: list[str] | None = None) -> int:
             raise SendError("The channel is missing, or isn't @name or a number.")
         post = json.loads((Path(folder) / "post.json").read_text(encoding="utf-8"))
         photo = (Path(folder) / "post.png").read_bytes()
+        check_app(post, token)
         wait_for_edition(post)
         number = send(post, photo, token, chat)
     except SendError as error:

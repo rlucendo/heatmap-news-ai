@@ -39,18 +39,21 @@ def network(monkeypatch):
     class Network:
         site = PUBLISHED
         telegram = SENT
+        bot = {"ok": True, "result": {"username": "ExampleBot", "has_main_web_app": True}}
         requests: list = []
 
         def open(self, request, timeout):
             self.requests.append(request)
             answer = self.telegram if request.host == "api.telegram.org" else self.site
+            if request.full_url.endswith("/getMe"):
+                answer = self.bot
             if isinstance(answer, Exception):
                 raise answer
             body = answer if isinstance(answer, bytes) else json.dumps(answer).encode()
             return io.BytesIO(body)
 
         def sent(self) -> int:
-            return sum(request.host == "api.telegram.org" for request in self.requests)
+            return sum(request.full_url.endswith("/sendPhoto") for request in self.requests)
 
     network = Network()
     network.requests = []
@@ -131,3 +134,33 @@ def test_the_sender_needs_no_library():
     # -S leaves out the installed ones: the job with the key doesn't install any.
     code = f"import sys; sys.path.insert(0, {str(ROOT)!r}); import pipeline.telegram"
     subprocess.run([sys.executable, "-I", "-S", "-c", code], check=True, capture_output=True)
+
+
+def _with_app(folder) -> None:
+    (folder / "post.json").write_text(
+        json.dumps({**POST, "app": "https://t.me/examplebot"}), encoding="utf-8"
+    )
+
+
+def test_a_post_with_links_to_the_app_checks_the_bot_first(folder, network, capsys):
+    _with_app(folder)
+    assert telegram.main([str(folder)]) == 0
+    assert [r.full_url.rsplit("/", 1)[1] for r in network.requests] == ["getMe", "editions.json", "sendPhoto"]
+    assert KEY not in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    ("bot", "message"),
+    [
+        ({"ok": True, "result": {"username": "examplebot"}}, "no main mini app"),
+        ({"ok": True, "result": {"username": "otherbot", "has_main_web_app": True}}, "isn't the bot"),
+        (_http_error(401, b'{"ok": false, "description": "Unauthorized"}'), "didn't recognize the bot"),
+        (urllib.error.URLError(f"/bot{KEY}/"), "didn't recognize the bot"),
+    ],
+)
+def test_nothing_is_sent_if_the_links_wouldnt_open_the_map(folder, network, capsys, bot, message):
+    _with_app(folder)
+    network.bot = bot
+    assert telegram.main([str(folder)]) == 1
+    out = capsys.readouterr().out
+    assert message in out and "Nothing was sent" in out and KEY not in out and network.sent() == 0
