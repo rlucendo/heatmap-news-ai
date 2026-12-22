@@ -19,6 +19,7 @@ SOURCE_COLUMNS = [
     "url",
     "endpoint",
     "adapter",
+    "excerpt",
     "cost",
     "status",
     "notes",
@@ -59,6 +60,8 @@ def test_sources_csv_columns_and_values():
     for row in rows:
         assert row["status"] in SOURCE_STATUSES, row["name"]
         assert row["url"].startswith("https://"), row["name"]
+        # Every source that can be read says whether its excerpts are used.
+        assert row["excerpt"] in ({"yes", "no"} if row["adapter"] else {""}), row["name"]
         if row["status"] != "out of MVP":
             assert row["weight"] in {"1", "2", "3", "4", "5"}, row["name"]
 

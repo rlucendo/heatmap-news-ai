@@ -1,5 +1,6 @@
 """Canonical URLs, plain text and UTC dates."""
 
+import dataclasses
 from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
@@ -91,3 +92,12 @@ def test_normalize_rejects_unusable_entries(changes):
 def test_item_json_uses_utc_z_dates():
     item = normalize(_raw(), SOURCE)
     assert item.to_json()["published_at"] == "2026-12-21T10:00:00Z"
+
+
+def test_some_sources_only_give_their_headline_and_link():
+    raw = RawItem(
+        "A headline", "https://example.com/story", datetime(2026, 12, 21, tzinfo=UTC), "An excerpt."
+    )
+    assert normalize(raw, SOURCE).excerpt == "An excerpt."
+    item = normalize(raw, dataclasses.replace(SOURCE, use_excerpt=False))
+    assert (item.title, item.url, item.excerpt) == ("A headline", "https://example.com/story", "")

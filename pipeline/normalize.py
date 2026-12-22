@@ -80,7 +80,7 @@ def normalize(raw: RawItem, source: SourceConfig) -> Item | None:
         title=title,
         url=url,
         published_at=published.astimezone(UTC),
-        excerpt=clean_text(raw.excerpt, EXCERPT_MAX),
+        excerpt=clean_text(raw.excerpt, EXCERPT_MAX) if source.use_excerpt else "",
         signals=dict(raw.signals),
         discussion_url=discussion if discussion != url else None,
     )
