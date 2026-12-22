@@ -18,11 +18,9 @@ from urllib.parse import urlencode
 import yaml
 
 from pipeline.build_site import DEFAULT_OUT_DIR, SITE_CONFIG
-from pipeline.share_image import Picture, draw
+from pipeline.share_image import POST, draw
 from pipeline.validate import load_json
 
-# Tall, because a chat shows it at the full width of a phone.
-POST = Picture("post_image.html", 400, 500, 3)
 STORIES = 3
 # What Telegram accepts under a photo, without counting the tags.
 MAX_CAPTION = 1024
