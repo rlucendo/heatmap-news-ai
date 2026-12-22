@@ -11,6 +11,7 @@ The output folder (default: _site/) gets:
 - share.png: the image of shared links. This is the one without a map; share_image.py draws
   the one of the latest edition over it;
 - the tags that chats and social networks read in index.html and about.html;
+- feed.xml: the latest editions, for feed readers;
 - data/site.json: the link of the contact form, from config/site.yaml, and the sources that
   are read, from config/sources.csv.
 
@@ -39,6 +40,7 @@ from typing import Any
 import yaml
 
 from pipeline.archive import write_archive
+from pipeline.feed import write_feed
 from pipeline.sources import load_sources
 from pipeline.validate import DEFAULT_DATA_DIR, ROOT, load_json, load_rubric, validate_data_dir
 
@@ -113,7 +115,9 @@ def build(out_dir: Path = DEFAULT_OUT_DIR, data_dir: Path = DEFAULT_DATA_DIR) ->
     _write_json(out_dir / "data" / "editions.json", manifest)
     _write_json(out_dir / "data" / "rubric.json", {key: rubric[key] for key in RUBRIC_KEYS})
     _write_json(out_dir / "data" / "site.json", load_site_config())
-    _write_share_tags(out_dir, editions[0] if editions else None)
+    site_url = yaml.safe_load(SITE_CONFIG.read_text(encoding="utf-8"))["url"]
+    _write_share_tags(out_dir, editions[0] if editions else None, site_url)
+    write_feed(out_dir / "feed.xml", editions, rubric, site_url)
     return [entry["edition_id"] for entry in manifest["editions"]]
 
 
@@ -169,10 +173,9 @@ def _summary(edition: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _write_share_tags(out_dir: Path, latest: dict[str, Any] | None, config: Path = SITE_CONFIG) -> None:
+def _write_share_tags(out_dir: Path, latest: dict[str, Any] | None, site_url: str) -> None:
     """What chats and social networks show with a link. They don't run JavaScript, so every
     address of the site shows the latest edition of when it was shared."""
-    site_url = yaml.safe_load(config.read_text(encoding="utf-8"))["url"]
     title, description, version = "AI News Map", "What's new in AI, every day, on a map.", ""
     if latest and latest["items"]:
         day = date.fromisoformat(latest["edition_id"])

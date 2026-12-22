@@ -169,6 +169,10 @@ The map (`map.js`, `mapfit.js`) has these rules:
 - A strip of seven days with their date, up to the latest edition or around the one shown if it's older. The mark of each day is its dominant horizon (the one with the most relevance). The days without an edition are shown, but can't be pressed. The site's manifest (`data/editions.json`, built at deploy time) carries what it needs.
 - Shareable URLs: `?d=2026-12-21` for an edition, `?view=week` for the week, `?q=claude&type=model` for a search and `?item=perplexity-eng` for an item. The filters are in the URL too, on the map and in the search: `horizon` and `type`, with a single value (an old link with several shows everything). The map adds `by=horizon`, and the search `period` (`7`, `30` or `90`), `week` (the Monday of the week) and `group=type`.
 
+### Feed
+
+`build_site` writes `feed.xml` (`feed.py`, in Atom), which the pages announce to feed readers. It has the last 20 editions, one entry each, with the 10 most relevant stories, why they matter and a link to each one on the map. The updates of the day change the entry of the day, so readers don't get three.
+
 ### Shared links
 
 - Chats and social networks don't run JavaScript, so `build_site` writes in the pages the tags they read: the date, the top three stories and an image. Every address of the site shows the latest edition of when it was shared, also the ones of a story or an earlier day.
