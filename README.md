@@ -1,8 +1,8 @@
 # AI News Map
 
-What's new in AI, every day, on a map. **[Open the latest edition](https://rlucendo.github.io/heatmap-news-ai/)**
+What's new in AI, every day, on a map. **[Open the latest edition](https://ainewsmap.app/)**
 
-[![The most relevant AI news of the latest edition, drawn as a map](https://rlucendo.github.io/heatmap-news-ai/share.png)](https://rlucendo.github.io/heatmap-news-ai/)
+[![The most relevant AI news of the latest edition, drawn as a map](https://ainewsmap.app/share.png)](https://ainewsmap.app/)
 
 The image shows the top stories of the latest edition. The full map has between 30 and 40.
 
@@ -12,7 +12,7 @@ The image shows the top stories of the latest edition. The full map has between 
 - **The color says how soon you can use it:** green is ready now, orange is emerging and violet is long term.
 - **The blocks are the type:** tools, models, research, sources, news and labs.
 
-Open a tile to see why it matters, a short summary, its sources and how it was scored. Every edition stays in the archive, and the search covers all of them. To follow the map every day, add its [RSS feed](https://rlucendo.github.io/heatmap-news-ai/feed.xml) to your reader.
+Open a tile to see why it matters, a short summary, its sources and how it was scored. Every edition stays in the archive, and the search covers all of them. To follow the map every day, add its [RSS feed](https://ainewsmap.app/feed.xml) to your reader.
 
 > The titles, summaries and scores are written by an AI model, Claude. Nobody reviews them before they're published, so they can contain mistakes. Check the linked sources before you rely on them.
 
@@ -30,8 +30,8 @@ The map is ready around 8:00 in Madrid, and gets the news of the day around 13:3
 
 The editions are public, under the [CC BY 4.0](data/LICENSE) license:
 
-- The list of editions: [`data/editions.json`](https://rlucendo.github.io/heatmap-news-ai/data/editions.json)
-- One edition: [`data/editions/2026-12-22.json`](https://rlucendo.github.io/heatmap-news-ai/data/editions/2026-12-22.json)
+- The list of editions: [`data/editions.json`](https://ainewsmap.app/data/editions.json)
+- One edition: [`data/editions/2026-12-22.json`](https://ainewsmap.app/data/editions/2026-12-22.json)
 - Their format: [`schemas/edition.schema.json`](schemas/edition.schema.json)
 
 ## Run it on your computer
@@ -85,7 +85,7 @@ make lint test
 
 ## Mistakes, removals and security
 
-- To correct a story or take it down, read [how to ask for it](https://rlucendo.github.io/heatmap-news-ai/about.html#removal).
+- To correct a story or take it down, read [how to ask for it](https://ainewsmap.app/about.html#removal).
 - For a problem with the site or the code, [open an issue](https://github.com/rlucendo/heatmap-news-ai/issues).
 - For a security flaw, [report it in private](https://github.com/rlucendo/heatmap-news-ai/security/advisories/new).
 

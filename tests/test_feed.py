@@ -10,7 +10,7 @@ import feedparser
 from pipeline.build_site import build
 from pipeline.feed import ENTRIES, STORIES
 
-SITE = "https://rlucendo.github.io/heatmap-news-ai/"
+SITE = "https://ainewsmap.app/"
 
 
 def _feed(tmp_path: Path, *editions: dict) -> feedparser.FeedParserDict:

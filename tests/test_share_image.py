@@ -44,7 +44,7 @@ def test_a_shared_link_names_the_top_three_of_the_day(tmp_path, edition):
     )
     assert tags["twitter:card"] == "summary_large_image"
     # Full addresses, and a new one for the image with every edition or update.
-    assert tags["og:url"] == "https://rlucendo.github.io/heatmap-news-ai/"
+    assert tags["og:url"] == "https://ainewsmap.app/"
     assert tags["og:image"] == tags["og:url"] + "share.png?v=20261221080000"
 
 

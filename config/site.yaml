@@ -1,7 +1,7 @@
 # Public settings of the site.
 
 # Where it's published. The previews of shared links need full addresses.
-url: https://rlucendo.github.io/heatmap-news-ai/
+url: https://ainewsmap.app/
 
 # Form for removal requests (an https link). While it's empty, the About page sends people
 # to the issues of the repo, which are public. Don't write an email address here.

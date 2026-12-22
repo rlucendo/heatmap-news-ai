@@ -18,7 +18,7 @@ from typing import Protocol
 from urllib.parse import urlsplit
 
 # Says who asks and where to read about it. No personal contact details.
-USER_AGENT = "ai-news-map/0.1 (+https://rlucendo.github.io/heatmap-news-ai/about.html)"
+USER_AGENT = "ai-news-map/0.1 (+https://ainewsmap.app/about.html)"
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 GZIP_MAGIC = b"\x1f\x8b"
 # Seconds between two requests to the same host.
