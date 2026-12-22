@@ -39,7 +39,7 @@ GitHub Actions (08:00, 13:30 and 20:30, Europe/Madrid)
 ## Repo structure
 
 ```
-pipeline/            fetch.py, normalize.py, window.py, dedupe.py, signals.py, enrich.py, score.py, build.py, cli.py,
+pipeline/            fetch.py, normalize.py, window.py, dedupe.py, attention.py, signals.py, enrich.py, score.py, build.py, cli.py,
                      http.py, robots.py, models.py, history.py, originality.py, blocklist.py, archive.py, claude.py,
                      validate.py, build_site.py
 pipeline/sources/    one adapter per access type (rss.py, hn.py, hf_papers.py, github_search.py, …)
@@ -112,7 +112,9 @@ Entities (`data/entities.json`, schema in `schemas/entities.schema.json`): every
 - Two items are grouped when their links match once the variants are removed (`www.`, AMP pages, a final slash, the order of the query), when one is the Hacker News discussion of the other, or when their titles are very similar and they were published less than 48 hours apart. Title similarity is the mean of the word overlap and of how much of the shorter title is in the longer one, ignoring stopwords. At 0.75 or more the items merge. Between 0.5 and 0.75 they stay apart and are listed as a doubtful pair, for the LLM to confirm in the enrichment step. Titles with fewer than three meaningful words need 0.9 to merge.
 - The cluster's title and link come from its lead item: the article rather than a discussion of it, from the highest-weighted source, the earliest on a tie. Cluster ids (`c-` plus a hash of the lead link) are stable between steps.
 - Coverage counts distinct outlets (the part of the source name before " · ", so Hacker News' two feeds count once) and maps them through the rubric scale.
-- Traction is the percentile of each item's attention signal (Hacker News points, GitHub stars per day, Hugging Face upvotes) among the items of the same source in that run; a cluster takes its highest. Clusters with no measurable signal get the rubric's `neutral` value (50).
+- Traction is the percentile of each item's attention signal (Hacker News points, GitHub stars per day, Hugging Face upvotes) among the items of the same source in that run; a cluster takes its highest.
+- **The stories that come from other sources are looked up on Hacker News** (`attention.py`). One request brings the posts of the last 4 days with at least 20 points, some 300 (`attention` in `config/pipeline.yaml`). A post with the same link as a story gives it its percentile among them. A post that shares uncommon words with its titles is only a candidate: Claude says which ones are about the same news when it scores the story, without seeing their points.
+- No cluster gets less than the rubric's `unnoticed` value (30), which is what a story gets when it was looked up and nobody noticed it. If Hacker News doesn't answer, these stories get the `neutral` value (50).
 
 ## Enrichment with Claude
 

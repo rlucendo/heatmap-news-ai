@@ -27,6 +27,7 @@ from pathlib import Path
 import yaml
 
 from pipeline.archive import write_archive
+from pipeline.attention import Attention, AttentionSettings, fetch_posts
 from pipeline.blocklist import Blocklist
 from pipeline.build import EditionSettings, InvalidEdition, build_edition, write_edition
 from pipeline.claude import CompletionError, ConfigError, RecordedClaude, Settings, real_sdk
@@ -36,7 +37,7 @@ from pipeline.enrich import BudgetExceeded, enrich
 from pipeline.enrich import summary_markdown as enrich_summary
 from pipeline.fetch import fetch_all, summary_markdown
 from pipeline.history import History
-from pipeline.http import FixtureClient, HttpClient
+from pipeline.http import FixtureClient, HttpClient, SourceError
 from pipeline.models import Cluster, Item
 from pipeline.schedule import Schedule, due
 from pipeline.signals import score_clusters
@@ -46,6 +47,8 @@ from pipeline.validate import DEFAULT_DATA_DIR, ROOT, load_json, load_rubric, va
 from pipeline.window import edition_id_for, window_for
 
 FIXTURES_DIR = ROOT / "tests" / "fixtures" / "sources"
+# The posts of Hacker News that --dry-run looks the stories up in.
+ATTENTION_FIXTURE = "attention.json"
 DEFAULT_OUT_DIR = ROOT / "out"
 # --dry-run pretends to run at 08:00 in Madrid on the day after edition 0.
 DRY_RUN_NOW = datetime(2026, 12, 22, 7, 0, tzinfo=UTC)
@@ -90,9 +93,23 @@ def fetch_command(args: argparse.Namespace) -> int:
 
     window = window_for(now, args.data, update=getattr(args, "update", False))
     items, reports = fetch_all(sources, client_for, window)
+    posts: list[dict] = []
+    # Without it the edition is built all the same, with the neutral traction.
+    if not args.only:
+        try:
+            posts = fetch_posts(
+                FixtureClient(args.fixtures / ATTENTION_FIXTURE) if args.dry_run else http,
+                now,
+                AttentionSettings.load(),
+            )
+        except (SourceError, OSError) as error:
+            logging.getLogger(__name__).warning("couldn't look up the stories on Hacker News: %s", error)
 
     out = args.out / "fetch"
     out.mkdir(parents=True, exist_ok=True)
+    (out / "attention.json").write_text(
+        json.dumps({"posts": posts}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     window_json = {
         "from": window.start.astimezone(UTC).isoformat().replace("+00:00", "Z"),
         "to": window.end.astimezone(UTC).isoformat().replace("+00:00", "Z"),
@@ -108,6 +125,7 @@ def fetch_command(args: argparse.Namespace) -> int:
     )
 
     summary = summary_markdown(reports, window)
+    summary += f"\n{len(posts)} posts of Hacker News to look the stories up.\n"
     print(summary)
     print(f"{len(items)} items in the window, written to {out / 'items.json'}")
     if args.summary:
@@ -126,7 +144,7 @@ def group_command(args: argparse.Namespace) -> int:
     fetched = json.loads(source.read_text(encoding="utf-8"))
     items = [Item.from_json(item) for item in fetched["items"]]
     clusters, doubtful = group(items)
-    score_clusters(clusters, load_rubric())
+    score_clusters(clusters, load_rubric(), Attention.load(args.out / "fetch" / "attention.json"))
 
     out = args.out / "group"
     out.mkdir(parents=True, exist_ok=True)
@@ -166,7 +184,8 @@ def enrich_command(args: argparse.Namespace) -> int:
             before = now + timedelta(days=1)
             settings = replace(settings, finalists=settings.finalists_update)
         history = History.load(args.data, edition_id_for(before), settings.history_days)
-        result = enrich(sdk_client, settings, clusters, load_rubric(), entities, history)
+        attention = Attention.load(args.out / "fetch" / "attention.json")
+        result = enrich(sdk_client, settings, clusters, load_rubric(), entities, history, attention)
     except ConfigError as error:
         print(f"error: {error}", file=sys.stderr)
         return 2

@@ -24,7 +24,7 @@ from pipeline.enrich import (
     system_prompt,
 )
 from pipeline.history import History
-from pipeline.models import Cluster, Item
+from pipeline.models import Cluster, Item, Post
 from pipeline.originality import is_copied
 from pipeline.validate import ROOT
 
@@ -224,6 +224,31 @@ def test_check_answer_clamps_trims_and_computes_the_penalty(rubric):
 def test_check_answer_rejects_invalid_answers(rubric, changes):
     with pytest.raises(ValueError):
         check_answer(_cluster(1), _answer("c-001", **changes), rubric)
+
+
+def test_only_the_posts_that_claude_confirms_count(rubric):
+    cluster = _cluster(1)
+    cluster.traction = 30
+    cluster.candidates = [
+        Post("901", "The same news, elsewhere", "example.org", points=330, traction=77),
+        Post("902", "Another story", "example.org", points=2000, traction=99),
+    ]
+    payload = cluster_payload(cluster)
+    # It sees the posts, but not their points.
+    assert payload["hacker_news"][0] == {
+        "id": "901",
+        "title": "The same news, elsewhere",
+        "site": "example.org",
+    }
+    assert "hacker_news" not in cluster_payload(_cluster(2))
+
+    def traction(**changes):
+        return check_answer(cluster, _answer("c-001", **changes), rubric)["scores"]["traction"]
+
+    assert traction(same_news=["901"]) == 77
+    assert traction(same_news=[]) == traction() == 30
+    # An id that isn't in the list is ignored.
+    assert traction(same_news=["903", "c-001"]) == 30
 
 
 def test_check_answer_falls_back_to_the_lead_title(rubric):

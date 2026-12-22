@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from typing import Any
 
@@ -64,6 +64,18 @@ class Item:
         )
 
 
+@dataclass(frozen=True)
+class Post:
+    """A post of Hacker News that is, or may be, about a story."""
+
+    id: str
+    title: str
+    site: str
+    points: int
+    # The traction it gives to the story.
+    traction: int
+
+
 @dataclass
 class Cluster:
     """Items about the same news, with the signals measured for the group.
@@ -77,6 +89,9 @@ class Cluster:
     traction: int = 0
     traction_measured: bool = False
     outlets: list[str] = field(default_factory=list)
+    # Posts of Hacker News with the link of the story, and posts that may be about it.
+    posts: list[Post] = field(default_factory=list)
+    candidates: list[Post] = field(default_factory=list)
 
     @property
     def lead(self) -> Item:
@@ -91,6 +106,8 @@ class Cluster:
             traction=int(data["traction"]),
             traction_measured=bool(data["traction_measured"]),
             outlets=list(data["outlets"]),
+            posts=[Post(**post) for post in data.get("posts", [])],
+            candidates=[Post(**post) for post in data.get("candidates", [])],
         )
 
     def to_json(self) -> dict[str, Any]:
@@ -103,5 +120,7 @@ class Cluster:
             "coverage": self.coverage,
             "traction": self.traction,
             "traction_measured": self.traction_measured,
+            "posts": [asdict(post) for post in self.posts],
+            "candidates": [asdict(post) for post in self.candidates],
             "items": [item.to_json() for item in self.items],
         }
