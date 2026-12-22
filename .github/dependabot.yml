@@ -13,6 +13,14 @@ updates:
     # don't wait.
     cooldown:
       default-days: 7
+    # Each version of Playwright needs its own browser, and the Claude Code environment has the
+    # one of this version. It's updated by hand, together with it. Security fixes still come.
+    ignore:
+      - dependency-name: playwright
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
     groups:
       libraries:
         patterns: ["*"]

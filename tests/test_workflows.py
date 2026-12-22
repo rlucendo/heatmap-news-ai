@@ -216,3 +216,5 @@ def test_dependabot_follows_the_commit_convention():
     assert set(updates) == {"pip", "github-actions"}
     assert updates["pip"]["directory"] == "/requirements"
     assert {u["commit-message"]["prefix"] for u in updates.values()} == {"build", "ci"}
+    # Without update-types it would ignore the security fixes too.
+    assert all(rule["update-types"] for rule in updates["pip"]["ignore"])
