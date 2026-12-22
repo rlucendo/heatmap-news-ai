@@ -1,6 +1,6 @@
 PYTHON ?= python3
 
-.PHONY: install test validate lint format site serve
+.PHONY: install test validate lint format site serve share
 
 # install: install the pipeline in editable mode with the dev tools
 install:
@@ -31,3 +31,7 @@ site:
 # serve: build the site and serve it at http://127.0.0.1:8000/
 serve:
 	$(PYTHON) -m pipeline.build_site --serve
+
+# share: build the site and draw the image of shared links, _site/share.png
+share: site
+	$(PYTHON) -m pipeline.share_image

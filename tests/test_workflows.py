@@ -78,6 +78,12 @@ def test_daily_does_what_is_due_unless_told_otherwise():
     assert not any("python" in str(step.get("run", "")) for step in publish["steps"])
 
 
+def test_the_site_is_published_even_without_the_image_of_shared_links():
+    pages = _load(ROOT / ".github" / "workflows" / "pages.yml")
+    [step] = [step for _, step in _steps(pages) if "share_image" in str(step.get("run"))]
+    assert step["continue-on-error"] is True
+
+
 def test_commits_from_workflows_follow_the_commit_convention():
     for path in WORKFLOWS:
         for message in re.findall(r'git commit -m "([^"]+)"', path.read_text(encoding="utf-8")):

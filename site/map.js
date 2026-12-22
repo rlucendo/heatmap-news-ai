@@ -1,6 +1,6 @@
 // The map that the editions and the search share: tiles, "+N" tiles, and the floating help.
 
-import { el } from "./dom.js";
+import { el, round } from "./dom.js";
 import { fitMap, forgetWidths } from "./mapfit.js";
 
 const PHONE = 600;
@@ -9,6 +9,39 @@ const MIN_HEIGHT = 440;
 const BOTTOM = 20;
 
 const px = (r) => ({ left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px`, ...(r.h && { height: `${r.h}px` }) });
+
+/**
+ * Draw the stories in `box`, which has to be as large as `width` and `height`.
+ * `attrsOf` gives the attributes of a tile besides its color and place.
+ */
+export function drawTiles(box, items, { width, height, groupOf, labelOf, attrsOf = () => ({}) }) {
+  const map = fitMap(items, groupOf, width, height);
+  box.replaceChildren(
+    ...map.labels.map((g) => el("div", { class: "grp", style: px(g) }, `${labelOf(g.key)} · ${g.count}`)),
+    ...map.tiles.map((t) =>
+      el(
+        "button",
+        { class: "tile", type: "button", "data-h": t.item.horizon, style: px(t), ...attrsOf(t.item) },
+        t.showOrg && el("span", { class: "o" }, t.item.org),
+        el("span", { class: "t", style: { "font-size": `${t.font}px` } }, t.item.short_name),
+        t.showScore && el("span", { class: "s" }, round(t.item.relevance))
+      )
+    ),
+    ...map.more.map((m) =>
+      el(
+        "button",
+        {
+          class: "more",
+          type: "button",
+          "data-more": m.key,
+          "aria-label": `${m.count} more in ${labelOf(m.key)}`,
+          style: px(m),
+        },
+        `+${m.count}`
+      )
+    )
+  );
+}
 
 export class TileMap {
   /**
@@ -78,47 +111,20 @@ export class TileMap {
     const [width, height] = this.size();
     this.drawnAt = String([width, height]);
     this.items = new Map(items.map((item) => [this.keyOf(item), item]));
-    const map = fitMap(items, groupOf, width, height);
     const focused = this.box.contains(document.activeElement) && document.activeElement.dataset.id;
     this.box.style.height = `${height}px`;
-    this.box.replaceChildren(
-      ...map.labels.map((g) => el("div", { class: "grp", style: px(g) }, `${labelOf(g.key)} · ${g.count}`)),
-      ...map.tiles.map((t) => this.tile(t)),
-      ...map.more.map((m) =>
-        el(
-          "button",
-          {
-            class: "more",
-            type: "button",
-            "data-more": m.key,
-            "aria-label": `${m.count} more in ${labelOf(m.key)}`,
-            style: px(m),
-          },
-          `+${m.count}`
-        )
-      )
-    );
+    drawTiles(this.box, items, { width, height, groupOf, labelOf, attrsOf: (item) => this.attrsOf(item) });
     if (focused) this.box.querySelector(`[data-id="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
   }
 
-  tile(t) {
-    const { item } = t;
+  attrsOf(item) {
     const key = this.keyOf(item);
     const isNew = this.isNew(item);
-    return el(
-      "button",
-      {
-        class: ["tile", this.selected === key && "on", isNew && "new"].filter(Boolean).join(" "),
-        type: "button",
-        "data-id": key,
-        "data-h": item.horizon,
-        "aria-label": `${this.describe(item)}${isNew ? ", new" : ""}`,
-        style: px(t),
-      },
-      t.showOrg && el("span", { class: "o" }, item.org),
-      el("span", { class: "t", style: { "font-size": `${t.font}px` } }, item.short_name),
-      t.showScore && el("span", { class: "s" }, String(Math.round(item.relevance)))
-    );
+    return {
+      class: ["tile", this.selected === key && "on", isNew && "new"].filter(Boolean).join(" "),
+      "data-id": key,
+      "aria-label": `${this.describe(item)}${isNew ? ", new" : ""}`,
+    };
   }
 
   moveTip(e) {

@@ -18,8 +18,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Draws the image of shared links.
+preview = ["playwright==1.63.0"]
 dev = [
-    "playwright==1.63.0",
+    "heatmap-news-ai[preview]",
     "pytest==9.2.0",
     "ruff==0.17.8",
 ]

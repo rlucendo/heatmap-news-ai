@@ -8,6 +8,9 @@ The output folder (default: _site/) gets:
 - data/editions.json: the list of editions, newest first, with what the calendar strip
   needs (items, total relevance, dominant horizon) and the archive index files;
 - data/rubric.json: labels, weights and descriptions from config/rubric.yaml;
+- share.png: the image of shared links. This is the one without a map; share_image.py draws
+  the one of the latest edition over it;
+- the tags that chats and social networks read in index.html and about.html;
 - data/site.json: the link of the contact form, from config/site.yaml, and the sources that
   are read, from config/sources.csv.
 
@@ -24,10 +27,11 @@ from __future__ import annotations
 import argparse
 import contextlib
 import functools
+import html
 import json
 import shutil
 import sys
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
@@ -109,6 +113,7 @@ def build(out_dir: Path = DEFAULT_OUT_DIR, data_dir: Path = DEFAULT_DATA_DIR) ->
     _write_json(out_dir / "data" / "editions.json", manifest)
     _write_json(out_dir / "data" / "rubric.json", {key: rubric[key] for key in RUBRIC_KEYS})
     _write_json(out_dir / "data" / "site.json", load_site_config())
+    _write_share_tags(out_dir, editions[0] if editions else None)
     return [entry["edition_id"] for entry in manifest["editions"]]
 
 
@@ -162,6 +167,56 @@ def _summary(edition: dict[str, Any]) -> dict[str, Any]:
         "relevance": round(sum(by_horizon.values()), 1),
         "horizon": max(sorted(by_horizon), key=by_horizon.get) if by_horizon else None,
     }
+
+
+def _write_share_tags(out_dir: Path, latest: dict[str, Any] | None, config: Path = SITE_CONFIG) -> None:
+    """What chats and social networks show with a link. They don't run JavaScript, so every
+    address of the site shows the latest edition of when it was shared."""
+    site_url = yaml.safe_load(config.read_text(encoding="utf-8"))["url"]
+    title, description, version = "AI News Map", "What's new in AI, every day, on a map.", ""
+    if latest and latest["items"]:
+        day = date.fromisoformat(latest["edition_id"])
+        title = f"AI News Map · {day:%b} {day.day}, {day.year}"
+        top = sorted(latest["items"], key=lambda item: -item["relevance"])[:3]
+        label = ("Top story", "Top two", "Top three")[len(top) - 1]
+        description = f"What's new in AI, on a map. {label}: {_join([i['short_name'] for i in top])}."
+        # The networks keep each image by its address: a new edition needs a new one.
+        version = "?v=" + "".join(c for c in latest["published_at"][:19] if c.isdigit())
+    pages = {
+        "index.html": (site_url, title, description),
+        "about.html": (
+            f"{site_url}about.html",
+            "About AI News Map",
+            "How the map is made and what it reads.",
+        ),
+    }
+    for name, (url, page_title, page_description) in pages.items():
+        tags = {
+            "og:site_name": "AI News Map",
+            "og:type": "website",
+            "og:url": url,
+            "og:title": page_title,
+            "og:description": page_description,
+            "og:image": f"{site_url}share.png{version}",
+            "og:image:width": "1200",
+            "og:image:height": "630",
+            "og:image:alt": "The most relevant AI news of the day, drawn as a map",
+        }
+        lines = [
+            f'<meta property="{key}" content="{html.escape(value, quote=True)}">'
+            for key, value in tags.items()
+        ]
+        lines.append('<meta name="twitter:card" content="summary_large_image">')
+        path = out_dir / name
+        page = path.read_text(encoding="utf-8")
+        path.write_text(page.replace("</head>", "\n".join([*lines, "</head>"]), 1), encoding="utf-8")
+
+
+def _join(names: list[str]) -> str:
+    """["A", "B", "C"] -> "A, B, and C". The last comma helps with names that have an "and"."""
+    if len(names) < 3:
+        return " and ".join(names)
+    return f"{', '.join(names[:-1])}, and {names[-1]}"
 
 
 def _write_json(path: Path, document: Any) -> None:

@@ -42,6 +42,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 26. **A minimum of attention** (approved on Dec 22, 2026): what anyone can post, on Hacker News and GitHub, needs at least 5 points or 5 stars, and has 48 hours to get them.
 27. **No commercial use for now** (approved on Dec 22, 2026). The site credits every source it reads on the About page and in each item. The Verge is no longer read, and only the headlines and links of TechCrunch are used, because of their terms of use.
 28. **Redesign** (approved on Dec 22, 2026). It replaces parts of 13 and of the first design of the map. The title is the date, and the top three are now a briefing in the side panel, with why each one matters; the rubric is a strip with the weights, and the rest of it is folded. Every name on the map can be read: what doesn't fit is folded in "+N" tiles, and the area exaggerates the differences in relevance instead of being proportional to it. A filter isolates a horizon or a type instead of switching it off. The icon is the map in miniature, and a button switches between the light and the dark theme.
+29. **Shared links show the map of the day** (Dec 22, 2026). The image has only the most relevant stories, on a light background, because in a chat it's seen at a quarter of its size. It's the same for every address of the site: one per story or per day would need a page for each.
 
 ## Setup status (Dec 21, 2026)
 
