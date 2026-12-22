@@ -46,6 +46,10 @@ class CommunityRules:
             return window
         return FetchWindow(start=min(window.start, window.end - self.lookback), end=window.end)
 
+    def once_a_day(self, source: SourceConfig) -> bool:
+        """Its list hardly changes during the day, so the updates don't read it again."""
+        return bool(self.minimum.get(source.adapter, {}).get("once_a_day"))
+
     def is_unnoticed(self, source: SourceConfig, item: Item) -> bool:
         rule = self.minimum.get(source.adapter)
         return bool(rule) and item.signals.get(rule["signal"], 0) < rule["at_least"]

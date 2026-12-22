@@ -36,7 +36,7 @@ def test_fetch_all_keeps_only_valid_items_in_the_window():
     items, reports = fetch_all(load_sources(), _fixtures_for, WINDOW)
     by_source = {r.source: r for r in reports}
 
-    assert len(items) == 18
+    assert len(items) == 19
     assert all(WINDOW.contains(i.published_at) for i in items)
     assert [i.published_at for i in items] == sorted((i.published_at for i in items), reverse=True)
 
@@ -106,7 +106,7 @@ def test_an_unnoticed_post_doesnt_hide_another_with_the_same_link():
 def test_the_rules_only_affect_community_sources():
     rules = CommunityRules.load()
     sources = {s.adapter: s for s in load_sources() if s.enabled}
-    assert set(rules.minimum) == {"hn", "github_search"}
+    assert set(rules.minimum) == {"hn", "github_search", "hf_trending"}
     for adapter in ("rss", "sitemap", "hf_papers"):
         assert rules.window_for(sources[adapter], WINDOW) == WINDOW
     # Every rule names a signal that its adapter really gives.
@@ -163,7 +163,7 @@ def test_dry_run_command_writes_items_and_report(tmp_path, capsys):
 
     result = json.loads((tmp_path / "fetch" / "items.json").read_text(encoding="utf-8"))
     assert result["window"] == {"from": "2026-12-21T07:00:00Z", "to": "2026-12-22T07:00:00Z"}
-    assert len(result["items"]) == 18
+    assert len(result["items"]) == 19
     first = result["items"][0]
     assert set(first) == {
         "source",
@@ -179,7 +179,7 @@ def test_dry_run_command_writes_items_and_report(tmp_path, capsys):
     report = json.loads((tmp_path / "fetch" / "report.json").read_text(encoding="utf-8"))
     assert {s["status"] for s in report["sources"]} == {"ok", "skipped"}
     assert "| TechCrunch · AI | rss | ok |" in summary_file.read_text(encoding="utf-8")
-    assert "18 items in the window" in capsys.readouterr().out
+    assert "19 items in the window" in capsys.readouterr().out
 
 
 def test_dry_run_with_only_one_source(tmp_path):
@@ -218,8 +218,8 @@ def test_group_command_after_a_dry_run_fetch(tmp_path, capsys):
     result = json.loads((tmp_path / "group" / "clusters.json").read_text(encoding="utf-8"))
     clusters = result["clusters"]
     assert result["window"]["from"] == "2026-12-21T07:00:00Z"
-    assert len(clusters) == 15
-    assert sum(len(c["items"]) for c in clusters) == 18
+    assert len(clusters) == 16
+    assert sum(len(c["items"]) for c in clusters) == 19
     grouped = {c["title"]: c for c in clusters if len(c["items"]) > 1}
     assert set(grouped) == {
         "Example Labs open-sources a small coding model",
@@ -228,7 +228,7 @@ def test_group_command_after_a_dry_run_fetch(tmp_path, capsys):
     }
     assert all(c["coverage"] == 40 for c in grouped.values())
     assert len(result["doubtful"]) == 1
-    assert "18 items → 15 clusters, 3 with duplicates, 1 doubtful pairs" in capsys.readouterr().out
+    assert "19 items → 16 clusters, 3 with duplicates, 1 doubtful pairs" in capsys.readouterr().out
 
 
 def test_group_command_writes_a_summary(tmp_path):
@@ -236,7 +236,7 @@ def test_group_command_writes_a_summary(tmp_path):
     assert cli.main(["fetch", "--dry-run", "--out", str(tmp_path)]) == 0
     assert cli.main(["group", "--out", str(tmp_path), "--summary", str(summary)]) == 0
     text = summary.read_text(encoding="utf-8")
-    assert "18 items → 15 clusters, 3 with duplicates, 1 doubtful pairs" in text
+    assert "19 items → 16 clusters, 3 with duplicates, 1 doubtful pairs" in text
     assert "| 2 | Hacker News, TechCrunch | 40 |" in text
     assert (
         "| 0.69 | New benchmark tests web agents on long tasks | A Benchmark for Long-Horizon Web Agents |"

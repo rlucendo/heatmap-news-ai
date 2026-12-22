@@ -131,9 +131,9 @@ def test_dry_run_writes_a_valid_edition_outside_data(rubric, tmp_path, monkeypat
     path = tmp_path / "out" / "data" / "editions" / "2026-12-22.json"
     edition = json.loads(path.read_text(encoding="utf-8"))
     assert check_edition(edition, rubric, path.name) == []
-    assert len(edition["items"]) == 13 and "note" not in edition
+    assert len(edition["items"]) == 14 and "note" not in edition
     assert edition["items"][0]["relevance"] >= edition["items"][-1]["relevance"]
-    assert {i["date_label"] for i in edition["items"]} <= {"Dec 21", "Dec 22"}
+    assert {i["date_label"] for i in edition["items"]} <= {"Dec 21", "Dec 22", "Dec 22 · trending"}
     assert github_output.read_text() == "edition=2026-12-22\ndegraded=false\n"
     assert sorted(p.name for p in (DEFAULT_DATA_DIR / "editions").iterdir()) == before
 

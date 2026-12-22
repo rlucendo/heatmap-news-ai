@@ -337,7 +337,7 @@ def test_the_site_draws_an_edition_built_by_the_pipeline(open_page, serve_site, 
     assert cli.main(["run", "--dry-run", "--out", str(work)]) == 0
     built = json.loads((work / "data" / "editions" / "2026-12-22.json").read_text(encoding="utf-8"))
     page = open_page(serve_site("built", EDITION_0, built))
-    assert _stories(page) == len(built["items"]) == 13
+    assert _stories(page) == len(built["items"]) == 14
     assert page.locator("#kicker").inner_text() == "Edition 1 · covers Dec 21–22"
     first = built["items"][0]
     page.locator(f'.tile[data-id="{first["id"]}"]').click()

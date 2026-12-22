@@ -459,7 +459,7 @@ def test_recorded_answers_cover_the_dry_run(rubric, tmp_path):
     grouped = json.loads((tmp_path / "group" / "clusters.json").read_text(encoding="utf-8"))
     clusters = [Cluster.from_json(c) for c in grouped["clusters"]]
     result = enrich(RecordedClaude(), _settings(finalists=45), clusters, rubric, ENTITIES)
-    assert len(result.items) == 13 and len(result.dropped) == 1 and not result.failed
+    assert len(result.items) == 14 and len(result.dropped) == 1 and not result.failed
     assert result.dropped[0]["title"] == "A field guide to restoring old bicycles"
     assert len(result.stories) == 1
 
@@ -476,13 +476,13 @@ def test_enrich_command_dry_run(tmp_path, monkeypatch, capsys):
 
     result = json.loads((tmp_path / "enrich" / "items.json").read_text(encoding="utf-8"))
     assert set(result["usage"]) == {HAIKU, SONNET}
-    assert len(result["items"]) == 13 and len(result["dropped"]) == 1
+    assert len(result["items"]) == 14 and len(result["dropped"]) == 1
     # One batch for the triage; for the final model, the stories and two batches.
     assert {model: usage["requests"] for model, usage in result["usage"].items()} == {HAIKU: 1, SONNET: 3}
     assert 0 < result["cost_usd"] <= result["forecast"]["cost_usd"]
     item = next(i for i in result["items"] if i["short_name"] == "Example Labs Coder Small")
     assert item["penalty"] == 10 and item["scores"]["coverage"] == 40
-    assert "13 in scope, 1 off-topic, 0 already published, 0 failed, 1 stories merged" in summary.read_text(
+    assert "14 in scope, 1 off-topic, 0 already published, 0 failed, 1 stories merged" in summary.read_text(
         encoding="utf-8"
     )
     assert "Example Labs Coder Small" in capsys.readouterr().out

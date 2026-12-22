@@ -336,6 +336,7 @@ def check_answer(
 
     penalties = [name for name in rubric["penalties"] if answer.get(name) is True]
     day = min(i.published_at for i in cluster.items).astimezone(EDITION_TZ).date().isoformat()
+    only_trending = all("hf_trending" in item.signals for item in cluster.items)
     sources: list[dict[str, str]] = []
     for item in cluster.items:
         if item.url not in {s["url"] for s in sources}:
@@ -352,7 +353,8 @@ def check_answer(
         "adds_news": story is None or answer.get("adds_news") is True,
         **texts,
         "date": day,
-        "date_label": date_label(day),
+        # Nobody says when these models came out: only that people are trying them now.
+        "date_label": date_label(day) + (" · trending" if only_trending else ""),
         "type": answer["type"],
         "horizon": answer["horizon"],
         "tags": _unique_texts(answer.get("tags"), LIMITS["tag"], MAX_TAGS),

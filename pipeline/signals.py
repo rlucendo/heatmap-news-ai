@@ -4,7 +4,7 @@
   Several feeds of one outlet ("Hacker News · front page" and "Hacker News · Show HN")
   count once.
 - Traction: the percentile of each item's community signal (Hacker News points, GitHub
-  stars per day, Hugging Face upvotes) among the items of the same source in this run.
+  stars per day, Hugging Face upvotes or trending score) among the items of the same source in this run.
   A cluster takes the highest. The clusters that didn't come from Hacker News are looked up
   there (pipeline.attention): a post with the same link counts as one more signal.
   The ones that nobody noticed get the rubric's `unnoticed` value, which is also the least
@@ -21,7 +21,7 @@ from pipeline.attention import Attention
 from pipeline.models import Cluster, Item
 
 # The signal that measures attention for each kind of source.
-TRACTION_SIGNALS = ("hn_points", "github_stars_per_day", "hf_upvotes")
+TRACTION_SIGNALS = ("hn_points", "github_stars_per_day", "hf_upvotes", "hf_trending")
 
 
 def outlet(source_name: str) -> str:

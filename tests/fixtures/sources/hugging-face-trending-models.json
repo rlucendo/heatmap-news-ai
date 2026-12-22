@@ -1,0 +1,51 @@
+[
+  {
+    "_id": "x",
+    "id": "example-labs/Agent-9B",
+    "trendingScore": 412,
+    "likes": 530,
+    "createdAt": "2026-12-18T10:00:00.000Z",
+    "tags": [
+      "text-generation",
+      "base_model:finetune:example-labs/Base-9B",
+      "license:apache-2.0"
+    ]
+  },
+  {
+    "_id": "x",
+    "id": "copies/Agent-9B-Q4",
+    "trendingScore": 300,
+    "likes": 100,
+    "createdAt": "2026-12-19T10:00:00.000Z",
+    "tags": [
+      "base_model:example-labs/Agent-9B",
+      "base_model:quantized:example-labs/Agent-9B"
+    ]
+  },
+  {
+    "_id": "x",
+    "id": "copies/Agent-9B-Uncensored",
+    "trendingScore": 280,
+    "likes": 100,
+    "createdAt": "2026-12-19T12:00:00.000Z",
+    "tags": [
+      "base_model:finetune:example-labs/Agent-9B"
+    ]
+  },
+  {
+    "_id": "x",
+    "id": "example-org/an-old-favorite",
+    "trendingScore": 250,
+    "likes": 9000,
+    "createdAt": "2025-03-01T00:00:00.000Z",
+    "tags": []
+  },
+  {
+    "_id": "x",
+    "id": "someone/a-first-model",
+    "trendingScore": 40,
+    "likes": 41,
+    "createdAt": "2026-12-20T00:00:00.000Z",
+    "tags": []
+  }
+]
