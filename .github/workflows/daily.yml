@@ -184,3 +184,14 @@ jobs:
         run: |
           echo "::error::Today's edition couldn't be built; the notice was published. See the build job summary."
           exit 1
+
+  alert:
+    needs: [build, publish, deploy, report]
+    # A job that runs out of time counts as cancelled.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/alert.yml
+    with:
+      what: Daily edition

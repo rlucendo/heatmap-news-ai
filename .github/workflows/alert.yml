@@ -1,0 +1,40 @@
+name: Alert
+
+# Tells the owner that a run failed, with an issue assigned to them, which GitHub sends by
+# email. GitHub itself only tells whoever started the run, and the clock is a robot. Other
+# workflows call this one. While the issue is open, new failures are added as comments.
+on:
+  workflow_call:
+    inputs:
+      what:
+        description: "What failed, for the title of the issue"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue, or add to the one that is open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          WHAT: ${{ inputs.what }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="$WHAT failed"
+          body="See what happened in [the run]($RUN_URL). Close this issue when it's solved."
+          open=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
+            --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if [ -n "$open" ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$open/comments" -f body="It failed again. $body" --jq .html_url
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -f body="$body" \
+              -f "assignees[]=$OWNER" --jq .html_url
+          fi

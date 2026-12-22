@@ -52,7 +52,7 @@ data/entities.json   entities seen, with count and first and last appearance, pl
 config/              sources.csv, rubric.yaml, entities.yaml, pipeline.yaml, site.yaml, blocklist.yaml, prompts/
 tests/               tests and tests/fixtures/ (recorded responses from the sources and the LLM)
 schemas/             edition.schema.json, index.schema.json
-.github/workflows/   daily.yml, clock.yml, heartbeat.yml, ci.yml, pages.yml, sources-check.yml
+.github/workflows/   daily.yml, clock.yml, alert.yml, heartbeat.yml, ci.yml, pages.yml, sources-check.yml
 ```
 
 ## Data schema v1
@@ -214,7 +214,7 @@ How it behaves:
   - **deploy** (`pages: write`, `id-token: write`): calls `pages.yml`, which is also a reusable workflow, on `main`.
 - `python -m pipeline run` runs every step and builds the edition: relevance with the rubric formula (one decimal, halves rounded up), the 30 most relevant items (`edition.max_items` in `config/pipeline.yaml`), slug ids from `short_name`, the weights snapshot, and validation against the schema and the rubric before writing.
 - `python -m pipeline run --update` (`update.py`) adds to today's edition. Nothing leaves the map, so shared links keep working. A new story joins if it's among the 30 most relevant of the day, up to 40 (`edition.max_items_updated`), and carries `added` with the time of the update. More coverage of a story of the day adds its link and raises its coverage. If the update fails the edition stays as it was; if there is no edition to add to, it's built.
-- If there are no items, the edition is published empty with the notice "No AI news made the map today." If a step fails (every source, the grouping or the enrichment), it is published empty with "Today's edition couldn't be built; it will be back tomorrow.", and a last job marks the run as failed so that the owner gets GitHub's notification.
+- If there are no items, the edition is published empty with the notice "No AI news made the map today." If a step fails (every source, the grouping or the enrichment), it is published empty with "Today's edition couldn't be built; it will be back tomorrow.", and a last job marks the run as failed, which opens an issue for the owner (see `alert.yml`).
 
 ### `clock.yml`
 
@@ -222,6 +222,10 @@ How it behaves:
 - The wait is the timer of the `clock` environment (Settings → Environments), which uses no runner. A run that didn't wait doesn't start another one, so a missing timer can't make an endless loop.
 - `concurrency` and a check of the waiting runs keep a single chain. Its own hourly `schedule` starts the chain again if it breaks.
 - The job can start workflows (`actions: write`), so it has no secrets and runs no pipeline code.
+
+### `alert.yml`
+
+GitHub tells of a failed run only to whoever started it, and the clock is a robot. So when `daily.yml` or `clock.yml` fail on `main`, they call this workflow, which opens an issue assigned to the owner. GitHub sends it by email. While it's open, new failures are added to it as comments.
 
 ### `heartbeat.yml`
 
