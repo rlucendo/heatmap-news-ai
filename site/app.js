@@ -3,11 +3,14 @@
 // All text from the data goes in through text nodes (el() below), never as HTML.
 
 import { focusFilter, readFilters, renderChoice, renderFilters } from "./controls.js";
-import { earlierOnTheMap, renderDetail } from "./detail.js";
-import { $, HORIZONS, el, getJSON, pageUrl, plural, round, swatch } from "./dom.js";
+import { addEarlier } from "./detail.js";
+import { $, el, getJSON, pageUrl, plural, round } from "./dom.js";
 import { addDays, formatDate, formatRange, formatTime, formatWeekday } from "./format.js";
 import { horizonLabel, typeLabel } from "./labels.js";
+import { listOf } from "./list.js";
 import { TileMap } from "./map.js";
+import { Panel, topTitle } from "./panel.js";
+import { renderRubric } from "./rubric.js";
 
 const WEEK_DAYS = 7;
 // Like edition.max_items in config/pipeline.yaml: more stories than this can't be read.
@@ -132,7 +135,10 @@ class MapView {
     const isLatest = view === "day" && edition.edition_id === manifest.editions[0]?.edition_id;
     this.lastUpdate = isLatest && added ? added : null;
     this.selected = null;
-    this.detail = $("det");
+    this.panel = new Panel(rubric, {
+      onChoose: (item) => this.select(item.id),
+      onClose: () => this.unselect(),
+    });
     this.map = new TileMap($("box"), {
       keyOf: (item) => item.id,
       describe: (item) =>
@@ -159,9 +165,7 @@ class MapView {
     this.bindEvents();
 
     this.draw();
-    const chosen = this.items.find((i) => i.id === requestedItem);
-    const first = chosen ?? this.visible()[0];
-    if (first) this.show(first.id, !!chosen);
+    if (this.items.some((i) => i.id === requestedItem)) this.show(requestedItem);
   }
 
   renderHeading() {
@@ -205,11 +209,7 @@ class MapView {
       const row = e.target.closest("button");
       if (row) this.select(row.dataset.id);
     });
-    this.detail.addEventListener("click", (e) => {
-      if (e.target.closest(".x")) this.detail.classList.remove("open");
-    });
     addEventListener("keydown", (e) => {
-      if (e.key === "Escape") this.detail.classList.remove("open");
       if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.("input, textarea, select")) return;
       if (e.key === "ArrowLeft") $("prev").click();
       if (e.key === "ArrowRight") $("next").click();
@@ -225,7 +225,8 @@ class MapView {
 
   update(changes) {
     Object.assign(this.state, changes);
-    history.replaceState(null, "", this.url());
+    this.panel.close();
+    this.unselect();
     this.draw();
   }
 
@@ -249,6 +250,7 @@ class MapView {
         this.items.length ? "No stories here. Choose All to see the rest." : "No stories in this edition."
       );
     }
+    this.panel.renderBriefing(`${topTitle(visible.length)}${state.view === "week" ? " this week" : ""}`, visible);
     this.renderRanking(visible);
   }
 
@@ -267,45 +269,24 @@ class MapView {
     $("ranking").hidden = !visible.length;
     $("rank-title").textContent = visible.length === 1 ? "The only story" : `All ${visible.length} stories, ranked`;
     $("rank").replaceChildren(
-      el(
-        "ol",
-        { class: "rk" },
-        ...visible.map((item, n) =>
-          el(
-            "li",
-            {},
-            el(
-              "button",
-              { type: "button", "data-id": item.id, "data-h": item.horizon },
-              el("span", { class: "n" }, String(n + 1)),
-              el(
-                "span",
-                {},
-                el("span", { class: "tt" }, item.short_name),
-                this.isNew(item) && el("span", { class: "badge" }, "New"),
-                el(
-                  "span",
-                  { class: "mm" },
-                  [typeLabel(this.rubric, item.type), horizonLabel(this.rubric, item.horizon), this.when(item)].join(" · ")
-                )
-              ),
-              el(
-                "span",
-                { class: "sc" },
-                el("span", { class: "bar" }, el("i", { style: { width: `${item.relevance}%` } })),
-                round(item.relevance)
-              )
-            )
-          )
-        )
-      )
+      listOf(visible, this.rubric, {
+        keyOf: (item) => item.id,
+        first: (item, n) => String(n + 1),
+        isNew: (item) => this.isNew(item),
+      })
     );
   }
 
-  /** The reader chose a tile or a row of the list: show it and make the address shareable. */
+  /** The reader chose a story: show it and make the address shareable. */
   select(id) {
-    this.show(id, true);
+    this.show(id);
     history.replaceState(null, "", this.url(id));
+  }
+
+  unselect() {
+    this.selected = null;
+    this.map.select(null);
+    history.replaceState(null, "", this.url());
   }
 
   isNew(item) {
@@ -318,13 +299,11 @@ class MapView {
     return `${item.date_label} · seen on ${plural(item.seen, "day", "days")}`;
   }
 
-  show(id, open) {
+  show(id) {
     const item = this.items.find((i) => i.id === id);
-    if (!item) return;
     this.selected = id;
     this.map.select(id);
-    renderDetail(this.detail, item, { rubric: this.rubric, weights: this.edition.weights, when: this.when(item) });
-    if (open) this.detail.classList.add("open");
+    this.panel.open(item, { weights: this.edition.weights, when: this.when(item) });
     if (item.follow_up_of) this.addEarlier(item).catch(console.warn);
   }
 
@@ -337,42 +316,8 @@ class MapView {
       .filter((r) => r.id === item.follow_up_of && r.edition_id < before)
       .sort((a, b) => b.edition_id.localeCompare(a.edition_id));
     // The reader may have opened another item while the index was loading.
-    if (this.selected === item.id && !this.detail.querySelector(".earlier")) {
-      this.detail.append(...earlierOnTheMap(records));
-    }
+    if (this.selected === item.id && !$("det").querySelector(".earlier")) addEarlier($("det"), records);
   }
-}
-
-/** The rubric section, with the weights of the edition shown (or the rubric's own). */
-function renderRubric(rubric, editionWeights = {}) {
-  const { criteria, penalties, horizons, types } = rubric;
-  const weights = Object.fromEntries(Object.entries(criteria).map(([k, c]) => [k, editionWeights[k] ?? c.weight]));
-  const maxWeight = Math.max(...Object.values(weights));
-  $("rub").replaceChildren(
-    ...Object.entries(criteria).map(([k, c]) =>
-      el(
-        "div",
-        { class: "w" },
-        el("span", {}, el("b", {}, c.label), el("small", {}, c.description)),
-        el("span", { class: "bar" }, el("i", { style: { width: `${(weights[k] / maxWeight) * 100}%` } })),
-        el("span", {}, `${Math.round(weights[k] * 100)}%`)
-      )
-    )
-  );
-  $("pen").replaceChildren(
-    ...Object.values(penalties).map((p) => el("li", {}, `−${p.points} · ${p.description}`)),
-    el("li", {}, "An item already published in an earlier edition only comes back if it brings something new.")
-  );
-  $("horizons").replaceChildren(
-    ...HORIZONS.map((h) =>
-      el("li", {}, swatch(h), el("span", {}, el("b", {}, `${h} · ${horizons[h].label}`), horizons[h].description))
-    )
-  );
-  $("types").replaceChildren(
-    ...Object.values(types).map((t) =>
-      el("li", {}, el("span", { class: "sw neutral" }), el("span", {}, el("b", {}, t.label), t.description))
-    )
-  );
 }
 
 /** On phones the search box opens from its icon. */

@@ -116,6 +116,7 @@ def test_a_name_finds_its_whole_family(open_page, site_url):
 
 def test_the_search_page_keeps_the_rubric_and_links_the_index(open_page, site_url, rubric):
     page = open_page(site_url + "?q=Claude")
+    page.locator("#rubric summary").click()
     text = page.locator(".rubric").inner_text()
     for group in ("criteria", "horizons", "types"):
         for entry in rubric[group].values():
@@ -178,15 +179,15 @@ def test_a_result_opens_its_detail_with_a_shareable_url(open_page, site_url):
     conjectures = _item("conjectures")
     page.locator("#rank li button", has_text="Claude Conjectures").click()
     detail = page.locator("#det")
-    detail.locator("h3", has_text=conjectures["title"]).wait_for()
-    meta = f"Sources and reports · Anthropic · {conjectures['date_label']} · edition of Dec 21, 2026"
-    assert detail.locator(".meta").inner_text() == meta
-    assert detail.locator(".src a").count() == len(conjectures["sources"])
+    detail.locator("h2", has_text=conjectures["title"]).wait_for()
+    meta = f"Source · Anthropic · {conjectures['date_label']} · edition of Dec 21"
+    assert detail.locator(".meta").inner_text().endswith(meta)
+    assert detail.locator(".read, .also a").count() == len(conjectures["sources"])
     assert detail.locator(".earlier").count() == 0
     assert page.url.endswith("?q=Claude&d=2026-12-21&item=conjectures")
 
     shared = open_page(page.url)
-    shared.locator("#det h3", has_text=conjectures["title"]).wait_for()
+    shared.locator("#det h2", has_text=conjectures["title"]).wait_for()
     assert _results(shared) == CLAUDE_ITEMS
 
 
@@ -234,21 +235,21 @@ def test_the_detail_lists_what_came_earlier(open_page, archive_url):
     page.locator("#rank li button", has_text="Claude Atlas").click()
     earlier = page.locator("#det .earlier li")
     earlier.first.wait_for()
-    assert page.locator("#det .earlier-title").inner_text() == "Earlier on the map"
+    assert page.locator("#det .earlier b").inner_text() == "Earlier on the map"
     assert earlier.all_inner_texts() == [
-        "Claude and model R&D · Dec 21",
-        "Salesforce in Claude · Dec 21",
-        "Claude Conjectures · Dec 21",
-        "Voice in Claude Code · Dec 21",
-        "Claude in Microsoft 365 · Dec 21",
-        "4-state lawsuit · Dec 21",
+        "Claude and model R&D\u00a0· Dec 21",
+        "Salesforce in Claude\u00a0· Dec 21",
+        "Claude Conjectures\u00a0· Dec 21",
+        "Voice in Claude Code\u00a0· Dec 21",
+        "Claude in Microsoft 365\u00a0· Dec 21",
+        "4-state lawsuit\u00a0· Dec 21",
     ]
     assert earlier.first.locator("a").get_attribute("href") == "?d=2026-12-21&item=anthropic-safeguards"
-    assert page.locator("#det .meta").inner_text().endswith("edition of Dec 29, 2026")
+    assert page.locator("#det .meta").inner_text().endswith("edition of Dec 29")
 
     earlier.first.locator("a").click()
     page.wait_for_url("**/?d=2026-12-21&item=anthropic-safeguards")
-    page.locator("#det h3", has_text=_item("anthropic-safeguards")["title"]).wait_for()
+    page.locator("#det h2", has_text=_item("anthropic-safeguards")["title"]).wait_for()
 
 
 def test_search_on_a_phone(open_page, site_url):
@@ -262,9 +263,9 @@ def test_search_on_a_phone(open_page, site_url):
     assert home.locator("#q").is_visible() and home.evaluate("document.activeElement.id") == "q"
     detail = page.locator("#det")
     page.locator("#box .tile").first.tap()
-    page.wait_for_function("document.querySelector('#det').classList.contains('open')")
+    page.wait_for_selector("#det[open]")
     detail.locator(".x").tap()
-    assert "open" not in detail.get_attribute("class")
+    assert detail.is_hidden()
 
 
 def test_text_from_the_data_is_never_parsed_as_html(open_page, serve_site):
@@ -282,7 +283,7 @@ def test_text_from_the_data_is_never_parsed_as_html(open_page, serve_site):
     page.locator("#suggest [role=option]").first.wait_for()
     assert payload[:60] in page.locator("#suggest").inner_text()
     page.locator("#rank li button").first.click()
-    page.locator("#det h3").wait_for()
+    page.locator("#det h2").wait_for()
     assert page.locator("img").count() == 0
     assert page.evaluate("document.body.dataset.pwned") is None
 
@@ -307,3 +308,15 @@ def test_family_for(open_page, site_url, query, family):
         [query],
     )
     assert found == family
+
+
+def test_the_briefing_says_why_the_results_matter(open_page, archive_url):
+    page = open_page(archive_url + "?q=Claude")
+    page.wait_for_function("document.querySelector('#brief .y').textContent")
+    brief = page.locator("#brief")
+    assert brief.locator("h2").inner_text() == "Most relevant"
+    names = brief.locator(".tt").all_inner_texts()
+    top = [next(i for i in EDITION_0["items"] if i["short_name"] == name) for name in names[:1]]
+    assert brief.locator(".y").first.inner_text() == top[0]["why"]
+    page.locator('.chip[data-hz="H3"]').click()
+    assert brief.locator(".tt").all_inner_texts() == ["Claude Conjectures"]

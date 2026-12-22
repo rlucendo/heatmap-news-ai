@@ -1,7 +1,8 @@
 // The detail panel of an item, shared by the map and the search.
 
-import { el, isWebUrl, pageUrl, round, swatch } from "./dom.js";
+import { el, isWebUrl, pageUrl, plural, round } from "./dom.js";
 import { formatDate } from "./format.js";
+import { horizonLabel, typeName } from "./labels.js";
 
 function penaltyLabel(points, rubric) {
   const entries = Object.values(rubric.penalties);
@@ -15,33 +16,48 @@ function penaltyLabel(points, rubric) {
   return "";
 }
 
-/** "Earlier on the map": links to index records of earlier editions, or nothing without them. */
-export function earlierOnTheMap(records) {
-  if (!records.length) return [];
-  return [
-    el("b", { class: "earlier-title" }, "Earlier on the map"),
+/** Add "Earlier on the map" to a story: links to index records of earlier editions, if any. */
+export function addEarlier(container, records) {
+  if (!records.length) return;
+  container.querySelector(".ai-note").before(
     el(
-      "ul",
+      "div",
       { class: "src earlier" },
-      ...records.map((r) =>
-        el(
-          "li",
-          {},
-          el("a", { href: pageUrl({ d: r.edition_id, item: r.id }) }, r.short_name),
-          el("span", { class: "w8" }, ` · ${formatDate(r.edition_id, false)}`)
+      el("b", {}, "Earlier on the map"),
+      el(
+        "ul",
+        {},
+        ...records.map((r) =>
+          el(
+            "li",
+            {},
+            el("a", { href: pageUrl({ d: r.edition_id, item: r.id }) }, r.short_name),
+            el("span", { class: "sub" }, `\u00a0· ${formatDate(r.edition_id, false)}`)
+          )
         )
       )
-    ),
-  ];
+    )
+  );
+}
+
+const hostOf = (url) => new URL(url).hostname.replace(/^www\./, "");
+
+function arrowIcon() {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const attrs = { viewBox: "0 0 16 16", width: 16, height: 16, fill: "none", stroke: "currentColor" };
+  const line = { "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" };
+  for (const [name, value] of Object.entries({ ...attrs, ...line })) svg.setAttribute(name, value);
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", "M5 11 11 5M6 5h5v5");
+  svg.append(path);
+  return svg;
 }
 
 /**
- * Fill `container` with the detail of an edition item.
- * `when` is the date line ("Dec 17", "Dec 17 · seen on 2 days"); `extra` are nodes added at the end.
+ * Fill `container` with a story: why it matters, what happened, where to read it and,
+ * only then, its score. `when` is the date line ("Dec 17", "Dec 17 · seen on 2 days").
  */
-export function renderDetail(container, item, { rubric, weights, when, extra = [] }) {
-  const typeLabel = rubric.types[item.type]?.label ?? item.type;
-  const horizonLabel = `${item.horizon} · ${rubric.horizons[item.horizon].label}`;
+export function renderDetail(container, item, { rubric, weights, when }) {
   const breakdown = Object.entries(rubric.criteria).flatMap(([k, c]) => [
     el("span", {}, c.label, " ", el("span", { class: "w8" }, `${Math.round(weights[k] * 100)}%`)),
     el("span", { class: "bar" }, el("i", { style: { width: `${item.scores[k]}%` } })),
@@ -54,36 +70,51 @@ export function renderDetail(container, item, { rubric, weights, when, extra = [
       el("span", { class: "v" }, `−${item.penalty}`)
     );
   }
-  const sources = item.sources.map((s) =>
-    el(
-      "li",
-      {},
-      isWebUrl(s.url) ? el("a", { href: s.url, target: "_blank", rel: "noopener noreferrer" }, s.name) : s.name
-    )
-  );
+  const newTab = { target: "_blank", rel: "noopener noreferrer" };
+  const main = item.sources.find((s) => isWebUrl(s.url));
+  const others = item.sources.filter((s) => s !== main);
   container.replaceChildren(
-    el("button", { class: "x", "aria-label": "Close" }, "×"),
-    el("p", { class: "meta" }, `${typeLabel} · ${item.org} · ${when}`),
-    el("h3", {}, item.title),
-    el(
-      "div",
-      { class: "tags" },
-      el("span", { class: "tag hz" }, swatch(item.horizon), horizonLabel),
-      ...item.tags.map((t) => el("span", { class: "tag" }, t))
-    ),
-    el("p", {}, item.summary),
-    el("p", { class: "why" }, el("b", {}, "Why it matters."), " ", item.why),
+    el("button", { class: "x", type: "button", "aria-label": "Close" }, "×"),
+    el("button", { class: "back", type: "button" }, el("span", { "aria-hidden": "true" }, "‹"), "Briefing"),
     el(
       "p",
+      { class: "meta" },
+      el("span", { class: "hz", "data-h": item.horizon }, horizonLabel(rubric, item.horizon)),
+      `${typeName(rubric, item.type)} · ${item.org} · ${when}`
+    ),
+    el("h2", { id: "story-title" }, item.title),
+    el("div", { class: "why" }, el("b", {}, "Why it matters"), el("p", {}, item.why)),
+    el("p", { class: "text" }, item.summary),
+    el("div", { class: "tags" }, ...item.tags.map((t) => el("span", { class: "tag" }, t))),
+    ...(main
+      ? [
+          el("a", { class: "read", href: main.url, ...newTab }, `Read at ${hostOf(main.url)}`, arrowIcon()),
+          el("p", { class: "via" }, `Found via ${main.name}`),
+        ]
+      : []),
+    ...(others.length
+      ? [
+          el(
+            "div",
+            { class: "src also" },
+            el("b", {}, "Also covered by"),
+            el(
+              "ul",
+              {},
+              ...others.map((s) =>
+                el("li", {}, isWebUrl(s.url) ? el("a", { href: s.url, ...newTab }, s.name) : s.name)
+              )
+            )
+          ),
+        ]
+      : []),
+    el(
+      "div",
       { class: "score" },
       el("span", { class: "big" }, round(item.relevance)),
-      " ",
-      el("span", {}, "/ 100 relevance")
+      el("span", { class: "sub" }, ` / 100 relevance · ${plural(item.sources.length, "source", "sources")}`),
+      el("div", { class: "bd" }, ...breakdown)
     ),
-    el("div", { class: "bd" }, ...breakdown),
-    el("p", { class: "ai-note" }, "Written by AI. Check the sources before you rely on it."),
-    el("b", {}, "Sources"),
-    el("ul", { class: "src" }, ...sources),
-    ...extra
+    el("p", { class: "ai-note" }, "Written by AI. Check the sources before you rely on it.")
   );
 }
