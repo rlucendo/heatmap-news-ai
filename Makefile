@@ -1,10 +1,16 @@
 PYTHON ?= python3
 
-.PHONY: install test validate lint format site serve share
+.PHONY: install lock test validate lint format site serve share
 
-# install: install the pipeline in editable mode with the dev tools
+# install: install the libraries of the pipeline and the dev tools, in their locked versions
 install:
-	$(PYTHON) -m pip install -e ".[dev]"
+	$(PYTHON) -m pip install --require-hashes -r requirements/dev.txt
+
+# lock: after changing a requirements/*.in file, write the .txt files again (needs pip-tools)
+lock:
+	cd requirements && for name in run preview dev; do \
+		pip-compile --quiet --generate-hashes --strip-extras --output-file=$$name.txt $$name.in || exit 1; \
+	done
 
 # test: validate the data and run the tests
 test: validate

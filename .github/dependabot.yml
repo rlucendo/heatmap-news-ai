@@ -1,0 +1,35 @@
+# A pull request a week with the new versions of the libraries, and another one with those of
+# the actions. CI checks them and the owner decides, as with any other pull request.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /requirements
+    schedule:
+      interval: weekly
+      day: monday
+      time: "10:23"
+      timezone: Europe/Madrid
+    # A malicious version is usually found and removed within a few days. Security fixes
+    # don't wait.
+    cooldown:
+      default-days: 7
+    groups:
+      libraries:
+        patterns: ["*"]
+    commit-message:
+      prefix: build
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "10:23"
+      timezone: Europe/Madrid
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci

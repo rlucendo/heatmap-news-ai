@@ -1,0 +1,5 @@
+# What the pipeline needs to run.
+anthropic==2.24.0
+feedparser==6.0.14
+jsonschema==4.26.0
+PyYAML==6.0.5
