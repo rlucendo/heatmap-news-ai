@@ -28,6 +28,9 @@ jobs:
       - name: Install
         run: python -m pip install .
 
+      - name: Terms of use (temporary)
+        run: python probe_terms.py
+
       - name: Fetch every enabled source
         env:
           GITHUB_TOKEN: ${{ github.token }}
