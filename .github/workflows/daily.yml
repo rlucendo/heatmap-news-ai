@@ -8,6 +8,7 @@ name: Daily edition
 # - publish: commits the edition to main. It can write, but has no key and runs no
 #   pipeline code.
 # - deploy: publishes site/ + data/ to GitHub Pages, through pages.yml.
+# - announce: asks telegram.yml for the post of the day.
 on:
   workflow_dispatch:
     inputs:
@@ -45,6 +46,7 @@ jobs:
       publish: ${{ steps.mode.outputs.publish }}
       edition: ${{ steps.pipeline.outputs.edition }}
       degraded: ${{ steps.pipeline.outputs.degraded }}
+      built: ${{ steps.pipeline.outputs.built }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -185,8 +187,36 @@ jobs:
           echo "::error::Today's edition couldn't be built; the notice was published. See the build job summary."
           exit 1
 
+  announce:
+    # One post a day in the Telegram channel: when the edition of the day has just been built
+    # and is already on the site. Not for updates, rehearsals, editions built again by hand or
+    # runs that are repeated. TELEGRAM_ENABLED, a variable of the repo, is the switch.
+    needs: [build, deploy]
+    if: >-
+      vars.TELEGRAM_ENABLED == 'true' && github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      inputs.what == 'What is due now' && needs.build.outputs.built == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      # To start telegram.yml. This job has no secrets and runs no pipeline code.
+      actions: write
+    steps:
+      - name: Ask for the post of the day
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EDITION: ${{ needs.build.outputs.edition }}
+        run: |
+          sent=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/telegram.yml/runs?per_page=100" \
+            --jq "[.workflow_runs[] | select(.display_title == \"Public channel · $EDITION\")] | length")
+          if [ "$sent" -gt 0 ]; then
+            echo "The post of $EDITION was already asked for."
+            exit 0
+          fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/telegram.yml/dispatches" \
+            -f ref=main -f "inputs[channel]=Public channel" -f "inputs[edition]=$EDITION"
+
   alert:
-    needs: [build, publish, deploy, report]
+    needs: [build, publish, deploy, report, announce]
     # A job that runs out of time counts as cancelled.
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
     permissions:

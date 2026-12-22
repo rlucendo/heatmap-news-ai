@@ -216,8 +216,8 @@ def run_command(args: argparse.Namespace) -> int:
     """Every step in a row. A step that fails gives an empty edition with a notice.
 
     Returns 1 only if the edition can't be written. In GitHub Actions it writes
-    `edition` and `degraded` to $GITHUB_OUTPUT, so the workflow can publish the notice
-    and still report the failure.
+    `edition`, `degraded` and `built` to $GITHUB_OUTPUT, so the workflow can publish the
+    notice and still report the failure, and tell the channel of a new edition.
     """
     now = args.now or (DRY_RUN_NOW if args.dry_run else datetime.now(UTC))
     out = args.out
@@ -318,6 +318,10 @@ def run_command(args: argparse.Namespace) -> int:
     if github_output:
         with open(github_output, "a", encoding="utf-8") as f:
             f.write(f"edition={edition['edition_id']}\ndegraded={'true' if failure else 'false'}\n")
+            # The edition of the day has stories for the first time, or all of them again. An
+            # empty morning can be built at noon, in a run that was meant to be an update.
+            built = not updating and not failure and bool(edition["items"])
+            f.write(f"built={'true' if built else 'false'}\n")
     return 0
 
 

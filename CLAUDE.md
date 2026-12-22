@@ -11,14 +11,14 @@ Before starting any new task, read:
 
 - `pipeline/` (Python 3.12): fetches the sources in `config/sources.csv`, normalizes them, groups duplicates, scores them with the Claude API according to `config/rubric.yaml` (settings in `config/pipeline.yaml`, prompts in `config/prompts/`) and writes JSON to `data/`.
 - `site/`: static frontend (HTML, CSS and JavaScript, with no framework and no build step). It reads the JSON in `data/` and is published on GitHub Pages. `python -m pipeline.build_site` puts `site/` and `data/` together in `_site/`, rebuilds the archive index and `data/entities.json` there from the editions, and adds the generated files the frontend needs (`data/editions.json`, `data/rubric.json` and `data/site.json`); none of them is committed. In each deploy, `python -m pipeline.share_image` draws the image of shared links.
-- `.github/workflows/`: `daily.yml` builds and publishes the edition; `clock.yml` starts it on time; `alert.yml` opens an issue when one of them fails; `heartbeat.yml` makes a weekly commit; `ci.yml` runs the tests; `pages.yml` deploys the site by hand; `sources-check.yml` checks the real sources by hand.
+- `.github/workflows/`: `daily.yml` builds and publishes the edition; `clock.yml` starts it on time; `telegram.yml` sends the post of the day to the Telegram channel; `alert.yml` opens an issue when one of them fails; `heartbeat.yml` makes a weekly commit; `ci.yml` runs the tests; `pages.yml` deploys the site by hand; `sources-check.yml` checks the real sources by hand.
 - `prototype/index.html`: edition 0, made by hand. It's the design reference for the frontend.
 - `data/editions/2026-12-21.json`: edition 0 in schema v1. It's used as a fixture.
 
 ## Rules
 
-- **Secrets.** The only key is `ANTHROPIC_API_KEY` and it lives only in the GitHub Actions secrets. Don't ask for it, don't write it to any file, don't print it in logs and don't put it in the session's environment variables.
-- **No real calls to the Claude API or to the sources from the Claude Code session.** The cloud environment has limited network access and Console keys are blocked there. Everything is tested with `--dry-run` and fixtures recorded in `tests/fixtures/`. Real runs happen only in GitHub Actions.
+- **Secrets.** There are two keys: `ANTHROPIC_API_KEY`, in the GitHub Actions secrets, and `TELEGRAM_BOT_TOKEN`, in the `telegram` environment, which only `main` can use. Each one goes to a single step (a test checks it) and lives nowhere else. Don't ask for them, don't write them to any file, don't print them in logs and don't put them in the session's environment variables.
+- **No real calls to the Claude API, to the sources or to Telegram from the Claude Code session.** The cloud environment has limited network access and Console keys are blocked there. Everything is tested with `--dry-run` and fixtures recorded in `tests/fixtures/`. Real runs happen only in GitHub Actions.
 - **One milestone, one branch, one PR.** The milestones are in `docs/BRIEF.md`. Don't mix milestones in one PR.
 - **Tests before every push:** `make lint test` (ruff, JSON Schema validation and pytest). CI runs the same.
 - **Don't hand-edit** `data/editions/*`, `data/index-*.json` or `data/entities.json`: the pipeline generates them (`python -m pipeline archive` rebuilds the last two). Edition 0 is the exception.
@@ -53,5 +53,6 @@ Before starting any new task, read:
 - `python -m pipeline run --update`: adds what's new to today's edition instead of building it again.
 - `python -m pipeline due`: says what `daily.yml` has to do now: `build`, `update` or `none`.
 - `python -m pipeline archive`: applies `config/blocklist.yaml` to the editions in `data/` and rebuilds `data/index-YYYY.json` and `data/entities.json` from them.
+- `python -m pipeline.post --out DIR`: prepares the Telegram post of the latest edition in `_site/`, its image and its text, without sending it.
 - `make share`: builds the site and draws the image of shared links, `_site/share.png`.
 - `make serve`: builds the site into `_site/` and serves it at http://127.0.0.1:8000/.
