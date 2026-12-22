@@ -4,6 +4,7 @@ import copy
 import json
 
 import pytest
+from playwright.sync_api import expect
 
 from pipeline.validate import ROOT
 
@@ -312,8 +313,8 @@ def test_family_for(open_page, site_url, query, family):
 
 def test_the_briefing_says_why_the_results_matter(open_page, archive_url):
     page = open_page(archive_url + "?q=Claude")
-    page.wait_for_function("document.querySelector('#brief .y').textContent")
     brief = page.locator("#brief")
+    expect(brief.locator(".y").first).not_to_be_empty()
     assert brief.locator("h2").inner_text() == "Most relevant"
     names = brief.locator(".tt").all_inner_texts()
     top = [next(i for i in EDITION_0["items"] if i["short_name"] == name) for name in names[:1]]
