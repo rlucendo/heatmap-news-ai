@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "edition_id": "2026-12-22",
-  "published_at": "2026-12-22T15:38:11+01:00",
+  "published_at": "2026-12-22T18:55:47+01:00",
   "window": {
     "from": "2026-12-21",
     "to": "2026-12-22"
@@ -156,15 +156,15 @@
       "summary": "Kimi K3.2 Flash scores 43 on the Intelligence Index, level with Kimi's Pro model. Moonshot plans to charge $0.30 per million input tokens, but the model averages 277,000 output tokens per task, which eats into much of the price advantage.",
       "why": "Cost per task, not price per token, should drive model choice, since verbose output can erase a low list price.",
       "scores": {
-        "coverage": 40,
+        "coverage": 60,
         "traction": 72,
         "fit": 77,
         "applicability": 76,
         "impact": 60
       },
       "penalty": 0,
-      "relevance": 64.1,
-      "cluster_size": 2,
+      "relevance": 69.1,
+      "cluster_size": 3,
       "sources": [
         {
           "name": "Hacker News · front page",
@@ -173,6 +173,10 @@
         {
           "name": "The Decoder",
           "url": "https://the-decoder.com/moonshots-kimi-k3-2-flash-matches-pro-in-benchmarks-but-burns-through-far-more-tokens/"
+        },
+        {
+          "name": "SiliconANGLE · AI",
+          "url": "https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work/"
         }
       ]
     },
@@ -198,15 +202,15 @@
       "summary": "Muse agents can now coordinate with the agents of friends, family and colleagues on tasks such as scheduling and trip planning. A second model checks outgoing messages for information the agent may not share, though the feature widens the attack surface.",
       "why": "Agent-to-agent communication at consumer scale makes permissions, data leakage checks and attack surface central design concerns.",
       "scores": {
-        "coverage": 60,
+        "coverage": 80,
         "traction": 50,
         "fit": 62,
         "applicability": 52,
         "impact": 67
       },
       "penalty": 0,
-      "relevance": 58.4,
-      "cluster_size": 3,
+      "relevance": 63.4,
+      "cluster_size": 4,
       "sources": [
         {
           "name": "The Decoder",
@@ -219,6 +223,10 @@
         {
           "name": "SiliconANGLE · AI",
           "url": "https://siliconangle.com/2026/12/21/metas-muse-agents-can-now-talk-to-other-muse-agents-and-collaborate-on-shared-goals/"
+        },
+        {
+          "name": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/"
         }
       ]
     },
@@ -505,6 +513,45 @@
       ]
     },
     {
+      "id": "claude-opus-5-6-data-retention",
+      "short_name": "Claude Opus 5.6 data retention",
+      "title": "Claude Opus 5.6 requires data retention by default",
+      "org": "Anthropic",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Data retention",
+        "Governance",
+        "Default setting"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Opus 5.6"
+      ],
+      "summary": "An entry in Claude's changelog states that Claude Opus 5.6 requires data retention by default.",
+      "why": "Designs that depend on zero or limited data retention need to check this before adopting the model.",
+      "scores": {
+        "coverage": 0,
+        "traction": 35,
+        "fit": 78,
+        "applicability": 65,
+        "impact": 55
+      },
+      "penalty": 0,
+      "relevance": 44.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+        }
+      ],
+      "added": "2026-12-22T18:55:47+01:00"
+    },
+    {
       "id": "osm",
       "short_name": "osm",
       "title": "osm: a terminal AI agent for bug bounty, pentesting and CTF",
@@ -763,6 +810,84 @@
       ]
     },
     {
+      "id": "migrating-evaluators-to-agentcore",
+      "short_name": "migrating-evaluators-to-agentcore",
+      "title": "AWS adds a skill that moves custom agent evaluators to Bedrock AgentCore",
+      "org": "AWS",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "AWS",
+        "Agent evals",
+        "Migration"
+      ],
+      "entities": [
+        "AWS",
+        "Amazon Bedrock AgentCore",
+        "Agent Toolkit for AWS",
+        "AWS CDK"
+      ],
+      "summary": "A new skill in Agent Toolkit for AWS automates the switch of in-house evaluators to AgentCore Evaluations. It picks how each one should be deployed, writes and packages the code with CDK, and checks the results against the earlier scores.",
+      "why": "Teams with home-grown evaluation code get a shorter route to a managed service, with a check that scoring behavior carries over.",
+      "scores": {
+        "coverage": 0,
+        "traction": 50,
+        "fit": 62,
+        "applicability": 72,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 40.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "AWS Machine Learning blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/"
+        }
+      ],
+      "added": "2026-12-22T18:55:47+01:00"
+    },
+    {
+      "id": "brain-core",
+      "short_name": "brain_core",
+      "title": "brain_core offers a private shared memory layer for AI agents",
+      "org": "GenesysBrain",
+      "date": "2026-12-21",
+      "date_label": "Dec 21",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Agent memory",
+        "Data masking",
+        "GitHub"
+      ],
+      "entities": [
+        "GenesysBrain",
+        "brain_core"
+      ],
+      "summary": "A repository for memory infrastructure that lets several agents and apps draw on common knowledge. It controls who can see what, records where information came from and can mask sensitive data.",
+      "why": "Shared agent memory needs permissions and provenance planned from the start, and this project addresses both.",
+      "scores": {
+        "coverage": 0,
+        "traction": 75,
+        "fit": 54,
+        "applicability": 55,
+        "impact": 24
+      },
+      "penalty": 0,
+      "relevance": 40.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/GenesysBrainLLD/brain_core"
+        }
+      ],
+      "added": "2026-12-22T18:55:47+01:00"
+    },
+    {
       "id": "agentcore-judge-calibration",
       "short_name": "AgentCore judge calibration",
       "title": "AWS shows how to calibrate LLM judges against human experts in Bedrock AgentCore",
@@ -877,6 +1002,81 @@
       ]
     },
     {
+      "id": "bigrabbit",
+      "short_name": "BigRabbit",
+      "title": "BigRabbit: an open-source engine for parallel agents on one consumer GPU",
+      "org": "ProjectDMX",
+      "date": "2026-12-20",
+      "date_label": "Dec 20",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "Early project",
+        "Local inference"
+      ],
+      "entities": [
+        "ProjectDMX",
+        "BigRabbit"
+      ],
+      "summary": "This GitHub project offers inference for several agents at once using a single consumer-grade graphics card. White-box monitoring for safety comes as part of the engine.",
+      "why": "It could matter for designs that run multiple agents locally and need visibility into model behavior for safety.",
+      "scores": {
+        "coverage": 0,
+        "traction": 61,
+        "fit": 56,
+        "applicability": 57,
+        "impact": 28
+      },
+      "penalty": 0,
+      "relevance": 39.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/ProjectDMX/BigRabbit"
+        }
+      ],
+      "added": "2026-12-22T18:55:47+01:00"
+    },
+    {
+      "id": "devin-for-iphone-and-ipad",
+      "short_name": "Devin for iPhone and iPad",
+      "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+      "org": "Cognition",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "iOS",
+        "Coding agent"
+      ],
+      "entities": [
+        "Cognition",
+        "Devin"
+      ],
+      "summary": "Cognition's AI coding agent Devin is now on iPhone and iPad.",
+      "why": "Coding agents are moving to mobile, where long-running tasks can be followed away from a desk.",
+      "scores": {
+        "coverage": 0,
+        "traction": 50,
+        "fit": 52,
+        "applicability": 68,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 37.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
+        }
+      ],
+      "added": "2026-12-22T18:55:47+01:00"
+    },
+    {
       "id": "googles-deleted-ai-search-post",
       "short_name": "Google's deleted AI search post",
       "title": "Google disowns a deleted blog post that said AI search cuts visits to websites",
@@ -953,6 +1153,43 @@
           "url": "https://github.com/musadosmeme/Project-Genesis"
         }
       ]
+    },
+    {
+      "id": "mistral-discovery",
+      "short_name": "Mistral Discovery",
+      "title": "Mistral announces Mistral Discovery to bring frontier AI to scientists",
+      "org": "Mistral AI",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "news",
+      "horizon": "H2",
+      "tags": [
+        "AI for science",
+        "Europe"
+      ],
+      "entities": [
+        "Mistral",
+        "Mistral Discovery"
+      ],
+      "summary": "Mistral has announced Mistral Discovery, presented as putting frontier AI in the hands of scientists.",
+      "why": "It signals that Mistral is moving into AI for scientific research, a direction worth tracking.",
+      "scores": {
+        "coverage": 0,
+        "traction": 65,
+        "fit": 42,
+        "applicability": 30,
+        "impact": 62
+      },
+      "penalty": 0,
+      "relevance": 37.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://mistral.ai/news/mistral-discovery/"
+        }
+      ],
+      "added": "2026-12-22T18:55:47+01:00"
     },
     {
       "id": "distilled-kokorotts",

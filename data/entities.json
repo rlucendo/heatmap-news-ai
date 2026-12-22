@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T14:38:11Z",
+  "generated_at": "2026-12-22T17:55:47Z",
   "entities": [
     {
       "name": "Claude",
-      "count": 11,
+      "count": 12,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-22",
       "family": "Claude"
     },
     {
       "name": "Anthropic",
-      "count": 10,
+      "count": 11,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-22",
       "family": null
@@ -27,6 +27,13 @@
       "name": "OpenAI",
       "count": 5,
       "first_seen": "2026-12-21",
+      "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "AWS",
+      "count": 4,
+      "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
       "family": null
     },
@@ -52,11 +59,11 @@
       "family": null
     },
     {
-      "name": "AWS",
+      "name": "Claude Opus 5.6",
       "count": 3,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
-      "family": null
+      "family": "Claude"
     },
     {
       "name": "Gemini",
@@ -87,11 +94,11 @@
       "family": null
     },
     {
-      "name": "Claude Opus 5.6",
+      "name": "Amazon Bedrock AgentCore",
       "count": 2,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
-      "family": "Claude"
+      "family": null
     },
     {
       "name": "DeepSeek",
@@ -129,6 +136,13 @@
       "family": null
     },
     {
+      "name": "Agent Toolkit for AWS",
+      "count": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
       "name": "Alexa for Shopping",
       "count": 1,
       "first_seen": "2026-12-22",
@@ -137,13 +151,6 @@
     },
     {
       "name": "Alexandr Wang",
-      "count": 1,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "family": null
-    },
-    {
-      "name": "Amazon Bedrock AgentCore",
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
@@ -164,7 +171,28 @@
       "family": null
     },
     {
+      "name": "AWS CDK",
+      "count": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
       "name": "Balderton",
+      "count": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "BigRabbit",
+      "count": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "brain_core",
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
@@ -227,6 +255,13 @@
       "family": "GPT"
     },
     {
+      "name": "Cognition",
+      "count": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
       "name": "CommonTraces",
       "count": 1,
       "first_seen": "2026-12-22",
@@ -260,6 +295,13 @@
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-21",
       "family": "DeepSeek"
+    },
+    {
+      "name": "Devin",
+      "count": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "family": null
     },
     {
       "name": "DFlash2",
@@ -316,6 +358,13 @@
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-21",
       "family": "Gemini"
+    },
+    {
+      "name": "GenesysBrain",
+      "count": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "family": null
     },
     {
       "name": "Google Cloud",
@@ -479,6 +528,13 @@
       "family": null
     },
     {
+      "name": "Mistral",
+      "count": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "family": "Mistral"
+    },
+    {
       "name": "Mistral 5 Flash",
       "count": 1,
       "first_seen": "2026-12-21",
@@ -497,6 +553,13 @@
       "count": 1,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-21",
+      "family": "Mistral"
+    },
+    {
+      "name": "Mistral Discovery",
+      "count": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
       "family": "Mistral"
     },
     {
@@ -647,6 +710,13 @@
       "family": null
     },
     {
+      "name": "ProjectDMX",
+      "count": 1,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
       "name": "ReviewStage",
       "count": 1,
       "first_seen": "2026-12-22",
@@ -752,7 +822,7 @@
         "Claude Code",
         "Claude Conjectures"
       ],
-      "count": 13
+      "count": 14
     },
     {
       "name": "GPT",
@@ -798,7 +868,7 @@
         "Mistral 5 Nano",
         "Mistral 5 Flash"
       ],
-      "count": 1
+      "count": 2
     },
     {
       "name": "DeepSeek",

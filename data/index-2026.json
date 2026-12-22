@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T14:38:11Z",
+  "generated_at": "2026-12-22T17:55:47Z",
   "items": [
     {
       "edition_id": "2026-12-22",
@@ -69,7 +69,7 @@
         "Low price",
         "High token use"
       ],
-      "relevance": 64.1,
+      "relevance": 69.1,
       "summary": "Kimi K3.2 Flash scores 43 on the Intelligence Index, level with Kimi's Pro model. Moonshot plans to charge $0.30 per million input tokens, but the model…"
     },
     {
@@ -91,7 +91,7 @@
         "New feature",
         "Security risk"
       ],
-      "relevance": 58.4,
+      "relevance": 63.4,
       "summary": "Muse agents can now coordinate with the agents of friends, family and colleagues on tasks such as scheduling and trip planning. A second model checks outgoing…"
     },
     {
@@ -246,6 +246,28 @@
     },
     {
       "edition_id": "2026-12-22",
+      "id": "claude-opus-5-6-data-retention",
+      "date": "2026-12-22",
+      "short_name": "Claude Opus 5.6 data retention",
+      "title": "Claude Opus 5.6 requires data retention by default",
+      "org": "Anthropic",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Opus 5.6"
+      ],
+      "tags": [
+        "Data retention",
+        "Governance",
+        "Default setting"
+      ],
+      "relevance": 44.5,
+      "summary": "An entry in Claude's changelog states that Claude Opus 5.6 requires data retention by default."
+    },
+    {
+      "edition_id": "2026-12-22",
       "id": "osm",
       "date": "2026-12-21",
       "short_name": "osm",
@@ -392,6 +414,50 @@
     },
     {
       "edition_id": "2026-12-22",
+      "id": "migrating-evaluators-to-agentcore",
+      "date": "2026-12-22",
+      "short_name": "migrating-evaluators-to-agentcore",
+      "title": "AWS adds a skill that moves custom agent evaluators to Bedrock AgentCore",
+      "org": "AWS",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "AWS",
+        "Amazon Bedrock AgentCore",
+        "Agent Toolkit for AWS",
+        "AWS CDK"
+      ],
+      "tags": [
+        "AWS",
+        "Agent evals",
+        "Migration"
+      ],
+      "relevance": 40.8,
+      "summary": "A new skill in Agent Toolkit for AWS automates the switch of in-house evaluators to AgentCore Evaluations. It picks how each one should be deployed, writes…"
+    },
+    {
+      "edition_id": "2026-12-22",
+      "id": "brain-core",
+      "date": "2026-12-21",
+      "short_name": "brain_core",
+      "title": "brain_core offers a private shared memory layer for AI agents",
+      "org": "GenesysBrain",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "GenesysBrain",
+        "brain_core"
+      ],
+      "tags": [
+        "Agent memory",
+        "Data masking",
+        "GitHub"
+      ],
+      "relevance": 40.4,
+      "summary": "A repository for memory infrastructure that lets several agents and apps draw on common knowledge. It controls who can see what, records where information…"
+    },
+    {
+      "edition_id": "2026-12-22",
       "id": "agentcore-judge-calibration",
       "date": "2026-12-21",
       "short_name": "AgentCore judge calibration",
@@ -458,6 +524,47 @@
     },
     {
       "edition_id": "2026-12-22",
+      "id": "bigrabbit",
+      "date": "2026-12-20",
+      "short_name": "BigRabbit",
+      "title": "BigRabbit: an open-source engine for parallel agents on one consumer GPU",
+      "org": "ProjectDMX",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "ProjectDMX",
+        "BigRabbit"
+      ],
+      "tags": [
+        "Open source",
+        "Early project",
+        "Local inference"
+      ],
+      "relevance": 39.0,
+      "summary": "This GitHub project offers inference for several agents at once using a single consumer-grade graphics card. White-box monitoring for safety comes as part of…"
+    },
+    {
+      "edition_id": "2026-12-22",
+      "id": "devin-for-iphone-and-ipad",
+      "date": "2026-12-22",
+      "short_name": "Devin for iPhone and iPad",
+      "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+      "org": "Cognition",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Cognition",
+        "Devin"
+      ],
+      "tags": [
+        "iOS",
+        "Coding agent"
+      ],
+      "relevance": 37.7,
+      "summary": "Cognition's AI coding agent Devin is now on iPhone and iPad."
+    },
+    {
+      "edition_id": "2026-12-22",
       "id": "googles-deleted-ai-search-post",
       "date": "2026-12-21",
       "short_name": "Google's deleted AI search post",
@@ -497,6 +604,26 @@
       ],
       "relevance": 37.5,
       "summary": "An open repository for simulating artificial life. GPT-Ada defines the rules of the world, and evolution then shapes digital creatures that carry inheritable…"
+    },
+    {
+      "edition_id": "2026-12-22",
+      "id": "mistral-discovery",
+      "date": "2026-12-22",
+      "short_name": "Mistral Discovery",
+      "title": "Mistral announces Mistral Discovery to bring frontier AI to scientists",
+      "org": "Mistral AI",
+      "type": "news",
+      "horizon": "H2",
+      "entities": [
+        "Mistral",
+        "Mistral Discovery"
+      ],
+      "tags": [
+        "AI for science",
+        "Europe"
+      ],
+      "relevance": 37.3,
+      "summary": "Mistral has announced Mistral Discovery, presented as putting frontier AI in the hands of scientists."
     },
     {
       "edition_id": "2026-12-22",
