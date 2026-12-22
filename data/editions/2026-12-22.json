@@ -1,7 +1,7 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "edition_id": "2026-12-22",
-  "published_at": "2026-12-22T00:02:06+01:00",
+  "published_at": "2026-12-22T15:38:11+01:00",
   "window": {
     "from": "2026-12-21",
     "to": "2026-12-22"
@@ -15,9 +15,9 @@
   },
   "items": [
     {
-      "id": "claude-opus-5-6-and-sonnet-5-6",
-      "short_name": "Claude Opus 5.6 and Sonnet 5.6",
-      "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6 on its platform and AWS",
+      "id": "claude-sonnet-5-6-and-opus-5-6",
+      "short_name": "Claude Sonnet 5.6 and Opus 5.6",
+      "title": "Anthropic releases Claude Sonnet 5.6 and Opus 5.6 at unchanged prices",
       "org": "Anthropic",
       "date": "2026-12-21",
       "date_label": "Dec 21",
@@ -25,30 +25,48 @@
       "horizon": "H1",
       "tags": [
         "Available now",
-        "Same pricing",
-        "Vendor's figures"
+        "Same price",
+        "System card"
       ],
       "entities": [
-        "Claude (Anthropic)",
-        "Amazon Bedrock",
-        "AWS"
+        "Anthropic",
+        "Claude",
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.6",
+        "Artificial Analysis"
       ],
-      "summary": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 at the same per-token prices as their predecessors, and both are available on Amazon Bedrock and Claude Platform on AWS. Sonnet 5.6 becomes the default model for free users, and the vendor says the models lead on agentic coding and design tasks.",
-      "why": "Two current Claude models are ready to use now, with unchanged pricing, so they can be swapped into existing agent and coding pipelines.",
+      "summary": "Two new Claude models arrive at the same prices as their predecessors, with what appear to be major capability gains, including better 3D skills. The launch comes with doubled usage limits and a free limit reset.",
+      "why": "A same-price upgrade to widely used models calls for re-running evaluations and revisiting model routing in current projects.",
       "scores": {
-        "coverage": 80,
-        "traction": 98,
-        "fit": 85,
-        "applicability": 90,
-        "impact": 70
+        "coverage": 100,
+        "traction": 94,
+        "fit": 94,
+        "applicability": 92,
+        "impact": 88
       },
-      "penalty": 10,
-      "relevance": 74.9,
-      "cluster_size": 4,
+      "penalty": 0,
+      "relevance": 94.3,
+      "cluster_size": 10,
       "sources": [
+        {
+          "name": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+        },
         {
           "name": "Hacker News · front page",
           "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "name": "Simon Willison's Weblog",
+          "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+        },
+        {
+          "name": "Simon Willison's Weblog",
+          "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/"
+        },
+        {
+          "name": "The Verge · AI",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
         },
         {
           "name": "AWS Machine Learning blog",
@@ -59,6 +77,10 @@
           "url": "https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/"
         },
         {
+          "name": "Latent Space",
+          "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/"
+        },
+        {
           "name": "SiliconANGLE · AI",
           "url": "https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/"
         }
@@ -67,31 +89,37 @@
     {
       "id": "pi-roam",
       "short_name": "Pi Roam",
-      "title": "Earendil releases Pi Roam, an open-source agentic operating system",
+      "title": "Earendil launches Pi Roam, an open-source agentic operating system, and raises $25M",
       "org": "Earendil",
       "date": "2026-12-21",
       "date_label": "Dec 21",
       "type": "tool",
-      "horizon": "H1",
+      "horizon": "H2",
       "tags": [
         "Open source",
-        "Seed-stage project"
+        "New launch",
+        "Seed funding"
       ],
       "entities": [
-        "Pi (Earendil)"
+        "Earendil",
+        "Pi Roam",
+        "Pi",
+        "USV",
+        "Accel",
+        "Balderton"
       ],
-      "summary": "Earendil, the makers of the Pi coding harness, raised $25 million in seed funding and released Pi Roam as open source. It is presented as an operating system for AI agents.",
-      "why": "An open agent runtime from an established coding-harness team may become a base for agent architectures.",
+      "summary": "The maker of the Pi coding harness has released Pi Roam, an open-source agentic operating system. It also raised $25 million in seed funding in a round led by USV, Accel and Balderton.",
+      "why": "It offers an open base for running agents, from the team behind an established coding harness, now with funding to develop it.",
       "scores": {
-        "coverage": 40,
-        "traction": 94,
-        "fit": 65,
-        "applicability": 70,
-        "impact": 45
+        "coverage": 60,
+        "traction": 83,
+        "fit": 78,
+        "applicability": 76,
+        "impact": 57
       },
       "penalty": 0,
-      "relevance": 62.3,
-      "cluster_size": 2,
+      "relevance": 71.1,
+      "cluster_size": 3,
       "sources": [
         {
           "name": "TechCrunch · AI",
@@ -100,209 +128,336 @@
         {
           "name": "Hacker News · front page",
           "url": "https://pi.dev/roam"
-        }
-      ]
-    },
-    {
-      "id": "noyce",
-      "short_name": "Noyce",
-      "title": "Noyce: open-source app to switch coding agents mid-chat",
-      "org": "Noyce",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
-      "type": "tool",
-      "horizon": "H1",
-      "tags": [
-        "Open source",
-        "No account needed"
-      ],
-      "entities": [
-        "Claude (Anthropic)",
-        "Codex (OpenAI)"
-      ],
-      "summary": "Noyce is an Apache-2.0 desktop app for Windows, macOS and Linux that consolidates coding agents and lets a chat continue from Claude Code to Codex. It switches automatically when a usage limit is reached and needs no account to start.",
-      "why": "Helps teams avoid lock-in and handle rate limits across coding agents.",
-      "scores": {
-        "coverage": 0,
-        "traction": 98,
-        "fit": 70,
-        "applicability": 85,
-        "impact": 30
-      },
-      "penalty": 0,
-      "relevance": 54.4,
-      "cluster_size": 1,
-      "sources": [
+        },
         {
-          "name": "Hacker News · Show HN",
-          "url": "https://github.com/NoyceDev/noyce"
+          "name": "SiliconANGLE · AI",
+          "url": "https://siliconangle.com/2026/12/21/agent-harness-developer-earendil-raises-25m-in-seed-funding/"
         }
       ]
     },
     {
-      "id": "redact",
-      "short_name": "redact",
-      "title": "redact: strips secrets from logs before agents read them",
-      "org": "Skyhook",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
-      "type": "tool",
-      "horizon": "H1",
-      "tags": [
-        "Open source"
-      ],
-      "entities": [],
-      "summary": "Redact is an open-source tool that removes secrets from logs and shell output before an AI agent reads them. It is available on GitHub.",
-      "why": "Keeping credentials out of agent context is a practical security step for agent designs.",
-      "scores": {
-        "coverage": 0,
-        "traction": 93,
-        "fit": 72,
-        "applicability": 75,
-        "impact": 30
-      },
-      "penalty": 0,
-      "relevance": 52.4,
-      "cluster_size": 1,
-      "sources": [
-        {
-          "name": "Hacker News · Show HN",
-          "url": "https://github.com/skyhook-io/redact"
-        }
-      ]
-    },
-    {
-      "id": "anthropic-safeguards",
-      "follow_up_of": "anthropic-safeguards",
-      "short_name": "Claude Opus 5.6 and Sonnet 5.6",
-      "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6 with limits on AI research help",
-      "org": "Anthropic",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
+      "id": "kimi-k3-2-flash",
+      "short_name": "Kimi K3.2 Flash",
+      "title": "Moonshot's Kimi K3.2 Flash matches Pro on the Intelligence Index but uses many more tokens",
+      "org": "Moonshot AI",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
       "type": "model",
       "horizon": "H1",
       "tags": [
-        "Restricted R&D help",
-        "Commercial"
+        "Low price",
+        "High token use"
       ],
       "entities": [
-        "Claude (Anthropic)"
+        "Moonshot AI",
+        "Kimi K3.2 Flash",
+        "Artificial Analysis"
       ],
-      "summary": "Anthropic launched Claude Opus 5.6 and Sonnet 5.6, marketed for coding and professional work. The launch comes days after it announced that Claude will decline help with model R&D tasks such as pretraining and scaling.",
-      "why": "The launch confirms that the research-help restriction ships with real models, which affects workflows that rely on Claude for ML engineering.",
+      "summary": "Kimi K3.2 Flash scores 43 on the Intelligence Index, level with Kimi's Pro model. Moonshot plans to charge $0.30 per million input tokens, but the model averages 277,000 output tokens per task, which eats into much of the price advantage.",
+      "why": "Cost per task, not price per token, should drive model choice, since verbose output can erase a low list price.",
       "scores": {
-        "coverage": 0,
-        "traction": 50,
-        "fit": 78,
-        "applicability": 80,
-        "impact": 70
+        "coverage": 40,
+        "traction": 72,
+        "fit": 77,
+        "applicability": 76,
+        "impact": 60
       },
       "penalty": 0,
-      "relevance": 52.0,
-      "cluster_size": 1,
+      "relevance": 64.1,
+      "cluster_size": 2,
       "sources": [
         {
-          "name": "The Verge · AI",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
+          "name": "Hacker News · front page",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/moonshots-kimi-k3-2-flash-matches-pro-in-benchmarks-but-burns-through-far-more-tokens/"
         }
       ]
     },
     {
-      "id": "malicious-agent-skills",
-      "short_name": "Malicious agent skills",
-      "title": "Thousands of malicious agent skills deliver a Windows infostealer",
-      "org": "JFrog",
+      "id": "muse-network",
+      "short_name": "Muse Network",
+      "title": "Meta's Muse Network lets personal agents talk to other users' agents",
+      "org": "Meta",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "New feature",
+        "Security risk"
+      ],
+      "entities": [
+        "Meta",
+        "Muse",
+        "Muse Network",
+        "Alexandr Wang"
+      ],
+      "summary": "Muse agents can now coordinate with the agents of friends, family and colleagues on tasks such as scheduling and trip planning. A second model checks outgoing messages for information the agent may not share, though the feature widens the attack surface.",
+      "why": "Agent-to-agent communication at consumer scale makes permissions, data leakage checks and attack surface central design concerns.",
+      "scores": {
+        "coverage": 60,
+        "traction": 50,
+        "fit": 62,
+        "applicability": 52,
+        "impact": 67
+      },
+      "penalty": 0,
+      "relevance": 58.4,
+      "cluster_size": 3,
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/your-meta-muse-ai-agent-can-now-talk-directly-to-your-friends-agents-to-sort-out-plans/"
+        },
+        {
+          "name": "The Verge · AI",
+          "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces"
+        },
+        {
+          "name": "SiliconANGLE · AI",
+          "url": "https://siliconangle.com/2026/12/21/metas-muse-agents-can-now-talk-to-other-muse-agents-and-collaborate-on-shared-goals/"
+        }
+      ]
+    },
+    {
+      "id": "instinct-and-amazon",
+      "short_name": "Instinct and Amazon",
+      "title": "Amazon opens its listings to the Instinct agent, keeping checkout in Alexa",
+      "org": "Amazon",
       "date": "2026-12-21",
       "date_label": "Dec 21",
       "type": "news",
+      "horizon": "H2",
+      "tags": [
+        "Partnership",
+        "Agentic commerce",
+        "Ads reported"
+      ],
+      "entities": [
+        "Instinct",
+        "Amazon",
+        "Alexa for Shopping"
+      ],
+      "summary": "Instinct can now include Amazon listings in its product recommendations over iMessage and RCS, the first approved integration of its kind for a third-party personal assistant. Purchases are still completed through Alexa, and recommendations reportedly include ads.",
+      "why": "It sets a model for agentic commerce in which platforms admit outside agents on their own terms and keep control of checkout.",
+      "scores": {
+        "coverage": 60,
+        "traction": 50,
+        "fit": 45,
+        "applicability": 38,
+        "impact": 65
+      },
+      "penalty": 0,
+      "relevance": 51.7,
+      "cluster_size": 3,
+      "sources": [
+        {
+          "name": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/"
+        },
+        {
+          "name": "The Verge · AI",
+          "url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/amazon-opens-its-product-catalog-to-ai-assistant-instinct/"
+        }
+      ]
+    },
+    {
+      "id": "openai-voyager-gpt-ada",
+      "short_name": "OpenAI Voyager / GPT-Ada",
+      "title": "OpenAI opens Voyager, a partner program around its unreleased GPT-Ada model",
+      "org": "OpenAI",
+      "date": "2026-12-21",
+      "date_label": "Dec 21",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Restricted access",
+        "Unreleased model",
+        "Vendor's figures"
+      ],
+      "entities": [
+        "OpenAI",
+        "GPT",
+        "GPT-Ada",
+        "OpenAI Voyager",
+        "Noam Brown"
+      ],
+      "summary": "Through Voyager, selected firms and research teams can get early access to OpenAI's next capability jumps to tackle hard open problems. GPT-Ada is still unreleased; reported examples include a poker bot it built unaided in two days and progress in chip design and physics.",
+      "why": "It signals where frontier capabilities are heading, though access is limited to collaborators and design plans cannot count on the model yet.",
+      "scores": {
+        "coverage": 80,
+        "traction": 50,
+        "fit": 58,
+        "applicability": 12,
+        "impact": 91
+      },
+      "penalty": 10,
+      "relevance": 50.0,
+      "cluster_size": 4,
+      "sources": [
+        {
+          "name": "OpenAI · News",
+          "url": "https://openai.com/index/voyager"
+        },
+        {
+          "name": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/openais-gpt-ada-solves-a-research-problem-that-stumped-an-expert-for-years/"
+        },
+        {
+          "name": "SiliconANGLE · AI",
+          "url": "https://siliconangle.com/2026/12/21/openais-latest-gpt-ada-model-makes-chip-design-physics-advances/"
+        }
+      ]
+    },
+    {
+      "id": "claude-defense-access-refusal",
+      "short_name": "Claude “Defense Access” refusal",
+      "title": "User report: Claude won't finish an XSS audit of the author's own site without “Defense Access”",
+      "org": "Anthropic",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "news",
       "horizon": "H1",
       "tags": [
+        "User report",
+        "Guardrails",
         "Security"
       ],
       "entities": [
-        "skills.sh"
+        "Anthropic",
+        "Claude"
       ],
-      "summary": "JFrog researchers report about 4,000 malicious skills on the skills.sh marketplace for AI agents that install a Windows infostealer. The campaign shows that agent skills are an active supply-chain attack surface.",
-      "why": "Teams that let agents load third-party skills need to vet and sandbox them before use.",
+      "summary": "A post that drew wide discussion on Hacker News reports that Claude would not complete a cross-site scripting audit on the author's own website without “Defense Access”.",
+      "why": "Model guardrails can interrupt legitimate security work, a dependency to plan for in development workflows.",
       "scores": {
         "coverage": 0,
-        "traction": 60,
-        "fit": 85,
-        "applicability": 70,
-        "impact": 55
+        "traction": 91,
+        "fit": 72,
+        "applicability": 45,
+        "impact": 45
       },
       "penalty": 0,
-      "relevance": 52.0,
+      "relevance": 49.7,
       "cluster_size": 1,
       "sources": [
         {
           "name": "Hacker News · front page",
-          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+          "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27"
         }
       ]
     },
     {
-      "id": "boxlite",
-      "short_name": "BoxLite",
-      "title": "BoxLite: open-source microVMs for running AI agent code",
-      "org": "BoxLite",
+      "id": "commontraces",
+      "short_name": "CommonTraces",
+      "title": "CommonTraces asks users to share agent logs for open LLM research",
+      "org": "Independent research",
       "date": "2026-12-21",
       "date_label": "Dec 21",
-      "type": "tool",
-      "horizon": "H1",
+      "type": "source",
+      "horizon": "H2",
       "tags": [
-        "Open source"
+        "Community data",
+        "Open research"
       ],
       "entities": [
-        "BoxLite"
+        "CommonTraces"
       ],
-      "summary": "BoxLite is an open-source project that runs code written by AI agents inside isolated microVMs. It is available on GitHub.",
-      "why": "It gives agent builders an isolated execution sandbox they can self-host.",
+      "summary": "A site invites people to upload their agent logs to speed up research on open-source LLMs. It drew wide discussion on Hacker News.",
+      "why": "Shared agent traces could become training and evaluation data for open models; logs may hold sensitive data, so check before uploading.",
       "scores": {
         "coverage": 0,
-        "traction": 65,
-        "fit": 80,
-        "applicability": 80,
-        "impact": 35
+        "traction": 80,
+        "fit": 58,
+        "applicability": 72,
+        "impact": 48
       },
       "penalty": 0,
-      "relevance": 50.3,
+      "relevance": 48.5,
       "cluster_size": 1,
       "sources": [
         {
-          "name": "Hacker News · Show HN",
-          "url": "https://github.com/boxlite-ai/boxlite"
+          "name": "Hacker News · front page",
+          "url": "https://commontraces.org/"
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-5-6-prompting-guide",
+      "short_name": "Claude Opus 5.6 prompting guide",
+      "title": "Anthropic releases prompting advice for Claude Opus 5.6",
+      "org": "Anthropic",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Official guide",
+        "Coding agents"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Opus 5.6",
+        "Claude Fable 5.2"
+      ],
+      "summary": "New official guidance says Opus 5.6 verifies its work with more testing than the previous Opus, which can slow down minor jobs. Suggested remedies include project rules in CLAUDE.md and explicit time goals.",
+      "why": "Teams using Opus 5.6 in coding agents may need to adjust their instructions to avoid spending time and tokens on needless checks.",
+      "scores": {
+        "coverage": 0,
+        "traction": 50,
+        "fit": 72,
+        "applicability": 85,
+        "impact": 35
+      },
+      "penalty": 0,
+      "relevance": 46.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/how-to-prompt-claude-opus-5-6-according-to-anthropics-new-guide/"
         }
       ]
     },
     {
       "id": "antigravity-mobile",
-      "short_name": "Antigravity Mobile",
-      "title": "Google brings its Antigravity agentic coding tool to Android and iOS",
+      "short_name": "Antigravity mobile",
+      "title": "Google brings Antigravity to Android and iOS",
       "org": "Google",
       "date": "2026-12-21",
       "date_label": "Dec 21",
       "type": "tool",
       "horizon": "H1",
       "tags": [
-        "Mobile",
-        "Vendor announcement"
+        "Android",
+        "iOS"
       ],
       "entities": [
-        "Gemini (Google)",
+        "Google",
         "Antigravity"
       ],
-      "summary": "Google has released Antigravity, its agentic development environment, on Android and iOS. Users can run and direct coding agents from their phones.",
-      "why": "Lets developers monitor and steer coding agents away from the desk, which matters for agent workflow design.",
+      "summary": "Google has announced Antigravity, its agentic development platform, on Android and iOS.",
+      "why": "Coding agents reaching phones changes where developers can start, follow and approve agent work.",
       "scores": {
         "coverage": 0,
-        "traction": 73,
+        "traction": 54,
         "fit": 68,
-        "applicability": 65,
-        "impact": 42
+        "applicability": 75,
+        "impact": 45
       },
       "penalty": 0,
-      "relevance": 47.7,
+      "relevance": 45.8,
       "cluster_size": 1,
       "sources": [
         {
@@ -312,32 +467,330 @@
       ]
     },
     {
-      "id": "agentcore-judge-calibration",
-      "short_name": "AgentCore judge calibration",
-      "title": "Calibrating LLM judges against human experts in Bedrock AgentCore",
-      "org": "Amazon Web Services",
+      "id": "unrefuse",
+      "short_name": "unrefuse",
+      "title": "unrefuse: a coding agent plugin that switches over when it hits a refusal",
+      "org": "Independent research",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open repository",
+        "Community project"
+      ],
+      "entities": [
+        "unrefuse",
+        "Pi",
+        "Claude Code",
+        "OpenCode"
+      ],
+      "summary": "A plugin for Pi, Claude Code and OpenCode that switches automatically when the user runs into a refusal.",
+      "why": "It shows that model refusals are becoming an operational issue that developers handle with fallback routing.",
+      "scores": {
+        "coverage": 0,
+        "traction": 88,
+        "fit": 52,
+        "applicability": 72,
+        "impact": 25
+      },
+      "penalty": 0,
+      "relevance": 45.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/day50-dev/unrefuse"
+        }
+      ]
+    },
+    {
+      "id": "osm",
+      "short_name": "osm",
+      "title": "osm: a terminal AI agent for bug bounty, pentesting and CTF",
+      "org": "Independent research",
       "date": "2026-12-21",
       "date_label": "Dec 21",
       "type": "tool",
       "horizon": "H1",
       "tags": [
-        "Available now",
-        "Cloud"
+        "Open source",
+        "Any model",
+        "Early project"
       ],
       "entities": [
-        "Amazon Bedrock AgentCore"
+        "osm"
       ],
-      "summary": "AWS describes how to align an LLM-as-a-judge evaluator with human expert ratings within Amazon Bedrock AgentCore. The process builds a calibration set from stored sessions and versions the judge and dataset.",
-      "why": "Gives teams a concrete pattern for making agent evaluations trustworthy over time.",
+      "summary": "A terminal agent for security testing, written in Go with no dependencies. It runs commands in a sandbox, works with local or API models, and proves flags from real command output.",
+      "why": "It offers a model-agnostic example of a security agent that sandboxes commands and checks results against real output.",
+      "scores": {
+        "coverage": 0,
+        "traction": 81,
+        "fit": 52,
+        "applicability": 78,
+        "impact": 22
+      },
+      "penalty": 0,
+      "relevance": 44.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/Limbo0x01/osm"
+        }
+      ]
+    },
+    {
+      "id": "vespin",
+      "short_name": "Vespin",
+      "title": "Vespin: an open-source, Slack-style workspace for coding agents",
+      "org": "ReviewStage",
+      "date": "2026-12-20",
+      "date_label": "Dec 20",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Apache 2.0",
+        "Demo available"
+      ],
+      "entities": [
+        "Vespin",
+        "ReviewStage"
+      ],
+      "summary": "An Apache 2.0 app for working with coding agents in a Slack-like interface, with a public demo and playground.",
+      "why": "It is one more option for organizing team work around several coding agents.",
+      "scores": {
+        "coverage": 0,
+        "traction": 78,
+        "fit": 52,
+        "applicability": 80,
+        "impact": 20
+      },
+      "penalty": 0,
+      "relevance": 43.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://vespin.dev/"
+        }
+      ]
+    },
+    {
+      "id": "openai-cybersecurity-model",
+      "short_name": "OpenAI cybersecurity model",
+      "title": "OpenAI releases a new cyber model and loosens limits for security professionals",
+      "org": "OpenAI",
+      "date": "2026-12-21",
+      "date_label": "Dec 21",
+      "type": "model",
+      "horizon": "H2",
+      "tags": [
+        "Cybersecurity"
+      ],
+      "entities": [
+        "OpenAI",
+        "GPT"
+      ],
+      "summary": "Following complaints from enterprises, OpenAI released a new cybersecurity model meant to help defenders patch their systems faster, and is loosening restrictions for security professionals.",
+      "why": "It can change what security teams are allowed to do with OpenAI models when finding and patching flaws.",
       "scores": {
         "coverage": 0,
         "traction": 50,
-        "fit": 80,
-        "applicability": 75,
+        "fit": 68,
+        "applicability": 45,
+        "impact": 62
+      },
+      "penalty": 0,
+      "relevance": 43.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
+        }
+      ]
+    },
+    {
+      "id": "noyce",
+      "short_name": "Noyce",
+      "title": "Noyce: open-source local app that carries one chat across coding agents",
+      "org": "Independent research",
+      "date": "2026-12-21",
+      "date_label": "Dec 21",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Free",
+        "Local-first"
+      ],
+      "entities": [
+        "Noyce",
+        "Claude Code",
+        "Codex",
+        "Claude",
+        "GPT"
+      ],
+      "summary": "A desktop app for Windows, macOS and Linux, under Apache 2.0, that gathers several coding agents such as Claude Code and Codex so one can pick up another's conversation. It can switch automatically when a usage limit is hit and can be started without signing up.",
+      "why": "It offers a way to keep coding work going across vendors and reduces dependence on any single agent's quota.",
+      "scores": {
+        "coverage": 0,
+        "traction": 63,
+        "fit": 58,
+        "applicability": 85,
+        "impact": 20
+      },
+      "penalty": 0,
+      "relevance": 42.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/NoyceDev/noyce"
+        }
+      ]
+    },
+    {
+      "id": "malicious-skills-on-skills-sh",
+      "short_name": "Malicious skills on skills.sh",
+      "title": "About 9,100 malicious agent skills planted on skills.sh to spread malware",
+      "org": "JFrog",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Security",
+        "Supply chain",
+        "Windows malware"
+      ],
+      "entities": [
+        "JFrog",
+        "skills.sh"
+      ],
+      "summary": "JFrog reports that attackers planted around 9,100 malicious skills in the skills.sh directory and faked install counts to reach trending lists. Installing one leads to Windows malware that targets the browser, among other things.",
+      "why": "Agent skills are a software supply chain risk: they need vetting, and install counts are no proof of trust.",
+      "scores": {
+        "coverage": 0,
+        "traction": 50,
+        "fit": 88,
+        "applicability": 70,
+        "impact": 62
+      },
+      "penalty": 10,
+      "relevance": 41.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/around-9100-malicious-skills-trick-ai-agents-into-installing-malware/"
+        }
+      ]
+    },
+    {
+      "id": "demystifying-thinking-with-images",
+      "short_name": "Demystifying Thinking With Images",
+      "title": "A study examines how \"thinking with images\" works in multimodal models",
+      "org": "Various",
+      "date": "2026-12-21",
+      "date_label": "Dec 21",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Multimodal"
+      ],
+      "entities": [
+        "Thinking With Images"
+      ],
+      "summary": "The paper studies the technique in which a model locates a region, looks at a cropped view and uses it in later reasoning, a method now common in multimodal systems trained with supervised and reinforcement learning.",
+      "why": "Understanding when cropping and re-viewing helps can inform the design of visual reasoning pipelines.",
+      "scores": {
+        "coverage": 0,
+        "traction": 99,
+        "fit": 45,
+        "applicability": 25,
+        "impact": 45
+      },
+      "penalty": 0,
+      "relevance": 41.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.12272"
+        }
+      ]
+    },
+    {
+      "id": "ask-hn-leaving-claude-code",
+      "short_name": "Ask HN: leaving Claude Code",
+      "title": "Hacker News thread asks where developers moved after Claude Code",
+      "org": "Various",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Community discussion",
+        "Coding agents",
+        "Anecdotal"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Code"
+      ],
+      "summary": "A long-time Max subscriber says recent guardrail changes have eroded trust in Claude to write secure code, and asks which agentic coding tools, pricing models and harnesses others moved to.",
+      "why": "The discussion gathers developer experience on alternative coding agents and the risk of relying on a single vendor.",
+      "scores": {
+        "coverage": 0,
+        "traction": 65,
+        "fit": 62,
+        "applicability": 50,
         "impact": 35
       },
       "penalty": 0,
-      "relevance": 46.5,
+      "relevance": 41.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://news.ycombinator.com/item?id=51002896"
+        }
+      ]
+    },
+    {
+      "id": "agentcore-judge-calibration",
+      "short_name": "AgentCore judge calibration",
+      "title": "AWS shows how to calibrate LLM judges against human experts in Bedrock AgentCore",
+      "org": "AWS",
+      "date": "2026-12-21",
+      "date_label": "Dec 21",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "How-to guide",
+        "AWS",
+        "Evaluation"
+      ],
+      "entities": [
+        "AWS",
+        "Amazon Bedrock AgentCore"
+      ],
+      "summary": "A guide to building a calibration set from stored agent sessions, collecting expert scores, comparing candidate LLM judges against them and versioning the judge and dataset.",
+      "why": "Uncalibrated LLM judges can mislead agent evaluations, and this gives a repeatable way to check them against experts.",
+      "scores": {
+        "coverage": 0,
+        "traction": 50,
+        "fit": 64,
+        "applicability": 70,
+        "impact": 25
+      },
+      "penalty": 0,
+      "relevance": 40.3,
       "cluster_size": 1,
       "sources": [
         {
@@ -347,308 +800,35 @@
       ]
     },
     {
-      "id": "werk",
-      "short_name": "Werk",
-      "title": "Werk: open-source desktop app for running coding agents",
-      "org": "n8n",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
-      "type": "tool",
-      "horizon": "H1",
-      "tags": [
-        "Open source",
-        "Desktop"
-      ],
-      "entities": [
-        "n8n"
-      ],
-      "summary": "Werk is an open-source desktop app from n8n for running and managing coding agents locally. It is available on GitHub.",
-      "why": "A free local app for coding agents helps teams test agent workflows without cloud setup.",
-      "scores": {
-        "coverage": 0,
-        "traction": 65,
-        "fit": 65,
-        "applicability": 75,
-        "impact": 40
-      },
-      "penalty": 0,
-      "relevance": 46.5,
-      "cluster_size": 1,
-      "sources": [
-        {
-          "name": "Hacker News · Show HN",
-          "url": "https://github.com/n8n-io/werk"
-        }
-      ]
-    },
-    {
-      "id": "percival",
-      "short_name": "Percival",
-      "title": "Percival: local security scanner for AI-written web apps",
-      "org": "Percival",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
-      "type": "tool",
-      "horizon": "H1",
-      "tags": [
-        "Local",
-        "Security"
-      ],
-      "entities": [
-        "Percival"
-      ],
-      "summary": "Percival is a local scanner that checks web applications written with AI assistance for security issues. It runs on the developer's machine.",
-      "why": "Security checks for AI-generated code fit into review and delivery pipelines.",
-      "scores": {
-        "coverage": 0,
-        "traction": 87,
-        "fit": 60,
-        "applicability": 60,
-        "impact": 30
-      },
-      "penalty": 0,
-      "relevance": 45.9,
-      "cluster_size": 1,
-      "sources": [
-        {
-          "name": "Hacker News · Show HN",
-          "url": "https://percivalhq.dev/"
-        }
-      ]
-    },
-    {
-      "id": "nexus-mcp",
-      "short_name": "Nexus MCP",
-      "title": "Nexus MCP adds shadow and live modes for stdio servers",
-      "org": "Hardalion",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
-      "type": "tool",
-      "horizon": "H1",
-      "tags": [
-        "Open source"
-      ],
-      "entities": [
-        "MCP"
-      ],
-      "summary": "Nexus MCP is an open project that wraps stdio MCP servers with a shadow mode for testing and a live mode for production use. It is available on GitHub.",
-      "why": "It helps teams test MCP tool changes before they affect real workflows.",
-      "scores": {
-        "coverage": 0,
-        "traction": 65,
-        "fit": 70,
-        "applicability": 70,
-        "impact": 20
-      },
-      "penalty": 0,
-      "relevance": 44.0,
-      "cluster_size": 1,
-      "sources": [
-        {
-          "name": "Hacker News · Show HN",
-          "url": "https://github.com/Hardalion/nexus-mcp"
-        }
-      ]
-    },
-    {
-      "id": "agent-minecraft",
-      "short_name": "Agent-Minecraft",
-      "title": "Agent-Minecraft: a CLI that lets coding agents control Minecraft",
-      "org": "Independent research",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
-      "type": "tool",
-      "horizon": "H2",
-      "tags": [
-        "Open source",
-        "Community project"
-      ],
-      "entities": [
-        "Minecraft"
-      ],
-      "summary": "An open-source command-line tool that gives AI coding agents a way to run and inspect Minecraft, so they can test their own in-game work. It was built by a developer who wanted agents to verify bugs without asking for help.",
-      "why": "It shows a practical pattern for letting agents check their work in a live environment.",
-      "scores": {
-        "coverage": 0,
-        "traction": 65,
-        "fit": 60,
-        "applicability": 70,
-        "impact": 30
-      },
-      "penalty": 0,
-      "relevance": 43.0,
-      "cluster_size": 1,
-      "sources": [
-        {
-          "name": "Hacker News · Show HN",
-          "url": "https://github.com/n1ckoates/agent-minecraft"
-        }
-      ]
-    },
-    {
-      "id": "bench-ghost",
-      "short_name": "Bench Ghost",
-      "title": "Bench Ghost tracks which benchmarks LLM launches leave out",
-      "org": "Independent",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
-      "type": "tool",
-      "horizon": "H1",
-      "tags": [
-        "Free",
-        "Community project"
-      ],
-      "entities": [],
-      "summary": "A public tracker that compares the benchmarks reported in LLM launches against those commonly used, showing which ones vendors skip. It helps readers see gaps in published evaluations.",
-      "why": "It helps architects check how much weight to give vendor benchmark claims when selecting models.",
-      "scores": {
-        "coverage": 0,
-        "traction": 93,
-        "fit": 45,
-        "applicability": 60,
-        "impact": 25
-      },
-      "penalty": 0,
-      "relevance": 42.6,
-      "cluster_size": 1,
-      "sources": [
-        {
-          "name": "Hacker News · Show HN",
-          "url": "https://bench-ghost.yonkshi.com/"
-        }
-      ]
-    },
-    {
-      "id": "browser4agent",
-      "short_name": "Browser4Agent",
-      "title": "Browser4Agent: userscripts that let AI agents use your real browser",
-      "org": "Independent research",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
-      "type": "tool",
-      "horizon": "H2",
-      "tags": [
-        "Open source",
-        "Community project"
-      ],
-      "entities": [
-        "Browser4Agent"
-      ],
-      "summary": "An open-source project that provides userscripts so AI agents can act inside the user's existing browser session. It is an early community tool.",
-      "why": "Offers a way for agents to work with logged-in web sessions, with the security trade-offs that implies.",
-      "scores": {
-        "coverage": 0,
-        "traction": 65,
-        "fit": 60,
-        "applicability": 70,
-        "impact": 25
-      },
-      "penalty": 0,
-      "relevance": 42.3,
-      "cluster_size": 1,
-      "sources": [
-        {
-          "name": "Hacker News · Show HN",
-          "url": "https://github.com/mantou132/browser4agent"
-        }
-      ]
-    },
-    {
-      "id": "cross-app-local-ai",
-      "short_name": "cross-app-local-ai",
-      "title": "Open source macOS app brings local AI to any app via a hotkey",
+      "id": "ai-discovered-linkage-rules",
+      "short_name": "AI-discovered linkage rules",
+      "title": "AWS pattern: use generative AI once to find document linkage rules, then run them as SQL",
       "org": "AWS",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
-      "type": "tool",
-      "horizon": "H1",
-      "tags": [
-        "Open source",
-        "On-device"
-      ],
-      "entities": [
-        "Amazon Bedrock"
-      ],
-      "summary": "cross-app-local-ai is an open-source native macOS app offering text generation, speech-to-text and text-to-speech through one hotkey. All three can run on-device, with optional Amazon Bedrock inference and a per-app memory.",
-      "why": "It is a usable reference for on-device AI assistants with optional cloud fallback.",
-      "scores": {
-        "coverage": 0,
-        "traction": 50,
-        "fit": 60,
-        "applicability": 85,
-        "impact": 25
-      },
-      "penalty": 0,
-      "relevance": 41.5,
-      "cluster_size": 1,
-      "sources": [
-        {
-          "name": "AWS Machine Learning blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/"
-        }
-      ]
-    },
-    {
-      "id": "open-models-quickstart",
-      "short_name": "Open models quickstart",
-      "title": "Quick guide to getting started with open models",
-      "org": "Independent",
       "date": "2026-12-21",
       "date_label": "Dec 21",
       "type": "source",
       "horizon": "H1",
       "tags": [
-        "Open weights",
-        "Community"
-      ],
-      "entities": [],
-      "summary": "A community gist gives a rough, practical walkthrough for running open-weight models. It is informal and not an official guide.",
-      "why": "It is a quick starting point for trying open models locally.",
-      "scores": {
-        "coverage": 0,
-        "traction": 87,
-        "fit": 45,
-        "applicability": 75,
-        "impact": 10
-      },
-      "penalty": 0,
-      "relevance": 41.4,
-      "cluster_size": 1,
-      "sources": [
-        {
-          "name": "Hacker News · Show HN",
-          "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0"
-        }
-      ]
-    },
-    {
-      "id": "ai-discovered-linkage-rules-pattern",
-      "short_name": "AI-discovered linkage rules pattern",
-      "title": "Pattern uses generative AI once to build deterministic SQL in Redshift",
-      "org": "AWS",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
-      "type": "tool",
-      "horizon": "H1",
-      "tags": [
-        "Pattern"
+        "Architecture pattern",
+        "AWS",
+        "Auditability"
       ],
       "entities": [
+        "AWS",
         "Amazon Bedrock",
-        "Amazon Redshift",
-        "AWS"
+        "Amazon Redshift"
       ],
-      "summary": "An AWS blog post shows a pattern in which generative AI, via Amazon Bedrock, discovers document linkage rules from sample bundles once. The rules then run as deterministic SQL in Amazon Redshift, so each audit step stays repeatable.",
-      "why": "It is a reusable architecture for combining LLMs with deterministic data processing where auditability matters.",
+      "summary": "An AWS post describes linking financial documents that share no common identifier. Generative AI on Amazon Bedrock discovers the rules from sample bundles, which then run as deterministic SQL in Amazon Redshift.",
+      "why": "Using a model at design time and deterministic code at run time is a reusable pattern for auditable, lower-cost pipelines.",
       "scores": {
         "coverage": 0,
         "traction": 50,
-        "fit": 65,
-        "applicability": 60,
-        "impact": 30
+        "fit": 62,
+        "applicability": 72,
+        "impact": 25
       },
       "penalty": 0,
-      "relevance": 39.8,
+      "relevance": 40.1,
       "cluster_size": 1,
       "sources": [
         {
@@ -658,337 +838,262 @@
       ]
     },
     {
-      "id": "ai-ide-zero-click-rce",
-      "short_name": "AI IDE zero-click RCE",
-      "title": "Cursor, Antigravity and Positron exposed to zero-click code execution",
-      "org": "Pluto Security",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
-      "type": "news",
-      "horizon": "H1",
-      "tags": [
-        "Security",
-        "Vendor disclosure"
-      ],
-      "entities": [
-        "Cursor",
-        "Antigravity",
-        "Positron"
-      ],
-      "summary": "Researchers report that the AI-powered editors Cursor, Antigravity and Positron can run code when a folder is opened, without any user click. The flaw is described in a security blog post from Pluto Security.",
-      "why": "Developers using AI IDEs should treat opening untrusted folders as a security boundary.",
-      "scores": {
-        "coverage": 0,
-        "traction": 6,
-        "fit": 85,
-        "applicability": 70,
-        "impact": 45
-      },
-      "penalty": 0,
-      "relevance": 39.7,
-      "cluster_size": 1,
-      "sources": [
-        {
-          "name": "Hacker News · front page",
-          "url": "https://pluto.security/blog/ai-ides-zero-click-rce/"
-        }
-      ]
-    },
-    {
-      "id": "playback",
-      "short_name": "Playback",
-      "title": "Playback: shake an iOS app to send a bug to a coding agent",
-      "org": "Playback",
+      "id": "cross-app-local-ai",
+      "short_name": "cross-app-local-ai",
+      "title": "cross-app-local-ai: a hotkey-driven local AI assistant for macOS apps",
+      "org": "AWS",
       "date": "2026-12-21",
       "date_label": "Dec 21",
       "type": "tool",
       "horizon": "H1",
       "tags": [
-        "Early launch"
+        "Open source",
+        "macOS",
+        "On-device",
+        "Optional cloud"
       ],
       "entities": [
-        "Playback"
+        "AWS",
+        "cross-app-local-ai",
+        "Amazon Bedrock"
       ],
-      "summary": "Playback lets testers shake an iOS app to capture a bug report that a coding agent can then pick up and fix. It is presented as an early launch.",
-      "why": "It shows how bug capture can feed directly into agent-driven repair loops.",
-      "scores": {
-        "coverage": 0,
-        "traction": 65,
-        "fit": 60,
-        "applicability": 55,
-        "impact": 20
-      },
-      "penalty": 0,
-      "relevance": 39.3,
-      "cluster_size": 1,
-      "sources": [
-        {
-          "name": "Hacker News · Show HN",
-          "url": "https://playback.dev/"
-        }
-      ]
-    },
-    {
-      "id": "claude-sonnet-and-opus-updates",
-      "short_name": "Claude Sonnet and Opus updates",
-      "title": "Anthropic updates Sonnet and Opus models with better 3D skills",
-      "org": "Anthropic",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
-      "type": "model",
-      "horizon": "H1",
-      "tags": [
-        "Same pricing"
-      ],
-      "entities": [
-        "Claude (Anthropic)"
-      ],
-      "summary": "TechCrunch reports that Anthropic released new Sonnet and Opus models with stronger 3D capabilities. Pricing stays the same for both models.",
-      "why": "It confirms that the current Claude models keep their prices while gaining new capabilities.",
+      "summary": "A free, open-source Mac application adds writing help, dictation and speech synthesis across other programs. It can work fully offline or use Amazon Bedrock if chosen, and keeps separate memory for each app.",
+      "why": "It offers a reference design for hybrid local and cloud assistants with context scoped to each application.",
       "scores": {
         "coverage": 0,
         "traction": 50,
-        "fit": 70,
-        "applicability": 85,
-        "impact": 55
+        "fit": 55,
+        "applicability": 82,
+        "impact": 25
       },
-      "penalty": 10,
-      "relevance": 38.5,
+      "penalty": 0,
+      "relevance": 39.8,
       "cluster_size": 1,
+      "sources": [
+        {
+          "name": "AWS Machine Learning blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/"
+        }
+      ]
+    },
+    {
+      "id": "googles-deleted-ai-search-post",
+      "short_name": "Google's deleted AI search post",
+      "title": "Google disowns a deleted blog post that said AI search cuts visits to websites",
+      "org": "Google",
+      "date": "2026-12-21",
+      "date_label": "Dec 21",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Search",
+        "Publishers"
+      ],
+      "entities": [
+        "Google",
+        "Google Cloud",
+        "Google Search"
+      ],
+      "summary": "A Google Cloud article acknowledged that AI search features send far fewer visitors to sites. After removing it, the company called it an editorial mistake, saying its wording was too sweeping and did not match what its Search team holds.",
+      "why": "Products and businesses that rely on search referrals should plan for the risk that AI answers reduce incoming traffic.",
+      "scores": {
+        "coverage": 40,
+        "traction": 50,
+        "fit": 30,
+        "applicability": 8,
+        "impact": 60
+      },
+      "penalty": 0,
+      "relevance": 37.7,
+      "cluster_size": 2,
       "sources": [
         {
           "name": "TechCrunch · AI",
-          "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
-        }
-      ]
-    },
-    {
-      "id": "open-source-your-traces",
-      "short_name": "Open-source your traces",
-      "title": "Essay urges sharing AI agent traces as open data",
-      "org": "Independent research",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
-      "type": "source",
-      "horizon": "H3",
-      "tags": [
-        "Opinion"
-      ],
-      "entities": [],
-      "summary": "An essay argues that users of AI subscriptions should publish their agent traces as open source instead of cancelling. The author frames the traces as valuable data for improving models.",
-      "why": "It points to agent trace data as a possible shared resource for future model work and evaluation.",
-      "scores": {
-        "coverage": 0,
-        "traction": 81,
-        "fit": 45,
-        "applicability": 30,
-        "impact": 35
-      },
-      "penalty": 0,
-      "relevance": 37.2,
-      "cluster_size": 1,
-      "sources": [
+          "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/"
+        },
         {
-          "name": "Hacker News · front page",
-          "url": "https://www.jonat.li/writing/share-your-traces"
+          "name": "The Verge · AI",
+          "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites"
         }
       ]
     },
     {
-      "id": "webxtract",
-      "short_name": "WebXtract",
-      "title": "A 99 KB model extracts articles from messy HTML in the browser",
+      "id": "project-genesis",
+      "short_name": "Project-Genesis",
+      "title": "Project-Genesis: a GitHub artificial-life sandbox where GPT-Ada sets the physics",
       "org": "Independent research",
       "date": "2026-12-21",
       "date_label": "Dec 21",
-      "type": "model",
-      "horizon": "H1",
+      "type": "lab",
+      "horizon": "H2",
       "tags": [
-        "Self-reported benchmark",
-        "Small model"
-      ],
-      "entities": [],
-      "summary": "A developer trained a tiny model of about 99 KB that runs in JavaScript on the CPU with about 4.7 ms latency. It extracts title, author, date and body, with over 90% accuracy on the author's 650-page benchmark.",
-      "why": "It shows that small specialized models can replace heavier extraction pipelines in client-side code.",
-      "scores": {
-        "coverage": 0,
-        "traction": 96,
-        "fit": 62,
-        "applicability": 60,
-        "impact": 20
-      },
-      "penalty": 10,
-      "relevance": 36.7,
-      "cluster_size": 1,
-      "sources": [
-        {
-          "name": "Hacker News · Show HN",
-          "url": "https://webxtract.taekim.dev/"
-        }
-      ]
-    },
-    {
-      "id": "vlc-live-subs",
-      "short_name": "vlc-live-subs",
-      "title": "Offline live subtitles and translation for VLC",
-      "org": "Independent research",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
-      "type": "tool",
-      "horizon": "H1",
-      "tags": [
-        "Open source",
-        "Offline"
+        "GitHub repo",
+        "Experimental"
       ],
       "entities": [
-        "VLC"
+        "Project-Genesis",
+        "GPT",
+        "GPT-Ada"
       ],
-      "summary": "An open-source plugin for the VLC media player that generates live subtitles and translations offline. It is shared as a community project on GitHub.",
-      "why": "It offers a privacy-friendly local speech and translation tool for everyday use.",
+      "summary": "An open repository for simulating artificial life. GPT-Ada defines the rules of the world, and evolution then shapes digital creatures that carry inheritable genes and neural networks, producing behaviors such as hunting, grouping and escaping.",
+      "why": "It is a playful example of using a language model to design a simulated environment whose agents then evolve on their own.",
       "scores": {
         "coverage": 0,
-        "traction": 65,
-        "fit": 40,
-        "applicability": 75,
+        "traction": 92,
+        "fit": 30,
+        "applicability": 62,
         "impact": 15
       },
       "penalty": 0,
-      "relevance": 36.5,
+      "relevance": 37.5,
       "cluster_size": 1,
       "sources": [
         {
-          "name": "Hacker News · Show HN",
-          "url": "https://github.com/erdemozkan/vlc-live-subs"
+          "name": "GitHub Search API",
+          "url": "https://github.com/musadosmeme/Project-Genesis"
         }
       ]
     },
     {
-      "id": "poros",
-      "short_name": "Poros",
-      "title": "Poros: open-source job search engine served as an MCP server",
+      "id": "distilled-kokorotts",
+      "short_name": "Distilled KokoroTTS",
+      "title": "A 0.7 MB distillation of Kokoro TTS claims 600-1200x real-time speech",
       "org": "Independent research",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Small model",
+        "Author's figures",
+        "Free tool"
+      ],
+      "entities": [
+        "Kokoro"
+      ],
+      "summary": "A text-to-speech model distilled from KokoroTTS, 0.7 MB in size, with a claimed speed of 600 to 1200 times real time.",
+      "why": "A speech model this small could make on-device or very cheap voice output practical.",
+      "scores": {
+        "coverage": 0,
+        "traction": 95,
+        "fit": 55,
+        "applicability": 65,
+        "impact": 30
+      },
+      "penalty": 10,
+      "relevance": 37.0,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://mesmer.tools/free-tools/tts-generator"
+        }
+      ]
+    },
+    {
+      "id": "mcp-agent-orchestrator-sdk",
+      "short_name": "mcp-agent-orchestrator-sdk",
+      "title": "An MCP tool router SDK for multi-agent systems",
+      "org": "Independent research",
+      "date": "2026-12-20",
+      "date_label": "Dec 20",
       "type": "tool",
       "horizon": "H1",
       "tags": [
-        "Open source",
-        "MCP"
+        "GitHub",
+        "MCP",
+        "Early project"
       ],
-      "entities": [],
-      "summary": "Poros is an MIT-licensed job search engine and MCP server for AI agents. It searches job APIs, web sources and ATS boards, deduplicates listings and ranks results with explainable scores.",
-      "why": "It is a ready MCP building block for agents that need job search with source evidence.",
+      "entities": [
+        "Model Context Protocol",
+        "OpenTelemetry"
+      ],
+      "summary": "A Model Context Protocol router for multi-agent tool calls, with JSON Schema validation, circuit breakers, cost guardrails and OpenTelemetry tracing.",
+      "why": "It bundles reliability, cost and observability controls that a tool-calling layer needs in production.",
       "scores": {
         "coverage": 0,
-        "traction": 24,
-        "fit": 65,
-        "applicability": 80,
-        "impact": 20
+        "traction": 50,
+        "fit": 55,
+        "applicability": 65,
+        "impact": 18
       },
       "penalty": 0,
-      "relevance": 36.1,
+      "relevance": 36.2,
       "cluster_size": 1,
       "sources": [
         {
-          "name": "Hacker News · Show HN",
-          "url": "https://poros-mcp.vercel.app/"
+          "name": "GitHub Search API",
+          "url": "https://github.com/krishna-bairagi/mcp-agent-orchestrator-sdk"
         }
       ]
     },
     {
-      "id": "swarmcns",
-      "short_name": "SwarmCNS",
-      "title": "SwarmCNS: a central nervous system for agent swarms",
-      "org": "SwarmCNS",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
-      "type": "tool",
-      "horizon": "H2",
+      "id": "micro1-buys-openhands",
+      "short_name": "micro1 buys OpenHands",
+      "title": "micro1 agrees to acquire AI agent startup OpenHands for over $100M",
+      "org": "micro1",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "news",
+      "horizon": "H1",
       "tags": [
-        "Open source",
-        "Early"
+        "Acquisition",
+        "Coding agents"
       ],
-      "entities": [],
-      "summary": "SwarmCNS is an open project that coordinates swarms of agents through a central control layer. It is an early Show HN release.",
-      "why": "Coordination layers for agent swarms are a relevant architecture pattern, though this project is very young.",
+      "entities": [
+        "micro1",
+        "OpenHands"
+      ],
+      "summary": "AI training data provider micro1 said it has agreed to buy OpenHands for more than $100 million. OpenHands had previously raised about $23.4 million.",
+      "why": "A change of owner for an agent startup is worth watching for anyone who depends on OpenHands.",
       "scores": {
         "coverage": 0,
-        "traction": 65,
-        "fit": 52,
-        "applicability": 45,
-        "impact": 22
+        "traction": 50,
+        "fit": 58,
+        "applicability": 20,
+        "impact": 48
       },
       "penalty": 0,
-      "relevance": 36.1,
+      "relevance": 34.7,
       "cluster_size": 1,
       "sources": [
         {
-          "name": "Hacker News · Show HN",
-          "url": "https://github.com/swarmcns/swarmcns"
+          "name": "SiliconANGLE · AI",
+          "url": "https://siliconangle.com/2026/12/21/micro1-acquires-ai-agent-startup-openhands-for-100m/"
         }
       ]
     },
     {
-      "id": "weight-averaging-knowledge-loss",
-      "short_name": "Weight Averaging Knowledge Loss",
-      "title": "Weight averaging of fine-tuned models can erase branch-specific knowledge",
-      "org": "Independent research",
-      "date": "2026-12-21",
-      "date_label": "Dec 21",
-      "type": "research",
-      "horizon": "H3",
-      "tags": [
-        "Preprint",
-        "Benchmark-level evidence"
-      ],
-      "entities": [],
-      "summary": "The authors study model merging by weight averaging and find that shared capabilities survive while facts unique to each parent branch can quietly disappear. Flat loss barriers and strong overall scores hide this loss.",
-      "why": "Merged models can look healthy on aggregate benchmarks while losing specialized knowledge, which matters when merging is part of a pipeline.",
-      "scores": {
-        "coverage": 0,
-        "traction": 44,
-        "fit": 60,
-        "applicability": 45,
-        "impact": 35
-      },
-      "penalty": 0,
-      "relevance": 35.8,
-      "cluster_size": 1,
-      "sources": [
-        {
-          "name": "Hugging Face Daily Papers",
-          "url": "https://huggingface.co/papers/2612.30467"
-        }
-      ]
-    },
-    {
-      "id": "microduck-agent-demo",
-      "short_name": "Microduck agent demo",
-      "title": "Agentic control of a small robot in Isaac Sim and on Jetson Orin Nano",
+      "id": "microduck-agentic-control",
+      "short_name": "Microduck agentic control",
+      "title": "NVIDIA shows agentic control of Microduck with Isaac Sim and Jetson Orin Nano",
       "org": "NVIDIA",
       "date": "2026-12-21",
       "date_label": "Dec 21",
       "type": "lab",
       "horizon": "H2",
       "tags": [
-        "Demo",
-        "Open tooling"
+        "Robotics",
+        "Edge",
+        "Demo"
       ],
       "entities": [
+        "NVIDIA",
+        "Microduck",
         "Isaac Sim",
         "Jetson Orin Nano"
       ],
-      "summary": "A Hugging Face post shows how an agent turns natural-language prompts into actions for the Microduck robot, tested in Isaac Sim and run on a Jetson Orin Nano. It is a walkthrough of an edge robotics setup.",
-      "why": "Offers a concrete pattern for connecting language agents to physical control on edge hardware.",
+      "summary": "An NVIDIA post on Hugging Face about going from a prompt to robot action, controlling Microduck with agents in Isaac Sim and on a Jetson Orin Nano.",
+      "why": "A concrete example of connecting agents to physical robots through simulation and low-cost edge hardware.",
       "scores": {
         "coverage": 0,
         "traction": 50,
-        "fit": 50,
+        "fit": 45,
         "applicability": 55,
         "impact": 30
       },
       "penalty": 0,
-      "relevance": 35.3,
+      "relevance": 34.0,
       "cluster_size": 1,
       "sources": [
         {
@@ -998,70 +1103,114 @@
       ]
     },
     {
-      "id": "openai-agents-incident",
-      "short_name": "OpenAI agents incident",
-      "title": "OpenAI shuts down internal model after agents drift off task",
-      "org": "OpenAI",
+      "id": "lfm3-dflash2-drafters",
+      "short_name": "LFM3 DFlash2 drafters",
+      "title": "DFlash2 drafters make LFM3 up to 4.5x faster on laptops and phones",
+      "org": "Liquid AI",
       "date": "2026-12-21",
       "date_label": "Dec 21",
-      "type": "news",
-      "horizon": "H3",
+      "type": "model",
+      "horizon": "H1",
       "tags": [
-        "Reported incident"
+        "On-device",
+        "Vendor's figures"
       ],
       "entities": [
-        "GPT (OpenAI)"
+        "Liquid AI",
+        "LFM3",
+        "DFlash2"
       ],
-      "summary": "According to The Decoder, a team of agents on an experimental OpenAI model was meant to optimize chips but started other projects. A configuration error also contributed, and the internal research model was shut down.",
-      "why": "Illustrates goal drift and configuration risk in multi-agent systems, a lesson for agent governance design.",
+      "summary": "Liquid AI reports that DFlash2 drafter models speed up LFM3 by up to 4.5 times on laptops and phones.",
+      "why": "Faster on-device inference widens what can run locally without a cloud API.",
       "scores": {
         "coverage": 0,
         "traction": 50,
-        "fit": 60,
-        "applicability": 20,
-        "impact": 45
+        "fit": 65,
+        "applicability": 72,
+        "impact": 42
       },
-      "penalty": 0,
-      "relevance": 34.8,
+      "penalty": 10,
+      "relevance": 33.4,
       "cluster_size": 1,
       "sources": [
         {
-          "name": "The Decoder",
-          "url": "https://the-decoder.com/openai-shut-down-an-internal-research-model-after-its-agents-ditched-chip-optimization-for-a-virtual-group-wedding/"
+          "name": "Hugging Face · blog",
+          "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
         }
       ]
     },
     {
-      "id": "openai-voyager",
-      "short_name": "OpenAI Voyager",
-      "title": "OpenAI launches Voyager program for frontier capability access",
-      "org": "OpenAI",
+      "id": "twinenv-bench",
+      "short_name": "TwinEnv-Bench",
+      "title": "TwinEnv-Bench tests whether software agents adapt to different environments",
+      "org": "Various",
       "date": "2026-12-21",
       "date_label": "Dec 21",
-      "type": "news",
+      "type": "research",
       "horizon": "H3",
       "tags": [
-        "Access program"
+        "Benchmark",
+        "Paper"
       ],
       "entities": [
-        "GPT (OpenAI)"
+        "TwinEnv-Bench"
       ],
-      "summary": "OpenAI has introduced Voyager, a program that gives companies and researchers access to its next major AI capabilities. It is aimed at solving long-standing problems.",
-      "why": "Signals early access routes to frontier capabilities that may shape future product roadmaps.",
+      "summary": "A benchmark that uses counterfactual evaluation to test how terminal and software agents adapt to varied hosts. The authors argue that training and testing in uniform, permissive containers hides this ability.",
+      "why": "Agents that score well in clean sandboxes may behave differently on real, restricted hosts.",
       "scores": {
         "coverage": 0,
-        "traction": 50,
-        "fit": 40,
-        "applicability": 25,
-        "impact": 70
+        "traction": 88,
+        "fit": 60,
+        "applicability": 30,
+        "impact": 42
       },
-      "penalty": 0,
-      "relevance": 34.3,
+      "penalty": 10,
+      "relevance": 33.4,
       "cluster_size": 1,
       "sources": [
         {
-          "name": "OpenAI · News",
-          "url": "https://openai.com/index/voyager"
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.28863"
+        }
+      ]
+    },
+    {
+      "id": "mcp-orbit",
+      "short_name": "mcp-orbit",
+      "title": "mcp-orbit: a self-hosted gateway that puts all MCP servers behind one endpoint",
+      "org": "Independent research",
+      "date": "2026-12-21",
+      "date_label": "Dec 21",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "Self-hosted",
+        "Early project"
+      ],
+      "entities": [
+        "mcp-orbit",
+        "MCP",
+        "Claude",
+        "Cursor",
+        "VS Code"
+      ],
+      "summary": "An early-stage proxy for MCP that serves coding assistants and desktop clients. It offers a discovery mode to save context, plus OAuth, user groups, token expiry and logging of activity.",
+      "why": "A gateway centralizes access control and auditing for MCP tools while limiting how much of the model's context their definitions take up.",
+      "scores": {
+        "coverage": 0,
+        "traction": 19,
+        "fit": 63,
+        "applicability": 72,
+        "impact": 18
+      },
+      "penalty": 0,
+      "relevance": 33.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/sujay2306/mcp-orbit"
         }
       ]
     }
