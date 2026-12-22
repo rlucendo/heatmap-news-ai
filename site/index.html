@@ -61,47 +61,29 @@
 <div class="by"><span class="sub" id="by-label">Group by</span><div class="seg" id="by" role="group" aria-labelledby="by-label"></div></div>
 </div>
 </div>
-<aside id="det" aria-live="polite"></aside>
+<div class="side">
+<section class="panel" id="brief" aria-labelledby="brief-title" hidden></section>
+<dialog class="panel" id="det" aria-labelledby="story-title"></dialog>
 </div>
-</main>
+</div>
 
-<section class="band ranking" id="ranking" hidden>
-<div class="wrap">
-<h2 id="rank-title"></h2>
-<p class="sub">The same stories as the map, as a list. It follows the filters.</p>
+<section class="ranking" id="ranking" hidden>
+<header><h2 id="rank-title"></h2><p class="sub">The same stories as the map, as a list. It follows the filters.</p></header>
 <div id="rank"></div>
-</div>
 </section>
 
-<section class="band rubric" id="rubric">
-<div class="wrap">
-<h2>How items are scored and classified</h2>
-<p class="sub">Relevance = weighted sum of five criteria (0–100) minus penalties.</p>
-<div class="cols">
-<div>
-<h3 class="k">Rubric</h3>
-<div id="rub"></div>
-<p class="pen-title">Penalties</p>
-<ul class="pen" id="pen"></ul>
-</div>
-<div>
-<h3 class="k">Horizon (color)</h3>
-<ul class="tx" id="horizons"></ul>
-<h3 class="k types-title">Type (map blocks)</h3>
-<ul class="tx" id="types"></ul>
-</div>
-</div>
-</div>
+<section class="rubric" id="rubric">
+<h2>How relevance is scored</h2>
+<p class="sub">A weighted sum of five criteria, each 0–100, minus penalties. Some are measured from the sources and the rest are judged by an AI model.</p>
+<ol class="weights" id="weights"></ol>
+<details><summary>Every criterion, horizon, type and penalty</summary><div class="full" id="full"></div></details>
 </section>
 
-<footer class="band foot">
-<div class="wrap">
-<h2>About this map</h2>
-<p>Each edition is built by an open-source pipeline from public sources. It groups duplicate stories, measures how many sources cover each item and how much attention it gets, and an AI model classifies it, scores it with the rubric above and writes its title and summary.</p>
-<p>Nobody reviews the texts before they're published, so they can contain mistakes. Follow the source links for the full stories.</p>
-<p><a href="about.html">About and source policy</a> · <a href="about.html#removal">Removal requests</a> · <a href="https://github.com/rlucendo/heatmap-news-ai">Source code on GitHub</a> · <a id="json" href="data/editions.json">Edition data (JSON)</a></p>
-</div>
+<footer class="foot">
+<p>Built every day by an open-source pipeline from public sources. Nobody reviews the texts before they're published, so they can contain mistakes. Follow the source links for the full stories.</p>
+<nav aria-label="About"><a href="about.html">About and source policy</a><a href="about.html#removal">Removal requests</a><a href="https://github.com/rlucendo/heatmap-news-ai">Source code</a><a id="json" href="data/editions.json">Edition data (JSON)</a></nav>
 </footer>
+</main>
 
 <div id="tip" role="tooltip"></div>
 

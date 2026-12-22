@@ -44,7 +44,7 @@ pipeline/            fetch.py, normalize.py, window.py, dedupe.py, signals.py, e
                      validate.py, build_site.py
 pipeline/sources/    one adapter per access type (rss.py, hn.py, hf_papers.py, github_search.py, …)
 site/                index.html, about.html, about.js, app.js (editions), search.js, map.js, mapfit.js, treemap.js, controls.js,
-                     detail.js, dom.js, labels.js, format.js, theme.js, styles.css, the icons,
+                     panel.js, detail.js, list.js, rubric.js, dom.js, labels.js, format.js, theme.js, styles.css, the icons,
                      fonts/, vendor/ (MiniSearch)
 data/editions/       one edition per day, which its updates make grow
 data/index-YYYY.json lightweight index of every item, one file per year (for the archive and the search)
@@ -143,7 +143,7 @@ Mobile first and no build step: HTML, CSS and JavaScript with ES modules. Librar
 
 The two map views are tabs labelled **Day** and **Week** (Day rather than Today, because it also shows past editions).
 
-1. **Day** (the "Today" view): the latest edition, or the one in `?d=`. The title is the date. Under it, the filters, the map and the detail panel (side column on desktop, bottom sheet on mobile), which fit in the first screen; then the ranking, the rubric and a generic "About this map" footer.
+1. **Day** (the "Today" view): the latest edition, or the one in `?d=`. The title is the date. Under it, the filters, the map and the side panel, which fit in the first screen; then the ranking as a list, the rubric (a strip with the weights, and the detail on demand) and a generic footer.
 2. **Week** (`?view=week`): the 7 days that end on the edition shown, in a single map. Each story appears once (the same `id`, or the same main link on another day), with its maximum relevance and "seen on N days". Like a single edition, it shows the 30 most relevant stories, and the line under the title says so when there were more.
 
 The map (`map.js`, `mapfit.js`) has these rules:
@@ -152,6 +152,8 @@ The map (`map.js`, `mapfit.js`) has these rules:
 - **Bigger is more relevant**, but the area isn't proportional to the relevance: it exaggerates the differences, so that what matters stands out. A more relevant story is never clearly smaller than another one, whatever its block.
 - The blocks are the types, or the horizons with `?by=horizon`. The color is always the horizon.
 - The names are measured with the real font, so the map is drawn again when the font loads.
+
+**The side panel** starts with a briefing: the three most relevant stories with why they matter, and how mature the whole set is. It follows the filters. A story takes its place when it's chosen, and "Briefing" or Escape go back. Its order is why it matters, what happened, a button to the main source (which says the site it goes to), the other sources and, only then, the score. On phones the briefing stays under the map and the story opens over the page, as a sheet (a modal `<dialog>`).
 
 **The filters are also the legend**: each one has its color and its count. One press isolates a horizon or a type; another one, or "All", brings the rest back. Each count takes the other filter into account, and a filter without stories can't be pressed.
 

@@ -5,11 +5,13 @@
 // only when one of its items is opened.
 
 import { focusFilter, readFilters, renderChoice, renderFilters } from "./controls.js";
-import { earlierOnTheMap, renderDetail } from "./detail.js";
+import { addEarlier } from "./detail.js";
 import { $, el, getJSON, plural, round } from "./dom.js";
 import { addDays, formatDate } from "./format.js";
 import { horizonLabel, typeLabel } from "./labels.js";
+import { listOf } from "./list.js";
 import { TileMap } from "./map.js";
+import { Panel } from "./panel.js";
 import MiniSearch from "./vendor/minisearch-7.2.0.js";
 
 const PERIODS = [
@@ -234,13 +236,18 @@ class SearchView {
     this.latest = manifest.editions[0]?.edition_id;
     this.editions = new Map();
     ({ family: this.family, results: this.all } = find(archive, this.query));
+    this.selected = null;
+    this.panel = new Panel(rubric, {
+      onChoose: (record) => this.select(record),
+      onClose: () => this.unselect(),
+    });
     this.map = new TileMap($("box"), {
       keyOf: (record) => record.key,
       describe: (record) =>
         `${record.short_name}, ${formatDate(record.edition_id)}, relevance ${round(record.relevance)}`,
       hint: (record) =>
         `${horizonLabel(rubric, record.horizon)} · ${round(record.relevance)}/100 · ${formatDate(record.edition_id, false)}`,
-      onChoose: (record) => this.show(record, true),
+      onChoose: (record) => this.select(record),
       onMore: (group) => this.isolate(group),
     });
   }
@@ -286,16 +293,17 @@ class SearchView {
     }
     $("rank").addEventListener("click", (e) => {
       const row = e.target.closest("button");
-      if (row) this.show(this.archive.byKey.get(row.dataset.id), true);
+      if (row) this.select(this.archive.byKey.get(row.dataset.id));
     });
     this.draw();
     const chosen = this.archive.byKey.get(`${requested.d}/${requested.item}`);
-    if (chosen) this.show(chosen, false);
+    if (chosen) this.show(chosen).catch(console.warn);
   }
 
   update(changes) {
     Object.assign(this.state, changes);
-    history.replaceState(null, "", this.url());
+    this.panel.close();
+    this.unselect();
     this.draw();
   }
 
@@ -332,7 +340,19 @@ class SearchView {
     } else {
       this.map.message(found.length ? "No stories here. Choose All to see the rest." : "No stories in this period.");
     }
+    this.renderBriefing(results).catch(console.warn);
     this.renderList(results);
+  }
+
+  /** The archive index doesn't say why a story matters: that comes from its edition. */
+  async renderBriefing(results) {
+    const render = () => this.panel.renderBriefing("Most relevant", results);
+    render();
+    this.briefed = results;
+    const top = await Promise.all(results.slice(0, 3).map((record) => this.itemOf(record)));
+    if (this.briefed !== results) return; // The filters changed while the editions loaded.
+    results = results.map((record, n) => (top[n] ? { ...record, why: top[n].item.why } : record));
+    render();
   }
 
   /** A "+N" tile shows only its type. An entity isn't a filter, so there the list has the rest. */
@@ -406,38 +426,12 @@ class SearchView {
     );
     $("rank").replaceChildren(
       ...[...byMonth].flatMap(([month, records]) => [
-        el("h3", { class: "k" }, month),
-        el(
-          "ol",
-          { class: "rk dated" },
-          ...records.map((r) =>
-            el(
-              "li",
-              {},
-              el(
-                "button",
-                { type: "button", "data-id": r.key, "data-h": r.horizon },
-                el("span", { class: "n" }, formatDate(r.edition_id, false)),
-                el(
-                  "span",
-                  {},
-                  el("span", { class: "tt" }, r.short_name),
-                  el(
-                    "span",
-                    { class: "mm" },
-                    [typeLabel(this.rubric, r.type), horizonLabel(this.rubric, r.horizon), r.org].join(" · ")
-                  )
-                ),
-                el(
-                  "span",
-                  { class: "sc" },
-                  el("span", { class: "bar" }, el("i", { style: { width: `${r.relevance}%` } })),
-                  round(r.relevance)
-                )
-              )
-            )
-          )
-        ),
+        el("h3", {}, month),
+        listOf(records, this.rubric, {
+          keyOf: (r) => r.key,
+          first: (r) => formatDate(r.edition_id, false),
+          dated: true,
+        }),
       ])
     );
   }
@@ -452,25 +446,37 @@ class SearchView {
       .slice(0, EARLIER);
   }
 
-  async show(record, open) {
-    const { edition_id: editionId, id } = record;
+  /** The full story of an index record, with its edition. Each edition loads once. */
+  async itemOf({ edition_id: editionId, id }) {
     if (!this.editions.has(editionId)) this.editions.set(editionId, getJSON(`data/editions/${editionId}.json`));
     const edition = await this.editions.get(editionId);
     const item = edition.items.find((i) => i.id === id);
-    if (!item) return;
+    return item && { item, edition };
+  }
 
-    const detail = $("det");
-    renderDetail(detail, item, {
-      rubric: this.rubric,
-      weights: edition.weights,
-      when: `${item.date_label} · edition of ${formatDate(editionId)}`,
-      extra: earlierOnTheMap(this.earlier(record)),
-    });
+  /** The reader chose a story: show it and make the address shareable. */
+  select(record) {
+    history.replaceState(null, "", this.url({ d: record.edition_id, item: record.id }));
+    this.show(record).catch(console.warn);
+  }
+
+  unselect() {
+    this.selected = null;
+    this.map.select(null);
+    history.replaceState(null, "", this.url());
+  }
+
+  async show(record) {
+    this.selected = record.key;
     this.map.select(record.key);
-    if (open) {
-      detail.classList.add("open");
-      history.replaceState(null, "", this.url({ d: editionId, item: id }));
-    }
+    const found = await this.itemOf(record);
+    // The reader may have chosen another story, or a filter, while the edition loaded.
+    if (!found || this.selected !== record.key) return;
+    this.panel.open(found.item, {
+      weights: found.edition.weights,
+      when: `${found.item.date_label} · edition of ${formatDate(record.edition_id, false)}`,
+    });
+    addEarlier($("det"), this.earlier(record));
   }
 }
 
@@ -479,12 +485,6 @@ export async function openSearch(manifest, rubric, params) {
   const archive = await loadArchive(manifest);
   const view = new SearchView(manifest, rubric, archive, params);
   view.render({ d: params.get("d"), item: params.get("item") });
-  $("det").addEventListener("click", (e) => {
-    if (e.target.closest(".x")) $("det").classList.remove("open");
-  });
-  addEventListener("keydown", (e) => {
-    if (e.key === "Escape") $("det").classList.remove("open");
-  });
   attachSuggestions(manifest);
   return view;
 }

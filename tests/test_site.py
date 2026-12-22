@@ -160,40 +160,107 @@ def test_the_keyboard_keeps_its_place_in_the_filters(open_page, site_url):
     assert _stories(page) == 23
 
 
-def test_detail_shows_the_item_and_a_shareable_url(open_page, site_url):
+def test_the_briefing_has_the_top_three_and_follows_the_filters(open_page, site_url):
+    page = open_page(site_url)
+    brief = page.locator("#brief")
+    top = sorted(EDITION_0["items"], key=lambda i: -i["relevance"])[:3]
+    assert brief.locator("h2").inner_text() == "Top three"
+    assert brief.locator(".tt").all_inner_texts() == [item["short_name"] for item in top]
+    assert brief.locator(".y").all_inner_texts() == [item["why"] for item in top]
+    mix = [" ".join(text.split()) for text in brief.locator(".mix li").all_inner_texts()]
+    assert mix == ["11 ready now", "6 emerging", "6 long term"]
+    # No story is open until the reader chooses one.
+    assert page.locator("#det").is_hidden() and page.locator(".tile.on").count() == 0
+
+    page.locator('.chip[data-tp="source"]').click()
+    assert brief.locator("h2").inner_text() == "Top two" and brief.locator(".tt").count() == 2
+    page.locator(".chip", has_text="All").click()
+    brief.locator("button").nth(1).click()
+    assert page.locator("#det h2").inner_text() == top[1]["title"] and brief.is_hidden()
+
+
+def test_a_story_replaces_the_briefing_and_has_a_shareable_url(open_page, site_url):
     page = open_page(site_url)
     freehand = next(i for i in EDITION_0["items"] if i["id"] == "freehand")
-    page.locator('.tile[data-id="freehand"]').click()
-    detail = page.locator("#det")
-    assert detail.locator("h3").inner_text() == freehand["title"]
-    assert detail.locator(".meta").inner_text() == "Research · Microsoft Research · Dec 1 · trending"
-    assert "−10" in detail.locator(".bd").inner_text()
-    assert "unverified figures" in detail.locator(".bd").inner_text()
-    assert detail.locator(".src a").count() == len(freehand["sources"])
+    tile = page.locator('.tile[data-id="freehand"]')
+    tile.click()
+    story = page.locator("#det")
+    assert story.locator("h2").inner_text() == freehand["title"]
+    meta = " ".join(story.locator(".meta").inner_text().split())
+    horizon = {"H1": "Ready now", "H2": "Emerging", "H3": "Long term"}[freehand["horizon"]]
+    assert meta == f"{horizon} Research · Microsoft Research · Dec 1 · trending"
+    assert freehand["why"] in story.locator(".why").inner_text()
+    assert "−10" in story.locator(".bd").inner_text()
+    assert "unverified figures" in story.locator(".bd").inner_text()
+    # The button goes to the main source, and the others are listed.
+    main, *others = freehand["sources"]
+    assert story.locator(".read").get_attribute("href") == main["url"]
+    host = main["url"].split("/")[2].removeprefix("www.")
+    assert story.locator(".read").inner_text().strip() == f"Read at {host}"
+    assert story.locator(".also a").all_inner_texts() == [source["name"] for source in others]
+    assert page.locator("#brief").is_hidden()
     assert page.url.endswith("?d=2026-12-21&item=freehand")
 
     shared = open_page(page.url)
-    assert shared.locator("#det h3").inner_text() == freehand["title"]
+    assert shared.locator("#det h2").inner_text() == freehand["title"]
     assert shared.locator('.tile.on[data-id="freehand"]').count() == 1
+    assert shared.evaluate("scrollY") == 0
+
+    # "Briefing" and Escape go back, and the keyboard returns to the tile.
+    for leave in (lambda: story.locator(".back").click(), lambda: page.keyboard.press("Escape")):
+        tile.click()
+        leave()
+        assert story.is_hidden() and page.locator("#brief").is_visible()
+        assert page.evaluate("document.activeElement.dataset.id") == "freehand"
+        assert page.locator(".tile.on").count() == 0 and page.url.endswith("/")
 
 
-def test_detail_is_a_bottom_sheet_on_phones(open_page, site_url):
+def test_a_story_chosen_in_the_list_is_in_sight(open_page, site_url):
+    page = open_page(site_url)
+    page.locator("#rank button").last.click()
+    assert page.locator("#det h2").bounding_box()["y"] >= 0
+    assert page.locator("#det h2").bounding_box()["y"] < 300
+
+
+def test_a_story_is_a_sheet_over_the_page_on_phones(open_page, site_url):
     page = open_page(site_url, phone=True)
-    detail = page.locator("#det")
-    assert "open" not in (detail.get_attribute("class") or "")
-    page.locator('.tile[data-id="mistral5"]').tap()
-    assert "open" in detail.get_attribute("class")
-    detail.locator(".x").tap()
-    assert "open" not in detail.get_attribute("class")
+    story = page.locator("#det")
+    assert story.is_hidden() and page.locator("#brief").is_visible()
+    tile = page.locator('.tile[data-id="mistral5"]')
+    tile.tap()
+    assert story.is_visible() and page.locator("#brief").is_visible()
+    # The focus goes in and stays in, and the page behind doesn't move.
+    inside = "document.querySelector('#det').contains(document.activeElement)"
+    assert page.evaluate(inside)
+    page.mouse.move(195, 60)
+    page.mouse.wheel(0, 500)
+    page.wait_for_timeout(100)
+    assert page.evaluate("scrollY") == 0
+    page.evaluate("document.querySelector('#theme').focus()")
+    assert page.evaluate(inside)
+
+    story.locator(".x").tap()
+    assert story.is_hidden()
+    assert page.evaluate("document.activeElement.dataset.id") == "mistral5"
+    # Also with a touch outside the sheet.
+    tile.tap()
+    page.touchscreen.tap(195, 20)
+    assert story.is_hidden() and page.url.endswith("/")
 
 
 def test_rubric_section_comes_from_the_rubric(open_page, site_url, rubric):
     page = open_page(site_url)
-    text = page.locator(".rubric").inner_text()
-    for group in ("criteria", "horizons", "types"):
+    weights = page.locator("#weights li").all_inner_texts()
+    assert [w.split("\n")[0] for w in weights] == [
+        f"{c['label']} {round(c['weight'] * 100)}%" for c in rubric["criteria"].values()
+    ]
+    assert sum("measured" in w for w in weights) == 2
+    assert page.locator("#full").is_hidden()
+    page.locator("#rubric summary").click()
+    text = page.locator("#full").inner_text()
+    for group in ("criteria", "horizons", "types", "penalties"):
         for entry in rubric[group].values():
-            assert entry["label"] in text
-    assert "−15 · Rumors or reports based on anonymous sources." in text
+            assert entry["label"] in text and entry["description"] in text
 
 
 def test_unknown_date_shows_a_message(open_page, site_url):
@@ -214,7 +281,7 @@ def test_text_from_the_data_is_never_parsed_as_html(open_page, serve_site):
     page.locator(f'.tile[data-id="{edition["items"][0]["id"]}"]').click()
     assert page.locator("img").count() == 0
     assert page.evaluate("document.body.dataset.pwned") is None
-    assert payload in page.locator("#det h3").inner_text()
+    assert payload in page.locator("#det h2").inner_text()
 
 
 def test_an_edition_without_items_shows_a_notice(open_page, serve_site):
@@ -274,7 +341,7 @@ def test_the_site_draws_an_edition_built_by_the_pipeline(open_page, serve_site, 
     assert page.locator("#kicker").inner_text() == "Edition 1 · covers Dec 21–22"
     first = built["items"][0]
     page.locator(f'.tile[data-id="{first["id"]}"]').click()
-    assert page.locator("#det h3").inner_text() == first["title"]
+    assert page.locator("#det h2").inner_text() == first["title"]
 
 
 def _copy(edition_id: str, items: list[dict]) -> dict:
@@ -342,6 +409,7 @@ def test_day_and_week_tabs(open_page, two_editions_url):
 def test_week_view_merges_the_days(open_page, two_editions_url):
     page = open_page(two_editions_url + "?view=week")
     assert _stories(page) == 23
+    assert page.locator("#brief h2").inner_text() == "Top three this week"
     assert page.locator("h1").inner_text() == "Week to Dec 22"
     assert page.locator("#kicker").inner_text() == "2 editions · covers Dec 14–22"
     assert page.title() == "AI News Map · Week to Dec 22, 2026"
