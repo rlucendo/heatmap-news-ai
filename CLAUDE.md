@@ -11,7 +11,7 @@ Before starting any new task, read:
 
 - `pipeline/` (Python 3.12): fetches the sources in `config/sources.csv`, normalizes them, groups duplicates, scores them with the Claude API according to `config/rubric.yaml` (settings in `config/pipeline.yaml`, prompts in `config/prompts/`) and writes JSON to `data/`.
 - `site/`: static frontend (HTML, CSS and JavaScript, with no framework and no build step). It reads the JSON in `data/` and is published on GitHub Pages. `python -m pipeline.build_site` puts `site/` and `data/` together in `_site/`, rebuilds the archive index and `data/entities.json` there from the editions, and adds the generated files the frontend needs (`data/editions.json`, `data/rubric.json` and `data/site.json`); none of them is committed. In each deploy, `python -m pipeline.share_image` draws the image of shared links.
-- `.github/workflows/`: `daily.yml` builds and publishes the edition; `clock.yml` starts it on time; `heartbeat.yml` makes a weekly commit; `ci.yml` runs the tests; `pages.yml` deploys the site by hand; `sources-check.yml` checks the real sources by hand.
+- `.github/workflows/`: `daily.yml` builds and publishes the edition; `clock.yml` starts it on time; `alert.yml` opens an issue when one of them fails; `heartbeat.yml` makes a weekly commit; `ci.yml` runs the tests; `pages.yml` deploys the site by hand; `sources-check.yml` checks the real sources by hand.
 - `prototype/index.html`: edition 0, made by hand. It's the design reference for the frontend.
 - `data/editions/2026-12-21.json`: edition 0 in schema v1. It's used as a fixture.
 

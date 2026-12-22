@@ -141,6 +141,44 @@ def test_a_run_of_the_clock_does_only_what_is_due(tmp_path):
             due(strange)
 
 
+def test_the_owner_hears_of_every_failure():
+    # GitHub only tells whoever started the run, and these are started by the clock.
+    for name in ("daily.yml", "clock.yml"):
+        jobs = _load(ROOT / ".github" / "workflows" / name)["jobs"]
+        alert = jobs.pop("alert")
+        assert alert["uses"] == "./.github/workflows/alert.yml"
+        needs = alert["needs"] if isinstance(alert["needs"], list) else [alert["needs"]]
+        assert set(needs) == set(jobs), name
+        assert "'failure'" in alert["if"] and "'cancelled'" in alert["if"]
+
+
+def test_a_failure_opens_one_issue_and_the_next_ones_are_added_to_it(tmp_path):
+    [(_, step)] = _steps(_load(ROOT / ".github" / "workflows" / "alert.yml"))
+    log = tmp_path / "log"
+    gh = tmp_path / "gh"
+
+    def alert(open_issue: str) -> str:
+        log.write_text("")
+        gh.write_text(
+            f'#!/bin/sh\necho "$*" >> {log}\ncase "$*" in *state=open*) echo "{open_issue}";; esac\n'
+        )
+        gh.chmod(0o755)
+        env = {
+            "PATH": f"{tmp_path}:/usr/bin:/bin",
+            "GITHUB_REPOSITORY": "owner/repo",
+            "OWNER": "owner",
+            "WHAT": "Daily edition",
+            "RUN_URL": "https://github.com/owner/repo/actions/runs/1",
+        }
+        subprocess.run(["bash", "-e", "-c", step["run"]], env=env, capture_output=True, check=True)
+        return log.read_text().splitlines()[-1]
+
+    first = alert(open_issue="")
+    assert first.startswith("api -X POST repos/owner/repo/issues -f title=Daily edition failed")
+    assert "assignees[]=owner" in first and "actions/runs/1" in first
+    assert alert(open_issue="7").startswith("api -X POST repos/owner/repo/issues/7/comments")
+
+
 def test_the_clock_never_runs_without_waiting(tmp_path):
     clock = _load(ROOT / ".github" / "workflows" / "clock.yml")
     assert clock["concurrency"] == {"group": "clock", "cancel-in-progress": False}
@@ -149,7 +187,8 @@ def test_the_clock_never_runs_without_waiting(tmp_path):
     assert schedule["timezone"] == "Europe/Madrid"
     first, last = map(int, schedule["cron"].split()[1].split("-"))
     assert all(first <= slot.hour < last for slot in Schedule.load().slots)
-    [job] = clock["jobs"].values()
+    assert set(clock["jobs"]) == {"tick", "alert"}
+    job = clock["jobs"]["tick"]
     assert job["environment"] == "clock" and job["if"] == "github.ref == 'refs/heads/main'"
     # It can start runs, so it runs nothing but these two steps.
     assert job["permissions"] == {"actions": "write"}
