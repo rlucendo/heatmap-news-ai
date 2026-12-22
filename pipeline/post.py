@@ -67,6 +67,8 @@ def compose(
         "edition": day,
         "caption": "\n\n".join([*(markup for _, markup in stories), AI_NOTICE]),
         "button": {"text": BUTTON, "url": link_to(day, None, site_url, app_url)},
+        # The bot whose main mini app the links open, if any.
+        "app": app_url,
         # Where to see that the edition is already published.
         "published_at": f"{site_url}data/editions.json",
     }

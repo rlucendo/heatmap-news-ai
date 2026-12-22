@@ -55,7 +55,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 - [x] GitHub Pages with "GitHub Actions" as the source. The site is public since Dec 21, 2026, when it was deployed by hand with edition 0.
 - [x] The domain `ainewsmap.app`, since Dec 22, 2026. It's set in the Pages settings, so the repo has no `CNAME` file, and its address is in `config/site.yaml`. The first address, `rlucendo.github.io/heatmap-news-ai`, redirects to it.
 - [x] First real run of `daily.yml` on Dec 22, 2026: 30 items for $0.035. From then on it runs by itself.
-- [ ] Telegram: the environment `telegram` is ready. To turn the channel on, the owner checks a post in the test channel and creates the repo variable `TELEGRAM_ENABLED` with the value `true`. Then the channel gets a link in the footer of the site and in the README.
+- [ ] Telegram: the environment `telegram` is ready. The bot is `@ainewsmap_bot`, and its main mini app, set in @BotFather, is the site. To turn the channel on, the owner checks a post in the test channel and creates the repo variable `TELEGRAM_ENABLED` with the value `true`. Then the channel gets a link in the footer of the site and in the README.
 - [ ] Removal request form: the owner creates it and its link goes in `config/site.yaml`. Until then, the About page points to the issues of the repo.
 - [x] GitHub connected to Claude Code. The Claude GitHub App isn't installed: a public repo doesn't need it to clone or push branches. Install it if a push fails or if PR Auto-fix is wanted.
 - [x] Starter kit uploaded (if you're reading this in the repo).

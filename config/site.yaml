@@ -6,7 +6,7 @@ url: https://ainewsmap.app/
 # The bot of the Telegram channel, as https://t.me/name. Its main mini app, set in @BotFather,
 # is this site, so the links of the posts open inside Telegram. While it's empty they go to
 # the site, and Telegram asks before opening them in the browser.
-telegram_app: ""
+telegram_app: https://t.me/ainewsmap_bot
 
 # Form for removal requests (an https link). While it's empty, the About page sends people
 # to the issues of the repo, which are public. Don't write an email address here.
