@@ -1,8 +1,8 @@
-"""What a scheduled run has to do.
+"""What a run has to do now.
 
 GitHub can start a scheduled run hours late, or never, so a run doesn't trust the time it
-was planned for. The workflow starts every half hour, and each run looks at the clock and
-at today's edition: it builds the edition, updates it or, almost always, does nothing.
+was planned for. The workflow starts every twenty minutes, and each run looks at the clock
+and at today's edition: it builds the edition, updates it or, almost always, does nothing.
 """
 
 from __future__ import annotations
@@ -42,7 +42,7 @@ def due(
 ) -> str:
     """ "build", "update" or "none", for today's edition as it is now.
 
-    `failures` are the start times of the scheduled runs that failed. They could have spent
+    `failures` are the start times of the runs that failed. They could have spent
     money before failing, so a slot isn't tried forever.
     """
     today = now.astimezone(EDITION_TZ).date()

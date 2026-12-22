@@ -60,7 +60,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 ## Known risks
 
 - If GitHub rejects pushing files under `.github/workflows/` from the session because of permissions, put the content in the PR and the owner creates the file by hand on the GitHub website.
-- GitHub starts scheduled runs late. The first one of the project, on Dec 22, 2026, came almost eight hours late. `daily.yml` starts every half hour and does what is due, which covers late and lost runs, but not a GitHub that starts nothing for hours. If that happens often, the workflow needs an outside clock that calls `workflow_dispatch`.
+- GitHub starts scheduled runs late. The first one of the project, on Dec 22, 2026, came almost eight hours late. `clock.yml` avoids the schedule: it waits with the timer of the `clock` environment and starts itself again. If the editions stop, look at the runs of "Clock" in Actions and run it by hand to start the chain again.
 - A feed can move or stop without an error, as AINews did in September 2026. The manual "Check sources" workflow in Actions shows the latest entry of each source; update the `status` column (`to test`, `tested`, `discarded`, `out of MVP`) when one goes quiet.
 - Claude decides whether a story was already published and whether it adds something. The run summary lists what it leaves out for that reason: check it when a story is missing.
 

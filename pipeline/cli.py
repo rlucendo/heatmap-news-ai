@@ -299,7 +299,7 @@ def run_command(args: argparse.Namespace) -> int:
 
 
 def due_command(args: argparse.Namespace) -> int:
-    """Say what a scheduled run has to do now, as `action=build|update|none`."""
+    """Say what a run of daily.yml has to do now, as `action=build|update|none`."""
     now = args.now or datetime.now(UTC)
     path = args.data / "editions" / f"{edition_id_for(now)}.json"
     action = due(
@@ -375,14 +375,14 @@ def main(argv: list[str] | None = None) -> int:
     run_parser.add_argument("--summary", help="append a Markdown summary to this file")
     run_parser.set_defaults(handler=run_command)
 
-    due_parser = commands.add_parser("due", help="what a scheduled run has to do now: build, update or none")
+    due_parser = commands.add_parser("due", help="what daily.yml has to do now: build, update or none")
     due_parser.add_argument(
         "--now", type=_parse_now, help="pretend to run at this time (ISO 8601 with offset)"
     )
     due_parser.add_argument(
         "--data", type=Path, default=DEFAULT_DATA_DIR, help="published data (default: data)"
     )
-    due_parser.add_argument("--failed", default="", help="start times of the scheduled runs that failed")
+    due_parser.add_argument("--failed", default="", help="start times of the runs that failed")
     due_parser.set_defaults(handler=due_command)
 
     archive_parser = commands.add_parser(
