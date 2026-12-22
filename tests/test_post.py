@@ -8,10 +8,11 @@ from html import unescape
 from pathlib import Path
 
 import pytest
+import yaml
 
-from pipeline.build_site import build
+from pipeline.build_site import SITE_CONFIG, build
 from pipeline.enrich import LIMITS
-from pipeline.post import MAX_CAPTION, POST, compose
+from pipeline.post import MAX_CAPTION, MAX_START, POST, compose
 from pipeline.share_image import draw
 
 SITE = "https://ainewsmap.app/"
@@ -36,6 +37,24 @@ def test_the_post_has_the_top_three_and_a_button_to_the_map_of_the_day(edition, 
     ]
     assert post["button"] == {"text": "Open the full map", "url": f"{SITE}?d=2026-12-21"}
     assert set(re.findall(r'href="(https://[^/"]+/)', post["caption"])) == {SITE}
+
+
+def test_with_the_app_every_link_opens_inside_telegram(edition, rubric):
+    app = "https://t.me/examplebot"
+    post = compose(edition, rubric, SITE, app)
+    links = re.findall(r'href="([^"]+)"', post["caption"])
+    assert links[0] == f"{app}?startapp=2026-12-21_perplexity-eng" and len(links) == 3
+    assert post["button"]["url"] == f"{app}?startapp=2026-12-21"
+    assert all(re.fullmatch(r"[\w-]{1,64}", link.split("startapp=")[1]) for link in links)
+    # The name of a story always fits: its id comes from a name of 48 characters at most.
+    assert len("2026-12-21_") + LIMITS["short_name"] + len("-99") <= MAX_START
+    edition["items"][0]["id"] = "a" * 60
+    assert f'href="{app}?startapp=2026-12-21">' in compose(edition, rubric, SITE, app)["caption"]
+
+
+def test_the_app_in_the_config_is_a_bot():
+    app = yaml.safe_load(SITE_CONFIG.read_text(encoding="utf-8"))["telegram_app"]
+    assert re.fullmatch(r"(https://t\.me/\w+bot)?", app, re.IGNORECASE)
 
 
 @pytest.mark.parametrize("stories", [1, 2])

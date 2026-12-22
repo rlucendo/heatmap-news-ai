@@ -559,3 +559,25 @@ def test_the_page_only_runs_its_own_files(browser, site_url, path):
     assert attempts == {"script": False, "image": False, "parsed": False, "request": False}
     assert any("example.com" in text for text in blocked)
     page.close()
+
+
+def test_a_link_from_telegram_opens_its_story(open_page, two_editions_url):
+    # As Telegram opens it: the story in the query, and the account of the reader after the "#".
+    account = "#tgWebAppData=user%3D%257B%2522id%2522%253A1%257D&tgWebAppVersion=9.1&tgWebAppPlatform=ios"
+    page = open_page(f"{two_editions_url}?tgWebAppStartParam=2026-12-21_freehand{account}", phone=True)
+    freehand = next(item for item in EDITION_0["items"] if item["id"] == "freehand")
+    assert page.locator("#det h2").inner_text() == freehand["title"]
+    assert page.locator("h1").inner_text() == "Monday, Dec 21"
+    assert page.url.endswith("/?d=2026-12-21&item=freehand")
+
+    day = open_page(f"{two_editions_url}?tgWebAppStartParam=2026-12-21{account}", phone=True)
+    assert day.url.endswith("/?d=2026-12-21") and day.locator("#det").is_hidden()
+
+
+@pytest.mark.parametrize(
+    "start", ["", "?tgWebAppStartParam=x%22%3E%3Cb%3E", "?tgWebAppStartParam=2026-12-21_A%20b"]
+)
+def test_a_strange_link_from_telegram_opens_the_latest_edition(open_page, two_editions_url, start):
+    page = open_page(f"{two_editions_url}{start}#tgWebAppData=user", phone=True)
+    assert page.locator("h1").inner_text() == "Tuesday, Dec 22"
+    assert "tgWebApp" not in page.url
