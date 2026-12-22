@@ -100,8 +100,11 @@ def test_news_about_a_story_of_this_morning_gets_its_own_id(morning, rubric):
     assert check_edition(updated, rubric) == []
 
 
-def test_without_anything_new_the_edition_stays_the_same(morning, rubric):
-    assert _update(morning, rubric) is morning
+def test_without_anything_new_only_the_time_changes(morning, rubric):
+    updated = _update(morning, rubric)
+    # It says until when the news were read, so nobody reads them again.
+    assert updated["published_at"] == "2026-12-21T13:30:00+01:00"
+    assert updated["items"] == morning["items"]
 
 
 def test_only_an_edition_with_items_can_be_updated(morning):

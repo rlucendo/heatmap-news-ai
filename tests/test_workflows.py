@@ -2,11 +2,13 @@
 
 import re
 import subprocess
+import tempfile
 from pathlib import Path
 
 import pytest
 import yaml
 
+from pipeline.schedule import Schedule
 from pipeline.validate import ROOT
 
 WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
@@ -52,19 +54,26 @@ def test_only_the_daily_build_step_gets_the_claude_key():
     daily = _load(ROOT / ".github" / "workflows" / "daily.yml")
     users = [(job, step.get("name")) for job, step in _steps(daily) if re.search(r"secrets\.\w", str(step))]
     assert users == [("build", "Build the edition")]
-    assert "contents" not in daily["jobs"]["build"].get("permissions", {})
+    assert "write" not in daily["jobs"]["build"]["permissions"].values()
 
 
 def test_daily_runs_in_madrid_time_and_defaults_to_a_dry_run():
     daily = _load(ROOT / ".github" / "workflows" / "daily.yml")
-    schedule = daily["on"]["schedule"]
-    assert [entry["cron"] for entry in schedule] == ["43 7 * * *", "13 13 * * *", "13 20 * * *"]
-    assert {entry["timezone"] for entry in schedule} == {"Europe/Madrid"}
-    # Every run but the first adds to the edition, and they share a dollar a day.
-    steps = {step["name"]: step for step in daily["jobs"]["build"]["steps"] if "name" in step}
-    assert f"github.event.schedule != '{schedule[0]['cron']}'" in steps["Mode"]["env"]["UPDATE"]
-    update, first = re.findall(r"'(\d\.\d+)'", steps["Build the edition"]["env"]["MAX_DAILY_USD"])
-    assert float(first) + 2 * float(update) <= 1
+    [schedule] = daily["on"]["schedule"]
+    assert schedule["timezone"] == "Europe/Madrid"
+    # There is a run at every time of the day that config/pipeline.yaml plans.
+    minutes, hours = schedule["cron"].split()[:2]
+    first, last = map(int, hours.split("-"))
+    for slot in Schedule.load().slots:
+        assert str(slot.minute) in minutes.split(",") and first <= slot.hour <= last
+    # The three runs of a day that do something share a dollar.
+    build = daily["jobs"]["build"]
+    steps = {step["name"]: step for step in build["steps"] if "name" in step}
+    update, first_run = re.findall(r"'(\d\.\d+)'", steps["Build the edition"]["env"]["MAX_DAILY_USD"])
+    assert float(first_run) + 2 * float(update) <= 1
+    # A run that waited in the queue must see the edition that the one before published.
+    assert build["steps"][0]["with"]["ref"] == "${{ github.ref }}"
+    assert build["permissions"] == {"contents": "read", "actions": "read"}
     assert daily["on"]["workflow_dispatch"]["inputs"]["dry_run"]["default"] is True
     # The job that can write runs no pipeline code.
     publish = daily["jobs"]["publish"]
@@ -83,18 +92,44 @@ def test_a_dry_run_or_a_rehearsal_never_publishes():
     for job in ("publish", "deploy"):
         assert daily["jobs"][job]["if"] == "needs.build.outputs.publish == 'true'"
     steps = {step["name"]: step for step in daily["jobs"]["build"]["steps"] if "name" in step}
-    mode = steps["Mode"]["run"]
+    assert steps["Build the edition"]["if"] == "steps.mode.outputs.action != 'none'"
     for dry_run, rehearsal, expected in [
         ("true", "false", "false"),
         ("false", "true", "false"),
         ("true", "true", "false"),
         ("false", "false", "true"),
     ]:
-        env = {
-            "DRY_RUN": dry_run,
-            "REHEARSAL": rehearsal,
-            "GITHUB_OUTPUT": "/dev/stdout",
-            "PATH": "/usr/bin:/bin",
-        }
-        output = subprocess.run(["bash", "-c", mode], env=env, capture_output=True, text=True, check=True)
-        assert output.stdout.split() == [f"dry_run={dry_run}", f"publish={expected}", "update=false"]
+        output = _mode(steps["Mode"]["run"], DRY_RUN=dry_run, REHEARSAL=rehearsal)
+        assert output == {"dry_run": dry_run, "publish": expected, "action": "build"}
+
+
+def _mode(script: str, path: str = "/usr/bin:/bin", **env) -> dict[str, str]:
+    """Run the Mode step and return what it writes to $GITHUB_OUTPUT."""
+    with tempfile.NamedTemporaryFile("r", encoding="utf-8") as output:
+        defaults = {"DRY_RUN": "false", "REHEARSAL": "false", "UPDATE": "false", "SCHEDULED": "false"}
+        environment = {**defaults, **env, "GITHUB_OUTPUT": output.name, "PATH": path}
+        subprocess.run(["bash", "-e", "-c", script], env=environment, capture_output=True, check=True)
+        return dict(line.split("=", 1) for line in output.read().splitlines())
+
+
+def test_a_scheduled_run_does_only_what_is_due(tmp_path):
+    daily = _load(ROOT / ".github" / "workflows" / "daily.yml")
+    script = next(s["run"] for s in daily["jobs"]["build"]["steps"] if s.get("name") == "Mode")
+    (tmp_path / "gh").write_text("#!/bin/sh\necho 2026-12-22T12:13:00Z\necho 2026-12-22T12:43:00Z\n")
+    python = tmp_path / "python"
+    path = f"{tmp_path}:/usr/bin:/bin"
+    (tmp_path / "gh").chmod(0o755)
+
+    def scheduled(answer: str) -> dict[str, str]:
+        # It answers only if it gets the times of the failed runs from GitHub.
+        python.write_text(f'#!/bin/sh\n[ "$(echo "$5" | wc -l)" = 2 ] && echo "{answer}"\n')
+        python.chmod(0o755)
+        return _mode(script, path, SCHEDULED="true", GITHUB_REPOSITORY="owner/repo")
+
+    assert scheduled("action=build") == {"dry_run": "false", "publish": "true", "action": "build"}
+    assert scheduled("action=update") == {"dry_run": "false", "publish": "true", "action": "update"}
+    assert scheduled("action=none") == {"dry_run": "false", "publish": "false", "action": "none"}
+    # Without a clear answer the run stops: it must never end in a paid edition.
+    for strange in ("", "action=", "action=maybe"):
+        with pytest.raises(subprocess.CalledProcessError):
+            scheduled(strange)

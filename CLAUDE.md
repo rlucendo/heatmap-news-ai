@@ -48,6 +48,7 @@ Before starting any new task, read:
 - `python -m pipeline enrich --dry-run`: classifies, scores and describes each group with recorded Claude answers from `tests/fixtures/claude/`; writes `out/enrich/`. Without `--dry-run` it calls the Claude API, which only happens in Actions.
 - `python -m pipeline run --dry-run`: full pipeline with fixtures and recorded Claude answers; writes the edition to `out/data/editions/`, never to `data/`.
 - `python -m pipeline run`: real run, only in Actions (`daily.yml`, with `ANTHROPIC_API_KEY`); writes `data/editions/YYYY-MM-DD.json`.
-- `python -m pipeline run --update`: adds what's new to today's edition instead of building it again; `daily.yml` uses it at 13:30 and 20:30.
+- `python -m pipeline run --update`: adds what's new to today's edition instead of building it again.
+- `python -m pipeline due`: says what a scheduled run of `daily.yml` has to do now: `build`, `update` or `none`.
 - `python -m pipeline archive`: applies `config/blocklist.yaml` to the editions in `data/` and rebuilds `data/index-YYYY.json` and `data/entities.json` from them.
 - `make serve`: builds the site into `_site/` and serves it at http://127.0.0.1:8000/.

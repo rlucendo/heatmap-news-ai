@@ -38,6 +38,7 @@ from pipeline.fetch import fetch_all, summary_markdown
 from pipeline.history import History
 from pipeline.http import FixtureClient, HttpClient
 from pipeline.models import Cluster, Item
+from pipeline.schedule import Schedule, due
 from pipeline.signals import score_clusters
 from pipeline.sources import SOURCES_PATH, SourceConfig, load_sources
 from pipeline.update import can_be_updated, update_edition
@@ -238,8 +239,10 @@ def run_command(args: argparse.Namespace) -> int:
         enriched, repeated = answers["items"], answers["repeated"]
     note = settings.failed_note if failure else None
     published_ids = History.load(args.data, edition_id_for(now), days=0).ids
-    if updating:
-        # If a step failed there's nothing to add, and the edition stays as it was.
+    if updating and failure:
+        # It stays as it was, also its time, so that another run can try again.
+        edition = current
+    elif updating:
         edition = update_edition(
             current,
             enriched,
@@ -292,6 +295,21 @@ def run_command(args: argparse.Namespace) -> int:
     if github_output:
         with open(github_output, "a", encoding="utf-8") as f:
             f.write(f"edition={edition['edition_id']}\ndegraded={'true' if failure else 'false'}\n")
+    return 0
+
+
+def due_command(args: argparse.Namespace) -> int:
+    """Say what a scheduled run has to do now, as `action=build|update|none`."""
+    now = args.now or datetime.now(UTC)
+    path = args.data / "editions" / f"{edition_id_for(now)}.json"
+    action = due(
+        now,
+        load_json(path) if path.is_file() else None,
+        Schedule.load(),
+        EditionSettings.load().failed_note,
+        [_parse_now(moment) for moment in args.failed.split()],
+    )
+    print(f"action={action}")
     return 0
 
 
@@ -356,6 +374,16 @@ def main(argv: list[str] | None = None) -> int:
     )
     run_parser.add_argument("--summary", help="append a Markdown summary to this file")
     run_parser.set_defaults(handler=run_command)
+
+    due_parser = commands.add_parser("due", help="what a scheduled run has to do now: build, update or none")
+    due_parser.add_argument(
+        "--now", type=_parse_now, help="pretend to run at this time (ISO 8601 with offset)"
+    )
+    due_parser.add_argument(
+        "--data", type=Path, default=DEFAULT_DATA_DIR, help="published data (default: data)"
+    )
+    due_parser.add_argument("--failed", default="", help="start times of the scheduled runs that failed")
+    due_parser.set_defaults(handler=due_command)
 
     archive_parser = commands.add_parser(
         "archive", help="rebuild the index and entities files from the editions"

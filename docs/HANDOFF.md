@@ -47,7 +47,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 - [x] `ANTHROPIC_API_KEY` secret created in Actions.
 - [ ] Monthly spending limit in the Console workspace: to be confirmed.
 - [x] GitHub Pages with "GitHub Actions" as the source. The site is public at https://rlucendo.github.io/heatmap-news-ai/ since Dec 21, 2026, deployed by hand with edition 0.
-- [x] First real run of `daily.yml` on Dec 22, 2026: 30 items for $0.035. From then on it runs every morning.
+- [x] First real run of `daily.yml` on Dec 22, 2026: 30 items for $0.035. From then on it runs by itself.
 - [ ] Removal request form: the owner creates it and its link goes in `config/site.yaml`. Until then, the About page points to the issues of the repo.
 - [x] GitHub connected to Claude Code. The Claude GitHub App isn't installed: a public repo doesn't need it to clone or push branches. Install it if a push fails or if PR Auto-fix is wanted.
 - [x] Starter kit uploaded (if you're reading this in the repo).
@@ -59,6 +59,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 ## Known risks
 
 - If GitHub rejects pushing files under `.github/workflows/` from the session because of permissions, put the content in the PR and the owner creates the file by hand on the GitHub website.
+- GitHub starts scheduled runs late. The first one of the project, on Dec 22, 2026, came almost eight hours late. `daily.yml` starts every half hour and does what is due, which covers late and lost runs, but not a GitHub that starts nothing for hours. If that happens often, the workflow needs an outside clock that calls `workflow_dispatch`.
 - A feed can move or stop without an error, as AINews did in September 2026. The manual "Check sources" workflow in Actions shows the latest entry of each source; update the `status` column (`to test`, `tested`, `discarded`, `out of MVP`) when one goes quiet.
 - Claude decides whether a story was already published and whether it adds something. The run summary lists what it leaves out for that reason: check it when a story is missing.
 

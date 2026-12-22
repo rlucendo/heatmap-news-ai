@@ -1,5 +1,12 @@
 # Pipeline settings that aren't part of the rubric.
 
+schedule:
+  # Madrid times. The first builds the edition and the others add what's new. They're
+  # shortly before 08:00, 13:30 and 20:30 because an edition takes about ten minutes.
+  slots: ["07:43", "13:13", "20:13"]
+  # Runs that can fail for one of those times before leaving it for the next one.
+  max_attempts: 2
+
 community:
   # Anyone can post on Hacker News or GitHub, and most posts go unnoticed. Theirs need some
   # attention to be considered: at least this much of the signal of their adapter.
