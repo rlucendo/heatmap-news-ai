@@ -233,6 +233,7 @@ Tests on every push and PR. No secrets.
 - No workflow triggered by a PR has access to secrets.
 - Third-party actions are pinned to a SHA.
 - The frontend escapes all text that comes from the JSON (use `textContent`; never `innerHTML` with unescaped data), because the titles come from external websites.
+- The pages carry a content policy (`Content-Security-Policy`, in a `<meta>` because GitHub Pages can't send headers): they only run, load and call files of the site itself, and they can't turn text into HTML or code. The browser tests run with it.
 - No personal data is stored.
 
 ## Source policy

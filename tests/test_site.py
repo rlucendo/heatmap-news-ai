@@ -4,6 +4,7 @@ import copy
 import json
 
 import pytest
+from playwright.sync_api import expect
 
 from pipeline.sources import load_sources
 from pipeline.validate import ROOT
@@ -86,9 +87,9 @@ def test_the_whole_map_fits_in_the_first_screen(open_page, site_url):
     page = open_page(site_url)
     for width, height in ((1440, 900), (1280, 720)):
         page.set_viewport_size({"width": width, "height": height})
-        page.wait_for_function(
-            "() => document.querySelector('#box').getBoundingClientRect().bottom + scrollY <= innerHeight"
-        )
+        page.wait_for_timeout(100)  # The map is drawn again after the window changes.
+        box = page.locator("#box").bounding_box()
+        assert box["y"] + box["height"] <= height
         assert _stories(page) == 23
 
 
@@ -375,7 +376,7 @@ def test_navigation_between_editions(open_page, two_editions_url):
 
     page.keyboard.press("ArrowLeft")
     page.wait_for_url("**?d=2026-12-21")
-    page.wait_for_function("document.querySelectorAll('#rank li').length === 23")
+    expect(page.locator("#rank li")).to_have_count(23)
     assert page.locator("#next").get_attribute("aria-label") == "Next edition, Dec 22"
     assert page.locator("#prev").get_attribute("aria-disabled") == "true"
     page.keyboard.press("ArrowRight")
@@ -388,7 +389,7 @@ def test_the_strip_moves_with_an_old_edition_and_keeps_the_filters(open_page, se
     assert page.locator("#cal a").count() == 1
     page.locator("#prev").click()
     page.wait_for_url("**?d=2026-12-21&type=tool")
-    page.wait_for_function("document.querySelectorAll('#rank li').length === 7")
+    expect(page.locator("#rank li")).to_have_count(7)
     # The year, because it isn't the one of the latest edition.
     assert page.locator("h1").inner_text() == "Monday, Dec 21, 2026"
     assert [day.split()[1] for day in page.locator("#cal li").all_inner_texts()] == [
@@ -525,3 +526,36 @@ def test_the_page_has_an_icon(open_page, site_url):
     page = open_page(site_url)
     for icon in page.locator("link[rel=icon], link[rel=apple-touch-icon]").all():
         assert page.request.get(site_url + icon.get_attribute("href")).ok
+
+
+@pytest.mark.parametrize("path", ["", "about.html"])
+def test_the_page_only_runs_its_own_files(browser, site_url, path):
+    page = browser.new_page()
+    blocked: list[str] = []
+    page.on(
+        "console", lambda msg: blocked.append(msg.text) if "Content Security Policy" in msg.text else None
+    )
+    page.goto(site_url + path)
+    page.wait_for_load_state("networkidle")
+    # Nothing of the site needs what the policy forbids.
+    assert blocked == []
+    # A script that got into the page, an image that calls another site and HTML from a text.
+    attempts = page.evaluate(
+        """async () => {
+          const script = document.createElement('script');
+          try { script.textContent = 'window.pwned = 1'; document.head.append(script); } catch {}
+          const image = new Image();
+          const loaded = new Promise((done) => {
+            image.onload = () => done(true);
+            image.onerror = () => done(false);
+          });
+          image.src = 'https://example.com/pixel.png';
+          let parsed = true;
+          try { document.body.insertAdjacentHTML('beforeend', '<b>x</b>'); } catch { parsed = false; }
+          const request = await fetch('https://example.com/').then(() => true, () => false);
+          return { script: window.pwned === 1, image: await loaded, parsed, request };
+        }"""
+    )
+    assert attempts == {"script": False, "image": False, "parsed": False, "request": False}
+    assert any("example.com" in text for text in blocked)
+    page.close()

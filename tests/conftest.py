@@ -129,7 +129,8 @@ def open_page(browser):
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
         page.goto(url)
-        page.wait_for_function("document.querySelector('#box').children.length > 0")
+        # Not wait_for_function(): it runs text as code, and the policy of the site forbids it.
+        page.locator("#box > *").first.wait_for(state="attached")
         pages.append((page, errors))
         return page
 
