@@ -1,7 +1,8 @@
 name: Daily edition
 
 # Builds the edition every morning and publishes it. Twice more a day it adds what's new
-# to that edition, which keeps growing until the next morning.
+# to that edition, which keeps growing until the next morning. Runs start every half hour
+# and do only what is due.
 # - build: runs the pipeline. It is the only step that gets the Claude API key, and its
 #   token can only read the repo.
 # - publish: commits the edition to main. It can write, but has no key and runs no
@@ -12,13 +13,10 @@ name: Daily edition
 # and not published, to see the effect of a change.
 on:
   schedule:
-    # Ready by 08:00, 13:30 and 20:30 in Madrid, all year round. An edition takes about
-    # ten minutes. GitHub can delay runs at the top of the hour, so these avoid it.
-    - cron: "43 7 * * *"
-      timezone: "Europe/Madrid"
-    - cron: "13 13 * * *"
-      timezone: "Europe/Madrid"
-    - cron: "13 20 * * *"
+    # Every half hour of the day in Madrid. GitHub can start a run hours late, or drop it,
+    # so each one checks what today's edition needs (schedule in config/pipeline.yaml) and
+    # almost all of them end there, without calling the API.
+    - cron: "13,43 7-22 * * *"
       timezone: "Europe/Madrid"
   workflow_dispatch:
     inputs:
@@ -46,6 +44,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      # To count the runs of today that failed.
+      actions: read
     outputs:
       publish: ${{ steps.mode.outputs.publish }}
       edition: ${{ steps.pipeline.outputs.edition }}
@@ -53,6 +55,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # The latest commit, not the one of when the run was queued: another run may have
+          # just published the edition.
+          ref: ${{ github.ref }}
           persist-credentials: false
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -69,22 +74,33 @@ jobs:
         env:
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
           REHEARSAL: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish }}
-          # The first run of the day builds the edition; the others add to it.
-          UPDATE: ${{ github.event_name == 'schedule' && github.event.schedule != '43 7 * * *' || inputs.update == true }}
+          UPDATE: ${{ github.event_name == 'workflow_dispatch' && inputs.update }}
+          SCHEDULED: ${{ github.event_name == 'schedule' }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          action=$([ "$UPDATE" = "true" ] && echo update || echo build)
+          if [ "$SCHEDULED" = "true" ]; then
+            failed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/runs?event=schedule&status=failure&per_page=20" --jq '.workflow_runs[].run_started_at')
+            action=$(python -m pipeline due --failed "$failed" | sed -n 's/^action=//p')
+          fi
+          case "$action" in
+            build|update|none) echo "Today's edition needs: $action" ;;
+            *) echo "::error::Unexpected action: '$action'"; exit 1 ;;
+          esac
           dry_run=$([ "$DRY_RUN" = "true" ] && echo true || echo false)
-          publish=$([ "$DRY_RUN" = "true" ] || [ "$REHEARSAL" = "true" ] && echo false || echo true)
+          publish=$([ "$DRY_RUN" = "true" ] || [ "$REHEARSAL" = "true" ] || [ "$action" = "none" ] && echo false || echo true)
           echo "dry_run=$dry_run" >> "$GITHUB_OUTPUT"
           echo "publish=$publish" >> "$GITHUB_OUTPUT"
-          echo "update=$([ "$UPDATE" = "true" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "action=$action" >> "$GITHUB_OUTPUT"
 
       - name: Build the edition
         id: pipeline
+        if: steps.mode.outputs.action != 'none'
         env:
           DRY_RUN: ${{ steps.mode.outputs.dry_run }}
-          UPDATE: ${{ steps.mode.outputs.update }}
+          ACTION: ${{ steps.mode.outputs.action }}
           # A dollar a day between the three runs. The first one has the most to read.
-          MAX_DAILY_USD: ${{ steps.mode.outputs.update == 'true' && '0.20' || '0.60' }}
+          MAX_DAILY_USD: ${{ steps.mode.outputs.action == 'update' && '0.20' || '0.60' }}
           # Read-only token, for the GitHub search API.
           GITHUB_TOKEN: ${{ github.token }}
           # The key goes only to real runs.
@@ -92,11 +108,11 @@ jobs:
         run: |
           options=(--summary "$GITHUB_STEP_SUMMARY")
           if [ "$DRY_RUN" = "true" ]; then options+=(--dry-run); fi
-          if [ "$UPDATE" = "true" ]; then options+=(--update); fi
+          if [ "$ACTION" = "update" ]; then options+=(--update); fi
           python -m pipeline run "${options[@]}"
 
       - name: Show the edition of a rehearsal
-        if: steps.mode.outputs.dry_run != 'true' && steps.mode.outputs.publish != 'true'
+        if: steps.pipeline.outcome == 'success' && steps.mode.outputs.dry_run != 'true' && steps.mode.outputs.publish != 'true'
         env:
           EDITION: ${{ steps.pipeline.outputs.edition }}
         run: cat "data/editions/${EDITION}.json"

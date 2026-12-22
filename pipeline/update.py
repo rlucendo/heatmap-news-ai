@@ -6,6 +6,8 @@ published since the last one, and the map grows:
 - a new story joins when it is among the most relevant of the day;
 - another outlet that covers a story already on the map adds its link, and its coverage.
 
+`published_at` moves even when there is nothing new: it says until when the news were read.
+
 Each new item carries `added`, the time of the update, so that readers can see it.
 """
 
@@ -55,8 +57,6 @@ def update_edition(
     room = settings.max_items_updated - len(items)
     joining = [item for item in new if item["relevance"] >= needed][: max(0, room)]
 
-    if not joining and items == edition["items"]:
-        return edition
     items += [{**item, "added": stamp} for item in joining]
     items.sort(key=lambda item: (-item["relevance"], item["short_name"].lower()))
     updated.update(schema_version=2, published_at=stamp)

@@ -22,7 +22,7 @@ Publish every morning, with no manual work, a visual map of what's new in the AI
 ## Architecture
 
 ```
-GitHub Actions (daily cron, 08:00 Europe/Madrid)
+GitHub Actions (08:00, 13:30 and 20:30, Europe/Madrid)
   └─ pipeline (Python)
        1. fetch       RSS and APIs from config/sources.csv → raw items
        2. normalize   canonical URL, date, source, title, short excerpt
@@ -177,8 +177,9 @@ How it behaves:
 
 ### `daily.yml`
 
-- Triggers: a `schedule` at 07:43, 13:13 and 20:13 with `timezone: "Europe/Madrid"`, so that the map is ready by 08:00, 13:30 and 20:30 (an edition takes about ten minutes; GitHub handles daylight saving time, and can delay runs at the top of the hour) and `workflow_dispatch` with a boolean `dry_run` input that defaults to `true`, and a `publish` one: with both off it's a rehearsal, a real edition that is shown in the log and not published. A dry run uses the fixtures and recorded answers and publishes nothing. `concurrency` keeps two runs from overlapping.
-- The first run of the day builds the edition. The other two run with `--update` and add what was published since the last one, so only the new items are paid for. The three share a dollar a day: $0.60 for the first and $0.20 for each update.
+- Triggers: a `schedule` every half hour from 07:13 to 22:43 with `timezone: "Europe/Madrid"`, and `workflow_dispatch` with a boolean `dry_run` input that defaults to `true`, and a `publish` one: with both off it's a rehearsal, a real edition that is shown in the log and not published. A dry run uses the fixtures and recorded answers and publishes nothing. `concurrency` keeps two runs from overlapping.
+- **What is due.** GitHub can start a scheduled run hours late, or drop it: on Dec 22, 2026 the one of 07:43 started at 15:37. So a run doesn't trust the time it was planned for. `python -m pipeline due` (`schedule.py`) compares the clock and today's edition with the times in `config/pipeline.yaml` (07:43, 13:13 and 20:13, so that the map is ready around 08:00, 13:30 and 20:30) and answers `build`, `update` or `none`. Almost all runs answer `none` and end in seconds, without calling the API. If the first one is lost, the next builds the edition. A time that fails twice is left for the next one, because a run can spend money before failing.
+- The first run that does something builds the edition. The others run with `--update` and add what was published since the last one, so only the new items are paid for. The three share a dollar a day: $0.60 for the first and $0.20 for each update.
 - Three jobs keep the secret and the write access apart:
   - **build** (read-only token): `python -m pipeline run`. Only this step gets `ANTHROPIC_API_KEY`, and only on real runs. The edition goes to the next job as an artifact.
   - **publish** (`contents: write`, no secrets, no pipeline code): commits the edition to `main` as `github-actions[bot]`, with the message `chore(data): publish edition YYYY-MM-DD`.
