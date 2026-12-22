@@ -1,0 +1,4 @@
+# To work on the repo and run the tests.
+-r preview.in
+pytest==9.2.0
+ruff==0.17.8

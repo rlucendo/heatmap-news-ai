@@ -1,0 +1,3 @@
+# To draw the image of shared links, in each deploy.
+-r run.in
+playwright==1.63.0

@@ -25,6 +25,7 @@ Before starting any new task, read:
 - **Versioned data schema.** If you change the schema, bump `schema_version` and keep the frontend able to read older editions.
 - **Copyright.** Store only the title, the link and an original 2–3 sentence summary. Never the full text of an article.
 - **Language.** Everything that is published is in English: the site UI, the content the pipeline generates (`title`, `summary`, `why`, `tags`, `date_label`), config (`sources.csv`, `rubric.yaml`, `entities.yaml`), docs (`CLAUDE.md`, `BRIEF.md`, `HANDOFF.md`, `README.md`), code, comments, commit messages, branch names, and PR titles and descriptions. Dates shown to readers use the English format (`Dec 17`). The only thing in Spanish is what you write to the repo owner in the Claude Code conversation.
+- **Dependencies.** The `requirements/*.in` files have what the project uses, and the `.txt` files every library with its fingerprint. Never install in a workflow without `--require-hashes`.
 - **Workflows.** Pin third-party actions to a commit SHA. Minimal permissions per job. No `pull_request_target` triggers.
 
 ## Git and GitHub
@@ -39,7 +40,8 @@ Before starting any new task, read:
 
 ## Commands
 
-- `make install`: installs the pipeline in editable mode with the dev tools (pytest, ruff). Use a Python 3.12 virtualenv.
+- `make install`: installs the libraries and the dev tools (pytest, ruff) in the versions of `requirements/dev.txt`. Use a Python 3.12 virtualenv.
+- `make lock`: writes `requirements/*.txt` again after a change in a `requirements/*.in` file. It needs pip-tools and Python 3.12.
 - `make test`: validates `data/` and runs the tests, including the browser tests (Chromium through Playwright; in a new machine run `python -m playwright install chromium` once).
 - `make lint`: style and formatting checks (`make format` fixes them).
 - `python -m pipeline.validate [DIR]`: checks the editions and the index in `data/` (or `DIR`) against `schemas/` and the rubric.

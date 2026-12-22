@@ -175,3 +175,44 @@ def test_the_clock_never_runs_without_waiting(tmp_path):
     assert not starts_again(minutes=0, others=0)
     # There is never more than one chain.
     assert not starts_again(minutes=20, others=1)
+
+
+REQUIREMENTS = ROOT / "requirements"
+WANTED = re.compile(r"^([A-Za-z0-9._-]+)==(\S+)", re.MULTILINE)
+
+
+def _versions(path: Path) -> dict[str, str]:
+    found = WANTED.findall(path.read_text(encoding="utf-8"))
+    return {re.sub(r"[-_.]+", "-", name).lower(): version for name, version in found}
+
+
+def test_workflows_install_only_locked_libraries():
+    commands = [
+        line.strip()
+        for path in (*WORKFLOWS, ROOT / "Makefile")
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if "pip install" in line
+    ]
+    assert len(commands) == 5
+    for command in commands:
+        assert re.search(r"pip install --require-hashes -r requirements/\w+\.txt$", command), command
+
+
+@pytest.mark.parametrize("name", ["run", "preview", "dev"])
+def test_the_locked_versions_are_the_ones_that_the_project_asks_for(name):
+    asked = _versions(REQUIREMENTS / f"{name}.in")
+    text = (REQUIREMENTS / f"{name}.txt").read_text(encoding="utf-8")
+    locked = _versions(REQUIREMENTS / f"{name}.txt")
+    assert asked and asked.items() <= locked.items(), "run `make lock`"
+    # Every library has its fingerprint, and the three files agree.
+    entries = re.split(r"\n(?=[A-Za-z0-9])", text)[1:]
+    assert len(entries) == len(locked) and all("--hash=sha256:" in entry for entry in entries)
+    assert _versions(REQUIREMENTS / "run.txt").items() <= locked.items()
+
+
+def test_dependabot_follows_the_commit_convention():
+    config = yaml.safe_load((ROOT / ".github" / "dependabot.yml").read_text(encoding="utf-8"))
+    updates = {update["package-ecosystem"]: update for update in config["updates"]}
+    assert set(updates) == {"pip", "github-actions"}
+    assert updates["pip"]["directory"] == "/requirements"
+    assert {u["commit-message"]["prefix"] for u in updates.values()} == {"build", "ci"}

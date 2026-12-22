@@ -232,6 +232,8 @@ Tests on every push and PR. No secrets.
 - The API key lives only in `Settings → Secrets and variables → Actions` and only the pipeline step of `daily.yml` uses it.
 - No workflow triggered by a PR has access to secrets.
 - Third-party actions are pinned to a SHA.
+- Every library is locked with its version and its fingerprint in `requirements/*.txt`, also the ones that others bring. The workflows install only that, so a new version can't enter on its own in the job that has the API key.
+- Dependabot (`.github/dependabot.yml`) opens a pull request a week with the new versions, which CI checks. It waits seven days after a version comes out, except for security fixes. MiniSearch, in `site/vendor/`, is updated by hand.
 - The frontend escapes all text that comes from the JSON (use `textContent`; never `innerHTML` with unescaped data), because the titles come from external websites.
 - The pages carry a content policy (`Content-Security-Policy`, in a `<meta>` because GitHub Pages can't send headers): they only run, load and call files of the site itself, and they can't turn text into HTML or code. The browser tests run with it.
 - No personal data is stored.
