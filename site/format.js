@@ -34,18 +34,7 @@ export function formatRange(from, to) {
   return `${a.month} ${a.day}–${b.day}`;
 }
 
-/**
- * ["A", "B"] -> "A and B"; ["A", "B", "C"] -> "A, B, and C".
- * The serial comma keeps names that contain "and" readable ("Mistral 5 Nano and Flash, and Freehand").
- */
-export function joinNames(names) {
-  if (names.length <= 1) return names.join("");
-  if (names.length === 2) return `${names[0]} and ${names[1]}`;
-  return `${names.slice(0, -1).join(", ")}, and ${names[names.length - 1]}`;
-}
-
-/** Headline for the top items: "Top three: A, B and C." */
-export function topLine(names) {
-  const label = ["", "Top item", "Top two", "Top three"][Math.min(names.length, 3)];
-  return names.length ? `${label}: ${joinNames(names.slice(0, 3))}.` : "";
+/** "2026-12-22" -> "Tuesday", or "Tue" with "short". */
+export function formatWeekday(isoDate, weekday = "long") {
+  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", weekday });
 }

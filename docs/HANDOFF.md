@@ -8,7 +8,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 
 ## Decisions made
 
-1. **A treemap like Coin360's crypto map or Finviz's stock map.** Area is relevance, color is horizon (H1 ready now, H2 emerging, H3 long term) and blocks are type. The horizon is a maturity axis: it says what can be used now and what to leave the door open to in projects that are still being designed.
+1. **A treemap like Coin360's crypto map or Finviz's stock map.** Bigger is more relevant (see 28), color is horizon (H1 ready now, H2 emerging, H3 long term) and blocks are type. The horizon is a maturity axis: it says what can be used now and what to leave the door open to in projects that are still being designed.
 2. **Relevance comes from a five-criterion rubric minus penalties** (`config/rubric.yaml`). Two criteria are measured (cross-coverage and traction) and the LLM scores three (development and architecture, applicability and impact). Without its own rubric it would be just another generic aggregator. Grouping duplicates is essential: a launch covered by 15 sites is a single large tile.
 3. **The `fit` criterion is generic on purpose, and it's settled: option B.** The repo is public and the reader's focus will change over time, so it can't describe any person, company, client or project. The owner chose option B on Dec 21, 2026: development with AI and for AI, and solution architecture. The discarded alternative, A, was "agents, orchestration and enterprise integrations".
 4. **One edition a day at 08:00 Madrid time.** Almost every major launch comes out during US business hours, which is late evening in Spain, so at 08:00 everything from the previous day is in. A second edition at 15:30 is left for later.
@@ -41,6 +41,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 25. **Three moments a day** (approved on Dec 22, 2026): 08:00, 13:30 and 20:30 in Madrid. It's one map per day that grows, not three editions: nothing leaves it, and what the last update added is marked as new. Measured on the feeds, labs publish 19% of their weekday posts between 08:00 and 14:00 and 83% before 21:00; 13:30 is also breakfast time in New York.
 26. **A minimum of attention** (approved on Dec 22, 2026): what anyone can post, on Hacker News and GitHub, needs at least 5 points or 5 stars, and has 48 hours to get them.
 27. **No commercial use for now** (approved on Dec 22, 2026). The site credits every source it reads on the About page and in each item. The Verge is no longer read, and only the headlines and links of TechCrunch are used, because of their terms of use.
+28. **Redesign** (approved on Dec 22, 2026). It replaces parts of 13 and of the first design of the map. The title is the date, without the "Top three" headline. Every name on the map can be read: what doesn't fit is folded in "+N" tiles, and the area exaggerates the differences in relevance instead of being proportional to it. A filter isolates a horizon or a type instead of switching it off. The icon is the map in miniature, and a button switches between the light and the dark theme.
 
 ## Setup status (Dec 21, 2026)
 

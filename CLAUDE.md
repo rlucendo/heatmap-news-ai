@@ -1,6 +1,6 @@
 # AI News Map
 
-A static site that publishes a daily map (treemap) of what's new in AI. Each tile's area is its relevance, its color is its horizon (H1, H2, H3) and the blocks are its type. It has a browsable archive and a search.
+A static site that publishes a daily map (treemap) of what's new in AI. The bigger the tile, the more relevant the story; its color is its horizon (H1, H2, H3) and the blocks are its type. It has a browsable archive and a search.
 
 Before starting any new task, read:
 

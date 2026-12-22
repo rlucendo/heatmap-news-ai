@@ -2,9 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About · AI News Map</title>
 <meta name="description" content="What AI News Map is, how it's made, what it takes from its sources and how to ask for a removal.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="theme.js"></script>
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -12,15 +16,21 @@
 </head>
 <body>
 
-<header class="band">
+<header class="bar-top">
 <div class="wrap">
-<h1><a href="./">AI News Map</a></h1>
-<p class="lede">What's new in artificial intelligence, drawn as a map. <a href="./">See the latest edition</a></p>
+<a class="brand" href="./"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><rect width="14" height="24" rx="3" fill="#00b894"/><rect x="16" width="8" height="13" rx="3" fill="#f47230"/><rect x="16" y="15" width="8" height="9" rx="3" fill="#6a4ce2"/></svg> AI News Map</a>
+<nav class="links" aria-label="Site"><a href="./">Latest edition</a><a href="https://github.com/rlucendo/heatmap-news-ai">GitHub</a></nav>
+<button class="icon theme" id="theme" type="button">
+<svg class="sun" hidden aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="3.4"/><path d="M9 1v1.6M9 15.4V17M1 9h1.6M15.4 9H17M3.3 3.3l1.2 1.2M13.5 13.5l1.2 1.2M14.7 3.3l-1.2 1.2M4.5 13.5l-1.2 1.2"/></svg>
+<svg class="moon" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M15.6 10.9A7 7 0 0 1 7.1 2.4a7 7 0 1 0 8.5 8.5Z"/></svg>
+</button>
 </div>
 </header>
 
 <main class="band about">
 <div class="wrap">
+<h1>About AI News Map</h1>
+<p class="sub">What's new in artificial intelligence, drawn as a map. <a href="./">See the latest edition</a></p>
 
 <h2>What it is</h2>
 <p>Each tile is a story. The bigger the tile, the more the story matters. Its color says how soon you can use it: now, soon or in the long term. The archive keeps every edition, and you can search it.</p>
