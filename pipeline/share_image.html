@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- The image that chats and social networks show with a link to the site. share_image.py
+     opens it next to a built site, with its own modules, and takes a picture of it. It's drawn
+     at half the size and at twice the density, because it's always seen small. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI News Map</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+body { width: 600px; height: 315px; padding: 16px 18px 14px; overflow: hidden; }
+header { display: flex; align-items: center; gap: 9px; height: 30px; font: 700 23px/1 var(--display); white-space: nowrap; }
+header img { width: 25px; height: 25px; }
+header time { margin-left: auto; font-size: 19px; }
+/* A single block, so its title would say nothing: the header takes that space. */
+#box { height: 269px; min-height: 0; margin-top: -14px; }
+.grp { display: none; }
+header { position: relative; z-index: 1; }
+/* Without an edition: only the name, for the image that is kept in the repo. */
+.plain { display: grid; place-content: center; justify-items: center; gap: 16px; text-align: center; }
+.plain header { height: auto; gap: 16px; font-size: 46px; }
+.plain header img { width: 52px; height: 52px; }
+.plain p { margin: 0; font-size: 20px; color: var(--mut); }
+</style>
+</head>
+<body>
+<header><img src="icon.svg" alt=""> AI News Map <time id="date"></time></header>
+<div id="box"></div>
+<script type="module">
+import { $, el, getJSON } from "./dom.js";
+import { formatDate, formatWeekday } from "./format.js";
+import { drawTiles } from "./map.js";
+
+// The most relevant stories. More than these can't be read in a chat.
+const STORIES = 9;
+
+const id = new URLSearchParams(location.search).get("d");
+await Promise.all(['600 20px "Inter Variable"', '700 20px "Space Grotesk Variable"'].map((font) => document.fonts.load(font)));
+if (id) {
+  const { items } = await getJSON(`data/editions/${id}.json`);
+  $("date").textContent = `${formatWeekday(id)}, ${formatDate(id, false)}`;
+  items.sort((a, b) => b.relevance - a.relevance);
+  const { clientWidth: width, clientHeight: height } = $("box");
+  // As many as fit with their whole name: a picture has no "+N" tiles to press.
+  let count = STORIES;
+  do {
+    drawTiles($("box"), items.slice(0, count), { width, height, groupOf: () => "", labelOf: () => "" });
+    count--;
+  } while (count && $("box").querySelector(".more"));
+} else {
+  document.body.className = "plain";
+  $("date").remove();
+  $("box").replaceWith(el("p", {}, "What's new in AI, every day, on a map"));
+}
+await document.querySelector("img").decode();
+document.body.dataset.ready = "";
+</script>
+</body>
+</html>

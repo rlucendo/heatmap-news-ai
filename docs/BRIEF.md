@@ -166,6 +166,12 @@ The map (`map.js`, `mapfit.js`) has these rules:
 - A strip of seven days with their date, up to the latest edition or around the one shown if it's older. The mark of each day is its dominant horizon (the one with the most relevance). The days without an edition are shown, but can't be pressed. The site's manifest (`data/editions.json`, built at deploy time) carries what it needs.
 - Shareable URLs: `?d=2026-12-21` for an edition, `?view=week` for the week, `?q=claude&type=model` for a search and `?item=perplexity-eng` for an item. The filters are in the URL too, on the map and in the search: `horizon` and `type`, with a single value (an old link with several shows everything). The map adds `by=horizon`, and the search `period` (`7`, `30` or `90`), `week` (the Monday of the week) and `group=type`.
 
+### Shared links
+
+- Chats and social networks don't run JavaScript, so `build_site` writes in the pages the tags they read: the date, the top three stories and an image. Every address of the site shows the latest edition of when it was shared, also the ones of a story or an earlier day.
+- The image, `share.png` (1200 × 630), is the map with the most relevant stories, as many as fit with their whole name. `share_image.py` draws it in Chrome with the site's own code, in every deploy. If that fails, or if the edition is empty, the site keeps `site/share.png`, which has no map (`python -m pipeline.share_image --plain` draws it again).
+- The networks keep each image by its address, so the address changes with every edition and update.
+
 ### Search
 
 It has to be as visual as the map.
