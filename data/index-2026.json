@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T17:55:47Z",
+  "generated_at": "2026-12-22T19:31:33Z",
   "items": [
     {
       "edition_id": "2026-12-22",
@@ -115,6 +115,26 @@
       ],
       "relevance": 51.7,
       "summary": "Instinct can now include Amazon listings in its product recommendations over iMessage and RCS, the first approved integration of its kind for a third-party…"
+    },
+    {
+      "edition_id": "2026-12-22",
+      "id": "anthropic-safeguards",
+      "date": "2026-12-22",
+      "short_name": "Claude tokenizer refusal",
+      "title": "Shared chat titled “I can't give you that tokenizer” puts Claude's R&D limits in focus",
+      "org": "Anthropic",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude"
+      ],
+      "tags": [
+        "User report",
+        "Guardrails"
+      ],
+      "relevance": 50.4,
+      "summary": "A shared Claude conversation titled “I can't give you that tokenizer” drew very heavy discussion on Hacker News, with about 2,800 points and 750 comments."
     },
     {
       "edition_id": "2026-12-22",

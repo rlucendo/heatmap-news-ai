@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "edition_id": "2026-12-22",
-  "published_at": "2026-12-22T18:55:47+01:00",
+  "published_at": "2026-12-22T20:31:33+01:00",
   "window": {
     "from": "2026-12-21",
     "to": "2026-12-22"
@@ -275,6 +275,44 @@
           "url": "https://the-decoder.com/amazon-opens-its-product-catalog-to-ai-assistant-instinct/"
         }
       ]
+    },
+    {
+      "id": "anthropic-safeguards",
+      "follow_up_of": "anthropic-safeguards",
+      "short_name": "Claude tokenizer refusal",
+      "title": "Shared chat titled “I can't give you that tokenizer” puts Claude's R&D limits in focus",
+      "org": "Anthropic",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "User report",
+        "Guardrails"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude"
+      ],
+      "summary": "A shared Claude conversation titled “I can't give you that tokenizer” drew very heavy discussion on Hacker News, with about 2,800 points and 750 comments.",
+      "why": "Teams doing model development with Claude may need to plan for refusals on tokenizer work and have a fallback.",
+      "scores": {
+        "coverage": 0,
+        "traction": 98,
+        "fit": 68,
+        "applicability": 35,
+        "impact": 57
+      },
+      "penalty": 0,
+      "relevance": 50.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1"
+        }
+      ],
+      "added": "2026-12-22T20:31:33+01:00"
     },
     {
       "id": "openai-voyager-gpt-ada",
@@ -801,11 +839,15 @@
       },
       "penalty": 0,
       "relevance": 41.3,
-      "cluster_size": 1,
+      "cluster_size": 2,
       "sources": [
         {
           "name": "Hacker News · front page",
           "url": "https://news.ycombinator.com/item?id=51002896"
+        },
+        {
+          "name": "Hacker News · front page",
+          "url": "https://news.ycombinator.com/item?id=51010756"
         }
       ]
     },
