@@ -1,0 +1,24 @@
+# The rules that turn the page of an edition into a Telegram Instant View. They're pasted in
+# https://instantview.telegram.org/my/ and Telegram gives an "rhash", which goes in the links:
+# https://t.me/iv?url=https%3A%2F%2Fainewsmap.app%2F2026-12-22%2F&rhash=...
+# Any change here has to be pasted there again. pipeline/reader.py writes the pages.
+
+~version: "2.1"
+
+?path: /\d{4}-\d{2}-\d{2}/
+
+title:       //article/h1
+subtitle:    //article/p[has-class("sub")]
+site_name:   "AI News Map"
+author:      "AI News Map"
+author_url:  "https://ainewsmap.app/"
+channel:     "@ainewsmap"
+description: //meta[@property="og:description"]/@content
+image_url:   //meta[@property="og:image"]/@content
+
+# Pressing the picture opens the interactive map.
+@set_attr(href, @data-map): //article/figure/img
+
+body: //article
+@remove: $body/h1
+@remove: $body/p[has-class("sub")]

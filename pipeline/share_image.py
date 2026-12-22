@@ -1,7 +1,8 @@
-"""Draw share.png, the image that chats and social networks show with a link to the site.
+"""Draw the images of a built site: share.png, which chats and social networks show with a link
+to it, and the map.png of the latest editions, for their pages to read.
 
-It's the map of the latest edition with its most relevant stories, drawn by the site's own
-code in a browser. The deploy runs it on the site that build_site made. If it fails, or if
+They're maps with the most relevant stories of an edition, drawn by the site's own code in a
+browser. The deploy runs it on the site that build_site made. If it fails, or if
 the edition is empty, the site keeps the image without a map that is in site/share.png.
 
 Usage: python -m pipeline.share_image [--site DIR] [--channel chrome] [--plain]
@@ -39,6 +40,8 @@ class Picture:
 
 # The size that the networks ask for is 1200 x 630.
 SHARE = Picture("share_image.html", 600, 315, 2)
+# Tall, because a chat shows it at the full width of a phone.
+POST = Picture("post_image.html", 400, 500, 3)
 
 
 class _QuietHandler(SimpleHTTPRequestHandler):
@@ -71,6 +74,12 @@ def draw(
             server.shutdown()
 
 
+def draw_pages(browser: Browser, site_dir: Path) -> None:
+    """The map of each page to read that has a picture (see reader.py)."""
+    for target in sorted(site_dir.glob("*/map.png")):
+        draw(browser, site_dir, target, target.parent.name, POST)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m pipeline.share_image", description=__doc__.splitlines()[0]
@@ -95,6 +104,8 @@ def main(argv: list[str] | None = None) -> int:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel=args.channel)
         draw(browser, site_dir, target, edition_id)
+        if not args.plain:
+            draw_pages(browser, site_dir)
         browser.close()
     print(f"Drew {target} ({target.stat().st_size // 1024} KB) for {edition_id or 'no edition'}")
     return 0

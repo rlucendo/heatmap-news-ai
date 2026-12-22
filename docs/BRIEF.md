@@ -173,6 +173,8 @@ The map (`map.js`, `mapfit.js`) has these rules:
 
 `build_site` writes `feed.xml` (`feed.py`, in Atom), which the pages announce to feed readers. It has the last 20 editions, one entry each, with the 10 most relevant stories, why they matter and a link to each one on the map. The updates of the day change the entry of the day, so readers don't get three.
 
+`build_site` also writes a page to read for each edition (`reader.py`), at `/2026-12-22/`: a picture of the map and every story in order, folded except the first three, without JavaScript. The deploy draws the picture of the last three editions (`share_image.py`). Telegram can turn these pages into an Instant View, which opens inside the app at once, with the rules of `config/instant_view.txt`. An Instant View can't have an interactive map, so its picture links to it.
+
 ### Shared links
 
 - Chats and social networks don't run JavaScript, so `build_site` writes in the pages the tags they read: the date, the top three stories and an image. Every address of the site shows the latest edition of when it was shared, also the ones of a story or an earlier day.

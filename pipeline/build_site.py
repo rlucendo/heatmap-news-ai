@@ -12,6 +12,7 @@ The output folder (default: _site/) gets:
   the one of the latest edition over it;
 - the tags that chats and social networks read in index.html and about.html;
 - feed.xml: the latest editions, for feed readers;
+- YYYY-MM-DD/: a page of each edition to read without the map (see reader.py);
 - data/site.json: the link of the contact form, from config/site.yaml, and the sources that
   are read, from config/sources.csv.
 
@@ -41,6 +42,7 @@ import yaml
 
 from pipeline.archive import write_archive
 from pipeline.feed import write_feed
+from pipeline.reader import write_pages
 from pipeline.sources import load_sources
 from pipeline.validate import DEFAULT_DATA_DIR, ROOT, load_json, load_rubric, validate_data_dir
 
@@ -118,6 +120,7 @@ def build(out_dir: Path = DEFAULT_OUT_DIR, data_dir: Path = DEFAULT_DATA_DIR) ->
     site_url = yaml.safe_load(SITE_CONFIG.read_text(encoding="utf-8"))["url"]
     _write_share_tags(out_dir, editions[0] if editions else None, site_url)
     write_feed(out_dir / "feed.xml", editions, rubric, site_url)
+    write_pages(out_dir, editions, rubric, site_url)
     return [entry["edition_id"] for entry in manifest["editions"]]
 
 
