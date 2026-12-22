@@ -23,7 +23,12 @@ def _item(item_id: str) -> dict:
 
 
 def _results(page) -> list[str]:
-    return page.locator(".months .tt").all_inner_texts()
+    return page.locator("#rank .tt").all_inner_texts()
+
+
+def _heading(page) -> str:
+    """What was searched and how many stories there are: "Claude · 6 stories since Dec 21."."""
+    return f"{page.locator('h1').inner_text()} · {page.locator('#lede').inner_text().strip()}"
 
 
 @pytest.fixture(scope="session")
@@ -61,10 +66,10 @@ def test_suggestions_while_typing(open_page, site_url):
     assert box.get_attribute("aria-activedescendant") == "suggest-0"
     box.press("Enter")
     page.wait_for_url("**/?q=Claude")
-    page.wait_for_selector(".months")
+    page.wait_for_selector("#rank li")
     assert page.title() == "AI News Map · Search: Claude"
     assert page.locator("#q").input_value() == "Claude"
-    assert page.locator("#lede").inner_text() == "Claude · 6 items since Dec 21."
+    assert _heading(page) == "Claude · 6 stories since Dec 21."
 
 
 def test_escape_closes_the_suggestions_and_a_click_chooses_one(open_page, site_url):
@@ -81,8 +86,8 @@ def test_escape_closes_the_suggestions_and_a_click_chooses_one(open_page, site_u
     box.press_sequentially("i")
     suggest.get_by_role("option", name="Gemini · 4").click()
     page.wait_for_url("**/?q=Gemini")
-    page.wait_for_selector(".months")
-    assert page.locator("#lede").inner_text() == "Gemini · 4 items since Dec 21."
+    page.wait_for_selector("#rank li")
+    assert _heading(page) == "Gemini · 4 stories since Dec 21."
 
 
 def test_any_words_can_be_searched(open_page, site_url):
@@ -90,22 +95,22 @@ def test_any_words_can_be_searched(open_page, site_url):
     page.locator("#q").fill("open weights")
     page.locator("#q").press("Enter")
     page.wait_for_url("**/?q=open+weights")
-    page.wait_for_selector(".months")
-    assert page.locator("#lede").inner_text() == "“open weights” · 3 items since Dec 21."
+    page.wait_for_selector("#rank li")
+    assert _heading(page) == "“open weights” · 3 stories since Dec 21."
     assert _results(page) == ["Mistral 5 Nano and Flash", "DeepSeek V4.1 Flash", "Muse Glimmer 1.5"]
 
 
 def test_a_name_finds_its_whole_family(open_page, site_url):
     page = open_page(site_url + "?q=Claude")
     assert _results(page) == CLAUDE_ITEMS
-    figures = page.locator("#figs").inner_text().split()
-    assert figures == ["4", "ready", "now", "1", "emerging", "1", "long", "term"]
+    counts = [page.locator(f'[data-hz="{h}"] .count').inner_text() for h in ("H1", "H2", "H3")]
+    assert counts == ["4", "1", "1"]
     # Grouped by the family member each item names.
-    assert page.locator(".results-map .grp").all_inner_texts() == ["Claude · 5", "Claude Opus 5.5 · 1"]
-    assert page.locator(".results-map .tile").count() == 6
+    assert page.locator("#box .grp").all_inner_texts() == ["Claude · 5", "Claude Opus 5.5 · 1"]
+    assert page.locator("#box .tile").count() == 6
 
     alias = open_page(site_url + "?q=opus")
-    assert alias.locator("#lede").inner_text() == "Claude · 6 items since Dec 21."
+    assert _heading(alias) == "Claude · 6 stories since Dec 21."
     assert _results(alias) == CLAUDE_ITEMS
 
 
@@ -121,14 +126,16 @@ def test_the_search_page_keeps_the_rubric_and_links_the_index(open_page, site_ur
 
 def test_words_match_despite_a_typo(open_page, site_url):
     page = open_page(site_url + "?q=agnets")
-    assert page.locator("#lede").inner_text() == "“agnets” · 6 items since Dec 21."
+    assert _heading(page) == "“agnets” · 6 stories since Dec 21."
     assert "Perplexity for Engineering" in _results(page)
 
 
 def test_a_search_without_results(open_page, site_url):
     page = open_page(site_url + "?q=zzzz")
-    assert page.locator("#lede").inner_text() == "“zzzz” · 0 items. Try another word or fewer filters."
-    assert page.locator("#box").inner_text() == "Nothing on the map matches “zzzz”."
+    assert page.locator("h1").inner_text() == "“zzzz”"
+    assert page.locator("#box").inner_text() == "Nothing on the map matches “zzzz”. Try another word."
+    for part in ("#ctl", "#periods", "#ranking", "#under"):
+        assert page.locator(part).is_hidden()
 
 
 @pytest.mark.parametrize("query", ["", "%20%20"])
@@ -139,37 +146,37 @@ def test_an_empty_search_asks_for_words(open_page, site_url, query):
 
 def test_filters_change_the_results_and_the_url(open_page, site_url):
     page = open_page(site_url + "?q=Claude")
-    page.locator('.chip[data-hz="H2"]').click()
-    page.locator('.chip[data-hz="H3"]').click()
-    assert page.locator("#lede").inner_text() == "Claude · 4 items since Dec 21."
+    page.locator('.chip[data-hz="H1"]').click()
+    assert len(_results(page)) == page.locator("#box .tile").count() == 4
+    assert _heading(page) == "Claude · 6 stories since Dec 21."
     assert page.url.endswith("?q=Claude&horizon=H1")
-
+    # Without stories, a filter can't be pressed.
+    assert page.locator('.chip[data-tp="news"]').is_disabled()
     page.locator('.chip[data-tp="tool"]').click()
-    assert page.locator("#lede").inner_text() == "Claude · 0 items. Try another word or fewer filters."
-    assert page.locator(".results-map").inner_text() == "No items match these filters."
-    assert "type=model%2Cresearch%2Csource%2Cnews%2Clab" in page.url
+    assert page.url.endswith("?q=Claude&horizon=H1&type=tool")
 
     # The URL keeps the filters.
     shared = open_page(page.url)
-    assert shared.locator('.chip[data-hz="H1"]').get_attribute("aria-pressed") == "true"
-    assert shared.locator('.chip[data-hz="H2"]').get_attribute("aria-pressed") == "false"
-    assert shared.locator('.chip[data-tp="tool"]').get_attribute("aria-pressed") == "false"
-    assert shared.locator('.chip[data-tp="news"]').get_attribute("aria-pressed") == "true"
+    assert 0 < len(_results(shared)) < 5 and _results(shared) == _results(page)
+    pressed = shared.locator('#ctl [aria-pressed="true"]')
+    assert [chip.inner_text().split("\n")[0].strip() for chip in pressed.all()] == ["Ready now", "Tools"]
+    # Old links could carry several values: they show everything.
+    assert len(_results(open_page(site_url + "?q=Claude&horizon=H1,H2&type=model,news"))) == 6
 
 
 def test_results_can_be_grouped_by_type(open_page, site_url):
     page = open_page(site_url + "?q=Claude")
-    page.locator('[data-group="type"]').click()
-    assert page.locator('[data-group="type"]').get_attribute("aria-pressed") == "true"
-    groups = page.locator(".results-map .grp").all_inner_texts()
-    assert groups == ["Tools · 4", "News · 1", "Sources and reports · 1"]
+    by_type = page.locator("#by button", has_text="Type")
+    by_type.click()
+    assert by_type.get_attribute("aria-pressed") == "true"
+    assert page.locator("#box .grp").all_inner_texts() == ["Tools · 4", "News · 1", "Sources · 1"]
     assert page.url.endswith("?q=Claude&group=type")
 
 
 def test_a_result_opens_its_detail_with_a_shareable_url(open_page, site_url):
     page = open_page(site_url + "?q=Claude")
     conjectures = _item("conjectures")
-    page.locator(".months li button", has_text="Claude Conjectures").click()
+    page.locator("#rank li button", has_text="Claude Conjectures").click()
     detail = page.locator("#det")
     detail.locator("h3", has_text=conjectures["title"]).wait_for()
     meta = f"Sources and reports · Anthropic · {conjectures['date_label']} · edition of Dec 21, 2026"
@@ -185,44 +192,46 @@ def test_a_result_opens_its_detail_with_a_shareable_url(open_page, site_url):
 
 def test_the_archive_shows_each_item_once_at_its_latest_edition(open_page, archive_url):
     page = open_page(archive_url + "?q=Claude")
-    assert page.locator("#lede").inner_text() == "Claude · 7 items since Dec 21."
+    assert _heading(page) == "Claude · 7 stories since Dec 21."
     earlier = [name for name in CLAUDE_ITEMS if name != "Salesforce in Claude"]
     assert _results(page) == ["Salesforce in Claude", "Claude Atlas", *earlier]
-    dates = page.locator(".months li .n").all_inner_texts()
+    dates = page.locator("#rank li .n").all_inner_texts()
     assert dates[:2] == ["Dec 29", "Dec 29"] and set(dates[2:]) == {"Dec 21"}
 
 
-def test_the_week_strip_narrows_the_results_to_a_week(open_page, archive_url):
+def test_the_week_strip_narrows_the_results_to_a_week(open_page, site_url, archive_url):
+    # With a single week it says nothing.
+    assert open_page(site_url + "?q=Claude").locator("#weeks").is_hidden()
     page = open_page(archive_url + "?q=Claude")
-    weeks = page.locator(".weeks ol button")
+    weeks = page.locator("#weeks ol button")
     assert [w.get_attribute("data-week") for w in weeks.all()] == ["2026-12-21", "2026-12-28"]
     assert weeks.nth(1).get_attribute("aria-label") == "Week of Dec 28, 2026"
 
     weeks.nth(1).click()
     assert page.url.endswith("?q=Claude&week=2026-12-28")
     assert _results(page) == ["Salesforce in Claude", "Claude Atlas"]
-    assert page.locator(".weeks ol button").nth(1).get_attribute("aria-pressed") == "true"
+    assert page.locator("#weeks ol button").nth(1).get_attribute("aria-pressed") == "true"
 
-    page.locator(".weeks .link", has_text="All weeks").click()
+    page.locator("#weeks .link", has_text="All weeks").click()
     assert page.url.endswith("?q=Claude")
     assert len(_results(page)) == 7
 
 
 def test_the_period_counts_back_from_the_latest_edition(open_page, archive_url):
     page = open_page(archive_url + "?q=Claude")
-    assert page.locator('.chip[data-period="all"]').get_attribute("aria-pressed") == "true"
-    page.locator('.chip[data-period="7"]').click()
-    assert page.locator('.chip[data-period="7"]').get_attribute("aria-pressed") == "true"
-    assert page.locator('.chip[data-period="all"]').get_attribute("aria-pressed") == "false"
+    assert page.locator('#periods [data-value="all"]').get_attribute("aria-pressed") == "true"
+    page.locator('#periods [data-value="7"]').click()
+    assert page.locator('#periods [data-value="7"]').get_attribute("aria-pressed") == "true"
+    assert page.locator('#periods [data-value="all"]').get_attribute("aria-pressed") == "false"
     assert page.url.endswith("?q=Claude&period=7")
-    assert page.locator("#lede").inner_text() == "Claude · 2 items since Dec 29."
-    page.locator('.chip[data-period="30"]').click()
+    assert _heading(page) == "Claude · 2 stories since Dec 29."
+    page.locator('#periods [data-value="30"]').click()
     assert len(_results(page)) == 7
 
 
 def test_the_detail_lists_what_came_earlier(open_page, archive_url):
     page = open_page(archive_url + "?q=Claude")
-    page.locator(".months li button", has_text="Claude Atlas").click()
+    page.locator("#rank li button", has_text="Claude Atlas").click()
     earlier = page.locator("#det .earlier li")
     earlier.first.wait_for()
     assert page.locator("#det .earlier-title").inner_text() == "Earlier on the map"
@@ -246,8 +255,13 @@ def test_search_on_a_phone(open_page, site_url):
     page = open_page(site_url + "?q=Claude", phone=True)
     box = page.locator("#q").bounding_box()
     assert box["x"] >= 0 and box["x"] + box["width"] <= 390
+    # Elsewhere the box opens from its icon.
+    home = open_page(site_url, phone=True)
+    assert home.locator("#q").is_hidden()
+    home.locator("#open-search").tap()
+    assert home.locator("#q").is_visible() and home.evaluate("document.activeElement.id") == "q"
     detail = page.locator("#det")
-    page.locator(".results-map .tile").first.tap()
+    page.locator("#box .tile").first.tap()
     page.wait_for_function("document.querySelector('#det').classList.contains('open')")
     detail.locator(".x").tap()
     assert "open" not in detail.get_attribute("class")
@@ -261,13 +275,13 @@ def test_text_from_the_data_is_never_parsed_as_html(open_page, serve_site):
     url = serve_site("hostile-search", edition)
 
     page = open_page(url + "?q=Bad")
-    assert page.locator("#lede").inner_text() == "“Bad” · 1 item since Dec 21."
+    assert _heading(page) == "“Bad” · 1 story since Dec 21."
     box = page.locator("#q")
     box.fill("")
     box.press_sequentially("onerror")
     page.locator("#suggest [role=option]").first.wait_for()
     assert payload[:60] in page.locator("#suggest").inner_text()
-    page.locator(".months li button").first.click()
+    page.locator("#rank li button").first.click()
     page.locator("#det h3").wait_for()
     assert page.locator("img").count() == 0
     assert page.evaluate("document.body.dataset.pwned") is None

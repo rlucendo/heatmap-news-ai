@@ -6,7 +6,7 @@ Publish every morning, with no manual work, a visual map of what's new in the AI
 
 - **Audience:** anyone with the link. It's an open-source repo and a static site on GitHub Pages.
 - **Cost:** only the Claude API tokens of the daily pipeline, paid by the repo owner. Visitors cost nothing because they only read JSON files.
-- **Visual reference:** `prototype/index.html`, edition 0 made by hand. Respect its visual language (treemap, colors by horizon, detail panel, ranking) and carry it over to the archive and the search.
+- **Visual reference:** the site itself. `prototype/index.html`, edition 0 made by hand, is where its visual language comes from (treemap, colors by horizon, detail panel, ranking).
 - **Language:** everything that is published is in English (UI, generated content, config, docs, code). Dates shown to readers use the English format (`Dec 17`).
 
 ## What's already in the repo
@@ -43,7 +43,8 @@ pipeline/            fetch.py, normalize.py, window.py, dedupe.py, signals.py, e
                      http.py, robots.py, models.py, history.py, originality.py, blocklist.py, archive.py, claude.py,
                      validate.py, build_site.py
 pipeline/sources/    one adapter per access type (rss.py, hn.py, hf_papers.py, github_search.py, …)
-site/                index.html, about.html, about.js, app.js, search.js, detail.js, dom.js, treemap.js, format.js, styles.css,
+site/                index.html, about.html, about.js, app.js (editions), search.js, map.js, mapfit.js, treemap.js, controls.js,
+                     detail.js, dom.js, labels.js, format.js, theme.js, styles.css, the icons,
                      fonts/, vendor/ (MiniSearch)
 data/editions/       one edition per day, which its updates make grow
 data/index-YYYY.json lightweight index of every item, one file per year (for the archive and the search)
@@ -142,15 +143,26 @@ Mobile first and no build step: HTML, CSS and JavaScript with ES modules. Librar
 
 The two map views are tabs labelled **Day** and **Week** (Day rather than Today, because it also shows past editions).
 
-1. **Day** (the "Today" view): the latest edition, or the one in `?d=`. Headline "Top three: A, B, and C." with the top items; treemap with blocks by type, area by relevance and color by horizon; filters by horizon and type; detail panel (bottom sheet on mobile, side column on desktop); ranking below; then the rubric and a generic "About this map" footer.
-2. **Week** (`?view=week`): the 7 days that end on the edition shown, in a single treemap. Each item appears once (the same `id`, or the same main link on another day), with its maximum relevance and "seen on N days". Like a single edition, it shows the 30 most relevant items, and the headline says so when there were more.
+1. **Day** (the "Today" view): the latest edition, or the one in `?d=`. The title is the date. Under it, the filters, the map and the detail panel (side column on desktop, bottom sheet on mobile), which fit in the first screen; then the ranking, the rubric and a generic "About this map" footer.
+2. **Week** (`?view=week`): the 7 days that end on the edition shown, in a single map. Each story appears once (the same `id`, or the same main link on another day), with its maximum relevance and "seen on N days". Like a single edition, it shows the 30 most relevant stories, and the line under the title says so when there were more.
+
+The map (`map.js`, `mapfit.js`) has these rules:
+
+- **Every name can be read whole.** The stories that don't fit are folded in a "+N" tile per block, which opens that block at full size. There is always at least one story per block. When a search has too many entities for the screen, the ones with the least relevant stories share a block, "Other".
+- **Bigger is more relevant**, but the area isn't proportional to the relevance: it exaggerates the differences, so that what matters stands out. A more relevant story is never clearly smaller than another one, whatever its block.
+- The blocks are the types, or the horizons with `?by=horizon`. The color is always the horizon.
+- The names are measured with the real font, so the map is drawn again when the font loads.
+
+**The filters are also the legend**: each one has its color and its count. One press isolates a horizon or a type; another one, or "All", brings the rest back. Each count takes the other filter into account, and a filter without stories can't be pressed.
+
+**Theme.** The site follows the light or dark theme of the system until the reader presses the button in the bar. The choice is kept in the browser (`localStorage`).
 3. **Archive and search** (below).
 
 ### Navigating between editions
 
 - Previous and next arrows, and the ← and → keys. Each one is a link, so every view has its own address.
-- A calendar strip with the latest 28 editions: each day is a small square whose intensity is the day's total relevance and whose color is the dominant horizon (the horizon with the most relevance). Tapping it opens that edition. The site's manifest (`data/editions.json`, built at deploy time) carries what it needs.
-- Shareable URLs: `?d=2026-12-21` for an edition, `?view=week` for the week, `?q=claude&type=model` for a search and `?item=perplexity-eng` for an item. A search keeps its filters in the URL too: `horizon` and `type` (comma-separated, only when some are off), `period` (`7`, `30` or `90`), `week` (the Monday of the week) and `group=type`.
+- A strip of seven days with their date, up to the latest edition or around the one shown if it's older. The mark of each day is its dominant horizon (the one with the most relevance). The days without an edition are shown, but can't be pressed. The site's manifest (`data/editions.json`, built at deploy time) carries what it needs.
+- Shareable URLs: `?d=2026-12-21` for an edition, `?view=week` for the week, `?q=claude&type=model` for a search and `?item=perplexity-eng` for an item. The filters are in the URL too, on the map and in the search: `horizon` and `type`, with a single value (an old link with several shows everything). The map adds `by=horizon`, and the search `period` (`7`, `30` or `90`), `week` (the Monday of the week) and `group=type`.
 
 ### Search
 
@@ -159,10 +171,10 @@ It has to be as visual as the map.
 - **Search box** at the top, with suggestions while typing: entities with their count ("Claude · 37", "Claude Opus 5.5 · 6"), organizations and tags.
 - **Search across the whole archive** over the index files with MiniSearch (full text, prefixes and typo tolerance). The query is expanded with the aliases in `config/entities.yaml`: "Claude" finds items tagged Claude Opus, Claude Haiku, Claude Code…
 - **Results in three layers:**
-  1. A header with the summary: "Claude · 37 items since Dec 21".
-  2. A heatmap-style time strip (one cell per week, intensity by accumulated relevance) that filters the results to that period when a week is tapped.
-  3. A treemap of the results grouped by entity (Claude Opus 5.5, Claude Haiku 5.5, Claude Code…) or by type, with a toggle. Below it, the list grouped by month with date, horizon and relevance.
-- **Filters** in one row: horizon, type and period (7 days, 30 days, 90 days, all).
+  1. The title is what was searched, with the summary under it: "37 stories since Dec 21".
+  2. A heatmap-style time strip (one cell per week, intensity by accumulated relevance) that filters the results to that week when it's pressed. With a single week of archive it's hidden.
+  3. The same map as an edition, grouped by entity (Claude Opus 5.5, Claude Haiku 5.5, Claude Code…) or by type. Below it, the list grouped by month with date, horizon and relevance.
+- **Filters:** the ones of the map, and the period (7 days, 30 days, 90 days, all) next to the title.
 - **Detail** with "Earlier on the map": other items with the same entities, sorted by date.
 - **Loading:** the index loads only when the search is opened, and full editions only when their detail is opened.
 
@@ -228,7 +240,7 @@ What the About page promises, and where it's enforced:
 - Source adapters tested with fixtures in `tests/fixtures/sources/` that follow the real formats with invented text. No test touches the network.
 - A simulated Claude client in `--dry-run` that returns recorded responses that validate against the schema.
 - JSON Schema validation of every edition and of the index.
-- Frontend tests in Chromium (Playwright for Python) that load edition 0 and check that the treemap draws 23 tiles, plus filters, detail, shareable URLs, navigation between editions, the Week view, the search (suggestions, aliases, filters, weeks, "Earlier on the map") and that text from the data is never parsed as HTML.
+- Frontend tests in Chromium (Playwright for Python) that load edition 0 and check that its 23 stories are on the map, that every name can be read at four screen widths, plus filters, theme, detail, shareable URLs, navigation between editions, the Week view, the search (suggestions, aliases, filters, weeks, "Earlier on the map") and that text from the data is never parsed as HTML.
 - The Claude Code session has limited network access: no real calls from there. The real test is a manual run of `daily.yml` in Actions, first a dry run and then a rehearsal.
 
 ## Milestones

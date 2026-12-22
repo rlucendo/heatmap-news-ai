@@ -1,6 +1,6 @@
 # AI News Map
 
-A daily treemap of what's new in AI: each tile's area is its relevance, its color is its maturity horizon (ready now, emerging, long term) and the blocks are its type.
+A daily treemap of what's new in AI: the bigger the tile, the more relevant the story; its color is its maturity horizon (ready now, emerging, long term) and the blocks are its type.
 
 Site: https://rlucendo.github.io/heatmap-news-ai/
 

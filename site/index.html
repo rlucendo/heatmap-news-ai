@@ -2,9 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI News Map</title>
-<meta name="description" content="A daily treemap of what's new in AI: each tile is an item, its area is its relevance and its color is its maturity horizon (ready now, emerging, long term).">
+<meta name="description" content="A daily treemap of what's new in AI: each tile is a story, the bigger the more relevant, and its color says how soon you can use it (ready now, emerging, long term).">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="theme.js"></script>
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -12,48 +16,60 @@
 </head>
 <body>
 
-<header class="band">
+<header class="bar-top">
 <div class="wrap">
-<div class="top">
-<h1><a href="./">AI News Map</a></h1>
+<a class="brand" href="./"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><rect width="14" height="24" rx="3" fill="#00b894"/><rect x="16" width="8" height="13" rx="3" fill="#f47230"/><rect x="16" y="15" width="8" height="9" rx="3" fill="#6a4ce2"/></svg> AI News Map</a>
+<nav class="seg" id="views" aria-label="Period"></nav>
+<button class="icon open-search" id="open-search" type="button" aria-label="Search the archive" aria-expanded="false" aria-controls="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="m12.5 12.5 3.5 3.5"/></svg></button>
 <form class="search" id="search" role="search" action="./">
 <label class="vh" for="q">Search the archive</label>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="5.5"/><path d="m12.5 12.5 3.5 3.5"/></svg>
 <input id="q" name="q" type="search" placeholder="Search: Claude, agents, open weights…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
 <ul id="suggest" role="listbox" aria-label="Suggestions" hidden></ul>
 </form>
-</div>
-<p class="lede" id="lede"></p>
-<p class="ai-note">Written by AI, without human review. <a href="about.html#ai">How it works</a></p>
-<ul class="figs" id="figs"></ul>
-<nav class="editions" id="editions" aria-label="Editions" hidden>
-<div class="views" id="views"></div>
-<div class="days">
-<a class="arrow" id="prev" rel="prev" aria-keyshortcuts="ArrowLeft"></a>
-<ol class="cal" id="cal" aria-label="Latest editions"></ol>
-<a class="arrow" id="next" rel="next" aria-keyshortcuts="ArrowRight"></a>
-</div>
-</nav>
+<nav class="links" aria-label="Site"><a href="about.html">How it works</a><a href="https://github.com/rlucendo/heatmap-news-ai">GitHub</a></nav>
+<button class="icon theme" id="theme" type="button">
+<svg class="sun" hidden aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="3.4"/><path d="M9 1v1.6M9 15.4V17M1 9h1.6M15.4 9H17M3.3 3.3l1.2 1.2M13.5 13.5l1.2 1.2M14.7 3.3l-1.2 1.2M4.5 13.5l-1.2 1.2"/></svg>
+<svg class="moon" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M15.6 10.9A7 7 0 0 1 7.1 2.4a7 7 0 1 0 8.5 8.5Z"/></svg>
+</button>
 </div>
 </header>
 
-<main class="band mapsec">
-<div class="wrap">
+<main class="wrap">
+<div class="head">
+<div class="heading">
+<p class="over" id="kicker"></p>
+<h1 id="title"></h1>
+<p class="sub ai-note"><span id="lede"></span>Written by AI, without human review. <a href="about.html#ai">How it works</a></p>
+</div>
+<nav class="editions" id="editions" aria-label="Editions" hidden>
+<a class="arrow" id="prev" rel="prev" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></a>
+<ol class="cal" id="cal"></ol>
+<a class="arrow" id="next" rel="next" aria-keyshortcuts="ArrowRight"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></a>
+</nav>
+<div class="seg" id="periods" role="group" aria-label="Period of the search" hidden></div>
+</div>
+
 <div class="ctl" id="ctl" role="group" aria-label="Filters"></div>
+<div class="weeks" id="weeks" hidden></div>
+
 <div class="lay">
 <div>
-<div id="box" role="group" aria-label="Items: area by relevance, color by horizon"></div>
-<p class="note" id="note">Area = relevance (0–100). Color = horizon. Tap a tile to see the details.</p>
+<div id="box" role="group" aria-label="Stories: bigger is more relevant, color is the horizon"></div>
+<div class="under" id="under" hidden>
+<p class="sub" id="note"></p>
+<div class="by"><span class="sub" id="by-label">Group by</span><div class="seg" id="by" role="group" aria-labelledby="by-label"></div></div>
+</div>
 </div>
 <aside id="det" aria-live="polite"></aside>
 </div>
-</div>
 </main>
 
-<section class="band ranking">
+<section class="band ranking" id="ranking" hidden>
 <div class="wrap">
-<h2>Ranking</h2>
-<p class="sub">The same items as on the map, sorted by relevance. It follows the filters.</p>
-<ol class="rk" id="rank"></ol>
+<h2 id="rank-title"></h2>
+<p class="sub">The same stories as the map, as a list. It follows the filters.</p>
+<div id="rank"></div>
 </div>
 </section>
 

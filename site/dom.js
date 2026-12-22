@@ -27,11 +27,16 @@ export async function getJSON(url) {
   return response.json();
 }
 
-/** A shareable address for an edition, a view and optionally an item. */
-export function pageUrl({ d, view, item }) {
+export const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+/** A shareable address for an edition: its view, its filters and optionally a story. */
+export function pageUrl({ d, view, horizon, type, by, item }) {
   const params = new URLSearchParams();
   if (d) params.set("d", d);
   if (view === "week") params.set("view", "week");
+  if (horizon) params.set("horizon", horizon);
+  if (type) params.set("type", type);
+  if (by === "horizon") params.set("by", by);
   if (item) params.set("item", item);
   const query = params.toString();
   return query ? `?${query}` : "./";
