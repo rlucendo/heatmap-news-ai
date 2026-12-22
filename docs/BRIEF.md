@@ -52,7 +52,7 @@ data/entities.json   entities seen, with count and first and last appearance, pl
 config/              sources.csv, rubric.yaml, entities.yaml, pipeline.yaml, site.yaml, blocklist.yaml, prompts/
 tests/               tests and tests/fixtures/ (recorded responses from the sources and the LLM)
 schemas/             edition.schema.json, index.schema.json
-.github/workflows/   daily.yml, clock.yml, alert.yml, heartbeat.yml, ci.yml, pages.yml, sources-check.yml
+.github/workflows/   daily.yml, clock.yml, telegram.yml, alert.yml, heartbeat.yml, ci.yml, pages.yml, sources-check.yml
 ```
 
 ## Data schema v1
@@ -223,9 +223,23 @@ How it behaves:
 - `concurrency` and a check of the waiting runs keep a single chain. Its own hourly `schedule` starts the chain again if it breaks.
 - The job can start workflows (`actions: write`), so it has no secrets and runs no pipeline code.
 
+### `telegram.yml`
+
+A post a day in the channel [@ainewsmap](https://t.me/ainewsmap): the map as an image, the top three stories with why they matter, and a button to the map of that day. The bot only posts: it doesn't read or answer.
+
+- **When.** The `announce` job of `daily.yml` asks for it after the deploy, when a run that does what is due has built the edition of the day with stories (`built`, an output of `python -m pipeline run`). An empty or failed morning has no post, and if the edition is built later the post comes then. There is none for updates, rehearsals, editions built again by hand or repeated runs. It isn't asked for twice for the same day.
+- **Switch.** Nothing is posted unless the variable `TELEGRAM_ENABLED` of the repo is `true`.
+- **By hand** it goes to the test channel, unless the public one is chosen.
+- **Image** (`post_image.html`, `post.py`). 1200 × 1500, always light, with up to 14 stories, whole names, the colors explained and "Written by AI", because people forward images without their text.
+- **Text** (`post.py`). It starts with the news, since a notification only shows the first words. The names link to the stories on the map. Telegram accepts 1,024 characters: if it doesn't fit, the third story loses its explanation, and then the second.
+- **Two jobs.** `prepare` installs libraries and opens a browser, without secrets. `send` (`telegram.py`) has the key of the bot and only uses the standard library. The key is part of the address of the API, so no address or exception is ever printed.
+- **Before sending**, it waits until the site shows the edition, for up to three minutes. It sends once: when Telegram doesn't answer, the post may have been published, so the owner looks at the channel and decides.
+- It's a workflow of its own because a failed run of `daily.yml` counts as a failed edition.
+- The `telegram` environment has the secret `TELEGRAM_BOT_TOKEN` and the variables `TELEGRAM_CHANNEL` and `TELEGRAM_TEST_CHANNEL`.
+
 ### `alert.yml`
 
-GitHub tells of a failed run only to whoever started it, and the clock is a robot. So when `daily.yml` or `clock.yml` fail on `main`, they call this workflow, which opens an issue assigned to the owner. GitHub sends it by email. While it's open, new failures are added to it as comments.
+GitHub tells of a failed run only to whoever started it, and the clock is a robot. So when `daily.yml`, `clock.yml` or `telegram.yml` fail on `main`, they call this workflow, which opens an issue assigned to the owner. GitHub sends it by email. While it's open, new failures are added to it as comments.
 
 ### `heartbeat.yml`
 
@@ -237,7 +251,8 @@ Tests on every push and PR. No secrets.
 
 ## Security
 
-- The API key lives only in `Settings → Secrets and variables → Actions` and only the pipeline step of `daily.yml` uses it.
+- The Claude API key lives only in `Settings → Secrets and variables → Actions` and only the pipeline step of `daily.yml` uses it.
+- The key of the Telegram bot lives only in the `telegram` environment, limited to `main`, and only the step that sends the post uses it.
 - No workflow triggered by a PR has access to secrets.
 - Third-party actions are pinned to a SHA.
 - Every library is locked with its version and its fingerprint in `requirements/*.txt`, also the ones that others bring. The workflows install only that, so a new version can't enter on its own in the job that has the API key.

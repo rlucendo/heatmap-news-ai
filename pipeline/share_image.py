@@ -15,6 +15,7 @@ import argparse
 import functools
 import sys
 import threading
+from dataclasses import dataclass
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -25,9 +26,19 @@ from pipeline.validate import load_json
 if TYPE_CHECKING:
     from playwright.sync_api import Browser
 
-TEMPLATE = Path(__file__).with_name("share_image.html")
+
+@dataclass(frozen=True)
+class Picture:
+    """A page of this folder that is drawn next to a built site, and the size of its picture."""
+
+    template: str
+    width: int
+    height: int
+    density: int
+
+
 # The size that the networks ask for is 1200 x 630.
-WIDTH, HEIGHT, DENSITY = 600, 315, 2
+SHARE = Picture("share_image.html", 600, 315, 2)
 
 
 class _QuietHandler(SimpleHTTPRequestHandler):
@@ -35,19 +46,24 @@ class _QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def draw(browser: Browser, site_dir: Path, target: Path, edition_id: str | None) -> None:
+def draw(
+    browser: Browser, site_dir: Path, target: Path, edition_id: str | None, picture: Picture = SHARE
+) -> None:
     """Draw the map of an edition of a built site, or the image without a map."""
     handler = functools.partial(_QuietHandler, directory=str(site_dir))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         page = browser.new_page(
-            viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=DENSITY, color_scheme="light"
+            viewport={"width": picture.width, "height": picture.height},
+            device_scale_factor=picture.density,
+            color_scheme="light",
         )
         try:
             # The template isn't part of the site: it only exists for this browser.
-            page.route("**/share_image.html*", lambda route: route.fulfill(path=TEMPLATE))
+            template = Path(__file__).with_name(picture.template)
+            page.route(f"**/{picture.template}*", lambda route: route.fulfill(path=template))
             query = f"?d={edition_id}" if edition_id else ""
-            page.goto(f"http://127.0.0.1:{server.server_port}/share_image.html{query}")
+            page.goto(f"http://127.0.0.1:{server.server_port}/{picture.template}{query}")
             page.wait_for_selector("body[data-ready]", timeout=20_000)
             page.screenshot(path=target)
         finally:

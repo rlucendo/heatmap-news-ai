@@ -47,15 +47,78 @@ def test_permissions_are_read_only_by_default(path):
     assert "pull_request_target" not in workflow["on"], path.name
 
 
-def test_only_the_daily_build_step_gets_the_claude_key():
+def test_each_key_goes_to_a_single_step():
+    allowed = {
+        ("daily.yml", "build", "Build the edition"): {"ANTHROPIC_API_KEY"},
+        ("telegram.yml", "send", "Send the post"): {"TELEGRAM_BOT_TOKEN"},
+    }
+    found, mentions = {}, 0
     for path in WORKFLOWS:
-        text = path.read_text(encoding="utf-8")
-        if path.name != "daily.yml":
-            assert not re.search(r"secrets\.\w", text), path.name
+        # Also the ones that aren't in a step, such as `secrets: inherit`.
+        mentions += len(re.findall(r"\bsecrets\b'?\s*[.:\[]", str(_load(path))))
+        for job, step in _steps(_load(path)):
+            keys = set(re.findall(r"secrets\.(\w+)", str(step)))
+            if keys:
+                found[path.name, job, step.get("name")] = keys
+    assert found == allowed and mentions == len(allowed)
     daily = _load(ROOT / ".github" / "workflows" / "daily.yml")
-    users = [(job, step.get("name")) for job, step in _steps(daily) if re.search(r"secrets\.\w", str(step))]
-    assert users == [("build", "Build the edition")]
     assert "write" not in daily["jobs"]["build"]["permissions"].values()
+
+
+def test_the_job_with_the_key_of_the_bot_only_sends():
+    telegram = _load(ROOT / ".github" / "workflows" / "telegram.yml")
+    send = telegram["jobs"]["send"]
+    # The environment only gives its key to runs of main.
+    assert send["environment"] == "telegram" and "permissions" not in send
+    commands = [step["run"] for step in send["steps"] if "run" in step]
+    assert commands == ["python3 -m pipeline.telegram out/post"]
+    assert not any("setup-python" in step.get("uses", "") for step in send["steps"])
+
+
+def test_a_post_by_hand_goes_to_the_test_channel():
+    telegram = _load(ROOT / ".github" / "workflows" / "telegram.yml")
+    assert set(telegram["on"]) == {"workflow_dispatch"}
+    channel = telegram["on"]["workflow_dispatch"]["inputs"]["channel"]
+    assert channel["default"] == "Test channel" and channel["options"] == ["Test channel", "Public channel"]
+    [step] = [step for step in telegram["jobs"]["send"]["steps"] if step.get("name") == "Send the post"]
+    # Without the public one it falls back to the test one, never the other way round.
+    assert step["env"]["TELEGRAM_CHAT"] == (
+        "${{ inputs.channel == 'Public channel' && vars.TELEGRAM_CHANNEL || vars.TELEGRAM_TEST_CHANNEL }}"
+    )
+
+
+def test_the_post_of_the_day_is_asked_for_once(tmp_path):
+    announce = _load(ROOT / ".github" / "workflows" / "daily.yml")["jobs"]["announce"]
+    # After the deploy, so its links work; and never in updates, repeated runs or other requests.
+    assert announce["needs"] == ["build", "deploy"]
+    for condition in (
+        "vars.TELEGRAM_ENABLED == 'true'",
+        "github.ref == 'refs/heads/main'",
+        "github.run_attempt == 1",
+        "inputs.what == 'What is due now'",
+        "needs.build.outputs.built == 'true'",
+    ):
+        assert condition in announce["if"]
+    assert "||" not in announce["if"] and "always" not in announce["if"]
+    assert announce["permissions"] == {"actions": "write"}
+    [step] = announce["steps"]
+    log, gh = tmp_path / "log", tmp_path / "gh"
+
+    def asked(before: int) -> str:
+        log.write_text("")
+        gh.write_text(f'#!/bin/sh\necho "$*" >> {log}\ncase "$*" in *per_page*) echo {before};; esac\n')
+        gh.chmod(0o755)
+        env = {"PATH": f"{tmp_path}:/usr/bin:/bin", "GITHUB_REPOSITORY": "o/r", "EDITION": "2026-12-23"}
+        subprocess.run(["bash", "-e", "-c", step["run"]], env=env, capture_output=True, check=True)
+        return log.read_text()
+
+    first = asked(before=0)
+    assert "inputs[channel]=Public channel -f inputs[edition]=2026-12-23" in first
+    # It looks for the name that telegram.yml gives to its runs.
+    assert 'display_title == "Public channel · 2026-12-23"' in first
+    telegram = _load(ROOT / ".github" / "workflows" / "telegram.yml")
+    assert telegram["run-name"].startswith("${{ inputs.channel }} · ${{ inputs.edition")
+    assert "dispatches" not in asked(before=1)
 
 
 def test_daily_does_what_is_due_unless_told_otherwise():
@@ -143,7 +206,7 @@ def test_a_run_of_the_clock_does_only_what_is_due(tmp_path):
 
 def test_the_owner_hears_of_every_failure():
     # GitHub only tells whoever started the run, and these are started by the clock.
-    for name in ("daily.yml", "clock.yml"):
+    for name in ("daily.yml", "clock.yml", "telegram.yml"):
         jobs = _load(ROOT / ".github" / "workflows" / name)["jobs"]
         alert = jobs.pop("alert")
         assert alert["uses"] == "./.github/workflows/alert.yml"
@@ -232,7 +295,7 @@ def test_workflows_install_only_locked_libraries():
         for line in path.read_text(encoding="utf-8").splitlines()
         if "pip install" in line
     ]
-    assert len(commands) == 5
+    assert len(commands) == 6
     for command in commands:
         assert re.search(r"pip install --require-hashes -r requirements/\w+\.txt$", command), command
 

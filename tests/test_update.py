@@ -201,3 +201,23 @@ def test_an_update_doesnt_read_the_trending_models_again(tmp_path, edition, opti
     sources = {source["source"] for source in json.loads(report.read_text(encoding="utf-8"))["sources"]}
     assert ("Hugging Face · trending models" in sources) == read
     assert "Hacker News · Show HN" in sources
+
+
+def test_the_channel_hears_of_an_edition_only_when_it_is_built(tmp_path, edition, monkeypatch):
+    def built(name: str, today: dict | None, *options: str) -> bool:
+        github_output = tmp_path / f"{name}-output"
+        monkeypatch.setenv("GITHUB_OUTPUT", str(github_output))
+        editions = [edition] if today is None else [edition, today]
+        (tmp_path / name).mkdir()
+        _run(tmp_path / name, _data(tmp_path / name, *editions), *options)
+        return "built=true" in github_output.read_text()
+
+    today = _today(edition, edition["items"][:3])
+    assert built("morning", None)
+    assert not built("update", today, "--update")
+    # An empty morning, or one that failed: the edition is built in what was meant to be an update.
+    empty = {**_today(edition, []), "note": "No AI news made the map today."}
+    assert built("empty-before", empty, "--update")
+
+    monkeypatch.setattr(cli, "enrich_command", lambda args: 1)
+    assert not built("failed", None)

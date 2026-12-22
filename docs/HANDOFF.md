@@ -45,15 +45,17 @@ To follow the AI industry visually and share it. It's not only news: also new to
 29. **Shared links show the map of the day** (Dec 22, 2026). The image has only the most relevant stories, on a light background, because in a chat it's seen at a quarter of its size. It's the same for every address of the site: one per story or per day would need a page for each.
 30. **Every story is looked up on Hacker News** (Dec 22, 2026), because a launch with 635 points there had the same neutral traction as a post that nobody had shared. A story that nobody noticed gets 30, not 0: Hacker News isn't the whole world, and the press covers things that it ignores. In a rehearsal with the news of that day, 6 of the 44 finalists were measured this way, without false matches. It cost the same.
 31. **The trending models of Hugging Face are a source** (Dec 22, 2026). They were left out at first because the API doesn't say when a model was released, and the same ones stay for days. Now what was published doesn't come back. In a trial that day, 11 of the 100 passed the filters: 2 had been published under another name, and Claude noticed, and among the other 9 there were models of NVIDIA, Prime Intellect and Apple that no other source had. Spaces are still out: most of the trending ones were old demos, and many had adult content.
+32. **A Telegram channel with one post a day** (Dec 22, 2026), when the edition of the morning is on the site. The updates of the day have no post: the button leads to the map, which keeps growing. The channel, its photo, its description and its pinned message are the owner's, and the bot can only post.
 
 ## Setup status (Dec 21, 2026)
 
 - [x] Public repo `rlucendo/heatmap-news-ai`, branch `main`.
 - [x] `ANTHROPIC_API_KEY` secret created in Actions.
-- [ ] Monthly spending limit in the Console workspace: to be confirmed.
+- [x] Monthly spending limit in the Console: $35.
 - [x] GitHub Pages with "GitHub Actions" as the source. The site is public since Dec 21, 2026, when it was deployed by hand with edition 0.
 - [x] The domain `ainewsmap.app`, since Dec 22, 2026. It's set in the Pages settings, so the repo has no `CNAME` file, and its address is in `config/site.yaml`. The first address, `rlucendo.github.io/heatmap-news-ai`, redirects to it.
 - [x] First real run of `daily.yml` on Dec 22, 2026: 30 items for $0.035. From then on it runs by itself.
+- [ ] Telegram: the environment `telegram` is ready. To turn the channel on, the owner checks a post in the test channel and creates the repo variable `TELEGRAM_ENABLED` with the value `true`. Then the channel gets a link in the footer of the site and in the README.
 - [ ] Removal request form: the owner creates it and its link goes in `config/site.yaml`. Until then, the About page points to the issues of the repo.
 - [x] GitHub connected to Claude Code. The Claude GitHub App isn't installed: a public repo doesn't need it to clone or push branches. Install it if a push fails or if PR Auto-fix is wanted.
 - [x] Starter kit uploaded (if you're reading this in the repo).
@@ -80,6 +82,7 @@ The form on the About page (or an issue) asks for the date of the edition, the s
 1. Add it to `config/blocklist.yaml`: a whole site in `domains`, an article in `links`, or an item in `items` as `2026-12-22/some-item`. For an item, add the links of its sources too, so that it doesn't come back. The repo is public: never write who asked for it, or why, in the file, the commit or the PR.
 2. Run `python -m pipeline archive`. It removes the item from the editions in `data/` and rebuilds the index. A test fails if this step is missing.
 3. Open a PR, merge it and run "Deploy site" (`pages.yml`), or wait for the next edition.
+4. If the story is in the Telegram post of that day, in the text or in the image, tell the owner, who edits or deletes the post by hand: the bot can't.
 
 An item goes away when its main source is blocked; if it's another source, only that link does. The old text stays in the Git history of the repo. If the request needs it gone from there too, tell the owner: it means rewriting `main`.
 

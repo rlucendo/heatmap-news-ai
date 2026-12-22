@@ -134,7 +134,7 @@ def test_dry_run_writes_a_valid_edition_outside_data(rubric, tmp_path, monkeypat
     assert len(edition["items"]) == 14 and "note" not in edition
     assert edition["items"][0]["relevance"] >= edition["items"][-1]["relevance"]
     assert {i["date_label"] for i in edition["items"]} <= {"Dec 21", "Dec 22", "Dec 22 · trending"}
-    assert github_output.read_text() == "edition=2026-12-22\ndegraded=false\n"
+    assert github_output.read_text() == "edition=2026-12-22\ndegraded=false\nbuilt=true\n"
     assert sorted(p.name for p in (DEFAULT_DATA_DIR / "editions").iterdir()) == before
 
 

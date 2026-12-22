@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- The image of the Telegram post. post.py opens it next to a built site, as share_image.py
+     does with share_image.html. It's taller, because a chat shows it at the full width of a phone. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI News Map</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+body { width: 400px; height: 500px; padding: 14px 12px 12px; overflow: hidden; display: flex; flex-direction: column; }
+header { display: flex; align-items: center; gap: 8px; padding: 0 2px 8px; font: 700 21px/26px var(--display); white-space: nowrap; }
+header img { width: 22px; height: 22px; }
+header time { margin-left: auto; font-size: 17px; }
+#box { flex: 1; min-height: 0; }
+footer { display: flex; align-items: center; gap: 12px; padding: 9px 2px 0; font-size: 12px; line-height: 16px; white-space: nowrap; }
+footer span { display: inline-flex; align-items: center; gap: 5px; }
+footer .ai { margin-left: auto; color: var(--mut); }
+</style>
+</head>
+<body>
+<header><img src="icon.svg" alt=""> AI News Map <time id="date"></time></header>
+<div id="box"></div>
+<footer id="legend"></footer>
+<script type="module">
+import { $, HORIZONS, el, getJSON, swatch } from "./dom.js";
+import { formatDate, formatWeekday } from "./format.js";
+import { horizonLabel, typeLabel } from "./labels.js";
+import { drawTiles } from "./map.js";
+
+// The most relevant stories. More than these can't be read on a phone.
+const STORIES = 14;
+
+const id = new URLSearchParams(location.search).get("d");
+await Promise.all(['600 20px "Inter Variable"', '700 20px "Space Grotesk Variable"'].map((font) => document.fonts.load(font)));
+const [{ items }, rubric] = await Promise.all([getJSON(`data/editions/${id}.json`), getJSON("data/rubric.json")]);
+$("date").textContent = `${formatWeekday(id)}, ${formatDate(id, false)}`;
+$("legend").append(
+  ...HORIZONS.map((h) => el("span", {}, swatch(h), horizonLabel(rubric, h))),
+  el("span", { class: "ai" }, "Written by AI")
+);
+items.sort((a, b) => b.relevance - a.relevance);
+const { clientWidth: width, clientHeight: height } = $("box");
+// As many as fit with their whole name: a picture has no "+N" tiles to press.
+let count = Math.min(STORIES, items.length);
+do {
+  drawTiles($("box"), items.slice(0, count), { width, height, groupOf: (item) => item.type, labelOf: (type) => typeLabel(rubric, type) });
+  count--;
+} while (count && $("box").querySelector(".more"));
+// The titles count what is drawn, not what the edition has.
+for (const title of $("box").querySelectorAll(".grp")) title.textContent = title.textContent.replace(/ · \d+$/, "");
+await document.querySelector("img").decode();
+document.body.dataset.ready = "";
+</script>
+</body>
+</html>
