@@ -10,7 +10,8 @@ The output folder (default: _site/) gets:
 - data/rubric.json: labels, weights and descriptions from config/rubric.yaml;
 - share.png: the image of shared links. This is the one without a map; share_image.py draws
   the one of the latest edition over it;
-- the tags that chats and social networks read in index.html and about.html;
+- the tags that chats and social networks read in index.html and about.html, and the list of
+  what the map needs, so the browser asks for all of it at once;
 - feed.xml: the latest editions, for feed readers;
 - YYYY-MM-DD/: a page of each edition to read without the map (see reader.py);
 - data/site.json: the link of the contact form, from config/site.yaml, and the sources that
@@ -31,6 +32,7 @@ import contextlib
 import functools
 import html
 import json
+import re
 import shutil
 import sys
 from datetime import UTC, date, datetime
@@ -119,6 +121,7 @@ def build(out_dir: Path = DEFAULT_OUT_DIR, data_dir: Path = DEFAULT_DATA_DIR) ->
     _write_json(out_dir / "data" / "site.json", load_site_config())
     site_url = yaml.safe_load(SITE_CONFIG.read_text(encoding="utf-8"))["url"]
     _write_share_tags(out_dir, editions[0] if editions else None, site_url)
+    _write_preloads(out_dir, editions[0]["edition_id"] if editions else None)
     write_feed(out_dir / "feed.xml", editions, rubric, site_url)
     write_pages(out_dir, editions, rubric, site_url)
     return [entry["edition_id"] for entry in manifest["editions"]]
@@ -216,6 +219,24 @@ def _write_share_tags(out_dir: Path, latest: dict[str, Any] | None, site_url: st
         path = out_dir / name
         page = path.read_text(encoding="utf-8")
         path.write_text(page.replace("</head>", "\n".join([*lines, "</head>"]), 1), encoding="utf-8")
+
+
+def _write_preloads(out_dir: Path, latest: str | None) -> None:
+    """Without this, the browser finds each file inside another one: five trips to the server
+    before the map, which on a slow phone are seconds."""
+    modules, pending = [], ["app.js"]
+    while pending:
+        code = (out_dir / pending.pop(0)).read_text(encoding="utf-8")
+        found = re.findall(r'^import [^;]*?from "\./([\w.-]+)";', code, re.MULTILINE)
+        new = [name for name in dict.fromkeys(found) if name not in modules]
+        modules += new
+        pending += new
+    data = ["editions.json", "rubric.json", *([f"editions/{latest}.json"] if latest else [])]
+    lines = [f'<link rel="modulepreload" href="{name}">' for name in modules]
+    lines += [f'<link rel="preload" href="data/{name}" as="fetch" crossorigin>' for name in data]
+    path = out_dir / "index.html"
+    page = path.read_text(encoding="utf-8")
+    path.write_text(page.replace("</head>", "\n".join([*lines, "</head>"]), 1), encoding="utf-8")
 
 
 def _join(names: list[str]) -> str:

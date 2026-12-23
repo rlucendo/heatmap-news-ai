@@ -321,3 +321,16 @@ def test_the_briefing_says_why_the_results_matter(open_page, archive_url):
     assert brief.locator(".y").first.inner_text() == top[0]["why"]
     page.locator('.chip[data-hz="H3"]').click()
     assert brief.locator(".tt").all_inner_texts() == ["Claude Conjectures"]
+
+
+def test_the_back_button_works_in_the_search(open_page, archive_url):
+    page = open_page(archive_url + "?q=Claude")
+    page.locator('#periods [data-value="7"]').click()
+    page.locator("#rank li button").first.click()
+    expect(page.locator("#det h2")).to_be_visible()
+    page.go_back()
+    expect(page.locator("#det")).to_be_hidden()
+    assert page.url.endswith("?q=Claude&period=7") and len(_results(page)) == 2
+    page.go_back()
+    expect(page.locator('#periods [data-value="all"]')).to_have_attribute("aria-pressed", "true")
+    assert page.url.endswith("?q=Claude") and len(_results(page)) == 7
