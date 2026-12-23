@@ -1,0 +1,1128 @@
+{
+  "schema_version": 2,
+  "edition_id": "2026-12-23",
+  "published_at": "2026-12-23T07:59:16+01:00",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-23"
+  },
+  "weights": {
+    "coverage": 0.25,
+    "traction": 0.2,
+    "fit": 0.25,
+    "applicability": 0.15,
+    "impact": 0.15
+  },
+  "items": [
+    {
+      "id": "intellect-4",
+      "short_name": "INTELLECT-4",
+      "title": "Prime Intellect's INTELLECT-4 targets long-running agent tasks",
+      "org": "Prime Intellect",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Open weights",
+        "MoE",
+        "Agentic"
+      ],
+      "entities": [
+        "Prime Intellect",
+        "INTELLECT-4",
+        "DeepSeek"
+      ],
+      "summary": "Built on DeepSeek-V4-Flash-Base, this Mixture-of-Experts model has 13B of its 284B parameters active. Its further training focused on extended agent work, and it natively operates as a recursive language model.",
+      "why": "It is a candidate for self-hosted agents and shows how training, harness and RL setup can be designed together for lengthy tasks.",
+      "scores": {
+        "coverage": 40,
+        "traction": 81,
+        "fit": 78,
+        "applicability": 80,
+        "impact": 66
+      },
+      "penalty": 0,
+      "relevance": 67.6,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.35428"
+        },
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+        }
+      ]
+    },
+    {
+      "id": "openrouter-verified-zdr",
+      "short_name": "OpenRouter Verified ZDR",
+      "title": "OpenRouter introduces “Verified ZDR”",
+      "org": "OpenRouter",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Data retention",
+        "Privacy"
+      ],
+      "entities": [
+        "OpenRouter"
+      ],
+      "summary": "OpenRouter has announced a feature called “Verified ZDR”, referring to zero data retention.",
+      "why": "Data retention guarantees affect which model providers can be used for sensitive workloads.",
+      "scores": {
+        "coverage": 0,
+        "traction": 87,
+        "fit": 70,
+        "applicability": 75,
+        "impact": 47
+      },
+      "penalty": 0,
+      "relevance": 53.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://openrouter.ai/blog/announcements/verified-zdr/"
+        }
+      ]
+    },
+    {
+      "id": "nemotron-labs-cascade-3",
+      "short_name": "Nemotron-Labs Cascade-3",
+      "title": "NVIDIA releases Nemotron-Labs Cascade-3, an open 30B model for agentic coding",
+      "org": "NVIDIA",
+      "date": "2026-12-23",
+      "date_label": "Dec 23 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Open weights",
+        "MoE",
+        "Coding",
+        "Vendor's figures"
+      ],
+      "entities": [
+        "NVIDIA",
+        "Nemotron-Labs Cascade-3"
+      ],
+      "summary": "An open Mixture-of-Experts model with 30B parameters, 3B of them active, aimed at agentic coding. NVIDIA says it is best in class, after building nearly 1 million environments and tasks for it.",
+      "why": "A small active footprint makes it a candidate for low-cost or self-hosted coding agents.",
+      "scores": {
+        "coverage": 0,
+        "traction": 85,
+        "fit": 76,
+        "applicability": 83,
+        "impact": 60
+      },
+      "penalty": 10,
+      "relevance": 47.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+        }
+      ]
+    },
+    {
+      "id": "cyberplayground",
+      "short_name": "CyberPlayground",
+      "title": "CyberPlayground: a benchmark for agents finding vulnerabilities across repositories",
+      "org": "Various",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Benchmark",
+        "Security",
+        "Paper"
+      ],
+      "entities": [
+        "CyberPlayground"
+      ],
+      "summary": "A controllable benchmark for agentic vulnerability discovery at repository level. The authors note that tests on known CVEs risk training-data contamination and that existing synthetic sets often lack realism.",
+      "why": "Teams using agents for code audits need evaluations that are not skewed by what models saw in training.",
+      "scores": {
+        "coverage": 0,
+        "traction": 97,
+        "fit": 57,
+        "applicability": 32,
+        "impact": 45
+      },
+      "penalty": 0,
+      "relevance": 45.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.18102"
+        }
+      ]
+    },
+    {
+      "id": "self-managing-agent-teams",
+      "short_name": "Self-Managing Agent Teams",
+      "title": "Paper studies LLM agent teams that organize their own work",
+      "org": "Various",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Multi-agent"
+      ],
+      "entities": [],
+      "summary": "The paper looks at collective intelligence in teams of language model agents, arguing that organizing the work matters as much as doing it and that most multi-agent systems fall short on the organizing side.",
+      "why": "How agent teams divide and manage work is a central design choice in multi-agent orchestration.",
+      "scores": {
+        "coverage": 0,
+        "traction": 99,
+        "fit": 58,
+        "applicability": 22,
+        "impact": 50
+      },
+      "penalty": 0,
+      "relevance": 45.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.34628"
+        }
+      ]
+    },
+    {
+      "id": "cloudflare-llm-training-statement",
+      "short_name": "Cloudflare LLM training statement",
+      "title": "Cloudflare's Responsible AI page drops its statement about not training LLMs on customer data",
+      "org": "Cloudflare",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Data privacy",
+        "User report"
+      ],
+      "entities": [
+        "Cloudflare"
+      ],
+      "summary": "A Hacker News post compares archived snapshots: on December 8 the page said Cloudflare did not train LLMs itself, so customer data would not be used for that. By the December 15 snapshot, the wording had changed.",
+      "why": "Changes to data-use wording are worth checking against contracts before sending sensitive data through a provider.",
+      "scores": {
+        "coverage": 0,
+        "traction": 76,
+        "fit": 62,
+        "applicability": 50,
+        "impact": 42
+      },
+      "penalty": 0,
+      "relevance": 44.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://news.ycombinator.com/item?id=51016411"
+        }
+      ]
+    },
+    {
+      "id": "mistral-max-tier",
+      "short_name": "Mistral Max tier",
+      "title": "Mistral is launching a new Max tier with $1.8k in Vibe usage",
+      "org": "Mistral AI",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Subscription",
+        "Pricing",
+        "Europe"
+      ],
+      "entities": [
+        "Mistral",
+        "Mistral AI",
+        "Mistral Vibe"
+      ],
+      "summary": "Mistral's pricing page is reported to show a new Max tier that includes $1.8k in Vibe usage.",
+      "why": "It changes the cost comparison between coding agent subscriptions.",
+      "scores": {
+        "coverage": 0,
+        "traction": 65,
+        "fit": 57,
+        "applicability": 72,
+        "impact": 39
+      },
+      "penalty": 0,
+      "relevance": 43.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://mistral.ai/pricing/"
+        }
+      ]
+    },
+    {
+      "id": "llscenes",
+      "short_name": "LLScenes",
+      "title": "LLScenes dataset offers editable 3D scenes rebuilt from real-world captures",
+      "org": "Various",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "source",
+      "horizon": "H2",
+      "tags": [
+        "Dataset",
+        "3D",
+        "Simulation"
+      ],
+      "entities": [
+        "LLScenes",
+        "DL3DV",
+        "ScanNet++"
+      ],
+      "summary": "The first release has 2,000 scenes, split evenly between outdoor ones based on DL3DV and indoor ones based on ScanNet++. They can be edited, match the original camera views and are intended as a base for physics simulation.",
+      "why": "Editable replicas of real places could feed simulators and training data for robotics and spatial AI.",
+      "scores": {
+        "coverage": 0,
+        "traction": 91,
+        "fit": 38,
+        "applicability": 45,
+        "impact": 44
+      },
+      "penalty": 0,
+      "relevance": 41.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.34577"
+        }
+      ]
+    },
+    {
+      "id": "miaodabench",
+      "short_name": "MiaodaBench",
+      "title": "MiaodaBench tests coding agents on building complete applications from prompts",
+      "org": "Various",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Benchmark",
+        "Paper"
+      ],
+      "entities": [
+        "MiaodaBench"
+      ],
+      "summary": "A benchmark for end-to-end application building from natural-language prompts. The authors argue that existing tests do not adequately cover delivering applications that both run and are well designed.",
+      "why": "Judging coding agents on whole applications is closer to real delivery than function or issue-fixing tests.",
+      "scores": {
+        "coverage": 0,
+        "traction": 79,
+        "fit": 58,
+        "applicability": 30,
+        "impact": 38
+      },
+      "penalty": 0,
+      "relevance": 40.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.32326"
+        }
+      ]
+    },
+    {
+      "id": "programbench-pro",
+      "short_name": "ProgramBench Pro",
+      "title": "ProgramBench Pro asks whether coding agents can rebuild real-world GUI applications",
+      "org": "Various",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Benchmark",
+        "Paper"
+      ],
+      "entities": [
+        "ProgramBench Pro"
+      ],
+      "summary": "A benchmark on coding agents independently building complete, real-world software with graphical interfaces, an ability the authors say is still insufficiently evaluated.",
+      "why": "Shows where to probe before trusting agents to build whole applications on their own.",
+      "scores": {
+        "coverage": 0,
+        "traction": 75,
+        "fit": 57,
+        "applicability": 28,
+        "impact": 42
+      },
+      "penalty": 0,
+      "relevance": 39.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.33947"
+        }
+      ]
+    },
+    {
+      "id": "weight-xray",
+      "short_name": "weight-xray",
+      "title": "weight-xray finds and deletes dead neurons in open-weight LLMs",
+      "org": "Aktor Lab",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "MIT",
+        "Early stage"
+      ],
+      "entities": [
+        "Aktor Lab",
+        "weight-xray"
+      ],
+      "summary": "An MIT-licensed project that locates dead neurons in open-weight models and removes them safely, without downloading full weight shards.",
+      "why": "It could help inspect and trim open models before deploying them.",
+      "scores": {
+        "coverage": 0,
+        "traction": 75,
+        "fit": 38,
+        "applicability": 68,
+        "impact": 25
+      },
+      "penalty": 0,
+      "relevance": 38.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/aktor-lab/weight-xray"
+        }
+      ]
+    },
+    {
+      "id": "freehands",
+      "short_name": "Freehands",
+      "title": "Freehands: a minimal agent harness built around code modes",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Agent harness",
+        "GitHub",
+        "Early stage"
+      ],
+      "entities": [
+        "Freehands",
+        "Freehand",
+        "Microsoft"
+      ],
+      "summary": "An independent minimal harness that aims to stay out of the way of frontier models by using code modes. Its author says it was inspired by the findings of Microsoft's Freehand paper.",
+      "why": "It adds to the case for thinner agent harnesses when working with frontier models.",
+      "scores": {
+        "coverage": 0,
+        "traction": 55,
+        "fit": 52,
+        "applicability": 68,
+        "impact": 28
+      },
+      "penalty": 0,
+      "relevance": 38.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/zachgrayio/freehands"
+        }
+      ]
+    },
+    {
+      "id": "ichnia",
+      "short_name": "Ichnia",
+      "title": "Ichnia: a study taking deep research agents from general to medical questions",
+      "org": "Various",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Medical"
+      ],
+      "entities": [
+        "Ichnia"
+      ],
+      "summary": "The paper addresses deep research agents in medicine, where they must weigh how strong and applicable evidence is and decide when new findings should revise scientific understanding or clinical practice.",
+      "why": "Weighing evidence quality is a design concern for research agents in regulated, high-stakes domains.",
+      "scores": {
+        "coverage": 0,
+        "traction": 93,
+        "fit": 42,
+        "applicability": 22,
+        "impact": 40
+      },
+      "penalty": 0,
+      "relevance": 38.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.34550"
+        }
+      ]
+    },
+    {
+      "id": "cosit",
+      "short_name": "CoSiT",
+      "title": "CoSiT lets robot agents practise in simulation before acting in the real world",
+      "org": "Independent research",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Robotics",
+        "Sim-to-real"
+      ],
+      "entities": [
+        "CoSiT"
+      ],
+      "summary": "A paper on robot manipulation in which an agent's policy improves over many different simulated attempts. The log of those attempts then guides its behaviour on the physical robot, reducing reliance on expensive real-world practice.",
+      "why": "Reusing simulation experience as context for an agent is a design pattern that could lower the cost of teaching robots new manipulation tasks.",
+      "scores": {
+        "coverage": 0,
+        "traction": 87,
+        "fit": 42,
+        "applicability": 22,
+        "impact": 45
+      },
+      "penalty": 0,
+      "relevance": 38.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.34071"
+        }
+      ]
+    },
+    {
+      "id": "claude-jailbreak-guide",
+      "short_name": "claude-jailbreak guide",
+      "title": "GitHub repository offers an educational guide on jailbreaks, prompt injection and Claude Skills",
+      "org": "Independent research",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "GitHub",
+        "Free",
+        "LLM security"
+      ],
+      "entities": [
+        "Claude",
+        "Anthropic"
+      ],
+      "summary": "The repository presents itself as a responsible educational guide to Claude, agent skills, AI jailbreaks, prompt injection, red teaming and safer AI use.",
+      "why": "It may serve as introductory reading on LLM security risks, though its depth and quality are not established.",
+      "scores": {
+        "coverage": 0,
+        "traction": 95,
+        "fit": 30,
+        "applicability": 60,
+        "impact": 10
+      },
+      "penalty": 0,
+      "relevance": 37.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/valvo2999/claude-jailbreak"
+        }
+      ]
+    },
+    {
+      "id": "self-correcting-text-to-sql-on-bedrock",
+      "short_name": "Self-correcting Text-to-SQL on Bedrock",
+      "title": "AWS shows how to build a self-correcting Text-to-SQL agent with semantic caching",
+      "org": "AWS",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Reference architecture",
+        "AWS",
+        "Text-to-SQL"
+      ],
+      "entities": [
+        "AWS",
+        "Amazon Bedrock",
+        "Strands Agents SDK",
+        "AgentCore",
+        "Amazon Redshift",
+        "Snowflake"
+      ],
+      "summary": "A guide to a Text-to-SQL agent using Amazon Bedrock and the Strands Agents SDK. One CloudFormation template sets up the vector store, semantic cache and connectors for Redshift, RDS and Snowflake.",
+      "why": "It is a reusable reference architecture for natural-language access to data, with error correction and caching.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 64,
+        "applicability": 72,
+        "impact": 27
+      },
+      "penalty": 0,
+      "relevance": 36.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "AWS Machine Learning blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/"
+        }
+      ]
+    },
+    {
+      "id": "tui-test",
+      "short_name": "TUI-Test",
+      "title": "Microsoft's TUI-Test, rewritten, runs end-to-end tests for CLIs, TUIs and AI harnesses",
+      "org": "Microsoft",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Testing",
+        "Terminal"
+      ],
+      "entities": [
+        "Microsoft",
+        "TUI-Test",
+        "Cline",
+        "GitHub Copilot",
+        "Ghostty"
+      ],
+      "summary": "The project has been fully rewritten and adds support for newer terminal emulators such as Ghostty. It gives developers or their agents a controllable live pseudo-terminal, and its author reports adoption by teams including Cline and GitHub Copilot.",
+      "why": "It helps test terminal-based agents and tools, and lets agents drive a terminal in a controlled way.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 60,
+        "applicability": 82,
+        "impact": 22
+      },
+      "penalty": 0,
+      "relevance": 36.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/microsoft/tui-test"
+        }
+      ]
+    },
+    {
+      "id": "metr-assessment-of-anthropic-controls",
+      "short_name": "METR assessment of Anthropic controls",
+      "title": "METR publishes independent assessment of Anthropic's agent control and monitoring systems",
+      "org": "METR",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "AI safety",
+        "Third-party assessment"
+      ],
+      "entities": [
+        "METR",
+        "Anthropic",
+        "Claude"
+      ],
+      "summary": "METR has published an independent assessment of the systems Anthropic uses to control and monitor AI agents.",
+      "why": "Outside review of how a major lab oversees its agents can inform the design of agent monitoring and governance.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 62,
+        "applicability": 30,
+        "impact": 66
+      },
+      "penalty": 0,
+      "relevance": 35.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+        }
+      ]
+    },
+    {
+      "id": "writing-agentcore-policy",
+      "short_name": "writing-agentcore-policy",
+      "title": "AWS skill drafts Dogwood policies for Bedrock AgentCore from inside a coding agent",
+      "org": "AWS",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Agent governance",
+        "AWS"
+      ],
+      "entities": [
+        "AWS",
+        "Amazon Bedrock AgentCore",
+        "Dogwood"
+      ],
+      "summary": "AWS describes a skill that lets a coding agent convert rules written in everyday language into checked Dogwood policies for Amazon Bedrock AgentCore. A bank's policy document serves as the worked example.",
+      "why": "It offers a practical route from written business rules to enforceable controls on agents, a key governance concern in solution design.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 60,
+        "applicability": 65,
+        "impact": 32
+      },
+      "penalty": 0,
+      "relevance": 35.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "AWS Machine Learning blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/"
+        }
+      ]
+    },
+    {
+      "id": "matilda-quokka-1",
+      "short_name": "Matilda Quokka 1",
+      "title": "Maincode releases Matilda Quokka 1, a 40B open-weights reasoning model",
+      "org": "Maincode",
+      "date": "2026-12-23",
+      "date_label": "Dec 23 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Open weights",
+        "Reasoning",
+        "Multimodal"
+      ],
+      "entities": [
+        "Maincode",
+        "Matilda Quokka 1"
+      ],
+      "summary": "A dense 96-layer transformer with 39.1B parameters plus a 0.46B image tower that turns images into tokens. Maincode describes it as a retrofit built from pretrained layers.",
+      "why": "It is another mid-size open reasoning model with image input, and its retrofit design is worth watching.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 52,
+        "applicability": 72,
+        "impact": 38
+      },
+      "penalty": 0,
+      "relevance": 35.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B"
+        }
+      ]
+    },
+    {
+      "id": "saps-nova-forge-post-training-for-abap",
+      "short_name": "SAP's Nova Forge post-training for ABAP",
+      "title": "SAP and AWS post-train Amazon Nova 2 Lite for ABAP and proprietary enterprise code",
+      "org": "AWS",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Case study",
+        "Fine-tuning",
+        "AWS"
+      ],
+      "entities": [
+        "SAP",
+        "AWS",
+        "Amazon Nova 2 Lite",
+        "Amazon Nova Forge",
+        "SAP Ariba"
+      ],
+      "summary": "A joint engagement adapted Nova 2 Lite to ABAP and the SAP Ariba codebase using Amazon Nova Forge. The two-stage recipe combines continued pre-training with supervised fine-tuning.",
+      "why": "It is a worked pattern for adapting a code model to languages and codebases that are scarce in public data.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 61,
+        "applicability": 55,
+        "impact": 39
+      },
+      "penalty": 0,
+      "relevance": 35.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "AWS Machine Learning blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/"
+        }
+      ]
+    },
+    {
+      "id": "flito",
+      "short_name": "FLiTo",
+      "title": "Apple releases FLiTo, a fast one-step image-to-3D model",
+      "org": "Apple",
+      "date": "2026-12-23",
+      "date_label": "Dec 23 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Weights on Hugging Face",
+        "Image-to-3D",
+        "Vendor's figures"
+      ],
+      "entities": [
+        "Apple",
+        "FLiTo",
+        "LiTo"
+      ],
+      "summary": "FLiTo is a distilled version of LiTo that turns an image into 3D in one step. Apple reports 0.2 seconds on a B200 and 3.2 seconds on a MacBook with M5 Max.",
+      "why": "Image-to-3D in seconds on a laptop makes local and interactive 3D generation more practical.",
+      "scores": {
+        "coverage": 0,
+        "traction": 75,
+        "fit": 49,
+        "applicability": 71,
+        "impact": 49
+      },
+      "penalty": 10,
+      "relevance": 35.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/apple/FLiTo"
+        }
+      ]
+    },
+    {
+      "id": "keep-moving-robot",
+      "short_name": "Keep Moving, Robot",
+      "title": "Keep Moving, Robot: a study on vision-language models that control robots",
+      "org": "Various",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "entities": [
+        "Keep Moving, Robot"
+      ],
+      "summary": "The paper looks at vision-language models acting as robot-use agents, which issue one gripper command per inference from camera views, robot state and an instruction, typically in a synchronous loop.",
+      "why": "Inference latency in the control loop is a key constraint when using general models to drive robots.",
+      "scores": {
+        "coverage": 0,
+        "traction": 89,
+        "fit": 32,
+        "applicability": 18,
+        "impact": 42
+      },
+      "penalty": 0,
+      "relevance": 34.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.35234"
+        }
+      ]
+    },
+    {
+      "id": "caramel-2",
+      "short_name": "Caramel-2",
+      "title": "Caramel-2: a free 1.1B text-to-speech model for consumer hardware",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Free",
+        "Runs locally",
+        "Author's claims"
+      ],
+      "entities": [
+        "Caramel-2",
+        "naklecha"
+      ],
+      "summary": "A 1.1B-parameter open-source text-to-speech model that runs on consumer-grade hardware and can laugh, hesitate and stutter. Its author believes it is the current state of the art for human-sounding audio.",
+      "why": "A locally runnable, expressive voice model is an option for voice features without a paid API.",
+      "scores": {
+        "coverage": 0,
+        "traction": 55,
+        "fit": 58,
+        "applicability": 85,
+        "impact": 40
+      },
+      "penalty": 10,
+      "relevance": 34.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/naklecha/caramel-2"
+        }
+      ]
+    },
+    {
+      "id": "smolswarm-9b",
+      "short_name": "SmolSwarm-9B",
+      "title": "SmolSwarm-9B: an open model trained to work as a teammate in agent swarms",
+      "org": "HuggingFaceSwarms",
+      "date": "2026-12-23",
+      "date_label": "Dec 23 · trending",
+      "type": "model",
+      "horizon": "H2",
+      "tags": [
+        "Open weights",
+        "Multi-agent",
+        "Authors' figures"
+      ],
+      "entities": [
+        "HuggingFaceSwarms",
+        "SmolSwarm-9B",
+        "Qwen3.5-9B"
+      ],
+      "summary": "An open 9B model trained for multi-agent swarms. On AoPS Bench, its authors report that four SmolSwarm-9B agents reach accuracy similar to that of sixteen Qwen3.5-9B agents.",
+      "why": "Training small models to cooperate could cut the number of agents, and so the compute, that a multi-agent design needs.",
+      "scores": {
+        "coverage": 0,
+        "traction": 35,
+        "fit": 68,
+        "applicability": 73,
+        "impact": 57
+      },
+      "penalty": 10,
+      "relevance": 33.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B"
+        }
+      ]
+    },
+    {
+      "id": "spatial-intelligence-survey",
+      "short_name": "Spatial Intelligence survey",
+      "title": "Paper reviews foundations, methods and challenges of spatial intelligence",
+      "org": "Various",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Survey",
+        "Embodied AI"
+      ],
+      "entities": [],
+      "summary": "The paper covers architectures, methods, applications and open challenges in spatial intelligence: how agents perceive, represent, reason about and act in complex environments.",
+      "why": "It gives an overview of a field that underpins embodied AI, multimodal understanding and world models.",
+      "scores": {
+        "coverage": 0,
+        "traction": 83,
+        "fit": 30,
+        "applicability": 20,
+        "impact": 42
+      },
+      "penalty": 0,
+      "relevance": 33.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.31362"
+        }
+      ]
+    },
+    {
+      "id": "kitbash-ui",
+      "short_name": "Kitbash-UI",
+      "title": "Kitbash-UI: a UI component library for software factory and multi-agent front ends",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "GitHub",
+        "UI components",
+        "Multi-agent"
+      ],
+      "entities": [
+        "Kitbash-UI"
+      ],
+      "summary": "A reusable component library for interfaces to multi-agent workflows, with basic elements plus isometric factory pieces such as conveyor belts, crates and structures.",
+      "why": "It offers ready-made visual parts for anyone building dashboards around agent pipelines.",
+      "scores": {
+        "coverage": 0,
+        "traction": 68,
+        "fit": 30,
+        "applicability": 70,
+        "impact": 8
+      },
+      "penalty": 0,
+      "relevance": 32.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/plattegruber/kitbash-ui"
+        }
+      ]
+    },
+    {
+      "id": "hidden-positives",
+      "short_name": "Hidden Positives",
+      "title": "Study finds code retrieval benchmarks underestimate model quality",
+      "org": "Independent research",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Code retrieval",
+        "Benchmarks"
+      ],
+      "entities": [],
+      "summary": "The paper argues that code retrieval benchmarks often count valid alternative implementations as wrong answers. This lowers measured performance and makes comparisons between models unstable.",
+      "why": "Picking embedding models for code search from public benchmarks alone may be misleading.",
+      "scores": {
+        "coverage": 0,
+        "traction": 95,
+        "fit": 54,
+        "applicability": 30,
+        "impact": 37
+      },
+      "penalty": 10,
+      "relevance": 32.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.33656"
+        }
+      ]
+    },
+    {
+      "id": "zuora-agent-optimization-loop",
+      "short_name": "Zuora agent optimization loop",
+      "title": "Zuora moves its triage agent to open-weight Qwen using RL on production traces",
+      "org": "Zuora",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Case study",
+        "AWS",
+        "Open weights",
+        "Vendor's figures"
+      ],
+      "entities": [
+        "Zuora",
+        "Amazon Bedrock AgentCore",
+        "Amazon SageMaker AI",
+        "Qwen3.6-27B",
+        "Claude Sonnet 4.5",
+        "AWS"
+      ],
+      "summary": "Zuora's on-call incident-triage agent went from Claude Sonnet 4.5 to Qwen3.6-27B, trained with multi-turn reinforcement learning on production traces using Amazon Bedrock AgentCore and SageMaker AI. P2 incident recall reportedly rose from 45.3% to 93.3%.",
+      "why": "A concrete pattern for replacing a closed model with a smaller open-weight one, using an agent's own production traces.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 74,
+        "applicability": 66,
+        "impact": 45
+      },
+      "penalty": 10,
+      "relevance": 31.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "AWS Machine Learning blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/"
+        }
+      ]
+    },
+    {
+      "id": "openai-safety-cases",
+      "short_name": "OpenAI safety cases",
+      "title": "OpenAI makes safety cases mandatory for all frontier AI research projects",
+      "org": "OpenAI",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Safety",
+        "Governance"
+      ],
+      "entities": [
+        "OpenAI"
+      ],
+      "summary": "OpenAI now requires a safety case for every frontier AI research project. The move is tied to concerns about advanced models getting past their containment.",
+      "why": "It signals how governance of frontier model development may tighten, with formal safety arguments becoming a required step.",
+      "scores": {
+        "coverage": 0,
+        "traction": 48,
+        "fit": 38,
+        "applicability": 8,
+        "impact": 65
+      },
+      "penalty": 0,
+      "relevance": 30.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "SiliconANGLE · AI",
+          "url": "https://siliconangle.com/2026/12/22/openai-makes-safety-cases-mandatory-for-all-frontier-ai-research-projects/"
+        }
+      ]
+    }
+  ]
+}
