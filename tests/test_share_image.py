@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from pipeline.build_site import SITE_DIR, build
-from pipeline.share_image import draw, main
+from pipeline.build_site import PICTURES, SITE_DIR, build
+from pipeline.share_image import draw, draw_pages, main
 
 
 def _site(tmp_path: Path, edition: dict) -> Path:
@@ -102,3 +102,31 @@ def test_the_image_is_the_map_of_the_edition(browser, tmp_path, edition, stories
     assert min(stories, 5) <= len(seen) <= 9
     assert {tile["name"] for tile in seen} == {item["short_name"] for item in top[: len(seen)]}
     assert not any(tile["cut"] for tile in seen)
+
+
+def test_each_edition_has_a_page_with_its_own_tags(browser, tmp_path, edition):
+    days = [f"2026-12-{day}" for day in range(21, 21 + PICTURES + 2)]
+    data = tmp_path / "data" / "editions"
+    data.mkdir(parents=True)
+    for day in days:
+        other = {**copy.deepcopy(edition), "edition_id": day, "published_at": f"{day}T08:00:00+01:00"}
+        if day == days[-1]:
+            other.update(items=[], note="No news today.")
+        (data / f"{day}.json").write_text(json.dumps(other), encoding="utf-8")
+    site = tmp_path / "site"
+    build(site, tmp_path / "data")
+
+    assert not (site / days[-1]).exists()  # Without stories there is nothing to open.
+    tags = _tags(site / days[1] / "index.html")
+    assert tags["og:url"] == f"https://ainewsmap.app/{days[1]}/"
+    assert tags["og:title"] == "Tuesday, Dec 22: 23 stories"
+    assert tags["og:image"] == f"https://ainewsmap.app/{days[1]}/map.png?v=20261222080000"
+    # The oldest ones have no picture, and don't show the one of another day.
+    old = _tags(site / days[0] / "index.html")
+    assert "og:image" not in old and old["twitter:card"] == "summary"
+    assert [day for day in days if (site / day / "map.png").exists()] == days[1:-1]
+
+    draw_pages(browser, site)
+    for day in days[1:-1]:
+        assert _size(site / day / "map.png") == (1200, 630)
+        assert (site / day / "map.png").read_bytes() != (SITE_DIR / "share.png").read_bytes()

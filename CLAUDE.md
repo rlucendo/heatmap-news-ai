@@ -53,6 +53,6 @@ Before starting any new task, read:
 - `python -m pipeline run --update`: adds what's new to today's edition instead of building it again.
 - `python -m pipeline due`: says what `daily.yml` has to do now: `build`, `update` or `none`.
 - `python -m pipeline archive`: applies `config/blocklist.yaml` to the editions in `data/` and rebuilds `data/index-YYYY.json` and `data/entities.json` from them.
-- `python -m pipeline.post --out DIR`: prepares the Telegram post of the latest edition in `_site/`, its image and its text, without sending it.
+- `python -m pipeline.post --out DIR`: writes the Telegram post of the latest edition in `_site/`, without sending it.
 - `make share`: builds the site and draws the image of shared links, `_site/share.png`.
 - `make serve`: builds the site into `_site/` and serves it at http://127.0.0.1:8000/.

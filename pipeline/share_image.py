@@ -1,5 +1,5 @@
 """Draw the images of a built site: share.png, which chats and social networks show with a link
-to it, and the map.png of the latest editions, for their pages to read.
+to it, and the map.png of the latest editions, for the links to them.
 
 They're maps with the most relevant stories of an edition, drawn by the site's own code in a
 browser. The deploy runs it on the site that build_site made. If it fails, or if
@@ -16,7 +16,6 @@ import argparse
 import functools
 import sys
 import threading
-from dataclasses import dataclass
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -28,20 +27,9 @@ if TYPE_CHECKING:
     from playwright.sync_api import Browser
 
 
-@dataclass(frozen=True)
-class Picture:
-    """A page of this folder that is drawn next to a built site, and the size of its picture."""
-
-    template: str
-    width: int
-    height: int
-    density: int
-
-
-# The size that the networks ask for is 1200 x 630.
-SHARE = Picture("share_image.html", 600, 315, 2)
-# Tall, because a chat shows it at the full width of a phone.
-POST = Picture("post_image.html", 400, 500, 3)
+TEMPLATE = "share_image.html"
+# The size that the networks ask for: 1200 x 630.
+WIDTH, HEIGHT, DENSITY = 600, 315, 2
 
 
 class _QuietHandler(SimpleHTTPRequestHandler):
@@ -49,24 +37,22 @@ class _QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def draw(
-    browser: Browser, site_dir: Path, target: Path, edition_id: str | None, picture: Picture = SHARE
-) -> None:
+def draw(browser: Browser, site_dir: Path, target: Path, edition_id: str | None) -> None:
     """Draw the map of an edition of a built site, or the image without a map."""
     handler = functools.partial(_QuietHandler, directory=str(site_dir))
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         page = browser.new_page(
-            viewport={"width": picture.width, "height": picture.height},
-            device_scale_factor=picture.density,
+            viewport={"width": WIDTH, "height": HEIGHT},
+            device_scale_factor=DENSITY,
             color_scheme="light",
         )
         try:
             # The template isn't part of the site: it only exists for this browser.
-            template = Path(__file__).with_name(picture.template)
-            page.route(f"**/{picture.template}*", lambda route: route.fulfill(path=template))
+            template = Path(__file__).with_name(TEMPLATE)
+            page.route(f"**/{TEMPLATE}*", lambda route: route.fulfill(path=template))
             query = f"?d={edition_id}" if edition_id else ""
-            page.goto(f"http://127.0.0.1:{server.server_port}/{picture.template}{query}")
+            page.goto(f"http://127.0.0.1:{server.server_port}/{TEMPLATE}{query}")
             page.wait_for_selector("body[data-ready]", timeout=20_000)
             page.screenshot(path=target)
         finally:
@@ -75,9 +61,9 @@ def draw(
 
 
 def draw_pages(browser: Browser, site_dir: Path) -> None:
-    """The map of each page to read that has a picture (see reader.py)."""
+    """The map of each edition whose page has a picture (see build_site.py)."""
     for target in sorted(site_dir.glob("*/map.png")):
-        draw(browser, site_dir, target, target.parent.name, POST)
+        draw(browser, site_dir, target, target.parent.name)
 
 
 def main(argv: list[str] | None = None) -> int:

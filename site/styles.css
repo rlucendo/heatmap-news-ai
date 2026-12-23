@@ -322,15 +322,6 @@ a.day:hover, .arrow[href]:hover { border-color: var(--ink); }
 .about li { margin-bottom: 6px; }
 .about .source-list { columns: 2 260px; column-gap: 28px; font-size: 15px; }
 
-/* The page of an edition to read without the map. */
-.reader figure { max-width: 480px; margin: 20px 0; }
-.reader figure img { display: block; width: 100%; height: auto; }
-.reader figcaption { margin-top: 8px; font-size: 14px; }
-.reader details { max-width: 72ch; border-top: 1px solid var(--line); }
-.reader summary { padding: 14px 0; font-weight: 600; cursor: pointer; }
-.reader details h2 { margin: 0 0 10px; }
-.reader footer { max-width: 72ch; padding-top: 14px; border-top: 1px solid var(--line); color: var(--mut); font-size: 14px; }
-
 @media (max-width: 860px) {
   .bar-top .links { display: none; }
   .bar-top .links:nth-child(2) { display: flex; }
