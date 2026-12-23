@@ -151,7 +151,7 @@ The two map views are tabs labelled **Day** and **Week** (Day rather than Today,
 
 The map (`map.js`, `mapfit.js`) has these rules:
 
-- **Every name can be read whole.** The stories that don't fit are folded in a "+N" tile per block, which opens that block at full size. There is always at least one story per block. When a search has too many entities for the screen, the ones with the least relevant stories share a block, "Other".
+- **Every name can be read whole.** The stories that don't fit are folded in a "+N" tile per block, which opens that block at full size. There is no "+1": the story that it would hide takes its place, or if it doesn't fit, two are folded. There is always at least one story per block. When a search has too many entities for the screen, the ones with the least relevant stories share a block, "Other".
 - **Bigger is more relevant**, but the area isn't proportional to the relevance: it exaggerates the differences, so that what matters stands out. A more relevant story is never clearly smaller than another one, whatever its block.
 - The blocks are the types, or the horizons with `?by=horizon`. The color is always the horizon.
 - The names are measured with the real font, so the map is drawn again when the font loads.
