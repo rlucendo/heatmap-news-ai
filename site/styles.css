@@ -329,7 +329,7 @@ a.day:hover, .arrow[href]:hover { border-color: var(--ink); }
 .about li { margin-bottom: 6px; }
 .about .source-list { columns: 2 260px; column-gap: 28px; font-size: 15px; }
 
-@media (max-width: 880px) {
+@media (max-width: 860px) {
   .bar-top .links { display: none; }
   .bar-top .links:nth-child(2) { display: flex; }
 }

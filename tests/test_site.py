@@ -79,7 +79,7 @@ def test_every_name_can_be_read_on_any_screen(open_page, site_url, width):
 
 def test_the_bar_has_a_single_line(open_page, site_url):
     page = open_page(site_url)
-    for width in (1440, 1024, 881, 820, 761, 390, 340):
+    for width in (1440, 1024, 861, 820, 761, 390, 340):
         page.set_viewport_size({"width": width, "height": 800})
         assert page.locator(".bar-top").bounding_box()["height"] < 70, width
 
