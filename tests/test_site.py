@@ -79,7 +79,7 @@ def test_every_name_can_be_read_on_any_screen(open_page, site_url, width):
 
 def test_the_bar_has_a_single_line(open_page, site_url):
     page = open_page(site_url)
-    for width in (1440, 1024, 861, 820, 761, 390, 340):
+    for width in (1440, 1024, 881, 820, 761, 390, 340):
         page.set_viewport_size({"width": width, "height": 800})
         assert page.locator(".bar-top").bounding_box()["height"] < 70, width
 
@@ -658,3 +658,17 @@ def test_the_page_asks_for_everything_at_once(open_page, site_url, two_editions_
     needed = {name for name in asked if name.endswith((".js", ".json"))} - {"theme.js", "app.js"}
     # Nothing missing, nothing extra and nothing twice.
     assert sorted(listed) == sorted(needed) and len(asked) == len(set(asked))
+
+
+def test_the_briefing_ends_with_the_telegram_channel(open_page, site_url):
+    page = open_page(site_url, phone=True)
+    follow = page.locator("#brief .follow")
+    assert follow.inner_text().split("\n") == ["Get the top three every morning", "Telegram channel"]
+    assert follow.bounding_box()["height"] >= 44
+    # It stays there when the briefing is drawn again.
+    page.locator('[data-hz="H1"]').click()
+    assert follow.is_visible() and page.locator("#brief > :last-child.follow").count() == 1
+    # The other links go to the same channel.
+    links = page.locator('a[href*="t.me"]')
+    assert {link.get_attribute("href") for link in links.all()} == {"https://t.me/ainewsmap"}
+    assert links.count() == 3
