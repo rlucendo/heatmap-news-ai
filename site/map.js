@@ -1,9 +1,8 @@
 // The map that the editions and the search share: tiles, "+N" tiles, and the floating help.
 
 import { el, round } from "./dom.js";
-import { fitMap, forgetWidths } from "./mapfit.js";
+import { PHONE, fitMap, forgetWidths } from "./mapfit.js";
 
-const PHONE = 600;
 // Below this a laptop would show too few stories; then the page scrolls a little.
 const MIN_HEIGHT = 440;
 const BOTTOM = 20;
@@ -15,9 +14,11 @@ const px = (r) => ({ left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px`, ...(r
  * `attrsOf` gives the attributes of a tile besides its color and place.
  */
 export function drawTiles(box, items, { width, height, groupOf, labelOf, attrsOf = () => ({}) }) {
-  const map = fitMap(items, groupOf, width, height);
+  const map = fitMap(items, groupOf, width, height, labelOf);
   box.replaceChildren(
-    ...map.labels.map((g) => el("div", { class: "grp", style: px(g) }, `${labelOf(g.key)} · ${g.count}`)),
+    ...map.labels.map((g) =>
+      el("div", { class: "grp", style: px(g) }, el("b", {}, labelOf(g.key)), " ", el("span", {}, String(g.count)))
+    ),
     ...map.tiles.map((t) =>
       el(
         "button",
@@ -75,7 +76,8 @@ export class TileMap {
     };
     new ResizeObserver(redraw).observe(box);
     addEventListener("resize", redraw);
-    document.fonts?.load('600 100px "Inter Variable"').then(() => {
+    const faces = ['600 100px "Inter Variable"', '700 100px "Space Grotesk Variable"'];
+    Promise.all(faces.map((face) => document.fonts?.load(face))).then(() => {
       forgetWidths();
       this.redraw();
     });
