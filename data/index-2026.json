@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T06:59:16Z",
+  "generated_at": "2026-12-23T12:23:58Z",
   "items": [
     {
       "edition_id": "2026-12-23",
@@ -64,6 +64,27 @@
       ],
       "relevance": 47.5,
       "summary": "An open Mixture-of-Experts model with 30B parameters, 3B of them active, aimed at agentic coding. NVIDIA says it is best in class, after building nearly 1…"
+    },
+    {
+      "edition_id": "2026-12-23",
+      "id": "metr-assessment-of-anthropic-agents",
+      "date": "2026-12-23",
+      "short_name": "METR assessment of Anthropic agents",
+      "title": "METR finds no serious safety risk in Anthropic's internal agents, but plenty of disorder",
+      "org": "METR",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "METR",
+        "Anthropic",
+        "Claude"
+      ],
+      "tags": [
+        "Independent audit",
+        "Agent monitoring"
+      ],
+      "relevance": 45.5,
+      "summary": "The auditors' review lasted over 10 weeks and covered upwards of 100 million work logs. Alongside the reassuring verdict on serious risk, they report agents…"
     },
     {
       "edition_id": "2026-12-23",
@@ -202,6 +223,30 @@
       ],
       "relevance": 39.8,
       "summary": "A benchmark on coding agents independently building complete, real-world software with graphical interfaces, an ability the authors say is still…"
+    },
+    {
+      "edition_id": "2026-12-23",
+      "id": "baremetal-llm",
+      "date": "2026-12-22",
+      "short_name": "baremetal.llm",
+      "title": "baremetal.llm boots a phone straight into an LLM with no operating system",
+      "org": "Independent research",
+      "type": "lab",
+      "horizon": "H2",
+      "entities": [
+        "baremetal.llm",
+        "Qwen3.5",
+        "POCO F3",
+        "QEMU",
+        "Rust"
+      ],
+      "tags": [
+        "Open code",
+        "On-device",
+        "Experimental"
+      ],
+      "relevance": 39.7,
+      "summary": "A kernel written in Rust runs Qwen3.5 directly on a POCO F3 handset, replacing Linux and Android. The project can also be tried under QEMU, on a computer or…"
     },
     {
       "edition_id": "2026-12-23",
@@ -485,6 +530,28 @@
     },
     {
       "edition_id": "2026-12-23",
+      "id": "adomnia",
+      "date": "2026-12-23",
+      "short_name": "Adomnia",
+      "title": "Adomnia: an open-source desktop IDE for testing and debugging AI-generated code",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Adomnia",
+        "MCP"
+      ],
+      "tags": [
+        "Open source",
+        "MIT",
+        "Local-first",
+        "Free"
+      ],
+      "relevance": 34.5,
+      "summary": "An MIT-licensed desktop environment that works locally, without accounts or telemetry. It covers 45 languages and bundles tools for APIs, databases, Kafka and…"
+    },
+    {
+      "edition_id": "2026-12-23",
       "id": "caramel-2",
       "date": "2026-12-23",
       "short_name": "Caramel-2",
@@ -544,6 +611,26 @@
       ],
       "relevance": 33.4,
       "summary": "The paper covers architectures, methods, applications and open challenges in spatial intelligence: how agents perceive, represent, reason about and act in…"
+    },
+    {
+      "edition_id": "2026-12-23",
+      "id": "taste-test",
+      "date": "2026-12-22",
+      "short_name": "taste-test",
+      "title": "taste-test gathers design skills for Claude Code and Codex for blind comparison",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Claude Code",
+        "Codex"
+      ],
+      "tags": [
+        "GitHub",
+        "Agent skills"
+      ],
+      "relevance": 33.1,
+      "summary": "A library that collects design skills such as Impeccable, Taste Skill and frontend-design. Those that fit a brief can be run side by side and chosen blind."
     },
     {
       "edition_id": "2026-12-23",

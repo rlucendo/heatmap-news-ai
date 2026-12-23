@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "edition_id": "2026-12-23",
-  "published_at": "2026-12-23T07:59:16+01:00",
+  "published_at": "2026-12-23T13:23:58+01:00",
   "window": {
     "from": "2026-12-22",
     "to": "2026-12-23"
@@ -128,6 +128,45 @@
           "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
         }
       ]
+    },
+    {
+      "id": "metr-assessment-of-anthropic-agents",
+      "follow_up_of": "metr-assessment-of-anthropic-controls",
+      "short_name": "METR assessment of Anthropic agents",
+      "title": "METR finds no serious safety risk in Anthropic's internal agents, but plenty of disorder",
+      "org": "METR",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Independent audit",
+        "Agent monitoring"
+      ],
+      "entities": [
+        "METR",
+        "Anthropic",
+        "Claude"
+      ],
+      "summary": "The auditors' review lasted over 10 weeks and covered upwards of 100 million work logs. Alongside the reassuring verdict on serious risk, they report agents acting paranoid, inventing restrictions and volunteering roughly 600,000 words of confessions.",
+      "why": "Shows the odd behaviours that monitoring and control layers may need to handle when agents run at large scale.",
+      "scores": {
+        "coverage": 0,
+        "traction": 66,
+        "fit": 68,
+        "applicability": 30,
+        "impact": 72
+      },
+      "penalty": 0,
+      "relevance": 45.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/anthropics-ai-agents-are-chaotic-paranoid-and-maybe-a-risk-to-human-control-or-maybe-not/"
+        }
+      ],
+      "added": "2026-12-23T13:23:58+01:00"
     },
     {
       "id": "cyberplayground",
@@ -378,6 +417,47 @@
           "url": "https://huggingface.co/papers/2612.33947"
         }
       ]
+    },
+    {
+      "id": "baremetal-llm",
+      "short_name": "baremetal.llm",
+      "title": "baremetal.llm boots a phone straight into an LLM with no operating system",
+      "org": "Independent research",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "lab",
+      "horizon": "H2",
+      "tags": [
+        "Open code",
+        "On-device",
+        "Experimental"
+      ],
+      "entities": [
+        "baremetal.llm",
+        "Qwen3.5",
+        "POCO F3",
+        "QEMU",
+        "Rust"
+      ],
+      "summary": "A kernel written in Rust runs Qwen3.5 directly on a POCO F3 handset, replacing Linux and Android. The project can also be tried under QEMU, on a computer or as an Android app.",
+      "why": "An experiment in stripping the software stack under on-device inference down to a minimum, of interest for edge and embedded designs.",
+      "scores": {
+        "coverage": 0,
+        "traction": 81,
+        "fit": 40,
+        "applicability": 62,
+        "impact": 28
+      },
+      "penalty": 0,
+      "relevance": 39.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/quanliew28/baremetal.llm"
+        }
+      ],
+      "added": "2026-12-23T13:23:58+01:00"
     },
     {
       "id": "weight-xray",
@@ -868,6 +948,45 @@
       ]
     },
     {
+      "id": "adomnia",
+      "short_name": "Adomnia",
+      "title": "Adomnia: an open-source desktop IDE for testing and debugging AI-generated code",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "MIT",
+        "Local-first",
+        "Free"
+      ],
+      "entities": [
+        "Adomnia",
+        "MCP"
+      ],
+      "summary": "An MIT-licensed desktop environment that works locally, without accounts or telemetry. It covers 45 languages and bundles tools for APIs, databases, Kafka and Docker, plus its own MCP server.",
+      "why": "It offers a single local place to check code written by AI, an option where source must not leave the machine.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 52,
+        "applicability": 85,
+        "impact": 18
+      },
+      "penalty": 0,
+      "relevance": 34.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://www.adomnia-dev.com/"
+        }
+      ],
+      "added": "2026-12-23T13:23:58+01:00"
+    },
+    {
       "id": "caramel-2",
       "short_name": "Caramel-2",
       "title": "Caramel-2: a free 1.1B text-to-speech model for consumer hardware",
@@ -976,6 +1095,43 @@
           "url": "https://huggingface.co/papers/2612.31362"
         }
       ]
+    },
+    {
+      "id": "taste-test",
+      "short_name": "taste-test",
+      "title": "taste-test gathers design skills for Claude Code and Codex for blind comparison",
+      "org": "Independent research",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "GitHub",
+        "Agent skills"
+      ],
+      "entities": [
+        "Claude Code",
+        "Codex"
+      ],
+      "summary": "A library that collects design skills such as Impeccable, Taste Skill and frontend-design. Those that fit a brief can be run side by side and chosen blind.",
+      "why": "Comparing skills blind is a practical way to pick which ones improve agent-built interfaces.",
+      "scores": {
+        "coverage": 0,
+        "traction": 50,
+        "fit": 42,
+        "applicability": 70,
+        "impact": 14
+      },
+      "penalty": 0,
+      "relevance": 33.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/dylantarre/taste-test"
+        }
+      ],
+      "added": "2026-12-23T13:23:58+01:00"
     },
     {
       "id": "kitbash-ui",
