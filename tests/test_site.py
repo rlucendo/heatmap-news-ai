@@ -101,7 +101,8 @@ def test_the_names_are_as_wide_as_they_were_measured(browser, site_url):
             const range = document.createRange();
             range.selectNodeContents(name);
             if (range.getClientRects().length > 1) return false;
-            const measured = (context.measureText(name.textContent).width / 100) * parseFloat(name.style.fontSize);
+            const size = parseFloat(name.style.fontSize);
+            const measured = (context.measureText(name.textContent).width / 100) * size;
             return Math.abs(range.getBoundingClientRect().width - measured) > 1;
           }).map((name) => name.textContent);
         }"""
