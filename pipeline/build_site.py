@@ -13,7 +13,7 @@ The output folder (default: _site/) gets:
 - the tags that chats and social networks read in index.html and about.html, and the list of
   what the map needs, so the browser asks for all of it at once;
 - feed.xml: the latest editions, for feed readers;
-- YYYY-MM-DD/: a page of each edition to read without the map (see reader.py);
+- YYYY-MM-DD/: the same page for each edition, with its own tags, for the links in chats;
 - data/site.json: the link of the contact form, from config/site.yaml, and the sources that
   are read, from config/sources.csv.
 
@@ -44,7 +44,6 @@ import yaml
 
 from pipeline.archive import write_archive
 from pipeline.feed import write_feed
-from pipeline.reader import write_pages
 from pipeline.sources import load_sources
 from pipeline.validate import DEFAULT_DATA_DIR, ROOT, load_json, load_rubric, validate_data_dir
 
@@ -65,6 +64,9 @@ SOURCE_DIRS = (
     ".git",
     ".github",
 )
+
+# The latest editions have a picture of their map, which share_image.py draws in every deploy.
+PICTURES = 3
 
 # What the frontend reads from the rubric. reader_profile is only for the LLM.
 RUBRIC_KEYS = ("criteria", "penalties", "horizons", "types")
@@ -120,10 +122,8 @@ def build(out_dir: Path = DEFAULT_OUT_DIR, data_dir: Path = DEFAULT_DATA_DIR) ->
     _write_json(out_dir / "data" / "rubric.json", {key: rubric[key] for key in RUBRIC_KEYS})
     _write_json(out_dir / "data" / "site.json", load_site_config())
     site_url = yaml.safe_load(SITE_CONFIG.read_text(encoding="utf-8"))["url"]
-    _write_share_tags(out_dir, editions[0] if editions else None, site_url)
-    _write_preloads(out_dir, editions[0]["edition_id"] if editions else None)
+    _write_pages(out_dir, editions, site_url)
     write_feed(out_dir / "feed.xml", editions, rubric, site_url)
-    write_pages(out_dir, editions, rubric, site_url)
     return [entry["edition_id"] for entry in manifest["editions"]]
 
 
@@ -179,51 +179,93 @@ def _summary(edition: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _write_share_tags(out_dir: Path, latest: dict[str, Any] | None, site_url: str) -> None:
-    """What chats and social networks show with a link. They don't run JavaScript, so every
-    address of the site shows the latest edition of when it was shared."""
-    title, description, version = "AI News Map", "What's new in AI, every day, on a map.", ""
+def picture_url(edition: dict[str, Any], site_url: str) -> str:
+    """The map of an edition. Chats and networks keep each image by its address, so an update of
+    the day needs a new one."""
+    version = "".join(c for c in edition["published_at"][:19] if c.isdigit())
+    return f"{site_url}{edition['edition_id']}/map.png?v={version}"
+
+
+def _write_pages(out_dir: Path, editions: list[dict[str, Any]], site_url: str) -> None:
+    """The head of index.html and about.html, and a page for each edition: /2026-12-22/."""
+    index, about = out_dir / "index.html", out_dir / "about.html"
+    template = index.read_text(encoding="utf-8")
+    modules = _modules(out_dir)
+    shared = f"{site_url}share.png"
+    title, description = "AI News Map", "What's new in AI, every day, on a map."
+    latest = editions[0] if editions else None
     if latest and latest["items"]:
         day = date.fromisoformat(latest["edition_id"])
         title = f"AI News Map · {day:%b} {day.day}, {day.year}"
         top = sorted(latest["items"], key=lambda item: -item["relevance"])[:3]
         label = ("Top story", "Top two", "Top three")[len(top) - 1]
         description = f"What's new in AI, on a map. {label}: {_join([i['short_name'] for i in top])}."
-        # The networks keep each image by its address: a new edition needs a new one.
-        version = "?v=" + "".join(c for c in latest["published_at"][:19] if c.isdigit())
-    pages = {
-        "index.html": (site_url, title, description),
-        "about.html": (
-            f"{site_url}about.html",
-            "About AI News Map",
-            "How the map is made and what it reads.",
-        ),
+        shared += "?" + picture_url(latest, site_url).split("?")[1]
+    tags = _share_tags(site_url, title, description, shared)
+    index.write_text(_with_head(template, tags + _preloads(modules, latest)), encoding="utf-8")
+    tags = _share_tags(
+        f"{site_url}about.html", "About AI News Map", "How the map is made and what it reads.", shared
+    )
+    about.write_text(_with_head(about.read_text(encoding="utf-8"), tags), encoding="utf-8")
+
+    for n, edition in enumerate(edition for edition in editions if edition["items"]):
+        folder = out_dir / edition["edition_id"]
+        folder.mkdir()
+        picture = None
+        if n < PICTURES:
+            # Without a map until share_image.py draws it, or if it can't.
+            shutil.copy2(out_dir / "share.png", folder / "map.png")
+            picture = picture_url(edition, site_url)
+        day = date.fromisoformat(edition["edition_id"])
+        count = len(edition["items"])
+        tags = _share_tags(
+            f"{site_url}{edition['edition_id']}/",
+            f"{day:%A}, {day:%b} {day.day}: {count} {'story' if count == 1 else 'stories'}",
+            "Open the map to read them all." if count > 1 else "Open the map to read it.",
+            picture,
+        )
+        page = _with_head(template, tags + _preloads(modules, edition))
+        # The same page one folder down: all its addresses start in the folder of the site.
+        for old, new in (
+            ("base-uri 'none'", "base-uri 'self'"),
+            ('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">'),
+            ('<html lang="en">', f'<html lang="en" data-edition="{edition["edition_id"]}">'),
+        ):
+            if page.count(old) != 1:
+                raise BuildError(f"index.html must have {old!r} once")
+            page = page.replace(old, new)
+        (folder / "index.html").write_text(page, encoding="utf-8")
+
+
+def _with_head(page: str, lines: list[str]) -> str:
+    return page.replace("</head>", "\n".join([*lines, "</head>"]), 1)
+
+
+def _share_tags(url: str, title: str, description: str, image: str | None) -> list[str]:
+    """What chats and social networks show with a link. They don't run JavaScript."""
+    tags = {
+        "og:site_name": "AI News Map",
+        "og:type": "website",
+        "og:url": url,
+        "og:title": title,
+        "og:description": description,
     }
-    for name, (url, page_title, page_description) in pages.items():
-        tags = {
-            "og:site_name": "AI News Map",
-            "og:type": "website",
-            "og:url": url,
-            "og:title": page_title,
-            "og:description": page_description,
-            "og:image": f"{site_url}share.png{version}",
+    if image:
+        tags |= {
+            "og:image": image,
             "og:image:width": "1200",
             "og:image:height": "630",
             "og:image:alt": "The most relevant AI news of the day, drawn as a map",
         }
-        lines = [
-            f'<meta property="{key}" content="{html.escape(value, quote=True)}">'
-            for key, value in tags.items()
-        ]
-        lines.append('<meta name="twitter:card" content="summary_large_image">')
-        path = out_dir / name
-        page = path.read_text(encoding="utf-8")
-        path.write_text(page.replace("</head>", "\n".join([*lines, "</head>"]), 1), encoding="utf-8")
+    card = "summary_large_image" if image else "summary"
+    return [
+        *(f'<meta property="{k}" content="{html.escape(v, quote=True)}">' for k, v in tags.items()),
+        f'<meta name="twitter:card" content="{card}">',
+    ]
 
 
-def _write_preloads(out_dir: Path, latest: str | None) -> None:
-    """Without this, the browser finds each file inside another one: five trips to the server
-    before the map, which on a slow phone are seconds."""
+def _modules(out_dir: Path) -> list[str]:
+    """Every module that app.js needs to draw the map."""
     modules, pending = [], ["app.js"]
     while pending:
         code = (out_dir / pending.pop(0)).read_text(encoding="utf-8")
@@ -231,12 +273,19 @@ def _write_preloads(out_dir: Path, latest: str | None) -> None:
         new = [name for name in dict.fromkeys(found) if name not in modules]
         modules += new
         pending += new
-    data = ["editions.json", "rubric.json", *([f"editions/{latest}.json"] if latest else [])]
-    lines = [f'<link rel="modulepreload" href="{name}">' for name in modules]
-    lines += [f'<link rel="preload" href="data/{name}" as="fetch" crossorigin>' for name in data]
-    path = out_dir / "index.html"
-    page = path.read_text(encoding="utf-8")
-    path.write_text(page.replace("</head>", "\n".join([*lines, "</head>"]), 1), encoding="utf-8")
+    return modules
+
+
+def _preloads(modules: list[str], edition: dict[str, Any] | None) -> list[str]:
+    """Without this, the browser finds each file inside another one: five trips to the server
+    before the map, which on a slow phone are seconds."""
+    data = ["editions.json", "rubric.json"]
+    if edition:
+        data.append(f"editions/{edition['edition_id']}.json")
+    return [
+        *(f'<link rel="modulepreload" href="{name}">' for name in modules),
+        *(f'<link rel="preload" href="data/{name}" as="fetch" crossorigin>' for name in data),
+    ]
 
 
 def _join(names: list[str]) -> str:

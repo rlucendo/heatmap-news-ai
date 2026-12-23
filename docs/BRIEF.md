@@ -174,12 +174,11 @@ The map (`map.js`, `mapfit.js`) has these rules:
 
 `build_site` writes `feed.xml` (`feed.py`, in Atom), which the pages announce to feed readers. It has the last 20 editions, one entry each, with the 10 most relevant stories, why they matter and a link to each one on the map. The updates of the day change the entry of the day, so readers don't get three.
 
-`build_site` also writes a page to read for each edition (`reader.py`), at `/2026-12-22/`: a picture of the map and every story in order, folded except the first three, without JavaScript. The deploy draws the picture of the last three editions (`share_image.py`). Telegram can turn these pages into an Instant View, which opens inside the app at once, with the rules of `config/instant_view.txt`. An Instant View can't have an interactive map, so its picture links to it.
-
 ### Shared links
 
-- Chats and social networks don't run JavaScript, so `build_site` writes in the pages the tags they read: the date, the top three stories and an image. Every address of the site shows the latest edition of when it was shared, also the ones of a story or an earlier day.
-- The image, `share.png` (1200 × 630), is the map with the most relevant stories, as many as fit with their whole name. `share_image.py` draws it in Chrome with the site's own code, in every deploy. If that fails, or if the edition is empty, the site keeps `site/share.png`, which has no map (`python -m pipeline.share_image --plain` draws it again).
+- Chats and social networks don't run JavaScript, so `build_site` writes in the pages the tags they read. The home page has the date, the top three stories and the image of the latest edition.
+- **Each edition has a page of its own**, `/2026-12-22/`, for the links in chats: the same page as the home, with the date, the number of stories and the map of that day. After a `#` goes a story, as in `/2026-12-22/#pi-roam`. It's short enough to be read in a message. Once open, the usual address takes its place (`readAddress` in `app.js`). The last three editions have a picture, and the older ones none, so a link never shows the map of another day.
+- The image, `share.png` (1200 × 630), is the map with the most relevant stories, as many as fit with their whole name. `share_image.py` draws it in Chrome with the site's own code, in every deploy, and also the `map.png` of the last three editions. If that fails, or if the edition is empty, the site keeps `site/share.png`, which has no map (`python -m pipeline.share_image --plain` draws it again).
 - The networks keep each image by its address, so the address changes with every edition and update.
 
 ### Search
@@ -228,16 +227,16 @@ How it behaves:
 
 ### `telegram.yml`
 
-A post a day in the channel [@ainewsmap](https://t.me/ainewsmap): the map as an image, the top three stories with why they matter, and a button to the map of that day. The bot only posts: it doesn't read or answer.
+A post a day in the channel [@ainewsmap](https://t.me/ainewsmap): the map as the image of a card, and the top three stories with why they matter. The bot only posts: it doesn't read or answer.
 
 - **When.** The `announce` job of `daily.yml` asks for it after the deploy, when a run that does what is due has built the edition of the day with stories (`built`, an output of `python -m pipeline run`). An empty or failed morning has no post, and if the edition is built later the post comes then. There is none for updates, rehearsals, editions built again by hand or repeated runs. It isn't asked for twice for the same day.
 - **Switch.** Nothing is posted unless the variable `TELEGRAM_ENABLED` of the repo is `true`.
 - **By hand** it goes to the test channel, unless the public one is chosen.
-- **Image** (`post_image.html`, `post.py`). 1200 × 1500, always light, with up to 14 stories, whole names, the colors explained and "Written by AI", because people forward images without their text.
-- **Text** (`post.py`). It starts with the news, since a notification only shows the first words. The names link to the stories on the map. Telegram accepts 1,024 characters: if it doesn't fit, the third story loses its explanation, and then the second.
-- **Links.** Telegram asks before opening an ordinary link, and may leave the app. So the site is the main mini app of the bot (set in @BotFather), and the posts link to it as `https://t.me/<bot>?startapp=2026-12-22_pi-roam`, which opens inside Telegram. The site reads that word (`readAddress` in `app.js`) and removes from the address the account details that Telegram adds. The bot goes in `telegram_app`, in `config/site.yaml`; without it the links go to the site. The script of Telegram for mini apps isn't used: the site doesn't need it, and its content policy forbids it.
-- **Two jobs.** `prepare` installs libraries and opens a browser, without secrets. `send` (`telegram.py`) has the key of the bot and only uses the standard library. The key is part of the address of the API, so no address or exception is ever printed.
-- **Before sending**, it checks that the bot has the main mini app, and waits until the site shows the edition, for up to three minutes. It sends once: when Telegram doesn't answer, the post may have been published, so the owner looks at the channel and decides.
+- **A card, not a photo** (`post.py`). Telegram asks before opening a button or a name with a link, but not an address that can be read, nor the card of that address. So the post is a message with the card of the edition's page, above the text and with a large image, and every address is in sight. On phones they open in Telegram's own browser, unless the reader has turned it off, and on computers in the usual one. There is no button, because the apps always ask before opening one.
+- **Text** (`post.py`). It starts with the news, since a notification only shows the first words. Each story has its name, why it matters and its address, and the address of the map goes last.
+- **What was tried** (Dec 22, 2026). With names and a button, Telegram always asked. With the site as the mini app of the bot, it asked in every press on computers, the back button closed it and it took longer to load. An Instant View opens at once, but without the interactive map.
+- **Two jobs.** `prepare` installs libraries, without secrets. `send` (`telegram.py`) has the key of the bot and only uses the standard library. The key is part of the address of the API, so no address or exception is ever printed.
+- **Before sending**, it waits until the site shows the edition and its picture, for up to three minutes, because Telegram takes the image from there. It sends once: when Telegram doesn't answer, the post may have been published, so the owner looks at the channel and decides.
 - It's a workflow of its own because a failed run of `daily.yml` counts as a failed edition.
 - The `telegram` environment has the secret `TELEGRAM_BOT_TOKEN` and the variables `TELEGRAM_CHANNEL` and `TELEGRAM_TEST_CHANNEL`.
 

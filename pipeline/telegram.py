@@ -18,7 +18,6 @@ import sys
 import time
 import urllib.error
 import urllib.request
-import uuid
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +26,7 @@ from pipeline.http import USER_AGENT
 API = "https://api.telegram.org"
 # The site can take a while to show a new edition.
 CHECKS, CHECK_EVERY = 10, 20
+PNG = b"\x89PNG"
 
 
 class SendError(Exception):
@@ -34,59 +34,44 @@ class SendError(Exception):
 
 
 def wait_for_edition(post: dict[str, Any]) -> None:
-    """The links of the post have to work from the first minute."""
+    """The links have to work from the first minute, and Telegram takes the picture from the site."""
     for attempt in range(CHECKS):
         if attempt:
             time.sleep(CHECK_EVERY)
-        request = urllib.request.Request(post["published_at"], headers={"User-Agent": USER_AGENT})
         try:
-            with urllib.request.urlopen(request, timeout=20) as response:
-                editions = json.load(response)["editions"]
+            editions = json.loads(_get(post["published_at"]))["editions"]
+            listed = any(edition["edition_id"] == post["edition"] for edition in editions)
+            if listed and _get(post["picture"]).startswith(PNG):
+                return
         except (OSError, ValueError, KeyError, TypeError):
             continue
-        if any(edition["edition_id"] == post["edition"] for edition in editions):
-            return
     raise SendError("The site doesn't show this edition yet. Nothing was sent.")
 
 
-def form(fields: dict[str, str], photo: bytes) -> tuple[bytes, str]:
-    """The fields and the photo as multipart/form-data, with its content type."""
-    boundary = uuid.uuid4().hex
-    parts = [
-        f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode()
-        for name, value in fields.items()
-    ]
-    head = 'Content-Disposition: form-data; name="photo"; filename="map.png"\r\nContent-Type: image/png'
-    parts.append(f"--{boundary}\r\n{head}\r\n\r\n".encode() + photo + b"\r\n")
-    return b"".join(parts) + f"--{boundary}--\r\n".encode(), f"multipart/form-data; boundary={boundary}"
+def _get(url: str) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=20) as response:
+        return response.read()
 
 
-def check_app(post: dict[str, Any], token: str) -> None:
-    """Without a main mini app, the links would open a chat with the bot instead of the map."""
-    if not post.get("app"):
-        return
-    answer = _ask(urllib.request.Request(f"{API}/bot{token}/getMe"))
-    if not isinstance(answer, dict) or not answer.get("ok"):
-        raise SendError("Telegram didn't recognize the bot. Nothing was sent.")
-    bot = answer["result"]
-    if post["app"].lower() != f"https://t.me/{bot['username']}".lower():
-        raise SendError("telegram_app, in config/site.yaml, isn't the bot of the key. Nothing was sent.")
-    if not bot.get("has_main_web_app"):
-        raise SendError("The bot has no main mini app. Set it in @BotFather. Nothing was sent.")
-
-
-def send(post: dict[str, Any], photo: bytes, token: str, chat: str) -> int:
+def send(post: dict[str, Any], token: str, chat: str) -> int:
     """Send the post once and return its number in the channel."""
-    fields = {
+    message = {
         "chat_id": chat,
-        "caption": post["caption"],
+        "text": post["text"],
         "parse_mode": "HTML",
-        "reply_markup": json.dumps({"inline_keyboard": [[post["button"]]]}),
+        # The map first and as wide as the message. Pressing it opens the page.
+        "link_preview_options": {
+            "url": post["card"],
+            "prefer_large_media": True,
+            "show_above_text": True,
+        },
     }
-    body, content_type = form(fields, photo)
     answer = _ask(
         urllib.request.Request(
-            f"{API}/bot{token}/sendPhoto", data=body, headers={"Content-Type": content_type}
+            f"{API}/bot{token}/sendMessage",
+            data=json.dumps(message).encode(),
+            headers={"Content-Type": "application/json"},
         )
     )
     if not isinstance(answer, dict) or "ok" not in answer:
@@ -122,10 +107,8 @@ def main(argv: list[str] | None = None) -> int:
         if not re.fullmatch(r"@\w+|-?\d+", chat):
             raise SendError("The channel is missing, or isn't @name or a number.")
         post = json.loads((Path(folder) / "post.json").read_text(encoding="utf-8"))
-        photo = (Path(folder) / "post.png").read_bytes()
-        check_app(post, token)
         wait_for_edition(post)
-        number = send(post, photo, token, chat)
+        number = send(post, token, chat)
     except SendError as error:
         print(f"::error::{error}")
         return 1

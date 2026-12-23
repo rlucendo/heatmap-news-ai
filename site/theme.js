@@ -16,7 +16,6 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.getElementById("theme");
-    if (!button) return; // The pages to read have no button, but keep the choice.
     const show = () => {
       button.setAttribute("aria-label", `Switch to the ${isDark() ? "light" : "dark"} theme`);
       button.querySelector(".sun").toggleAttribute("hidden", !isDark());

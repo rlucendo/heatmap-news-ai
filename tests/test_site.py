@@ -562,26 +562,36 @@ def test_the_page_only_runs_its_own_files(browser, site_url, path):
     page.close()
 
 
-def test_a_link_from_telegram_opens_its_story(open_page, two_editions_url):
-    # As Telegram opens it: the story in the query, and the account of the reader after the "#".
-    account = "#tgWebAppData=user%3D%257B%2522id%2522%253A1%257D&tgWebAppVersion=9.1&tgWebAppPlatform=ios"
-    page = open_page(f"{two_editions_url}?tgWebAppStartParam=2026-12-21_freehand{account}", phone=True)
+def test_the_page_of_an_edition_opens_its_map_and_its_stories(open_page, two_editions_url):
+    page = open_page(f"{two_editions_url}2026-12-21/#freehand", phone=True)
     freehand = next(item for item in EDITION_0["items"] if item["id"] == "freehand")
     assert page.locator("#det h2").inner_text() == freehand["title"]
     assert page.locator("h1").inner_text() == "Monday, Dec 21"
-    assert page.url.endswith("/?d=2026-12-21&item=freehand")
+    # The usual address takes the place of the short one, and closing the story works as always.
+    assert page.url == f"{two_editions_url}?d=2026-12-21&item=freehand"
+    page.locator("#det .x").tap()
+    assert page.url == f"{two_editions_url}?d=2026-12-21" and _stories(page) == 23
+    # The links of the page work from its folder too.
+    page.locator('#cal a[href*="view"], #views a', has_text="Week").click()
+    expect(page.locator("h1")).to_have_text("Week to Dec 21")
+    page.goto(f"{two_editions_url}2026-12-21/")
+    page.locator('a[href="about.html#ai"]').first.click()
+    expect(page.locator("h1")).to_have_text("About AI News Map")
 
-    day = open_page(f"{two_editions_url}?tgWebAppStartParam=2026-12-21{account}", phone=True)
-    assert day.url.endswith("/?d=2026-12-21") and day.locator("#det").is_hidden()
+
+@pytest.mark.parametrize("story", ["", "#", "#nothing", "#x%22%3E%3Cb%3E", "#tgWebAppData=user%3D1"])
+def test_the_page_of_an_edition_ignores_a_strange_story(open_page, two_editions_url, story):
+    page = open_page(f"{two_editions_url}2026-12-21/{story}", phone=True)
+    assert page.locator("#det").is_hidden() and _stories(page) == 23
+    assert page.url.startswith(f"{two_editions_url}?d=2026-12-21")
 
 
-@pytest.mark.parametrize(
-    "start", ["", "?tgWebAppStartParam=x%22%3E%3Cb%3E", "?tgWebAppStartParam=2026-12-21_A%20b"]
-)
-def test_a_strange_link_from_telegram_opens_the_latest_edition(open_page, two_editions_url, start):
-    page = open_page(f"{two_editions_url}{start}#tgWebAppData=user", phone=True)
-    assert page.locator("h1").inner_text() == "Tuesday, Dec 22"
-    assert "tgWebApp" not in page.url
+def test_the_page_of_an_edition_asks_for_its_own_data(open_page, two_editions_url):
+    page = open_page(f"{two_editions_url}2026-12-21/")
+    asked = page.evaluate("() => performance.getEntriesByType('resource').map((r) => r.name)")
+    editions = [name for name in asked if "/data/editions/" in name]
+    assert editions == [f"{two_editions_url}data/editions/2026-12-21.json"]
+    assert len(asked) == len(set(asked))
 
 
 def _open_story(page: Page) -> str | None:

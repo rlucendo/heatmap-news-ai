@@ -358,20 +358,18 @@ function bindSearchButton() {
 }
 
 /**
- * What the address asks for. From a post of the Telegram channel, the edition and the story
- * come in one word ("2026-12-22_pi-roam"), and Telegram adds details of the reader's account
- * after a "#". Nothing here reads them, and they leave the address, so they can't be shared.
+ * What the address asks for. The page of an edition has a short one for chats, such as
+ * /2026-12-22/#pi-roam: the day is in its HTML and the story after the "#". The usual address
+ * takes its place.
  */
 function readAddress() {
   const params = new URLSearchParams(location.search);
-  const start = params.get("tgWebAppStartParam")?.match(/^(\d{4}-\d{2}-\d{2})(?:_([a-z0-9-]+))?$/);
-  if (start) {
-    params.set("d", start[1]);
-    if (start[2]) params.set("item", start[2]);
-  }
-  params.delete("tgWebAppStartParam");
-  if (start || location.hash.includes("tgWebApp")) {
-    history.replaceState(null, "", params.size ? `?${params}` : location.pathname);
+  const day = document.documentElement.dataset.edition;
+  if (day) {
+    const [story] = location.hash.match(/(?<=^#)[a-z0-9-]+$/) ?? [];
+    params.set("d", day);
+    if (story) params.set("item", story);
+    history.replaceState(null, "", `?${params}`);
   }
   return params;
 }
