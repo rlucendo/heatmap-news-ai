@@ -84,6 +84,32 @@ def test_the_bar_has_a_single_line(open_page, site_url):
         assert page.locator(".bar-top").bounding_box()["height"] < 70, width
 
 
+def test_the_names_are_as_wide_as_they_were_measured(browser, site_url):
+    # As in the computers that adjust the letters to whole pixels.
+    hinted = browser.browser_type.launch(
+        args=["--font-render-hinting=full"], ignore_default_args=["--font-render-hinting=none"]
+    )
+    page = hinted.new_page(viewport={"width": 820, "height": 900})
+    page.goto(f"{site_url}?q=a")
+    page.locator("#box .tile").first.wait_for()
+    page.evaluate("document.fonts.ready")
+    wrong = page.evaluate(
+        """() => {
+          const context = document.createElement("canvas").getContext("2d");
+          context.font = '600 100px "Inter Variable"';
+          return [...document.querySelectorAll("#box .tile .t")].filter((name) => {
+            const range = document.createRange();
+            range.selectNodeContents(name);
+            if (range.getClientRects().length > 1) return false;
+            const measured = (context.measureText(name.textContent).width / 100) * parseFloat(name.style.fontSize);
+            return Math.abs(range.getBoundingClientRect().width - measured) > 1;
+          }).map((name) => name.textContent);
+        }"""
+    )
+    hinted.close()
+    assert wrong == []
+
+
 def test_a_single_story_is_never_folded(open_page, site_url):
     page = open_page(site_url)
     maps = page.evaluate(
