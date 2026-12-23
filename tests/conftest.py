@@ -138,3 +138,8 @@ def open_page(browser):
     for page, errors in pages:
         page.close()
         assert errors == []
+
+
+def block_titles(page: Page) -> list[str]:
+    """The blocks of the map with their counts, such as "Tools 7"."""
+    return [" ".join(title.split()) for title in page.locator("#box .grp").all_inner_texts()]

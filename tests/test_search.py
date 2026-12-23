@@ -7,6 +7,7 @@ import pytest
 from playwright.sync_api import expect
 
 from pipeline.validate import ROOT
+from tests.conftest import block_titles
 
 EDITION_0 = json.loads((ROOT / "data" / "editions" / "2026-12-21.json").read_text(encoding="utf-8"))
 CLAUDE_ITEMS = [
@@ -107,7 +108,7 @@ def test_a_name_finds_its_whole_family(open_page, site_url):
     counts = [page.locator(f'[data-hz="{h}"] .count').inner_text() for h in ("H1", "H2", "H3")]
     assert counts == ["4", "1", "1"]
     # Grouped by the family member each item names.
-    assert page.locator("#box .grp").all_inner_texts() == ["Claude · 5", "Claude Opus 5.5 · 1"]
+    assert block_titles(page) == ["Claude 5", "Claude Opus 5.5 1"]
     assert page.locator("#box .tile").count() == 6
 
     alias = open_page(site_url + "?q=opus")
@@ -171,7 +172,7 @@ def test_results_can_be_grouped_by_type(open_page, site_url):
     by_type = page.locator("#by button", has_text="Type")
     by_type.click()
     assert by_type.get_attribute("aria-pressed") == "true"
-    assert page.locator("#box .grp").all_inner_texts() == ["Tools · 4", "News · 1", "Sources · 1"]
+    assert block_titles(page) == ["Tools 4", "News 1", "Sources 1"]
     assert page.url.endswith("?q=Claude&group=type")
 
 

@@ -9,6 +9,7 @@ from playwright.sync_api import Page, expect
 
 from pipeline.sources import load_sources
 from pipeline.validate import ROOT
+from tests.conftest import block_titles
 
 EDITION_0 = json.loads((ROOT / "data" / "editions" / "2026-12-21.json").read_text(encoding="utf-8"))
 
@@ -147,17 +148,63 @@ def test_the_whole_map_fits_in_the_first_screen(open_page, site_url):
 
 def test_the_map_is_grouped_by_type_or_by_horizon(open_page, site_url):
     page = open_page(site_url)
-    groups = page.locator("#box .grp")
-    by_type = ["Labs · 1", "Models · 5", "News · 5", "Research · 3", "Sources · 2", "Tools · 7"]
-    assert sorted(groups.all_inner_texts()) == by_type
+    assert sorted(block_titles(page)) == [
+        "Labs 1",
+        "Models 5",
+        "News 5",
+        "Research 3",
+        "Sources 2",
+        "Tools 7",
+    ]
     for item in EDITION_0["items"]:
         tile = page.locator(f'.tile[data-id="{item["id"]}"]')
         if tile.count():
             assert tile.get_attribute("data-h") == item["horizon"]
     page.locator("#by button", has_text="Horizon").click()
-    assert sorted(groups.all_inner_texts()) == ["Emerging · 6", "Long term · 6", "Ready now · 11"]
+    assert sorted(block_titles(page)) == ["Emerging 6", "Long term 6", "Ready now 11"]
     assert page.url.endswith("?by=horizon")
     assert _stories(open_page(page.url)) == 23
+
+
+@pytest.mark.parametrize("width", [1440, 1280, 1024, 820, 390, 340])
+def test_the_blocks_are_clearly_apart(open_page, site_url, width):
+    page = open_page(site_url)
+    page.set_viewport_size({"width": width, "height": 900})
+    for query in ("", "?by=horizon", "?view=week"):
+        page.goto(site_url + query)
+        page.wait_for_selector("#box .tile")
+        page.evaluate("document.fonts.ready")
+        blocks = page.evaluate(
+            """() => {
+              const boxOf = (e) => {
+                const r = e.getBoundingClientRect();
+                return [r.left, r.top, r.right, r.bottom];
+              };
+              const blocks = [...document.querySelectorAll("#box .grp")].map((title) => {
+                const cut = [title, title.firstChild].some((e) => e.scrollWidth > e.clientWidth);
+                const size = parseFloat(getComputedStyle(title.firstChild).fontSize);
+                return { name: title.innerText, cut, size, title: boxOf(title), tiles: [] };
+              });
+              // The block of a tile is the one of the nearest title over it.
+              for (const tile of [...document.querySelectorAll("#box .tile, #box .more")].map(boxOf)) {
+                const over = ({ title: [left, , right, bottom] }) =>
+                  bottom <= tile[1] + 1 && left - 2 <= tile[0] && tile[2] <= right + 2;
+                const near = blocks.filter(over).sort((a, b) => b.title[3] - a.title[3])[0];
+                near?.tiles.push(tile);
+              }
+              return blocks;
+            }"""
+        )
+        assert sum(len(b["tiles"]) for b in blocks) == page.locator("#box .tile, #box .more").count()
+        for n, a in enumerate(blocks):
+            assert a["tiles"] and not a["cut"] and a["size"] >= 16, (width, query, a["name"])
+            for b in blocks[n + 1 :]:
+                for one in a["tiles"]:
+                    for other in b["tiles"]:
+                        across = max(one[0], other[0]) - min(one[2], other[2])
+                        down = max(one[1], other[1]) - min(one[3], other[3])
+                        # Tiles of the same block are 2 px apart.
+                        assert max(across, down) >= 12, (width, query, a["name"], b["name"])
 
 
 def test_a_filter_isolates_a_horizon_or_a_type(open_page, site_url):

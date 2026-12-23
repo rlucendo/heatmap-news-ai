@@ -151,10 +151,10 @@ a.day:hover, .arrow[href]:hover { border-color: var(--ink); }
 @media (min-width: 980px) { .lay { grid-template-columns: minmax(0, 1fr) 380px; } }
 #box { position: relative; width: 100%; min-height: 120px; }
 .msg { margin: 0; padding: 24px 0; color: var(--mut); }
-.grp {
-  position: absolute; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--mut);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
+/* The title of a block. mapfit.js has its height and measures it with this font. */
+.grp { position: absolute; display: flex; align-items: baseline; gap: 7px; white-space: nowrap; color: var(--mut); font-size: 13px; font-weight: 600; }
+.grp b { overflow: hidden; text-overflow: ellipsis; color: var(--ink); font: 700 18px/24px var(--display); }
+@media (max-width: 640px) { .grp b { font-size: 16px; line-height: 21px; } }
 .tile {
   position: absolute; display: flex; flex-direction: column; border: 0; border-radius: 5px; padding: 7px 8px;
   overflow: hidden; background: var(--c); color: var(--on); text-align: left;
