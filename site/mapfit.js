@@ -1,5 +1,6 @@
 // A treemap where every tile can be read: it shows as many stories as fit with their whole
-// name, at least one per group, and folds the rest of each group into a "+N" tile.
+// name, at least one per group, and folds the rest of each group into a "+N" tile. There is
+// no "+1": the story that it would hide takes its place, or if it doesn't fit, two are folded.
 // Every tile uses the same scale, so a more relevant story is never clearly smaller.
 
 import { squarify } from "./treemap.js";
@@ -7,6 +8,11 @@ import { squarify } from "./treemap.js";
 const HEAD = 22; // height of a block title
 const MIN_FONT = 12;
 const LINE = 1.16; // line height of a name, as in styles.css
+// Tries of the search for the best map.
+const POWERS = [2, 1.75, 1.5, 1.3, 1.15, 1];
+const PARTS = [0.3, 0.4, 0.5, 0.6, 0.7, 0.85, 1];
+const WAYS = 8;
+const FEW_GROUPS = 8; // With more, as in some searches, the last adjustment is made only once.
 
 /** The block of the smallest groups, when there are too many for the screen. */
 export const OTHER = "Other";
@@ -65,10 +71,31 @@ function fit(name, w, h) {
   return null;
 }
 
-/** One way to share the space, or null as soon as it can't score more than `beat`. */
-function layout(groups, width, height, power, limit, part, beat) {
-  const nodes = groups.map(({ key, items }) => {
+/**
+ * The stories of each group that go on the map: its first one and the ones over the limit.
+ * When that leaves a single one out, there are two ways: with it, or with one less. Every
+ * combination is tried, up to a few, starting with the ones that show more stories.
+ */
+function choose(groups, limit) {
+  let ways = [[]];
+  for (const { items } of groups) {
     const shown = items.filter((item, n) => n === 0 || item.relevance >= limit);
+    let options = [shown];
+    if (items.length - shown.length === 1) options = [items, shown.slice(0, -1)].filter((o) => o.length);
+    if (ways.length * options.length > WAYS) options = options.slice(0, 1);
+    ways = ways.flatMap((way) => options.map((option) => [...way, option]));
+  }
+  const size = (way) => way.reduce((sum, shown) => sum + shown.length, 0);
+  return ways.sort((a, b) => size(b) - size(a));
+}
+
+/** One way to share the space, or null as soon as it can't score more than `beat`. */
+function layout(groups, chosen, width, height, power, part, beat) {
+  // The score is the number of stories shown, minus what makes the map harder to read.
+  let score = chosen.reduce((sum, shown) => sum + shown.length, 0);
+  if (score <= beat) return null;
+  const nodes = groups.map(({ key, items }, n) => {
+    const shown = chosen[n];
     const cells = shown.map((item) => ({ item, value: Math.max(item.relevance, 1) ** power }));
     const more = items.length - shown.length;
     if (more) cells.push({ more, value: Math.min(45 ** power * part, cells.at(-1).value * 0.95) });
@@ -85,8 +112,6 @@ function layout(groups, width, height, power, limit, part, beat) {
   }
 
   const out = { labels: [], tiles: [], more: [], unfit: 0 };
-  // The score is the number of stories shown, minus what makes the map harder to read.
-  let score = nodes.reduce((sum, { cells }) => sum + cells.filter((c) => c.item).length, 0);
   for (const g of rects) {
     out.labels.push({ key: g.node.key, count: g.node.items.length, x: g.x + 3, y: g.y + 3, w: g.w - 6 });
     if (g.w < 78) score -= 6;
@@ -118,28 +143,52 @@ function layout(groups, width, height, power, limit, part, beat) {
   for (const [relevance, area] of sizes) {
     if (sizes.some(([other, larger]) => relevance > other + 1 && area < larger * 0.95)) score -= 6;
   }
-  return score > beat ? { ...out, score } : null;
+  return score > beat ? { ...out, score, chosen, power } : null;
+}
+
+/** Some stories more or less in one group, again and again, while the map gets better. */
+function polish(groups, best, width, height) {
+  for (let better = best; better; ) {
+    best = better;
+    better = null;
+    groups.forEach(({ items }, n) => {
+      for (const change of [5, 4, 3, 2, 1, -1, -2]) {
+        const size = best.chosen[n].length + change;
+        if (size < 1 || size > items.length || size === items.length - 1) continue;
+        const chosen = best.chosen.with(n, items.slice(0, size));
+        for (const part of PARTS) {
+          better = layout(groups, chosen, width, height, best.power, part, (better ?? best).score) ?? better;
+        }
+      }
+    });
+  }
+  return best;
 }
 
 /** The best layout for these groups. */
 function fitGroups(sorted, groups, width, height) {
   let best = null;
   // The power exaggerates the differences: the highest one that shows about as many stories wins.
-  [2, 1.75, 1.5, 1.3, 1.15, 1].forEach((power, n) => {
+  POWERS.forEach((power, n) => {
+    const handicap = 0.6 * n;
+    let map = null;
     for (let count = sorted.length; count >= 1; count--) {
       const limit = count === sorted.length ? 0 : sorted[count - 1].relevance;
-      // With fewer stories this power can't win any more.
-      if (best && count + groups.length - 0.6 * n <= best.score) break;
-      for (const part of [0.3, 0.4, 0.5, 0.6, 0.7, 0.85, 1]) {
-        const handicap = 0.6 * n;
-        const map = layout(groups, width, height, power, limit, part, best ? best.score + handicap : -Infinity);
-        if (map) best = { ...map, score: map.score - handicap };
-        // With every story on the map there is no "+N" tile to size.
-        if (count === sorted.length) break;
+      // With fewer stories this power can't do better. Besides the ones over the limit, a group
+      // can show two: its first one, and the last one if it's the only one left.
+      if (map && count + 2 * groups.length <= map.score) break;
+      for (const chosen of choose(groups, limit)) {
+        for (const part of PARTS) {
+          map = layout(groups, chosen, width, height, power, part, map ? map.score : -Infinity) ?? map;
+          // With every story on the map there is no "+N" tile to size.
+          if (count === sorted.length) break;
+        }
       }
     }
+    if (groups.length <= FEW_GROUPS) map = polish(groups, map, width, height);
+    if (!best || map.score - handicap > best.score) best = { ...map, score: map.score - handicap };
   });
-  return best;
+  return groups.length <= FEW_GROUPS ? best : polish(groups, best, width, height);
 }
 
 /**

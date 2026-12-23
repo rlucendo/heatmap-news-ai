@@ -84,6 +84,30 @@ def test_the_bar_has_a_single_line(open_page, site_url):
         assert page.locator(".bar-top").bounding_box()["height"] < 70, width
 
 
+def test_a_single_story_is_never_folded(open_page, site_url):
+    page = open_page(site_url)
+    maps = page.evaluate(
+        """async () => {
+          const { fitMap } = await import("./mapfit.js");
+          const { items } = await (await fetch("data/editions/2026-12-21.json")).json();
+          const groups = [(i) => i.type, (i) => i.horizon, (i) => i.entities[0]];
+          const sizes = [[296, 403], [366, 498], [406, 552], [736, 471], [775, 475], [1100, 595]];
+          // Also with only some of the stories, as with the filters.
+          const some = [items, items.slice(0, 9), items.filter((i) => i.type === "tool")];
+          return some.flatMap((stories) => groups.flatMap((groupOf) => sizes.map(([w, h]) => {
+            const map = fitMap(stories, groupOf, w, h);
+            const folded = map.more.map((m) => m.count);
+            const shown = map.tiles.length + folded.reduce((a, b) => a + b, 0);
+            return { folded, unfit: map.unfit, missing: stories.length - shown };
+          })));
+        }"""
+    )
+    assert len(maps) == 54 and any(m["folded"] for m in maps)
+    assert all(count >= 2 for m in maps for count in m["folded"])
+    # Every name can still be read whole, and every story is on the map or in a "+N" tile.
+    assert not any(m["unfit"] or m["missing"] for m in maps)
+
+
 def test_the_whole_map_fits_in_the_first_screen(open_page, site_url):
     page = open_page(site_url)
     for width, height in ((1440, 900), (1280, 720)):
