@@ -207,6 +207,13 @@ a.day:hover, .arrow[href]:hover { border-color: var(--ink); }
 .mix .stack i { background: var(--c); }
 .mix ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .mix li { display: inline-flex; align-items: center; gap: 6px; }
+.follow {
+  display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 10px 14px; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--bg); font-size: 14px; line-height: 1.35; text-decoration: none;
+}
+.follow:hover { border-color: var(--ink); }
+.follow svg { flex: none; }
+.follow b, .follow .sub { display: block; }
 .back {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -10px 0 4px -8px; padding: 0 8px;
   border: 0; background: none; font-size: 14px; font-weight: 600;

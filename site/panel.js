@@ -13,6 +13,7 @@ export class Panel {
   constructor(rubric, { onChoose, onClose }) {
     Object.assign(this, { rubric, onChoose, onClose, opener: null });
     this.brief = $("brief");
+    this.follow = $("follow");
     // A dialog. On phones it opens as modal: the page behind doesn't move or get the focus.
     this.story = $("det");
     this.story.addEventListener("click", (e) => {
@@ -56,7 +57,8 @@ export class Panel {
             el("li", {}, swatch(h), el("b", {}, String(n)), " ", horizonLabel(this.rubric, h).toLowerCase())
           )
         )
-      )
+      ),
+      this.follow
     );
   }
 

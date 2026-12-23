@@ -156,7 +156,7 @@ The map (`map.js`, `mapfit.js`) has these rules:
 - The blocks are the types, or the horizons with `?by=horizon`. The color is always the horizon.
 - The names are measured with the real font, so the map is drawn again when the font loads.
 
-**The side panel** starts with a briefing: the three most relevant stories with why they matter, and how mature the whole set is. It follows the filters. A story takes its place when it's chosen, and "Briefing" or Escape go back. Its order is why it matters, what happened, a button to the main source (which says the site it goes to), the other sources and, only then, the score. On phones the briefing stays under the map and the story opens over the page, as a sheet (a modal `<dialog>`).
+**The side panel** starts with a briefing: the three most relevant stories with why they matter, how mature the whole set is, and the link to the Telegram channel, which sends those three every morning. It follows the filters. A story takes its place when it's chosen, and "Briefing" or Escape go back. Its order is why it matters, what happened, a button to the main source (which says the site it goes to), the other sources and, only then, the score. On phones the briefing stays under the map and the story opens over the page, as a sheet (a modal `<dialog>`).
 
 **The filters are also the legend**: each one has its color and its count. One press isolates a horizon or a type; another one, or "All", brings the rest back. Each count takes the other filter into account, and a filter without stories can't be pressed.
 

@@ -12,7 +12,7 @@ The image shows the top stories of the latest edition. The full map has between 
 - **The color says how soon you can use it:** green is ready now, orange is emerging and violet is long term.
 - **The blocks are the type:** tools, models, research, sources, news and labs.
 
-Open a tile to see why it matters, a short summary, its sources and how it was scored. Every edition stays in the archive, and the search covers all of them. To follow the map every day, add its [RSS feed](https://ainewsmap.app/feed.xml) to your reader.
+Open a tile to see why it matters, a short summary, its sources and how it was scored. Every edition stays in the archive, and the search covers all of them. To follow the map every day, join the [Telegram channel](https://t.me/ainewsmap), with the top three stories each morning, or add its [RSS feed](https://ainewsmap.app/feed.xml) to your reader.
 
 > The titles, summaries and scores are written by an AI model, Claude. Nobody reviews them before they're published, so they can contain mistakes. Check the linked sources before you rely on them.
 
