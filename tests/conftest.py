@@ -120,7 +120,7 @@ def open_page(browser):
     """Open a URL (on a desktop or a phone) and collect console errors, which fail the test."""
     pages: list[tuple[Page, list[str]]] = []
 
-    def _open(url: str, phone: bool = False) -> Page:
+    def _open(url: str, phone: bool = False, wait_for: str = "#box > *") -> Page:
         if phone:
             page = browser.new_page(viewport=PHONE, is_mobile=True, has_touch=True, timezone_id="UTC")
         else:
@@ -130,7 +130,7 @@ def open_page(browser):
         page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
         page.goto(url)
         # Not wait_for_function(): it runs text as code, and the policy of the site forbids it.
-        page.locator("#box > *").first.wait_for(state="attached")
+        page.locator(wait_for).first.wait_for(state="attached")
         pages.append((page, errors))
         return page
 

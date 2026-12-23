@@ -138,7 +138,7 @@ Entities (`data/entities.json`, schema in `schemas/entities.schema.json`): every
 
 ## Frontend
 
-Mobile first and no build step: HTML, CSS and JavaScript with ES modules. Libraries are self-hosted in `site/vendor/` with the exact version in the file name and their license next to them (MiniSearch 7.2.0, MIT), and the fonts (Inter and Space Grotesk, OFL) in `site/fonts/`, so visitors make no third-party requests. Light and dark themes with the palette from `config/rubric.yaml` (validated for color blindness). Tile text in dark ink on teal and orange, and in white on violet in light mode.
+Mobile first and no build step: HTML, CSS and JavaScript with ES modules. Libraries are self-hosted in `site/vendor/` with the exact version in the file name and their license next to them (MiniSearch 7.2.0, MIT), and the fonts (Inter and Space Grotesk, OFL) in `site/fonts/`, so visitors make no third-party requests. Light and dark themes with the palette from `config/rubric.yaml` (validated for color blindness). Tile text in dark ink on teal and orange, and in white on violet in light mode. `build_site` lists in `index.html` the modules and the data that the map needs, so the browser asks for all of it at once instead of finding each file inside another one.
 
 `python -m pipeline.build_site` assembles what gets published: `site/`, the JSON in `data/` with the index files and `entities.json` rebuilt from the editions (so the site never depends on the committed copies being current), and three files generated at build time and never committed: `data/editions.json` (the list of editions, newest first, which tells the site which one is the latest), `data/rubric.json` (labels, weights and descriptions from `config/rubric.yaml`) and `data/site.json` (the link of the contact form, from `config/site.yaml`). The manifest also lists the index files. It validates the editions first and stops if one is invalid.
 
@@ -168,6 +168,7 @@ The map (`map.js`, `mapfit.js`) has these rules:
 - Previous and next arrows, and the ← and → keys. Each one is a link, so every view has its own address.
 - A strip of seven days with their date, up to the latest edition or around the one shown if it's older. The mark of each day is its dominant horizon (the one with the most relevance). The days without an edition are shown, but can't be pressed. The site's manifest (`data/editions.json`, built at deploy time) carries what it needs.
 - Shareable URLs: `?d=2026-12-21` for an edition, `?view=week` for the week, `?q=claude&type=model` for a search and `?item=perplexity-eng` for an item. The filters are in the URL too, on the map and in the search: `horizon` and `type`, with a single value (an old link with several shows everything). The map adds `by=horizon`, and the search `period` (`7`, `30` or `90`), `week` (the Monday of the week) and `group=type`.
+- The back button undoes the last thing the reader did before leaving the page (`history.js`): it closes the story or brings back the earlier filters. On phones the story covers the page, so people expect it.
 
 ### Feed
 

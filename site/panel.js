@@ -106,10 +106,15 @@ export class Panel {
     this.brief.classList.remove("covered");
   }
 
-  leave() {
+  /** Back to the briefing, and the keyboard to where the reader chose the story. */
+  dismiss() {
     this.close();
     if (this.opener?.isConnected) this.opener.focus({ preventScroll: true });
     this.opener = null;
+  }
+
+  leave() {
+    this.dismiss();
     this.onClose();
   }
 }

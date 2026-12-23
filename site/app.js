@@ -6,6 +6,7 @@ import { focusFilter, readFilters, renderChoice, renderFilters } from "./control
 import { addEarlier } from "./detail.js";
 import { $, el, getJSON, pageUrl, plural, round } from "./dom.js";
 import { addDays, formatDate, formatRange, formatTime, formatWeekday } from "./format.js";
+import { filtersChanged, onBack, storyClosed, storyOpened } from "./history.js";
 import { horizonLabel, typeLabel } from "./labels.js";
 import { listOf } from "./list.js";
 import { TileMap } from "./map.js";
@@ -129,7 +130,7 @@ class MapView {
     this.rubric = rubric;
     this.number = number;
     this.items = [...edition.items].sort((a, b) => b.relevance - a.relevance);
-    this.state = { view, ...readFilters(params, rubric), by: params.get("by") === "horizon" ? "horizon" : "type" };
+    this.state = { view, ...this.read(params) };
     // In today's edition, what its last update added.
     const added = edition.items.map((i) => i.added ?? "").sort().at(-1);
     const isLatest = view === "day" && edition.edition_id === manifest.editions[0]?.edition_id;
@@ -148,6 +149,11 @@ class MapView {
       onChoose: (item) => this.select(item.id),
       onMore: (group) => this.isolate(group),
     });
+  }
+
+  /** The filters and the groups that an address asks for. */
+  read(params) {
+    return { ...readFilters(params, this.rubric), by: params.get("by") === "horizon" ? "horizon" : "type" };
   }
 
   visible() {
@@ -209,6 +215,7 @@ class MapView {
       const row = e.target.closest("button");
       if (row) this.select(row.dataset.id);
     });
+    onBack((params) => this.restore(params));
     addEventListener("keydown", (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.("input, textarea, select")) return;
       if (e.key === "ArrowLeft") $("prev").click();
@@ -226,8 +233,25 @@ class MapView {
   update(changes) {
     Object.assign(this.state, changes);
     this.panel.close();
-    this.unselect();
+    this.clear();
+    filtersChanged(this.url());
     this.draw();
+  }
+
+  /** The reader went back or forward: the page as that address says. */
+  restore(params) {
+    const before = this.read(params);
+    if (Object.keys(before).some((key) => before[key] !== this.state[key])) {
+      Object.assign(this.state, before);
+      this.draw();
+    }
+    const item = params.get("item");
+    if (this.items.some((i) => i.id === item)) {
+      this.show(item);
+    } else {
+      this.clear();
+      this.panel.dismiss();
+    }
   }
 
   /** Navigation, filters, map and list, as the state says. */
@@ -280,13 +304,17 @@ class MapView {
   /** The reader chose a story: show it and make the address shareable. */
   select(id) {
     this.show(id);
-    history.replaceState(null, "", this.url(id));
+    storyOpened(this.url(id));
   }
 
   unselect() {
+    this.clear();
+    storyClosed(this.url());
+  }
+
+  clear() {
     this.selected = null;
     this.map.select(null);
-    history.replaceState(null, "", this.url());
   }
 
   isNew(item) {

@@ -2,9 +2,10 @@
 
 import copy
 import json
+import re
 
 import pytest
-from playwright.sync_api import expect
+from playwright.sync_api import Page, expect
 
 from pipeline.sources import load_sources
 from pipeline.validate import ROOT
@@ -581,3 +582,69 @@ def test_a_strange_link_from_telegram_opens_the_latest_edition(open_page, two_ed
     page = open_page(f"{two_editions_url}{start}#tgWebAppData=user", phone=True)
     assert page.locator("h1").inner_text() == "Tuesday, Dec 22"
     assert "tgWebApp" not in page.url
+
+
+def _open_story(page: Page) -> str | None:
+    title = page.locator("#det h2")
+    return title.inner_text() if title.count() and title.is_visible() else None
+
+
+def test_the_back_button_closes_the_story_before_leaving(open_page, site_url):
+    page = open_page(site_url + "about.html#ai", wait_for="h1")
+    page.locator(".brand").click()
+    tile = page.locator('.tile[data-id="freehand"]')
+    tile.click()
+    title = _open_story(page)
+    page.go_back()
+    expect(page.locator("#det")).to_be_hidden()
+    expect(page).to_have_url(re.compile(r"/$"))
+    assert page.locator(".tile.on").count() == 0
+    # Forward opens it again, and closing it is the same as going back.
+    page.go_forward()
+    expect(page.locator("#det h2")).to_have_text(title)
+    page.locator("#det .back").click()
+    expect(page).to_have_url(re.compile(r"/$"))
+    # Another story takes the place of the one that is open, so one step is enough.
+    tile.click()
+    page.locator('.tile[data-id="mistral5"]').click()
+    page.go_back()
+    expect(page.locator("#det")).to_be_hidden()
+    page.go_back()
+    expect(page.locator("h1")).to_have_text("About AI News Map")
+
+
+def test_the_back_button_brings_back_the_earlier_filters(open_page, site_url):
+    page = open_page(site_url)
+    page.locator('[data-hz="H1"]').click()
+    page.locator(".tile[data-id]").first.click()
+    page.locator('[data-tp="tool"]').click()
+    expect(page).to_have_url(re.compile(r"\?horizon=H1&type=tool$"))
+    assert _open_story(page) is None
+    page.go_back()
+    expect(page).to_have_url(re.compile(r"\?horizon=H1$"))
+    expect(page.locator('[data-hz="H1"]')).to_have_attribute("aria-pressed", "true")
+    expect(page.locator('[data-tp="tool"]')).to_have_attribute("aria-pressed", "false")
+    page.go_back()
+    expect(page.locator("[data-all]")).to_have_attribute("aria-pressed", "true")
+    assert _stories(page) == 23
+
+
+def test_a_shared_story_closes_without_leaving_the_page(open_page, site_url):
+    page = open_page(site_url + "?item=freehand", phone=True)
+    page.locator("#det .x").tap()
+    expect(page.locator("#det")).to_be_hidden()
+    assert page.url.endswith("/") and _stories(page) == 23
+
+
+def test_the_page_asks_for_everything_at_once(open_page, site_url, two_editions_url):
+    links = """() => [...document.querySelectorAll('link[rel="modulepreload"], link[as="fetch"]')]
+      .map((link) => link.getAttribute("href"))"""
+    page = open_page(two_editions_url)
+    listed = page.evaluate(links)
+    assert "data/editions/2026-12-22.json" in listed
+    asked = page.evaluate(
+        "() => performance.getEntriesByType('resource').map((r) => r.name.replace(document.baseURI, ''))"
+    )
+    needed = {name for name in asked if name.endswith((".js", ".json"))} - {"theme.js", "app.js"}
+    # Nothing missing, nothing extra and nothing twice.
+    assert sorted(listed) == sorted(needed) and len(asked) == len(set(asked))

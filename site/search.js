@@ -11,6 +11,7 @@ import { addDays, formatDate } from "./format.js";
 import { horizonLabel, typeLabel } from "./labels.js";
 import { listOf } from "./list.js";
 import { TileMap } from "./map.js";
+import { filtersChanged, onBack, storyClosed, storyOpened } from "./history.js";
 import { Panel } from "./panel.js";
 import MiniSearch from "./vendor/minisearch-7.2.0.js";
 
@@ -229,10 +230,7 @@ class SearchView {
     this.rubric = rubric;
     this.archive = archive;
     this.query = params.get("q").trim();
-    const period = PERIODS.some(([p]) => p === params.get("period")) ? params.get("period") : "all";
-    const week = /^\d{4}-\d{2}-\d{2}$/.test(params.get("week") ?? "") ? params.get("week") : null;
-    const group = params.get("group") === "type" ? "type" : "entity";
-    this.state = { ...readFilters(params, rubric), period, week, group };
+    this.state = this.read(params);
     this.latest = manifest.editions[0]?.edition_id;
     this.editions = new Map();
     ({ family: this.family, results: this.all } = find(archive, this.query));
@@ -250,6 +248,14 @@ class SearchView {
       onChoose: (record) => this.select(record),
       onMore: (group) => this.isolate(group),
     });
+  }
+
+  /** The filters, the period and the groups that an address asks for. */
+  read(params) {
+    const period = PERIODS.some(([p]) => p === params.get("period")) ? params.get("period") : "all";
+    const week = /^\d{4}-\d{2}-\d{2}$/.test(params.get("week") ?? "") ? params.get("week") : null;
+    const group = params.get("group") === "type" ? "type" : "entity";
+    return { ...readFilters(params, this.rubric), period, week, group };
   }
 
   label() {
@@ -295,6 +301,7 @@ class SearchView {
       const row = e.target.closest("button");
       if (row) this.select(this.archive.byKey.get(row.dataset.id));
     });
+    onBack((params) => this.restore(params));
     this.draw();
     const chosen = this.archive.byKey.get(`${requested.d}/${requested.item}`);
     if (chosen) this.show(chosen).catch(console.warn);
@@ -303,8 +310,25 @@ class SearchView {
   update(changes) {
     Object.assign(this.state, changes);
     this.panel.close();
-    this.unselect();
+    this.clear();
+    filtersChanged(this.url());
     this.draw();
+  }
+
+  /** The reader went back or forward: the page as that address says. */
+  restore(params) {
+    const before = this.read(params);
+    if (Object.keys(before).some((key) => before[key] !== this.state[key])) {
+      Object.assign(this.state, before);
+      this.draw();
+    }
+    const chosen = this.archive.byKey.get(`${params.get("d")}/${params.get("item")}`);
+    if (chosen) {
+      this.show(chosen).catch(console.warn);
+    } else {
+      this.clear();
+      this.panel.dismiss();
+    }
   }
 
   /** Heading, filters, map and list, as the state says. */
@@ -456,14 +480,18 @@ class SearchView {
 
   /** The reader chose a story: show it and make the address shareable. */
   select(record) {
-    history.replaceState(null, "", this.url({ d: record.edition_id, item: record.id }));
+    storyOpened(this.url({ d: record.edition_id, item: record.id }));
     this.show(record).catch(console.warn);
   }
 
   unselect() {
+    this.clear();
+    storyClosed(this.url());
+  }
+
+  clear() {
     this.selected = null;
     this.map.select(null);
-    history.replaceState(null, "", this.url());
   }
 
   async show(record) {
