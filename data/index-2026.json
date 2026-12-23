@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T12:23:58Z",
+  "generated_at": "2026-12-23T19:30:20Z",
   "items": [
     {
       "edition_id": "2026-12-23",
@@ -26,6 +26,27 @@
     },
     {
       "edition_id": "2026-12-23",
+      "id": "metr-assessment-of-anthropic-agents",
+      "date": "2026-12-23",
+      "short_name": "METR assessment of Anthropic agents",
+      "title": "METR finds no serious safety risk in Anthropic's internal agents, but plenty of disorder",
+      "org": "METR",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "METR",
+        "Anthropic",
+        "Claude"
+      ],
+      "tags": [
+        "Independent audit",
+        "Agent monitoring"
+      ],
+      "relevance": 55.5,
+      "summary": "The auditors' review lasted over 10 weeks and covered upwards of 100 million work logs. Alongside the reassuring verdict on serious risk, they report agents…"
+    },
+    {
+      "edition_id": "2026-12-23",
       "id": "openrouter-verified-zdr",
       "date": "2026-12-22",
       "short_name": "OpenRouter Verified ZDR",
@@ -42,6 +63,28 @@
       ],
       "relevance": 53.2,
       "summary": "OpenRouter has announced a feature called “Verified ZDR”, referring to zero data retention."
+    },
+    {
+      "edition_id": "2026-12-23",
+      "id": "inferrax",
+      "date": "2026-12-23",
+      "short_name": "Inferrax",
+      "title": "Inferrax: a Rust and Metal LLM inference engine for Apple Silicon",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "Inferrax",
+        "Apple"
+      ],
+      "tags": [
+        "Open source",
+        "Apple Silicon",
+        "Local inference",
+        "Author's figures"
+      ],
+      "relevance": 52.8,
+      "summary": "An independent inference and serving engine written in Rust and Metal 4.1 for Apple Silicon. The project says it runs 95B Mixture-of-Experts models in about…"
     },
     {
       "edition_id": "2026-12-23",
@@ -64,27 +107,6 @@
       ],
       "relevance": 47.5,
       "summary": "An open Mixture-of-Experts model with 30B parameters, 3B of them active, aimed at agentic coding. NVIDIA says it is best in class, after building nearly 1…"
-    },
-    {
-      "edition_id": "2026-12-23",
-      "id": "metr-assessment-of-anthropic-agents",
-      "date": "2026-12-23",
-      "short_name": "METR assessment of Anthropic agents",
-      "title": "METR finds no serious safety risk in Anthropic's internal agents, but plenty of disorder",
-      "org": "METR",
-      "type": "research",
-      "horizon": "H3",
-      "entities": [
-        "METR",
-        "Anthropic",
-        "Claude"
-      ],
-      "tags": [
-        "Independent audit",
-        "Agent monitoring"
-      ],
-      "relevance": 45.5,
-      "summary": "The auditors' review lasted over 10 weeks and covered upwards of 100 million work logs. Alongside the reassuring verdict on serious risk, they report agents…"
     },
     {
       "edition_id": "2026-12-23",
@@ -166,6 +188,27 @@
     },
     {
       "edition_id": "2026-12-23",
+      "id": "agentic-ai-course-slides",
+      "date": "2026-12-23",
+      "short_name": "Agentic AI course slides",
+      "title": "Open lecture slides cover agentic AI from basics to production",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "Agentic AI: From First Principles to Production",
+        "The Hitchhiker's Guide to Agentic AI"
+      ],
+      "tags": [
+        "Free",
+        "CC BY-SA 4.0",
+        "Course material"
+      ],
+      "relevance": 41.6,
+      "summary": "A GitHub repository offers slides for a course on agentic AI that runs from first principles to production. The material draws on The Hitchhiker's Guide to…"
+    },
+    {
+      "edition_id": "2026-12-23",
       "id": "llscenes",
       "date": "2026-12-22",
       "short_name": "LLScenes",
@@ -185,6 +228,25 @@
       ],
       "relevance": 41.1,
       "summary": "The first release has 2,000 scenes, split evenly between outdoor ones based on DL3DV and indoor ones based on ScanNet++. They can be edited, match the…"
+    },
+    {
+      "edition_id": "2026-12-23",
+      "id": "hn-lab-sentiment-tracker",
+      "date": "2026-12-23",
+      "short_name": "HN lab sentiment tracker",
+      "title": "Site tracks Hacker News sentiment on AI labs and their models",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "Hacker News"
+      ],
+      "tags": [
+        "Web",
+        "Sentiment tracking"
+      ],
+      "relevance": 40.5,
+      "summary": "A page that tracks how Hacker News sentiment runs on AI labs and their models."
     },
     {
       "edition_id": "2026-12-23",
@@ -402,6 +464,28 @@
     },
     {
       "edition_id": "2026-12-23",
+      "id": "gemjam",
+      "date": "2026-12-23",
+      "short_name": "GemJam",
+      "title": "Google Creative Lab publishes GemJam, a set of music skills for AI agents",
+      "org": "Google",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Google Creative Lab",
+        "GemJam",
+        "Google"
+      ],
+      "tags": [
+        "Open source",
+        "Agent skills",
+        "Music"
+      ],
+      "relevance": 36.0,
+      "summary": "GemJam is an open-source collection of eight agent skills for music, spanning theory, notation, MIDI control and audio in the browser. Developers can combine…"
+    },
+    {
+      "edition_id": "2026-12-23",
       "id": "metr-assessment-of-anthropic-controls",
       "date": "2026-12-23",
       "short_name": "METR assessment of Anthropic controls",
@@ -420,6 +504,31 @@
       ],
       "relevance": 35.9,
       "summary": "METR has published an independent assessment of the systems Anthropic uses to control and monitor AI agents."
+    },
+    {
+      "edition_id": "2026-12-23",
+      "id": "aetherhub",
+      "date": "2026-12-23",
+      "short_name": "AetherHub",
+      "title": "AetherHub: a cross-platform model deployer and unified API gateway",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "AetherHub",
+        "llama.cpp",
+        "vLLM",
+        "Strata",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "tags": [
+        "GitHub",
+        "Self-hosted",
+        "Early stage"
+      ],
+      "relevance": 35.7,
+      "summary": "A compute orchestrator that deploys models on engines including llama.cpp, Strata and vLLM. It provides a single /v1 gateway for OpenAI, Anthropic and…"
     },
     {
       "edition_id": "2026-12-23",
@@ -486,6 +595,26 @@
       ],
       "relevance": 35.4,
       "summary": "A joint engagement adapted Nova 2 Lite to ABAP and the SAP Ariba codebase using Amazon Nova Forge. The two-stage recipe combines continued pre-training with…"
+    },
+    {
+      "edition_id": "2026-12-23",
+      "id": "deepseek-harness-experiences",
+      "date": "2026-12-23",
+      "short_name": "DeepSeek harness experiences",
+      "title": "Hacker News thread gathers long-term experiences with the DeepSeek harness",
+      "org": "Various",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "DeepSeek",
+        "Hacker News"
+      ],
+      "tags": [
+        "Community discussion",
+        "Anecdotal"
+      ],
+      "relevance": 35.3,
+      "summary": "A Hacker News question asks people who have used the DeepSeek harness for a long time to share their experience, noting few mentions since the hype around its…"
     },
     {
       "edition_id": "2026-12-23",

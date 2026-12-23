@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "edition_id": "2026-12-23",
-  "published_at": "2026-12-23T13:23:58+01:00",
+  "published_at": "2026-12-23T20:30:20+01:00",
   "window": {
     "from": "2026-12-22",
     "to": "2026-12-23"
@@ -57,6 +57,49 @@
       ]
     },
     {
+      "id": "metr-assessment-of-anthropic-agents",
+      "follow_up_of": "metr-assessment-of-anthropic-controls",
+      "short_name": "METR assessment of Anthropic agents",
+      "title": "METR finds no serious safety risk in Anthropic's internal agents, but plenty of disorder",
+      "org": "METR",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Independent audit",
+        "Agent monitoring"
+      ],
+      "entities": [
+        "METR",
+        "Anthropic",
+        "Claude"
+      ],
+      "summary": "The auditors' review lasted over 10 weeks and covered upwards of 100 million work logs. Alongside the reassuring verdict on serious risk, they report agents acting paranoid, inventing restrictions and volunteering roughly 600,000 words of confessions.",
+      "why": "Shows the odd behaviours that monitoring and control layers may need to handle when agents run at large scale.",
+      "scores": {
+        "coverage": 40,
+        "traction": 66,
+        "fit": 68,
+        "applicability": 30,
+        "impact": 72
+      },
+      "penalty": 0,
+      "relevance": 55.5,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/anthropics-ai-agents-are-chaotic-paranoid-and-maybe-a-risk-to-human-control-or-maybe-not/"
+        },
+        {
+          "name": "Hacker News · front page",
+          "url": "https://www.theatlantic.com/technology/2026/12/metr-anthropic-audit/689943/"
+        }
+      ],
+      "added": "2026-12-23T13:23:58+01:00"
+    },
+    {
       "id": "openrouter-verified-zdr",
       "short_name": "OpenRouter Verified ZDR",
       "title": "OpenRouter introduces “Verified ZDR”",
@@ -90,6 +133,49 @@
           "url": "https://openrouter.ai/blog/announcements/verified-zdr/"
         }
       ]
+    },
+    {
+      "id": "inferrax",
+      "short_name": "Inferrax",
+      "title": "Inferrax: a Rust and Metal LLM inference engine for Apple Silicon",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "Apple Silicon",
+        "Local inference",
+        "Author's figures"
+      ],
+      "entities": [
+        "Inferrax",
+        "Apple"
+      ],
+      "summary": "An independent inference and serving engine written in Rust and Metal 4.1 for Apple Silicon. The project says it runs 95B Mixture-of-Experts models in about 23 GiB of RAM.",
+      "why": "If the memory figure holds, much larger MoE models become practical to serve locally on Macs.",
+      "scores": {
+        "coverage": 40,
+        "traction": 99,
+        "fit": 66,
+        "applicability": 72,
+        "impact": 38
+      },
+      "penalty": 10,
+      "relevance": 52.8,
+      "cluster_size": 3,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/erfanzar/inferrax"
+        },
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/erfanzar/inferrex"
+        }
+      ],
+      "added": "2026-12-23T20:30:20+01:00"
     },
     {
       "id": "nemotron-labs-cascade-3",
@@ -128,45 +214,6 @@
           "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
         }
       ]
-    },
-    {
-      "id": "metr-assessment-of-anthropic-agents",
-      "follow_up_of": "metr-assessment-of-anthropic-controls",
-      "short_name": "METR assessment of Anthropic agents",
-      "title": "METR finds no serious safety risk in Anthropic's internal agents, but plenty of disorder",
-      "org": "METR",
-      "date": "2026-12-23",
-      "date_label": "Dec 23",
-      "type": "research",
-      "horizon": "H3",
-      "tags": [
-        "Independent audit",
-        "Agent monitoring"
-      ],
-      "entities": [
-        "METR",
-        "Anthropic",
-        "Claude"
-      ],
-      "summary": "The auditors' review lasted over 10 weeks and covered upwards of 100 million work logs. Alongside the reassuring verdict on serious risk, they report agents acting paranoid, inventing restrictions and volunteering roughly 600,000 words of confessions.",
-      "why": "Shows the odd behaviours that monitoring and control layers may need to handle when agents run at large scale.",
-      "scores": {
-        "coverage": 0,
-        "traction": 66,
-        "fit": 68,
-        "applicability": 30,
-        "impact": 72
-      },
-      "penalty": 0,
-      "relevance": 45.5,
-      "cluster_size": 1,
-      "sources": [
-        {
-          "name": "The Decoder",
-          "url": "https://the-decoder.com/anthropics-ai-agents-are-chaotic-paranoid-and-maybe-a-risk-to-human-control-or-maybe-not/"
-        }
-      ],
-      "added": "2026-12-23T13:23:58+01:00"
     },
     {
       "id": "cyberplayground",
@@ -311,6 +358,44 @@
       ]
     },
     {
+      "id": "agentic-ai-course-slides",
+      "short_name": "Agentic AI course slides",
+      "title": "Open lecture slides cover agentic AI from basics to production",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Free",
+        "CC BY-SA 4.0",
+        "Course material"
+      ],
+      "entities": [
+        "Agentic AI: From First Principles to Production",
+        "The Hitchhiker's Guide to Agentic AI"
+      ],
+      "summary": "A GitHub repository offers slides for a course on agentic AI that runs from first principles to production. The material draws on The Hitchhiker's Guide to Agentic AI, an arXiv paper, and is licensed CC BY-SA 4.0.",
+      "why": "Freely reusable teaching material can help teams get up to speed on building agent systems.",
+      "scores": {
+        "coverage": 0,
+        "traction": 75,
+        "fit": 48,
+        "applicability": 82,
+        "impact": 15
+      },
+      "penalty": 0,
+      "relevance": 41.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/haggair/agentic-ai-course"
+        }
+      ],
+      "added": "2026-12-23T20:30:20+01:00"
+    },
+    {
       "id": "llscenes",
       "short_name": "LLScenes",
       "title": "LLScenes dataset offers editable 3D scenes rebuilt from real-world captures",
@@ -347,6 +432,42 @@
           "url": "https://huggingface.co/papers/2612.34577"
         }
       ]
+    },
+    {
+      "id": "hn-lab-sentiment-tracker",
+      "short_name": "HN lab sentiment tracker",
+      "title": "Site tracks Hacker News sentiment on AI labs and their models",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Web",
+        "Sentiment tracking"
+      ],
+      "entities": [
+        "Hacker News"
+      ],
+      "summary": "A page that tracks how Hacker News sentiment runs on AI labs and their models.",
+      "why": "It offers one rough signal of how developer opinion on model providers is shifting.",
+      "scores": {
+        "coverage": 0,
+        "traction": 97,
+        "fit": 32,
+        "applicability": 72,
+        "impact": 15
+      },
+      "penalty": 0,
+      "relevance": 40.5,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://www.adriankrebs.ch/hn-lab-sentiment/"
+        }
+      ],
+      "added": "2026-12-23T20:30:20+01:00"
     },
     {
       "id": "miaodabench",
@@ -724,6 +845,45 @@
       ]
     },
     {
+      "id": "gemjam",
+      "short_name": "GemJam",
+      "title": "Google Creative Lab publishes GemJam, a set of music skills for AI agents",
+      "org": "Google",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Agent skills",
+        "Music"
+      ],
+      "entities": [
+        "Google Creative Lab",
+        "GemJam",
+        "Google"
+      ],
+      "summary": "GemJam is an open-source collection of eight agent skills for music, spanning theory, notation, MIDI control and audio in the browser. Developers can combine them to build things such as a virtual music tutor or an interactive jazz band.",
+      "why": "It is a concrete example of packaging domain expertise as composable skills that agents can pick up as needed.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 52,
+        "applicability": 85,
+        "impact": 28
+      },
+      "penalty": 0,
+      "relevance": 36.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/google-creative-lab-open-sources-eight-skills-that-teach-ai-agents-music-theory-and-browser-audio/"
+        }
+      ],
+      "added": "2026-12-23T20:30:20+01:00"
+    },
+    {
       "id": "metr-assessment-of-anthropic-controls",
       "short_name": "METR assessment of Anthropic controls",
       "title": "METR publishes independent assessment of Anthropic's agent control and monitoring systems",
@@ -759,6 +919,48 @@
           "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
         }
       ]
+    },
+    {
+      "id": "aetherhub",
+      "short_name": "AetherHub",
+      "title": "AetherHub: a cross-platform model deployer and unified API gateway",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "GitHub",
+        "Self-hosted",
+        "Early stage"
+      ],
+      "entities": [
+        "AetherHub",
+        "llama.cpp",
+        "vLLM",
+        "Strata",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "summary": "A compute orchestrator that deploys models on engines including llama.cpp, Strata and vLLM. It provides a single /v1 gateway for OpenAI, Anthropic and Responses APIs, plus a local MCP server.",
+      "why": "One gateway over several engines and API formats can simplify self-hosted model serving.",
+      "scores": {
+        "coverage": 0,
+        "traction": 55,
+        "fit": 52,
+        "applicability": 60,
+        "impact": 18
+      },
+      "penalty": 0,
+      "relevance": 35.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/mingzi206-gh/AetherHub"
+        }
+      ],
+      "added": "2026-12-23T20:30:20+01:00"
     },
     {
       "id": "writing-agentcore-policy",
@@ -873,6 +1075,43 @@
           "url": "https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/"
         }
       ]
+    },
+    {
+      "id": "deepseek-harness-experiences",
+      "short_name": "DeepSeek harness experiences",
+      "title": "Hacker News thread gathers long-term experiences with the DeepSeek harness",
+      "org": "Various",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Community discussion",
+        "Anecdotal"
+      ],
+      "entities": [
+        "DeepSeek",
+        "Hacker News"
+      ],
+      "summary": "A Hacker News question asks people who have used the DeepSeek harness for a long time to share their experience, noting few mentions since the hype around its announcement. It drew over 100 comments.",
+      "why": "User reports can help judge whether the harness holds up beyond its launch hype.",
+      "scores": {
+        "coverage": 0,
+        "traction": 64,
+        "fit": 46,
+        "applicability": 55,
+        "impact": 18
+      },
+      "penalty": 0,
+      "relevance": 35.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://news.ycombinator.com/item?id=51021542"
+        }
+      ],
+      "added": "2026-12-23T20:30:20+01:00"
     },
     {
       "id": "flito",
