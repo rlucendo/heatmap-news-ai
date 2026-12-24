@@ -1,19 +1,26 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T06:59:11Z",
+  "generated_at": "2026-12-24T12:23:17Z",
   "entities": [
     {
       "name": "Claude",
-      "count": 17,
+      "count": 19,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-24",
       "family": "Claude"
     },
     {
       "name": "Anthropic",
-      "count": 16,
+      "count": 17,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
+      "name": "OpenAI",
+      "count": 10,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-24",
       "family": null
     },
     {
@@ -24,11 +31,11 @@
       "family": null
     },
     {
-      "name": "OpenAI",
-      "count": 9,
-      "first_seen": "2026-12-21",
+      "name": "GPT",
+      "count": 7,
+      "first_seen": "2026-12-22",
       "last_seen": "2026-12-24",
-      "family": null
+      "family": "GPT"
     },
     {
       "name": "Claude Code",
@@ -59,15 +66,8 @@
       "family": "DeepSeek"
     },
     {
-      "name": "GPT",
-      "count": 5,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-24",
-      "family": "GPT"
-    },
-    {
       "name": "Meta",
-      "count": 4,
+      "count": 5,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-24",
       "family": null
@@ -94,11 +94,25 @@
       "family": "Claude"
     },
     {
+      "name": "Codex",
+      "count": 3,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-24",
+      "family": "GPT"
+    },
+    {
       "name": "Gemini",
       "count": 3,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-21",
       "family": "Gemini"
+    },
+    {
+      "name": "Microsoft",
+      "count": 3,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
+      "family": null
     },
     {
       "name": "NVIDIA",
@@ -136,10 +150,10 @@
       "family": null
     },
     {
-      "name": "Codex",
+      "name": "ChatGPT",
       "count": 2,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-23",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-24",
       "family": "GPT"
     },
     {
@@ -185,6 +199,20 @@
       "family": null
     },
     {
+      "name": "Hugging Face",
+      "count": 2,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
+      "name": "JFrog",
+      "count": 2,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
       "name": "MCP",
       "count": 2,
       "first_seen": "2026-12-22",
@@ -193,13 +221,6 @@
     },
     {
       "name": "METR",
-      "count": 2,
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
-      "family": null
-    },
-    {
-      "name": "Microsoft",
       "count": 2,
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
@@ -402,13 +423,6 @@
       "family": null
     },
     {
-      "name": "ChatGPT",
-      "count": 1,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
-      "family": "GPT"
-    },
-    {
       "name": "Claude Conjectures",
       "count": 1,
       "first_seen": "2026-12-21",
@@ -514,6 +528,13 @@
       "family": null
     },
     {
+      "name": "Dardo",
+      "count": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
       "name": "DeepSeek Harness",
       "count": 1,
       "first_seen": "2026-12-24",
@@ -571,6 +592,13 @@
     },
     {
       "name": "estera-ai",
+      "count": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
+      "name": "Fermion Research",
       "count": 1,
       "first_seen": "2026-12-24",
       "last_seen": "2026-12-24",
@@ -745,13 +773,6 @@
       "family": null
     },
     {
-      "name": "Hugging Face",
-      "count": 1,
-      "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
-      "family": null
-    },
-    {
       "name": "HuggingFaceSwarms",
       "count": 1,
       "first_seen": "2026-12-23",
@@ -815,13 +836,6 @@
       "family": null
     },
     {
-      "name": "JFrog",
-      "count": 1,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "family": null
-    },
-    {
       "name": "Keep Moving, Robot",
       "count": 1,
       "first_seen": "2026-12-23",
@@ -847,6 +861,13 @@
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "Lean",
+      "count": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
       "family": null
     },
     {
@@ -917,6 +938,13 @@
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "Meta smart glasses",
+      "count": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
       "family": null
     },
     {
@@ -1067,6 +1095,13 @@
       "family": null
     },
     {
+      "name": "Neutrino-2",
+      "count": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
       "name": "Noam Brown",
       "count": 1,
       "first_seen": "2026-12-22",
@@ -1169,6 +1204,13 @@
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "Pirate Context Protocol",
+      "count": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
       "family": null
     },
     {
@@ -1361,6 +1403,13 @@
       "family": null
     },
     {
+      "name": "Symbolic Software",
+      "count": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
       "name": "Telegram",
       "count": 1,
       "first_seen": "2026-12-24",
@@ -1529,7 +1578,7 @@
         "Claude Code",
         "Claude Conjectures"
       ],
-      "count": 22
+      "count": 24
     },
     {
       "name": "GPT",
@@ -1542,7 +1591,7 @@
         "Dots",
         "GPT-Live"
       ],
-      "count": 8
+      "count": 10
     },
     {
       "name": "Gemini",

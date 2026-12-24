@@ -1,7 +1,26 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T06:59:11Z",
+  "generated_at": "2026-12-24T12:23:17Z",
   "items": [
+    {
+      "edition_id": "2026-12-24",
+      "id": "pcp-pirate-context-protocol",
+      "date": "2026-12-22",
+      "short_name": "PCP (Pirate Context Protocol)",
+      "title": "PCP gives web LLMs read and write access to user systems through a link",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "Pirate Context Protocol"
+      ],
+      "tags": [
+        "Open source",
+        "Security caveat"
+      ],
+      "relevance": 47.0,
+      "summary": "Pirate Context Protocol connects an LLM to resources the user controls with just a link, with no plugin, SDK or vendor approval. It performs writes over GET…"
+    },
     {
       "edition_id": "2026-12-24",
       "id": "relic-y2k-20b-chat",
@@ -22,6 +41,29 @@
       ],
       "relevance": 44.3,
       "summary": "This 20B-parameter chat model saw no writing from the year 2000 or later during pre-training. Its makers argue that its predictions and scientific estimates…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "altmans-federal-ai-agency-proposal",
+      "date": "2026-12-23",
+      "short_name": "Altman's federal AI agency proposal",
+      "title": "Sam Altman calls for a new US federal agency to lead AI safety",
+      "org": "OpenAI",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "Sam Altman",
+        "OpenAI",
+        "GPT",
+        "US federal government"
+      ],
+      "tags": [
+        "Policy",
+        "US",
+        "Proposal"
+      ],
+      "relevance": 43.2,
+      "summary": "OpenAI CEO Sam Altman has proposed a new US federal agency to lead government work on AI safety. It would also be tasked with keeping the technology…"
     },
     {
       "edition_id": "2026-12-24",
@@ -65,6 +107,25 @@
     },
     {
       "edition_id": "2026-12-24",
+      "id": "microsoft-study-of-agentic-attackers",
+      "date": "2026-12-24",
+      "short_name": "Microsoft study of agentic attackers",
+      "title": "Microsoft studies attacker servers to show how hackers use AI agents",
+      "org": "Microsoft",
+      "type": "research",
+      "horizon": "H1",
+      "entities": [
+        "Microsoft"
+      ],
+      "tags": [
+        "Security",
+        "Threat intelligence"
+      ],
+      "relevance": 41.6,
+      "summary": "Microsoft Security Research and Threat Intelligence analyzed hundreds of exposed attacker-controlled servers. The work shows how attackers use AI agents and…"
+    },
+    {
+      "edition_id": "2026-12-24",
       "id": "firecracker-vs-gvisor",
       "date": "2026-12-23",
       "short_name": "Firecracker vs gVisor",
@@ -86,6 +147,46 @@
     },
     {
       "edition_id": "2026-12-24",
+      "id": "neutrino-2",
+      "date": "2026-12-24",
+      "short_name": "Neutrino-2",
+      "title": "Fermion Research presents Neutrino-2, a 26B reasoning model in 4.8 GB",
+      "org": "Fermion Research",
+      "type": "model",
+      "horizon": "H2",
+      "entities": [
+        "Neutrino-2",
+        "Fermion Research"
+      ],
+      "tags": [
+        "Vendor's figures",
+        "Small footprint"
+      ],
+      "relevance": 40.6,
+      "summary": "Neutrino-2 is presented as a 26B reasoning model with frontier performance that fits in 4.8 GB."
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "hugging-face-attack-testing-repos",
+      "date": "2026-12-24",
+      "short_name": "Hugging Face attack-testing repos",
+      "title": "More than 40 Hugging Face repositories used to test attacks on AI infrastructure",
+      "org": "JFrog",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Hugging Face",
+        "JFrog"
+      ],
+      "tags": [
+        "Security",
+        "Supply chain"
+      ],
+      "relevance": 40.5,
+      "summary": "JFrog reports a coordinated campaign that abuses more than 40 systematically named Hugging Face repositories to develop ways of targeting AI model…"
+    },
+    {
+      "edition_id": "2026-12-24",
       "id": "alienlab",
       "date": "2026-12-23",
       "short_name": "AlienLab",
@@ -102,6 +203,27 @@
       ],
       "relevance": 40.2,
       "summary": "The benchmark places agents in 116 virtual 3D labs, rendered with ray tracing and modeled on college-level science experiments. The goal is to find laws…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "dutch-ban-on-meta-smart-glasses",
+      "date": "2026-12-24",
+      "short_name": "Dutch ban on Meta smart glasses",
+      "title": "Dutch court orders Meta to halt smart glasses sales in the Netherlands",
+      "org": "Meta",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "Meta",
+        "Meta smart glasses"
+      ],
+      "tags": [
+        "Netherlands",
+        "Regulation",
+        "Privacy"
+      ],
+      "relevance": 39.9,
+      "summary": "A Dutch court ordered Meta to stop selling its smart glasses in the Netherlands immediately, citing covert filming and privacy risks. Non-compliance carries…"
     },
     {
       "edition_id": "2026-12-24",
@@ -127,26 +249,48 @@
     },
     {
       "edition_id": "2026-12-24",
-      "id": "altmans-federal-ai-agency-proposal",
-      "date": "2026-12-23",
-      "short_name": "Altman's federal AI agency proposal",
-      "title": "Sam Altman calls for a new US federal agency to lead AI safety",
-      "org": "OpenAI",
-      "type": "news",
+      "id": "review-of-claudes-cryptography-notes",
+      "date": "2026-12-24",
+      "short_name": "Review of Claude's cryptography notes",
+      "title": "Review finds overstated claims in Anthropic's Claude-written cryptography notes",
+      "org": "Symbolic Software",
+      "type": "research",
       "horizon": "H3",
       "entities": [
-        "Sam Altman",
-        "OpenAI",
-        "GPT",
-        "US federal government"
+        "Anthropic",
+        "Claude",
+        "Symbolic Software",
+        "Lean"
       ],
       "tags": [
-        "Policy",
-        "US",
-        "Proposal"
+        "Critical review",
+        "Formal verification"
       ],
-      "relevance": 38.2,
-      "summary": "OpenAI CEO Sam Altman has proposed a new US federal agency to lead government work on AI safety. It would also be tasked with keeping the technology…"
+      "relevance": 38.4,
+      "summary": "A review of 222 cryptography notes written by Claude details the 10 worst cases of overstated claims. It argues that “proved in Lean” labels hide major gaps."
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "dardo",
+      "date": "2026-12-22",
+      "short_name": "Dardo",
+      "title": "Dardo: an open-source, voice-controlled Mac agent written in Rust",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Dardo",
+        "Claude",
+        "GPT"
+      ],
+      "tags": [
+        "Open source",
+        "MIT license",
+        "macOS",
+        "Free"
+      ],
+      "relevance": 38.0,
+      "summary": "This MIT-licensed desktop agent for macOS takes spoken commands. It transcribes speech on the device and can reason with a Claude or ChatGPT subscription, an…"
     },
     {
       "edition_id": "2026-12-24",
@@ -187,6 +331,29 @@
       ],
       "relevance": 36.5,
       "summary": "The release brings an improved parser for Muse Glimmer tool calls, including keeping explicit calls to undeclared tools. It also buffers streamed text and…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "chatgpt-and-codex-audio-generation",
+      "date": "2026-12-24",
+      "short_name": "ChatGPT and Codex audio generation",
+      "title": "ChatGPT and Codex can create layered stereo audio from text prompts",
+      "org": "OpenAI",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "OpenAI",
+        "GPT",
+        "ChatGPT",
+        "Codex"
+      ],
+      "tags": [
+        "Available now",
+        "No voice cloning",
+        "No songs"
+      ],
+      "relevance": 35.6,
+      "summary": "Prompts can now produce soundtracks that mix effects, ambience, instrumentals and synthetic voices, with control over when each plays and how loud. Vocal…"
     },
     {
       "edition_id": "2026-12-24",

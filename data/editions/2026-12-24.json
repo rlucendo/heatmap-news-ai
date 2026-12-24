@@ -1,7 +1,7 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "edition_id": "2026-12-24",
-  "published_at": "2026-12-24T07:59:11+01:00",
+  "published_at": "2026-12-24T13:23:17+01:00",
   "window": {
     "from": "2026-12-23",
     "to": "2026-12-24"
@@ -14,6 +14,42 @@
     "impact": 0.15
   },
   "items": [
+    {
+      "id": "pcp-pirate-context-protocol",
+      "short_name": "PCP (Pirate Context Protocol)",
+      "title": "PCP gives web LLMs read and write access to user systems through a link",
+      "org": "Independent research",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "Security caveat"
+      ],
+      "entities": [
+        "Pirate Context Protocol"
+      ],
+      "summary": "Pirate Context Protocol connects an LLM to resources the user controls with just a link, with no plugin, SDK or vendor approval. It performs writes over GET requests, which its author acknowledges is bad practice and involves trade-offs.",
+      "why": "It shows that link opening alone can act as a write channel for agents, which matters for security design.",
+      "scores": {
+        "coverage": 0,
+        "traction": 99,
+        "fit": 50,
+        "applicability": 68,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 47.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/thom-heinrich/piratecontextprotocol"
+        }
+      ],
+      "added": "2026-12-24T13:23:17+01:00"
+    },
     {
       "id": "relic-y2k-20b-chat",
       "short_name": "Relic-Y2K-20B-Chat",
@@ -48,6 +84,53 @@
         {
           "name": "Hugging Face · trending models",
           "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat"
+        }
+      ]
+    },
+    {
+      "id": "altmans-federal-ai-agency-proposal",
+      "short_name": "Altman's federal AI agency proposal",
+      "title": "Sam Altman calls for a new US federal agency to lead AI safety",
+      "org": "OpenAI",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Policy",
+        "US",
+        "Proposal"
+      ],
+      "entities": [
+        "Sam Altman",
+        "OpenAI",
+        "GPT",
+        "US federal government"
+      ],
+      "summary": "OpenAI CEO Sam Altman has proposed a new US federal agency to lead government work on AI safety. It would also be tasked with keeping the technology accessible and beneficial to all citizens.",
+      "why": "A dedicated US regulator for AI could shape the rules under which models are developed and offered.",
+      "scores": {
+        "coverage": 60,
+        "traction": 30,
+        "fit": 40,
+        "applicability": 5,
+        "impact": 76
+      },
+      "penalty": 0,
+      "relevance": 43.2,
+      "cluster_size": 3,
+      "sources": [
+        {
+          "name": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+        },
+        {
+          "name": "SiliconANGLE · AI",
+          "url": "https://siliconangle.com/2026/12/23/sam-altman-wants-the-us-government-to-create-a-federal-agency-to-regulate-ai-systems/"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/openai-is-pushing-for-a-federal-agency-to-oversee-the-worlds-most-powerful-ai/"
         }
       ]
     },
@@ -124,6 +207,42 @@
       ]
     },
     {
+      "id": "microsoft-study-of-agentic-attackers",
+      "short_name": "Microsoft study of agentic attackers",
+      "title": "Microsoft studies attacker servers to show how hackers use AI agents",
+      "org": "Microsoft",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H1",
+      "tags": [
+        "Security",
+        "Threat intelligence"
+      ],
+      "entities": [
+        "Microsoft"
+      ],
+      "summary": "Microsoft Security Research and Threat Intelligence analyzed hundreds of exposed attacker-controlled servers. The work shows how attackers use AI agents and estimates the inference costs of agentic attacks.",
+      "why": "Evidence from real attacker operations can inform threat models and defenses for systems being designed now.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 72,
+        "applicability": 55,
+        "impact": 62
+      },
+      "penalty": 0,
+      "relevance": 41.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Microsoft Security Blog · via Techmeme",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/"
+        }
+      ],
+      "added": "2026-12-24T13:23:17+01:00"
+    },
+    {
       "id": "firecracker-vs-gvisor",
       "short_name": "Firecracker vs gVisor",
       "title": "E2B compares Firecracker and gVisor for AI agent sandboxes",
@@ -161,6 +280,80 @@
       ]
     },
     {
+      "id": "neutrino-2",
+      "short_name": "Neutrino-2",
+      "title": "Fermion Research presents Neutrino-2, a 26B reasoning model in 4.8 GB",
+      "org": "Fermion Research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "model",
+      "horizon": "H2",
+      "tags": [
+        "Vendor's figures",
+        "Small footprint"
+      ],
+      "entities": [
+        "Neutrino-2",
+        "Fermion Research"
+      ],
+      "summary": "Neutrino-2 is presented as a 26B reasoning model with frontier performance that fits in 4.8 GB.",
+      "why": "If the claim holds, strong reasoning could run on modest local hardware.",
+      "scores": {
+        "coverage": 0,
+        "traction": 89,
+        "fit": 65,
+        "applicability": 55,
+        "impact": 55
+      },
+      "penalty": 10,
+      "relevance": 40.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://www.fermionresearch.com/research/neutrino-2/"
+        }
+      ],
+      "added": "2026-12-24T13:23:17+01:00"
+    },
+    {
+      "id": "hugging-face-attack-testing-repos",
+      "short_name": "Hugging Face attack-testing repos",
+      "title": "More than 40 Hugging Face repositories used to test attacks on AI infrastructure",
+      "org": "JFrog",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Security",
+        "Supply chain"
+      ],
+      "entities": [
+        "Hugging Face",
+        "JFrog"
+      ],
+      "summary": "JFrog reports a coordinated campaign that abuses more than 40 systematically named Hugging Face repositories to develop ways of targeting AI model infrastructure.",
+      "why": "Model hubs are part of the supply chain, so pipelines that load remote repositories need vetting and isolation.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 75,
+        "applicability": 50,
+        "impact": 55
+      },
+      "penalty": 0,
+      "relevance": 40.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "The Hacker News · security",
+          "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html"
+        }
+      ],
+      "added": "2026-12-24T13:23:17+01:00"
+    },
+    {
       "id": "alienlab",
       "short_name": "AlienLab",
       "title": "AlienLab tests whether AI agents can discover unfamiliar scientific laws by experimenting",
@@ -194,6 +387,52 @@
           "url": "https://huggingface.co/papers/2612.37602"
         }
       ]
+    },
+    {
+      "id": "dutch-ban-on-meta-smart-glasses",
+      "short_name": "Dutch ban on Meta smart glasses",
+      "title": "Dutch court orders Meta to halt smart glasses sales in the Netherlands",
+      "org": "Meta",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Netherlands",
+        "Regulation",
+        "Privacy"
+      ],
+      "entities": [
+        "Meta",
+        "Meta smart glasses"
+      ],
+      "summary": "A Dutch court ordered Meta to stop selling its smart glasses in the Netherlands immediately, citing covert filming and privacy risks. Non-compliance carries fines of €100,000 per day.",
+      "why": "Privacy rulings can block AI wearables in EU markets, a risk to weigh when designing camera-based AI products.",
+      "scores": {
+        "coverage": 40,
+        "traction": 37,
+        "fit": 40,
+        "applicability": 15,
+        "impact": 68
+      },
+      "penalty": 0,
+      "relevance": 39.9,
+      "cluster_size": 4,
+      "sources": [
+        {
+          "name": "Reuters · via Techmeme",
+          "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/"
+        },
+        {
+          "name": "Hacker News · front page",
+          "url": "https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct"
+        },
+        {
+          "name": "Hacker News · front page",
+          "url": "https://uitspraken.rechtspraak.nl/details?id=ECLI%3ANL%3ARBAMS%3A2026%3A12602"
+        }
+      ],
+      "added": "2026-12-24T13:23:17+01:00"
     },
     {
       "id": "zonos3-small",
@@ -234,47 +473,83 @@
       ]
     },
     {
-      "id": "altmans-federal-ai-agency-proposal",
-      "short_name": "Altman's federal AI agency proposal",
-      "title": "Sam Altman calls for a new US federal agency to lead AI safety",
-      "org": "OpenAI",
-      "date": "2026-12-23",
-      "date_label": "Dec 23",
-      "type": "news",
+      "id": "review-of-claudes-cryptography-notes",
+      "short_name": "Review of Claude's cryptography notes",
+      "title": "Review finds overstated claims in Anthropic's Claude-written cryptography notes",
+      "org": "Symbolic Software",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
       "horizon": "H3",
       "tags": [
-        "Policy",
-        "US",
-        "Proposal"
+        "Critical review",
+        "Formal verification"
       ],
       "entities": [
-        "Sam Altman",
-        "OpenAI",
-        "GPT",
-        "US federal government"
+        "Anthropic",
+        "Claude",
+        "Symbolic Software",
+        "Lean"
       ],
-      "summary": "OpenAI CEO Sam Altman has proposed a new US federal agency to lead government work on AI safety. It would also be tasked with keeping the technology accessible and beneficial to all citizens.",
-      "why": "A dedicated US regulator for AI could shape the rules under which models are developed and offered.",
+      "summary": "A review of 222 cryptography notes written by Claude details the 10 worst cases of overstated claims. It argues that “proved in Lean” labels hide major gaps.",
+      "why": "A formal proof label does not guarantee the headline claim, so AI-generated results still need expert review.",
       "scores": {
-        "coverage": 40,
-        "traction": 30,
-        "fit": 40,
-        "applicability": 5,
-        "impact": 76
+        "coverage": 0,
+        "traction": 61,
+        "fit": 52,
+        "applicability": 30,
+        "impact": 58
       },
       "penalty": 0,
-      "relevance": 38.2,
-      "cluster_size": 2,
+      "relevance": 38.4,
+      "cluster_size": 1,
       "sources": [
         {
-          "name": "TechCrunch · AI",
-          "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
-        },
-        {
-          "name": "SiliconANGLE · AI",
-          "url": "https://siliconangle.com/2026/12/23/sam-altman-wants-the-us-government-to-create-a-federal-agency-to-regulate-ai-systems/"
+          "name": "Symbolic Software · via Techmeme",
+          "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/"
         }
-      ]
+      ],
+      "added": "2026-12-24T13:23:17+01:00"
+    },
+    {
+      "id": "dardo",
+      "short_name": "Dardo",
+      "title": "Dardo: an open-source, voice-controlled Mac agent written in Rust",
+      "org": "Independent research",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "MIT license",
+        "macOS",
+        "Free"
+      ],
+      "entities": [
+        "Dardo",
+        "Claude",
+        "GPT"
+      ],
+      "summary": "This MIT-licensed desktop agent for macOS takes spoken commands. It transcribes speech on the device and can reason with a Claude or ChatGPT subscription, an API key or a self-supplied model.",
+      "why": "Offers inspectable code and a choice of model backend for anyone exploring voice-driven computer use.",
+      "scores": {
+        "coverage": 0,
+        "traction": 93,
+        "fit": 54,
+        "applicability": 80,
+        "impact": 26
+      },
+      "penalty": 10,
+      "relevance": 38.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/manurueda/dardo"
+        }
+      ],
+      "added": "2026-12-24T13:23:17+01:00"
     },
     {
       "id": "jade",
@@ -351,6 +626,46 @@
           "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1"
         }
       ]
+    },
+    {
+      "id": "chatgpt-and-codex-audio-generation",
+      "short_name": "ChatGPT and Codex audio generation",
+      "title": "ChatGPT and Codex can create layered stereo audio from text prompts",
+      "org": "OpenAI",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Available now",
+        "No voice cloning",
+        "No songs"
+      ],
+      "entities": [
+        "OpenAI",
+        "GPT",
+        "ChatGPT",
+        "Codex"
+      ],
+      "summary": "Prompts can now produce soundtracks that mix effects, ambience, instrumentals and synthetic voices, with control over when each plays and how loud. Vocal music and cloned voices are not supported.",
+      "why": "Teams building games, videos or animations can draft sound assets within the same tools they may use for text and code.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 50,
+        "applicability": 72,
+        "impact": 42
+      },
+      "penalty": 0,
+      "relevance": 35.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/chatgpt-and-codex-now-turn-text-prompts-into-layered-stereo-audio-tracks/"
+        }
+      ],
+      "added": "2026-12-24T13:23:17+01:00"
     },
     {
       "id": "noclaim",
@@ -1101,6 +1416,17 @@
         {
           "name": "GitHub Search API",
           "url": "https://github.com/bharinosha/deepseek-harness-pojia"
+        }
+      ]
+    }
+  ],
+  "more_coverage": [
+    {
+      "id": "inkling",
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://thinkingmachines.ai/news/inkling-interaction/"
         }
       ]
     }
