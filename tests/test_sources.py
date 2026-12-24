@@ -126,6 +126,11 @@ def test_techmeme_gives_the_original_article():
     assert first.url == "https://times.example/ai/open-model?st=abc&reflink=share"
     assert first.title == "Example Labs (the maker of Example) releases an open model for agents & tools"
     assert first.published == datetime(2026, 12, 21, 12, 55, 2, tzinfo=UTC)
+    # Readers see the outlet that they will open, and it's the one that counts for coverage.
+    assert [normalize(item, source).source for item in (first, second)] == [
+        "Example Times · via Techmeme",
+        "Example Blog · via Techmeme",
+    ]
     # The excerpt doesn't repeat the headline.
     assert normalize(first, source).excerpt == "It runs on a laptop, and its weights are free to use."
     assert (second.url, second.title) == (

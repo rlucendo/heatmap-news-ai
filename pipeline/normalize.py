@@ -13,6 +13,7 @@ from pipeline.sources import SourceConfig
 TITLE_MAX = 300
 # The excerpt is only LLM input and is never published; keep it short anyway.
 EXCERPT_MAX = 300
+OUTLET_MAX = 50
 
 TRACKING_PARAMS = {
     "fbclid",
@@ -73,8 +74,10 @@ def normalize(raw: RawItem, source: SourceConfig) -> Item | None:
         return None
     published = raw.published if raw.published.tzinfo else raw.published.replace(tzinfo=UTC)
     discussion = canonical_url(raw.discussion_url) if raw.discussion_url else None
+    outlet = clean_text(raw.outlet, OUTLET_MAX)
     return Item(
-        source=source.name,
+        # Readers see who published what the link opens, and that outlet counts for coverage.
+        source=f"{outlet} · via {source.name}" if outlet else source.name,
         category=source.category,
         source_weight=source.weight,
         title=title,
