@@ -7,6 +7,7 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 
 from pipeline.http import FixtureClient, SourceError
+from pipeline.normalize import normalize
 from pipeline.sources import (
     ADAPTER_NAMES,
     FetchWindow,
@@ -19,6 +20,7 @@ from pipeline.sources import (
     parse_timestamp,
     rss,
     sitemap,
+    techmeme,
     with_query,
 )
 from pipeline.validate import ROOT
@@ -111,6 +113,26 @@ def test_rss_fetch_asks_for_the_endpoint():
 def test_invalid_feed_is_a_source_error(body):
     with pytest.raises(SourceError):
         rss.parse(body)
+
+
+# Techmeme
+
+
+def test_techmeme_gives_the_original_article():
+    client = FixtureClient(FIXTURES / "techmeme-feed.xml")
+    source = _source("Techmeme", "techmeme", "https://www.techmeme.com/feed.xml")
+    first, second = techmeme.fetch(source, client, WINDOW)
+    # Not Techmeme's page, and without the author and the outlet in the title.
+    assert first.url == "https://times.example/ai/open-model?st=abc&reflink=share"
+    assert first.title == "Example Labs (the maker of Example) releases an open model for agents & tools"
+    assert first.published == datetime(2026, 12, 21, 12, 55, 2, tzinfo=UTC)
+    # The excerpt doesn't repeat the headline.
+    assert normalize(first, source).excerpt == "It runs on a laptop, and its weights are free to use."
+    assert (second.url, second.title) == (
+        "https://blog.example/post",
+        "A post without a picture or a summary",
+    )
+    assert normalize(second, source).excerpt == ""
 
 
 # Hacker News

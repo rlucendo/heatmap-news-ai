@@ -78,7 +78,7 @@ def load_sources(path: Path = SOURCES_PATH) -> list[SourceConfig]:
 
 def get_adapter(name: str) -> Adapter:
     # Imported here so that each adapter module can import the helpers below.
-    from pipeline.sources import github_search, hf_papers, hf_trending, hn, rss, sitemap
+    from pipeline.sources import github_search, hf_papers, hf_trending, hn, rss, sitemap, techmeme
 
     adapters: dict[str, Adapter] = {
         "rss": rss.fetch,
@@ -87,13 +87,14 @@ def get_adapter(name: str) -> Adapter:
         "hf_trending": hf_trending.fetch,
         "github_search": github_search.fetch,
         "sitemap": sitemap.fetch,
+        "techmeme": techmeme.fetch,
     }
     if name not in adapters:
         raise SourceError(f"unknown adapter {name!r}")
     return adapters[name]
 
 
-ADAPTER_NAMES = ("rss", "hn", "hf_papers", "hf_trending", "github_search", "sitemap")
+ADAPTER_NAMES = ("rss", "hn", "hf_papers", "hf_trending", "github_search", "sitemap", "techmeme")
 
 
 def with_query(url: str, **params: str) -> str:
