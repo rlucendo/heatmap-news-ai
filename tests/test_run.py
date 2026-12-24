@@ -15,7 +15,7 @@ WINDOW_START = datetime(2026, 12, 21, 7, tzinfo=UTC)
 SETTINGS = EditionSettings(max_items=3, max_items_updated=5, empty_note="Empty.", failed_note="Failed.")
 
 
-def _enriched(n: int, fit: int = 50, short_name: str | None = None, penalty: int = 0) -> dict:
+def _enriched(n: int, fit: int = 50, short_name: str | None = None, penalty: int = 0, **more) -> dict:
     return {
         "cluster_id": f"c-{n}",
         "in_scope": True,
@@ -36,6 +36,7 @@ def _enriched(n: int, fit: int = 50, short_name: str | None = None, penalty: int
         "penalty": penalty,
         "cluster_size": 1,
         "sources": [{"name": "Example", "url": f"https://example.com/{n}"}],
+        **more,
     }
 
 
@@ -108,6 +109,24 @@ def test_editions_without_items_carry_a_notice(rubric, note, expected):
         [], now=NOW, window_start=WINDOW_START, rubric=rubric, settings=SETTINGS, note=note
     )
     assert edition["items"] == [] and edition["note"] == expected
+    assert check_edition(edition, rubric) == []
+
+
+def test_an_edition_says_who_covered_the_earlier_stories(rubric):
+    other = {"name": "Other", "url": "https://other.example/1"}
+    items = [_enriched(1, fit=60), _enriched(2, short_name="Known", follow_up_of="known")]
+    repeated = [
+        {"title": "Of another day", "id": "old-story", "sources": [other]},
+        {"title": "The same link", "id": "older-story", "sources": []},
+        {"title": "Of a story with news today", "id": "known", "sources": [other]},
+    ]
+    edition = build_edition(
+        items, now=NOW, window_start=WINDOW_START, rubric=rubric, settings=SETTINGS, repeated=repeated
+    )
+    assert edition["more_coverage"] == [{"id": "old-story", "sources": [other]}]
+    # A story that is in the edition gets the coverage itself, and its new place.
+    assert [item["id"] for item in edition["items"]] == ["known", "item-1"]
+    assert [len(item["sources"]) for item in edition["items"]] == [2, 1]
     assert check_edition(edition, rubric) == []
 
 

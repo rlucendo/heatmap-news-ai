@@ -49,4 +49,18 @@ class Blocklist:
                 continue
             sources = [s for s in item["sources"] if not self.blocks(s["url"])]
             items.append(item if len(sources) == len(item["sources"]) else {**item, "sources": sources})
-        return edition if items == edition["items"] else {**edition, "items": items}
+        clean = edition if items == edition["items"] else {**edition, "items": items}
+
+        # The later coverage of a story is only links, and goes away with the story.
+        listed_ids = {item.split("/", 1)[1] for item in self.items}
+        coverage = [
+            {**story, "sources": sources}
+            for story in edition.get("more_coverage", [])
+            if story["id"] not in listed_ids
+            and (sources := [s for s in story["sources"] if not self.blocks(s["url"])])
+        ]
+        if coverage != edition.get("more_coverage", []):
+            clean = {k: v for k, v in clean.items() if k != "more_coverage"}
+            if coverage:
+                clean["more_coverage"] = coverage
+        return clean

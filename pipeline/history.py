@@ -50,6 +50,9 @@ class History:
                         "title": item["title"],
                         "summary": item["summary"],
                     }
+            for story in edition.get("more_coverage", []):
+                for source in story["sources"]:
+                    links.setdefault(link_key(source["url"]), story["id"])
         return cls(recent=list(recent.values()), ids=frozenset(ids), links=links)
 
     def split(self, clusters: list[Cluster]) -> tuple[list[Cluster], dict[str, str]]:

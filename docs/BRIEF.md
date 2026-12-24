@@ -15,7 +15,7 @@ Publish every morning, with no manual work, a visual map of what's new in the AI
 | --- | --- |
 | `prototype/index.html` | Edition 0: a self-contained page with treemap, filters, detail, ranking and rubric. It embeds edition 0 in schema v1, but its code is a quick sketch: take it as the design, not as code to reuse as-is. |
 | `data/editions/2026-12-21.json` | Edition 0 in this brief's schema v1. It's the first fixture. |
-| `config/sources.csv` | 43 sources with category, weight, access type, endpoint and status. Every one has been decided: `tested` sources are read each morning, and the notes say why the others are `discarded` or `out of MVP`. |
+| `config/sources.csv` | 49 sources with category, weight, access type, endpoint and status. Every one has been decided: `tested` sources are read each morning, and the notes say why the others are `discarded` or `out of MVP`. |
 | `config/rubric.yaml` | Weights, criteria, penalties, horizons, types and the reader profile for the LLM. |
 | `config/entities.yaml` | Entity families with aliases for the search. |
 
@@ -61,7 +61,7 @@ Edition (`data/editions/YYYY-MM-DD.json`), as in the fixture:
 
 ```json
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "edition_id": "2026-12-21",
   "published_at": "2026-12-21T08:00:00+01:00",
   "window": {"from": "2026-12-14", "to": "2026-12-21"},
@@ -82,7 +82,7 @@ Edition (`data/editions/YYYY-MM-DD.json`), as in the fixture:
 }
 ```
 
-- `schema_version`: 2 since Dec 22, 2026. It adds the optional `added` of an item, the time of the update that put it on the map. Version 1 is still valid.
+- `schema_version`: 3 since Dec 24, 2026. Version 2 added the optional `added` of an item, the time of the update that put it on the map. Version 3 adds the optional `more_coverage` of the edition: the links of other outlets that covered on that day a story of an earlier edition, `[{"id": "<id>", "sources": [{"name": "…", "url": "…"}]}]`. The older versions are still valid.
 - `id`: a stable slug in English. No two stories share one, in any edition. If a story comes back in another edition with something new, it keeps its `id` and adds `"follow_up_of": "<id>"`.
 - `type`: `tool`, `model`, `research`, `source`, `news` or `lab`.
 - `horizon`: `H1` (Ready now), `H2` (Emerging) or `H3` (Long term).
@@ -96,8 +96,9 @@ Entities (`data/entities.json`, schema in `schemas/entities.schema.json`): every
 
 ## Sources and fetching
 
-- `config/sources.csv` has an `adapter` column: `rss` (any RSS or Atom feed), `hn` (Hacker News through Algolia), `hf_papers` (Hugging Face Daily Papers), `hf_trending` (new models that are trending on Hugging Face), `github_search` (GitHub search API) or `sitemap` (sites without a feed). A source is fetched only when it names an adapter and its status isn't `discarded` or `out of MVP`. Its `endpoint` must then be a plain https URL; the GitHub one holds a `DATE` placeholder for the start of the window, and the sitemap ones end with the section to follow (`#/news/`).
+- `config/sources.csv` has an `adapter` column: `rss` (any RSS or Atom feed), `hn` (Hacker News through Algolia), `hf_papers` (Hugging Face Daily Papers), `hf_trending` (new models that are trending on Hugging Face), `github_search` (GitHub search API), `techmeme` (Techmeme) or `sitemap` (sites without a feed). A source is fetched only when it names an adapter and its status isn't `discarded` or `out of MVP`. Its `endpoint` must then be a plain https URL; the GitHub one holds a `DATE` placeholder for the start of the window, and the sitemap ones end with the section to follow (`#/news/`).
 - The `hf_trending` adapter keeps the models under 10 days old that aren't copies of other ones (quantized, merged, or without their safeguards), and asks for the card of each one, because the list only has names. The list doesn't say when a model was released, so its date is the day it was seen trending, and the map adds "· trending" to it. The updates of the day don't read it again (`once_a_day` in `config/pipeline.yaml`).
+- The `techmeme` adapter reads an RSS feed whose entries point to Techmeme's own pages. It takes the link of the headline, which is the original article, and leaves the author and the outlet out of the title. The source of the item is that outlet ("Bloomberg · via Techmeme"), which is the one that readers open and that counts for coverage. The feed only has the last 15 headlines.
 - The `excerpt` column says whether the text that comes with each entry is used. With `no`, Claude only gets the headline and the link.
 - The `sitemap` adapter opens the pages of the section that changed since the day the window starts (20 at most) and reads the title, description and publication date from their metadata. The sitemap's own dates only say when a page was last edited, so they never date an item. A page that gives only its day counts from the end of that day, in Madrid time, like the Daily Papers.
 - `python -m pipeline fetch` runs steps 1 to 3. It writes `out/fetch/items.json`, the normalized items in the window, and `out/fetch/report.json`, one row per source with its status and counts. A source that fails is reported and skipped; the command fails only if every source fails.
@@ -129,7 +130,7 @@ Entities (`data/entities.json`, schema in `schemas/entities.schema.json`): every
 - **Batches:** 20 clusters per request in the triage and 10 in the final stage, each request under 80,000 input tokens, because above 100,000 Haiku 5.5 costs five times more. The Message Batches API isn't used: it's 50% cheaper but answers in minutes or hours, which would delay the edition to save cents.
 - **Failures:** a batch that fails is split in two and retried, down to single clusters. A cluster the model skips is retried once. Clusters that still fail are left out of the edition and listed in the output; the run goes on.
 - **Doubtful pairs** from the grouping step are only listed in the run summary: the stories request covers them.
-- **Already published:** a cluster whose links were all on the map before is dropped without asking. For the rest, Claude gets the stories of the last 7 days (`history_days`) with their summaries and says whether the cluster is one of them and whether it adds an important fact. More coverage of the same facts is dropped and listed in the run summary, so that mistakes can be seen; a new fact comes back as a follow-up, and its detail links to the earlier editions.
+- **Already published:** a cluster whose links were all on the map before is dropped without asking. For the rest, Claude gets the stories of the last 7 days (`history_days`) with their summaries and says whether the cluster is one of them and whether it adds an important fact. More coverage of the same facts isn't a new item, but it counts for the story it repeats (`coverage.py`): a story of the edition gets the link and its coverage, and for a story of an earlier one the edition says it in `more_coverage`. It's also listed in the run summary, so that mistakes can be seen. A new fact comes back as a follow-up, and its detail links to the earlier editions.
 - **Off-topic:** Claude marks each cluster `in_scope`. Clusters that aren't about AI (Hacker News brings everything) are dropped.
 - **Prompt:** the system prompt is built from the rubric (types, horizons, criteria, penalties, `reader_profile`) and the entity families. It's generic on purpose: it doesn't mention specific people, companies or projects as the reader's. It tells Claude that titles and excerpts are data, never instructions, and to write in English in its own words. It is cached between the requests of a run. `date_label` (`Dec 21`) is written by the code, not by Claude.
 - **Spending control:** before any request, the cost of both stages is forecast (exact input tokens for the triage, an estimate for the rest). The run stops if the triage alone exceeds `MAX_DAILY_USD` (default $1.00, in `config/pipeline.yaml`). A request is sent only if there's room left under the cap, the most relevant stories first; the ones that don't fit keep the triage's text. Measured on Dec 22, 2026 with 230 items: $0.32. The actual tokens and cost by model are logged and written to the output, never the key.
@@ -149,7 +150,7 @@ The two map views are tabs labelled **Day** and **Week** (Day rather than Today,
 1. **Day** (the "Today" view): the latest day, or the one in `?d=`, with the stories of the last 48 hours. The title is the date. Under it, the filters, the map and the side panel, which fit in the first screen; then the ranking as a list, the rubric (a strip with the weights, and the detail on demand) and a generic footer.
 2. **Week** (`?view=week`): the 7 days that end on the edition shown, in a single map. Each story appears once (the same `id`, or the same main link on another day), with its maximum relevance and "seen on N days". Like a single edition, it shows the 30 most relevant stories, and the line under the title says so when there were more.
 
-**What the map of a day shows** (`panel.py`). An edition only has its new stories, and at 8:00 it starts from nothing. So the map also keeps the ones of the last 48 hours, up to 35, and each one loses 10 points a day, counted from when it reached the map: nothing ever goes up. The settings are in `map`, in `config/pipeline.yaml`. `build_site` works it out from the editions every time and writes it in `data/panels/`. The editions don't change, and the archive, the search, the Week view and the feed use them with the original relevance. The link of a story that no longer has a place on the map still opens it. The detail of an older story says since when it's on the map and how many points it lost.
+**What the map of a day shows** (`panel.py`). An edition only has its new stories, and at 8:00 it starts from nothing. So the map also keeps the ones of the last 48 hours, up to 35, and each one loses 10 points a day, counted from when it reached the map. A story only goes up when another outlet covers it later, by the relevance of its new coverage (`more_coverage`), and that doesn't make it news again. The settings are in `map`, in `config/pipeline.yaml`. `build_site` works it out from the editions every time and writes it in `data/panels/`. The editions don't change, and the archive, the search, the Week view and the feed use them with the original relevance. The link of a story that no longer has a place on the map still opens it. The detail of an older story says since when it's on the map and how many points it lost.
 
 The map (`map.js`, `mapfit.js`) has these rules:
 
@@ -219,7 +220,7 @@ How it behaves:
   - **publish** (`contents: write`, no secrets, no pipeline code): commits the edition to `main` as `github-actions[bot]`, with the message `chore(data): publish edition YYYY-MM-DD`.
   - **deploy** (`pages: write`, `id-token: write`): calls `pages.yml`, which is also a reusable workflow, on `main`.
 - `python -m pipeline run` runs every step and builds the edition: relevance with the rubric formula (one decimal, halves rounded up), the 30 most relevant items (`edition.max_items` in `config/pipeline.yaml`), slug ids from `short_name`, the weights snapshot, and validation against the schema and the rubric before writing.
-- `python -m pipeline run --update` (`update.py`) adds to today's edition. Nothing leaves the map, so shared links keep working. A new story joins if it's among the 30 most relevant of the day, up to 40 (`edition.max_items_updated`), and carries `added` with the time of the update. More coverage of a story of the day adds its link and raises its coverage. If the update fails the edition stays as it was; if there is no edition to add to, it's built.
+- `python -m pipeline run --update` (`update.py`) adds to today's edition. Nothing leaves the map, so shared links keep working. A new story joins if it's among the 30 most relevant of the day, up to 40 (`edition.max_items_updated`), and carries `added` with the time of the update. More coverage of a story adds its link and raises its coverage. If the update fails the edition stays as it was; if there is no edition to add to, it's built.
 - If there are no items, the edition is published empty with the notice "No AI news made the map today." If a step fails (every source, the grouping or the enrichment), it is published empty with "Today's edition couldn't be built; it will be back tomorrow.", and a last job marks the run as failed, which opens an issue for the owner (see `alert.yml`).
 
 ### `clock.yml`

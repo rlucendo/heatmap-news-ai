@@ -96,7 +96,8 @@ export function renderDetail(container, item, { rubric, weights, when }) {
     ...(main
       ? [
           el("a", { class: "read", href: main.url, ...newTab }, `Read at ${hostOf(main.url)}`, arrowIcon()),
-          el("p", { class: "via" }, `Found via ${main.name}`),
+          // "Bloomberg · via Techmeme": the button already says where it leads.
+          el("p", { class: "via" }, `Found via ${main.name.split(" · via ").pop()}`),
         ]
       : []),
     ...(others.length

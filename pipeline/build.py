@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -16,6 +17,7 @@ from typing import Any
 
 import yaml
 
+from pipeline.coverage import add_coverage
 from pipeline.score import relevance, weights
 from pipeline.validate import ROOT, check_edition
 from pipeline.window import EDITION_TZ, edition_id_for
@@ -121,14 +123,18 @@ def build_edition(
     settings: EditionSettings,
     note: str | None = None,
     published_ids: frozenset[str] = frozenset(),
+    repeated: Sequence[dict[str, Any]] = (),
 ) -> dict[str, Any]:
-    """The edition document for `now`, with the top items by relevance."""
+    """The edition document for `now`, with the top items by relevance.
+
+    `repeated` are the clusters that add nothing to a published story but their coverage.
+    """
     rubric_weights = weights(rubric)
     items = edition_items(enriched, rubric_weights, published_ids)[: settings.max_items]
 
     edition_id = edition_id_for(now)
     edition: dict[str, Any] = {
-        "schema_version": 2,
+        "schema_version": 3,
         "edition_id": edition_id,
         "published_at": now.astimezone(EDITION_TZ).isoformat(timespec="seconds"),
         "window": {"from": window_start.astimezone(EDITION_TZ).date().isoformat(), "to": edition_id},
@@ -137,6 +143,7 @@ def build_edition(
     if note or not items:
         edition["note"] = note or settings.empty_note
     edition["items"] = items
+    add_coverage(edition, repeated, rubric)
     return edition
 
 

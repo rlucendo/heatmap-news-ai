@@ -537,6 +537,19 @@ def test_week_view_shows_the_30_most_relevant(open_page, serve_site):
     assert _lede(page) == "The 30 most relevant of 69 stories."
 
 
+def test_a_story_found_by_techmeme_names_the_outlet_that_it_opens(open_page, serve_site):
+    story = copy.deepcopy(EDITION_0["items"][0])
+    story["sources"] = [
+        {"name": "Example Times · via Techmeme", "url": "https://times.example/story"},
+        {"name": "Example Blog · via Techmeme", "url": "https://blog.example/post"},
+    ]
+    url = serve_site("techmeme", _copy("2026-12-22", [story]))
+    detail = open_page(f"{url}?d=2026-12-22&item={story['id']}").locator("#det")
+    assert detail.locator(".read").inner_text().strip() == "Read at times.example"
+    assert detail.locator(".via").inner_text() == "Found via Techmeme"
+    assert detail.locator(".also a").all_inner_texts() == ["Example Blog · via Techmeme"]
+
+
 def test_a_follow_up_links_to_the_edition_that_told_its_story(open_page, serve_site):
     story = copy.deepcopy(EDITION_0["items"][0])
     story.update(title="The story goes on", follow_up_of=story["id"])

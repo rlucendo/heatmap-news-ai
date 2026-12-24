@@ -7,8 +7,8 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "description": "2 adds the optional `added` to the items.",
-      "enum": [1, 2]
+      "description": "2 adds the optional `added` to the items, and 3 the optional `more_coverage`.",
+      "enum": [1, 2, 3]
     },
     "edition_id": {"$ref": "#/$defs/date"},
     "published_at": {"$ref": "#/$defs/timestamp"},
@@ -44,6 +44,20 @@
     "items": {
       "type": "array",
       "items": {"$ref": "#/$defs/item"}
+    },
+    "more_coverage": {
+      "description": "Other outlets that covered on this day the stories of earlier editions, by the id of the story.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "sources"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "#/$defs/slug"},
+          "sources": {"$ref": "#/$defs/sources"}
+        }
+      }
     }
   },
   "$defs": {
@@ -74,6 +88,20 @@
       "type": "number",
       "minimum": 0,
       "maximum": 100
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["name", "url"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"$ref": "#/$defs/text", "maxLength": 80},
+          "url": {"type": "string", "pattern": "^https?://\\S+$", "maxLength": 2048}
+        }
+      }
     },
     "item": {
       "type": "object",
@@ -137,20 +165,7 @@
         "penalty": {"$ref": "#/$defs/score"},
         "relevance": {"$ref": "#/$defs/score"},
         "cluster_size": {"type": "integer", "minimum": 1},
-        "sources": {
-          "type": "array",
-          "minItems": 1,
-          "maxItems": 20,
-          "items": {
-            "type": "object",
-            "required": ["name", "url"],
-            "additionalProperties": false,
-            "properties": {
-              "name": {"$ref": "#/$defs/text", "maxLength": 80},
-              "url": {"type": "string", "pattern": "^https?://\\S+$", "maxLength": 2048}
-            }
-          }
-        }
+        "sources": {"$ref": "#/$defs/sources"}
       }
     }
   }

@@ -58,7 +58,7 @@ def test_only_the_stories_among_the_best_of_the_day_join(morning, rubric):
     assert {i["id"] for i in before["items"]} < {i["id"] for i in updated["items"]}
     assert {i["id"]: i.get("added") for i in updated["items"]}["big"] == "2026-12-21T13:30:00+01:00"
     assert [i for i in updated["items"] if "added" not in i] == before["items"]
-    assert updated["published_at"] == "2026-12-21T13:30:00+01:00" and updated["schema_version"] == 2
+    assert updated["published_at"] == "2026-12-21T13:30:00+01:00" and updated["schema_version"] == 3
     relevance = [i["relevance"] for i in updated["items"]]
     assert relevance == sorted(relevance, reverse=True)
     assert check_edition(updated, rubric, "2026-12-21.json") == []
@@ -90,6 +90,15 @@ def test_new_coverage_adds_a_source_to_its_story(morning, rubric):
     assert changed["sources"] == [*item["sources"], extra]
     assert changed["scores"]["coverage"] == rubric["criteria"]["coverage"]["scale"][2]
     assert changed["cluster_size"] == item["cluster_size"] + 1 and "added" not in changed
+    # The edition of the other day doesn't change: this one says who covered it later.
+    assert updated["more_coverage"] == [{"id": "not-here", "sources": [extra]}]
+    assert check_edition(updated, rubric) == []
+
+    # The next update of the day adds to it, without repeating a link.
+    other = {"name": "Third Outlet", "url": "https://third.example/story"}
+    later = _update(updated, rubric, repeated=[{"title": "", "id": "not-here", "sources": [extra, other]}])
+    assert later["more_coverage"] == [{"id": "not-here", "sources": [extra, other]}]
+    assert _update(later, rubric)["more_coverage"] == later["more_coverage"]
 
 
 def test_news_about_a_story_of_this_morning_gets_its_own_id(morning, rubric):

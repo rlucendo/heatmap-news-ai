@@ -284,6 +284,7 @@ def run_command(args: argparse.Namespace) -> int:
             settings=settings,
             note=note,
             published_ids=published_ids,
+            repeated=repeated,
         )
 
     # A story taken down today must not come back when today's edition is built again.

@@ -89,3 +89,18 @@ def test_the_archive_and_the_site_lose_what_is_taken_down(taken_down, edition, t
     assert len(json.loads(path.read_text(encoding="utf-8"))["items"]) == len(edition["items"])
     write_archive(data, datetime(2026, 12, 22, tzinfo=UTC))
     assert len(json.loads(path.read_text(encoding="utf-8"))["items"]) == len(edition["items"]) - 1
+
+
+def test_the_later_coverage_goes_away_too(taken_down, edition, rubric):
+    gone, stays = ({"name": n, "url": f"https://{n.lower()}.example/1"} for n in ("Gone", "Stays"))
+    edition["schema_version"] = 3
+    edition["more_coverage"] = [
+        {"id": "one", "sources": [gone, stays]},
+        {"id": "two", "sources": [gone]},
+        {"id": "listed", "sources": [stays]},
+    ]
+    blocklist = taken_down(domains=["gone.example"], items=["2026-12-20/listed"])
+    clean = blocklist.clean(edition)
+    assert clean["more_coverage"] == [{"id": "one", "sources": [stays]}]
+    assert check_edition(clean, rubric) == []
+    assert "more_coverage" not in Blocklist(domains=frozenset({"example"})).clean(edition)

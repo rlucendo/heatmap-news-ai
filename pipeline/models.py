@@ -17,6 +17,8 @@ class RawItem:
     excerpt: str = ""
     signals: dict[str, float] = field(default_factory=dict)
     discussion_url: str | None = None
+    # Who published it, when the source only links to it.
+    outlet: str = ""
 
 
 @dataclass(frozen=True)
