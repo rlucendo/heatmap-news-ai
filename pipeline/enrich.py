@@ -321,7 +321,8 @@ def check_answer(
     texts["short_name"] = texts["short_name"] or clean_text(cluster.lead.title, LIMITS["short_name"])
     texts["title"] = texts["title"] or clean_text(cluster.lead.title, LIMITS["title"])
     texts["org"] = texts["org"] or "Various"
-    if not texts["summary"] or not texts["why"]:
+    # Claude can leave them empty when the item isn't about AI. It's left out all the same.
+    if (not texts["summary"] or not texts["why"]) and answer.get("in_scope") is not False:
         raise ValueError("empty summary or why")
 
     same_news = answer.get("same_news") or []

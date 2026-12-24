@@ -226,6 +226,15 @@ def test_check_answer_rejects_invalid_answers(rubric, changes):
         check_answer(_cluster(1), _answer("c-001", **changes), rubric)
 
 
+def test_an_off_topic_answer_needs_no_texts(rubric):
+    empty = {"summary": "", "why": " "}
+    assert not check_answer(_cluster(1), _answer("c-001", in_scope=False, **empty), rubric)["in_scope"]
+    # Only when Claude says so: without that, the texts are missing.
+    for in_scope in (True, None):
+        with pytest.raises(ValueError):
+            check_answer(_cluster(1), _answer("c-001", in_scope=in_scope, **empty), rubric)
+
+
 def test_only_the_posts_that_claude_confirms_count(rubric):
     cluster = _cluster(1)
     cluster.traction = 30
@@ -319,6 +328,19 @@ def test_off_topic_and_invalid_answers(rubric):
     assert [i["cluster_id"] for i in result.items] == ["c-002"]
     assert [i["cluster_id"] for i in result.dropped] == ["c-000"]
     assert result.failed["c-001"].startswith("invalid answer")
+
+
+def test_an_update_without_ai_news_isnt_a_failure(rubric):
+    # Before, answers without texts counted as failed, and with nothing else the update did too.
+    client, _ = _scripted(
+        lambda p: (
+            "end_turn",
+            {"items": [_answer(i["id"], in_scope=False, summary="", why="") for i in p["items"]]},
+            100,
+        )
+    )
+    result = enrich(*client, [_cluster(n) for n in range(3)], rubric, ENTITIES)
+    assert len(result.dropped) == 3 and not result.items and not result.failed
 
 
 def test_spending_cap_stops_later_batches(rubric):
