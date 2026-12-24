@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T12:23:17Z",
+  "generated_at": "2026-12-24T19:29:26Z",
   "entities": [
     {
       "name": "Claude",
-      "count": 19,
+      "count": 20,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-24",
       "family": "Claude"
@@ -73,6 +73,20 @@
       "family": null
     },
     {
+      "name": "Microsoft",
+      "count": 4,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
+      "name": "NVIDIA",
+      "count": 4,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
       "name": "Amazon Bedrock",
       "count": 3,
       "first_seen": "2026-12-22",
@@ -106,20 +120,6 @@
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-21",
       "family": "Gemini"
-    },
-    {
-      "name": "Microsoft",
-      "count": 3,
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-24",
-      "family": null
-    },
-    {
-      "name": "NVIDIA",
-      "count": 3,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-23",
-      "family": null
     },
     {
       "name": "OpenCode",
@@ -287,6 +287,13 @@
       "count": 1,
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
+      "family": null
+    },
+    {
+      "name": "Agensh",
+      "count": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
       "family": null
     },
     {
@@ -829,6 +836,13 @@
       "family": null
     },
     {
+      "name": "Jensen Huang",
+      "count": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
       "name": "Jetson Orin Nano",
       "count": 1,
       "first_seen": "2026-12-22",
@@ -1235,6 +1249,13 @@
       "family": null
     },
     {
+      "name": "ProgramBench",
+      "count": 1,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
       "name": "ProgramBench Pro",
       "count": 1,
       "first_seen": "2026-12-23",
@@ -1578,7 +1599,7 @@
         "Claude Code",
         "Claude Conjectures"
       ],
-      "count": 24
+      "count": 25
     },
     {
       "name": "GPT",

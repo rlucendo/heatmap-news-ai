@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "edition_id": "2026-12-24",
-  "published_at": "2026-12-24T13:23:17+01:00",
+  "published_at": "2026-12-24T20:29:26+01:00",
   "window": {
     "from": "2026-12-23",
     "to": "2026-12-24"
@@ -14,6 +14,43 @@
     "impact": 0.15
   },
   "items": [
+    {
+      "id": "nvidia-as-a-frontier-model-company",
+      "short_name": "Nvidia as a frontier model company",
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "org": "NVIDIA",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Strategy",
+        "Announced intent"
+      ],
+      "entities": [
+        "NVIDIA",
+        "Jensen Huang"
+      ],
+      "summary": "Nvidia CEO Jensen Huang says the company will now be a frontier AI model company.",
+      "why": "A leading AI chip supplier competing in frontier models could reshape vendor choices and relations with model labs.",
+      "scores": {
+        "coverage": 0,
+        "traction": 94,
+        "fit": 55,
+        "applicability": 15,
+        "impact": 85
+      },
+      "penalty": 0,
+      "relevance": 47.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+        }
+      ],
+      "added": "2026-12-24T20:29:26+01:00"
+    },
     {
       "id": "pcp-pirate-context-protocol",
       "short_name": "PCP (Pirate Context Protocol)",
@@ -510,6 +547,46 @@
         }
       ],
       "added": "2026-12-24T13:23:17+01:00"
+    },
+    {
+      "id": "agensh-1-5",
+      "short_name": "Agensh 1.5",
+      "title": "Microsoft Research releases Agensh 1.5, an open-source multi-agent harness with no lead agent",
+      "org": "Microsoft",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Multi-agent",
+        "Vendor's figures"
+      ],
+      "entities": [
+        "Microsoft",
+        "Agensh",
+        "Claude",
+        "ProgramBench"
+      ],
+      "summary": "Agensh 1.5 coordinates coding agents without a lead agent. At an equal 96 agent-hours, 16 Claude agents reportedly reached 75.7% on five hard ProgramBench tasks, beating a single agent at lower cost.",
+      "why": "It offers a leaderless orchestration pattern to weigh against single-agent or supervisor designs for large coding tasks.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 84,
+        "applicability": 78,
+        "impact": 62
+      },
+      "penalty": 10,
+      "relevance": 38.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/24/microsoft-agensh-1-5-multi-agent-harness/"
+        }
+      ],
+      "added": "2026-12-24T20:29:26+01:00"
     },
     {
       "id": "dardo",

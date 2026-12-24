@@ -1,7 +1,27 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T12:23:17Z",
+  "generated_at": "2026-12-24T19:29:26Z",
   "items": [
+    {
+      "edition_id": "2026-12-24",
+      "id": "nvidia-as-a-frontier-model-company",
+      "date": "2026-12-24",
+      "short_name": "Nvidia as a frontier model company",
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "org": "NVIDIA",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "NVIDIA",
+        "Jensen Huang"
+      ],
+      "tags": [
+        "Strategy",
+        "Announced intent"
+      ],
+      "relevance": 47.6,
+      "summary": "Nvidia CEO Jensen Huang says the company will now be a frontier AI model company."
+    },
     {
       "edition_id": "2026-12-24",
       "id": "pcp-pirate-context-protocol",
@@ -268,6 +288,29 @@
       ],
       "relevance": 38.4,
       "summary": "A review of 222 cryptography notes written by Claude details the 10 worst cases of overstated claims. It argues that “proved in Lean” labels hide major gaps."
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "agensh-1-5",
+      "date": "2026-12-24",
+      "short_name": "Agensh 1.5",
+      "title": "Microsoft Research releases Agensh 1.5, an open-source multi-agent harness with no lead agent",
+      "org": "Microsoft",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Microsoft",
+        "Agensh",
+        "Claude",
+        "ProgramBench"
+      ],
+      "tags": [
+        "Open source",
+        "Multi-agent",
+        "Vendor's figures"
+      ],
+      "relevance": 38.0,
+      "summary": "Agensh 1.5 coordinates coding agents without a lead agent. At an equal 96 agent-hours, 16 Claude agents reportedly reached 75.7% on five hard ProgramBench…"
     },
     {
       "edition_id": "2026-12-24",
