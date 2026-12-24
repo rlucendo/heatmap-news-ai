@@ -70,6 +70,13 @@ export function renderDetail(container, item, { rubric, weights, when }) {
       el("span", { class: "v" }, `−${item.penalty}`)
     );
   }
+  if (item.age_points) {
+    breakdown.push(
+      el("span", {}, "Age"),
+      el("span", { class: "w8" }, `on the map since ${formatDate(item.edition_id, false)}`),
+      el("span", { class: "v" }, `−${round(item.age_points)}`)
+    );
+  }
   const newTab = { target: "_blank", rel: "noopener noreferrer" };
   const main = item.sources.find((s) => isWebUrl(s.url));
   const others = item.sources.filter((s) => s !== main);

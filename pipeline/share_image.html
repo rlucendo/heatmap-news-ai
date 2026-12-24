@@ -34,7 +34,7 @@ const STORIES = 9;
 const id = new URLSearchParams(location.search).get("d");
 await Promise.all(['600 20px "Inter Variable"', '700 20px "Space Grotesk Variable"'].map((font) => document.fonts.load(font)));
 if (id) {
-  const { items } = await getJSON(`data/editions/${id}.json`);
+  const { items } = await getJSON(`data/panels/${id}.json`);
   $("date").textContent = `${formatWeekday(id)}, ${formatDate(id, false)}`;
   items.sort((a, b) => b.relevance - a.relevance);
   const { clientWidth: width, clientHeight: height } = $("box");

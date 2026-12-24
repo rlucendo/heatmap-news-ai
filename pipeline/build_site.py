@@ -7,7 +7,10 @@ The output folder (default: _site/) gets:
   never depends on the committed copies being current;
 - data/editions.json: the list of editions, newest first, with what the calendar strip
   needs (items, total relevance, dominant horizon) and the archive index files;
-- data/rubric.json: labels, weights and descriptions from config/rubric.yaml;
+- data/panels/YYYY-MM-DD.json: what the map of each day shows, with the recent stories of the
+  editions before (see panel.py);
+- data/rubric.json: labels, weights and descriptions from config/rubric.yaml, and for how long
+  the map keeps a story;
 - share.png: the image of shared links. This is the one without a map; share_image.py draws
   the one of the latest edition over it;
 - the tags that chats and social networks read in index.html and about.html, and the list of
@@ -44,6 +47,7 @@ import yaml
 
 from pipeline.archive import write_archive
 from pipeline.feed import write_feed
+from pipeline.panel import PanelSettings, make_panels
 from pipeline.sources import load_sources
 from pipeline.validate import DEFAULT_DATA_DIR, ROOT, load_json, load_rubric, validate_data_dir
 
@@ -113,16 +117,22 @@ def build(out_dir: Path = DEFAULT_OUT_DIR, data_dir: Path = DEFAULT_DATA_DIR) ->
         key=lambda edition: edition["edition_id"],
         reverse=True,
     )
+    settings = PanelSettings.load()
+    panels = make_panels(editions, settings)
+    (out_dir / "data" / "panels").mkdir()
+    for panel in panels:
+        _write_json(out_dir / "data" / "panels" / f"{panel['edition_id']}.json", panel)
     manifest = {
         "schema_version": 1,
-        "editions": [_summary(edition) for edition in editions],
+        "editions": [_summary(panel) for panel in panels],
         "index": sorted(path.name for path in (out_dir / "data").glob("index-*.json")),
     }
     _write_json(out_dir / "data" / "editions.json", manifest)
-    _write_json(out_dir / "data" / "rubric.json", {key: rubric[key] for key in RUBRIC_KEYS})
+    age = {"hours": settings.hours, "points_per_day": settings.points_per_day}
+    _write_json(out_dir / "data" / "rubric.json", {**{key: rubric[key] for key in RUBRIC_KEYS}, "age": age})
     _write_json(out_dir / "data" / "site.json", load_site_config())
     site_url = yaml.safe_load(SITE_CONFIG.read_text(encoding="utf-8"))["url"]
-    _write_pages(out_dir, editions, site_url)
+    _write_pages(out_dir, panels, site_url)
     write_feed(out_dir / "feed.xml", editions, rubric, site_url)
     return [entry["edition_id"] for entry in manifest["editions"]]
 
@@ -186,20 +196,23 @@ def picture_url(edition: dict[str, Any], site_url: str) -> str:
     return f"{site_url}{edition['edition_id']}/map.png?v={version}"
 
 
-def _write_pages(out_dir: Path, editions: list[dict[str, Any]], site_url: str) -> None:
+def _write_pages(out_dir: Path, panels: list[dict[str, Any]], site_url: str) -> None:
     """The head of index.html and about.html, and a page for each edition: /2026-12-22/."""
     index, about = out_dir / "index.html", out_dir / "about.html"
     template = index.read_text(encoding="utf-8")
     modules = _modules(out_dir)
     shared = f"{site_url}share.png"
     title, description = "AI News Map", "What's new in AI, every day, on a map."
-    latest = editions[0] if editions else None
+    latest = panels[0] if panels else None
     if latest and latest["items"]:
         day = date.fromisoformat(latest["edition_id"])
         title = f"AI News Map · {day:%b} {day.day}, {day.year}"
-        top = sorted(latest["items"], key=lambda item: -item["relevance"])[:3]
-        label = ("Top story", "Top two", "Top three")[len(top) - 1]
-        description = f"What's new in AI, on a map. {label}: {_join([i['short_name'] for i in top])}."
+        names = {item["id"]: item["short_name"] for item in latest["items"]}
+        # On a day without news, the stories that are still on the map.
+        news, label = [names[i] for i in latest["news"]], "New today"
+        if not news:
+            news, label = list(names.values())[:3], "On the map"
+        description = f"What's new in AI, on a map. {label}: {_join(news)}."
         shared += "?" + picture_url(latest, site_url).split("?")[1]
     tags = _share_tags(site_url, title, description, shared)
     index.write_text(_with_head(template, tags + _preloads(modules, latest)), encoding="utf-8")
@@ -208,7 +221,7 @@ def _write_pages(out_dir: Path, editions: list[dict[str, Any]], site_url: str) -
     )
     about.write_text(_with_head(about.read_text(encoding="utf-8"), tags), encoding="utf-8")
 
-    for n, edition in enumerate(edition for edition in editions if edition["items"]):
+    for n, edition in enumerate(panel for panel in panels if panel["items"]):
         folder = out_dir / edition["edition_id"]
         folder.mkdir()
         picture = None
@@ -281,7 +294,7 @@ def _preloads(modules: list[str], edition: dict[str, Any] | None) -> list[str]:
     before the map, which on a slow phone are seconds."""
     data = ["editions.json", "rubric.json"]
     if edition:
-        data.append(f"editions/{edition['edition_id']}.json")
+        data.append(f"panels/{edition['edition_id']}.json")
     return [
         *(f'<link rel="modulepreload" href="{name}">' for name in modules),
         *(f'<link rel="preload" href="data/{name}" as="fetch" crossorigin>' for name in data),

@@ -3,7 +3,7 @@
 import { $, HORIZONS, el, swatch } from "./dom.js";
 
 /** With the weights of the edition shown, or the rubric's own. */
-export function renderRubric({ criteria, penalties, horizons, types }, editionWeights = {}) {
+export function renderRubric({ criteria, penalties, horizons, types, age }, editionWeights = {}) {
   const weightOf = ([key, criterion]) => editionWeights[key] ?? criterion.weight;
   $("weights").replaceChildren(
     ...Object.entries(criteria).map((entry) => {
@@ -34,6 +34,10 @@ export function renderRubric({ criteria, penalties, horizons, types }, editionWe
     ),
     list("Penalties", [
       ...Object.values(penalties).map((p) => entry(`−${p.points} · ${p.label}`, p.description)),
+      entry(
+        `−${age.points_per_day} a day · Age`,
+        `The map keeps the stories of the last ${age.hours} hours. Each one loses points as it gets older, so the new ones take over.`
+      ),
       entry("Repeated stories", "A story already published in an earlier edition only comes back if it brings something new."),
     ])
   );

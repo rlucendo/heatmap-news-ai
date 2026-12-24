@@ -71,3 +71,10 @@ edition:
   # Notices shown when an edition has no items.
   empty_note: "No AI news made the map today."
   failed_note: "Today's edition couldn't be built; it will be back tomorrow."
+
+# What the map shows. An edition only has its new stories; its map also keeps the ones of the
+# last hours. Each one loses points as it gets older, so the new ones take over.
+map:
+  hours: 48
+  points_per_day: 10
+  max_items: 35

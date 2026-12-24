@@ -40,7 +40,7 @@ def test_a_shared_link_names_the_top_three_of_the_day(tmp_path, edition):
     assert tags["og:title"] == "AI News Map · Dec 21, 2026"
     assert tags["og:description"] == (
         "What's new in AI, on a map. "
-        "Top three: Perplexity for Engineering, Mistral 5 Nano and Flash, and Freehand (Microsoft)."
+        "New today: Perplexity for Engineering, Mistral 5 Nano and Flash, and Freehand (Microsoft)."
     )
     assert tags["twitter:card"] == "summary_large_image"
     # Full addresses, and a new one for the image with every edition or update.
@@ -116,17 +116,19 @@ def test_each_edition_has_a_page_with_its_own_tags(browser, tmp_path, edition):
     site = tmp_path / "site"
     build(site, tmp_path / "data")
 
-    assert not (site / days[-1]).exists()  # Without stories there is nothing to open.
-    tags = _tags(site / days[1] / "index.html")
-    assert tags["og:url"] == f"https://ainewsmap.app/{days[1]}/"
-    assert tags["og:title"] == "Tuesday, Dec 22: 23 stories"
-    assert tags["og:image"] == f"https://ainewsmap.app/{days[1]}/map.png?v=20261222080000"
+    tags = _tags(site / days[2] / "index.html")
+    assert tags["og:url"] == f"https://ainewsmap.app/{days[2]}/"
+    assert tags["og:title"] == "Wednesday, Dec 23: 23 stories"
+    assert tags["og:image"] == f"https://ainewsmap.app/{days[2]}/map.png?v=20261223080000"
+    # A day without news still has the stories of the ones before.
+    assert _tags(site / days[-1] / "index.html")["og:title"] == "Friday, Dec 25: 23 stories"
+    assert "On the map: Perplexity for Engineering" in _tags(site / "index.html")["og:description"]
     # The oldest ones have no picture, and don't show the one of another day.
     old = _tags(site / days[0] / "index.html")
     assert "og:image" not in old and old["twitter:card"] == "summary"
-    assert [day for day in days if (site / day / "map.png").exists()] == days[1:-1]
+    assert [day for day in days if (site / day / "map.png").exists()] == days[2:]
 
     draw_pages(browser, site)
-    for day in days[1:-1]:
+    for day in days[2:]:
         assert _size(site / day / "map.png") == (1200, 630)
         assert (site / day / "map.png").read_bytes() != (SITE_DIR / "share.png").read_bytes()

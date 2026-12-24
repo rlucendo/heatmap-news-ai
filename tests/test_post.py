@@ -8,13 +8,18 @@ import pytest
 
 from pipeline.build_site import build
 from pipeline.enrich import LIMITS
+from pipeline.panel import PanelSettings, make_panel
 from pipeline.post import compose, main
 
 SITE = "https://ainewsmap.app/"
 
 
+def _post(edition: dict, rubric: dict) -> dict:
+    return compose(make_panel(edition, [], PanelSettings.load()), rubric, SITE)
+
+
 def test_the_post_has_the_top_three_and_the_map_of_the_day(edition, rubric):
-    post = compose(edition, rubric, SITE)
+    post = _post(edition, rubric)
     top = sorted(edition["items"], key=lambda item: -item["relevance"])[:3]
     blocks = post["text"].split("\n\n")
     # It starts with the news, because a notification only shows the first words.
@@ -29,7 +34,7 @@ def test_the_post_has_the_top_three_and_the_map_of_the_day(edition, rubric):
 
 
 def test_nothing_in_the_post_makes_telegram_ask(edition, rubric):
-    post = compose(edition, rubric, SITE)
+    post = _post(edition, rubric)
     # No links behind a name and no buttons, and the address of the card is in sight.
     assert "<a " not in post["text"] and "button" not in post
     assert post["card"] == f"{SITE}2026-12-21/" and post["card"] in post["text"]
@@ -38,20 +43,20 @@ def test_nothing_in_the_post_makes_telegram_ask(edition, rubric):
 @pytest.mark.parametrize("stories", [1, 2])
 def test_a_quiet_day_has_the_stories_there_are(edition, rubric, stories):
     edition["items"] = edition["items"][:stories]
-    assert compose(edition, rubric, SITE)["text"].count("/#") == stories
+    assert _post(edition, rubric)["text"].count("/#") == stories
 
 
 def test_the_longest_post_fits(edition, rubric):
     for item in edition["items"]:
         item.update(short_name="🙂" * LIMITS["short_name"], why="🙂" * LIMITS["why"], id="a" * 64)
-    text = unescape(re.sub(r"<[^>]+>", "", compose(edition, rubric, SITE)["text"]))
+    text = unescape(re.sub(r"<[^>]+>", "", _post(edition, rubric)["text"]))
     # Telegram accepts 4096, and some emojis count as two.
     assert len(text.encode("utf-16-le")) // 2 < 4096
 
 
 def test_the_texts_of_the_stories_are_only_text(edition, rubric):
     edition["items"][0].update(short_name='<a href="https://evil.example">x</a>', why="1 < 2 & 3 > 2")
-    text = compose(edition, rubric, SITE)["text"]
+    text = _post(edition, rubric)["text"]
     assert "<a " not in text and "1 &lt; 2 &amp; 3 &gt; 2" in text
 
 

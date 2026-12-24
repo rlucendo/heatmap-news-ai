@@ -33,14 +33,14 @@ export class Panel {
     });
   }
 
-  /** The most relevant stories, with why they matter, and how mature the whole set is. */
-  renderBriefing(title, items) {
+  /** A few stories, with why they matter, and how mature the whole set is. */
+  renderBriefing(title, items, top = items.slice(0, TOP)) {
     this.brief.hidden = !items.length;
     const counts = HORIZONS.map((h) => [h, items.filter((i) => i.horizon === h).length]).filter(([, n]) => n);
     this.brief.replaceChildren(
       el("p", { class: "over" }, "Briefing"),
       el("h2", { id: "brief-title" }, title),
-      el("ol", { class: "brief" }, ...items.slice(0, TOP).map((item, n) => el("li", {}, this.entry(item, n)))),
+      el("ol", { class: "brief" }, ...top.map((item, n) => el("li", {}, this.entry(item, n)))),
       el(
         "div",
         { class: "mix" },
