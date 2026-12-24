@@ -260,11 +260,11 @@ def test_the_keyboard_keeps_its_place_in_the_filters(open_page, site_url):
     assert _stories(page) == 23
 
 
-def test_the_briefing_has_the_top_three_and_follows_the_filters(open_page, site_url):
+def test_the_briefing_has_what_is_new_and_follows_the_filters(open_page, site_url):
     page = open_page(site_url)
     brief = page.locator("#brief")
     top = sorted(EDITION_0["items"], key=lambda i: -i["relevance"])[:3]
-    assert brief.locator("h2").inner_text() == "Top three"
+    assert brief.locator("h2").inner_text() == "New today"
     assert brief.locator(".tt").all_inner_texts() == [item["short_name"] for item in top]
     assert brief.locator(".y").all_inner_texts() == [item["why"] for item in top]
     mix = [" ".join(text.split()) for text in brief.locator(".mix li").all_inner_texts()]
@@ -273,7 +273,7 @@ def test_the_briefing_has_the_top_three_and_follows_the_filters(open_page, site_
     assert page.locator("#det").is_hidden() and page.locator(".tile.on").count() == 0
 
     page.locator('.chip[data-tp="source"]').click()
-    assert brief.locator("h2").inner_text() == "Top two" and brief.locator(".tt").count() == 2
+    assert brief.locator("h2").inner_text() == "New today" and brief.locator(".tt").count() == 2
     page.locator(".chip", has_text="All").click()
     brief.locator("button").nth(1).click()
     assert page.locator("#det h2").inner_text() == top[1]["title"] and brief.is_hidden()
@@ -401,9 +401,10 @@ def test_latest_edition_is_shown_by_default(open_page, serve_site):
     newer["items"] = newer["items"][:5]
     url = serve_site("two", EDITION_0, newer)
     page = open_page(url)
-    assert _stories(page) == 5
+    # Its five stories, and the ones of the day before that aren't among them.
+    assert _stories(page) == 23 and _lede(page) == "23 stories, 5 of them new today."
     assert page.locator("h1").inner_text() == "Tuesday, Dec 22"
-    assert page.locator("#kicker").inner_text() == "Edition 1 · covers Dec 21–22"
+    assert page.locator("#kicker").inner_text() == "Edition 1 · covers Dec 20–22"
     assert _stories(open_page(url + "?d=2026-12-21")) == 23
 
 
@@ -437,8 +438,9 @@ def test_the_site_draws_an_edition_built_by_the_pipeline(open_page, serve_site, 
     assert cli.main(["run", "--dry-run", "--out", str(work)]) == 0
     built = json.loads((work / "data" / "editions" / "2026-12-22.json").read_text(encoding="utf-8"))
     page = open_page(serve_site("built", EDITION_0, built))
-    assert _stories(page) == len(built["items"]) == 14
-    assert page.locator("#kicker").inner_text() == "Edition 1 · covers Dec 21–22"
+    assert len(built["items"]) == 14 and _lede(page) == "35 stories, 14 of them new today."
+    assert _stories(page) == 35
+    assert page.locator("#kicker").inner_text() == "Edition 1 · covers Dec 20–22"
     first = built["items"][0]
     page.locator(f'.tile[data-id="{first["id"]}"]').click()
     assert page.locator("#det h2").inner_text() == first["title"]
@@ -459,7 +461,7 @@ def two_editions_url(serve_site) -> str:
 
 def test_navigation_between_editions(open_page, two_editions_url):
     page = open_page(two_editions_url)
-    assert _stories(page) == 3
+    assert _stories(page) == 23
     prev = page.locator("#prev")
     assert prev.get_attribute("aria-label") == "Previous edition, Dec 21"
     assert prev.get_attribute("href") == "?d=2026-12-21"
@@ -470,7 +472,7 @@ def test_navigation_between_editions(open_page, two_editions_url):
     days = page.locator("#cal a")
     assert days.count() == 2
     assert days.nth(1).get_attribute("aria-current") == "page"
-    assert days.nth(1).get_attribute("aria-label") == "Dec 22, 2026, 3 stories"
+    assert days.nth(1).get_attribute("aria-label") == "Dec 22, 2026, 23 stories"
     assert days.nth(0).get_attribute("data-h") == "H1"
 
     page.keyboard.press("ArrowLeft")
@@ -593,7 +595,7 @@ def test_an_update_of_the_day_marks_what_it_added(open_page, serve_site):
     url = serve_site("updated", EDITION_0, today)
     page = open_page(url)
     # Only the last update is new.
-    assert _lede(page) == "5 stories. Updated at 7:30 PM: 2 new."
+    assert _lede(page) == "23 stories. Updated at 7:30 PM: 2 new."
     new = {tile.get_attribute("data-id") for tile in page.locator(".tile.new").all()}
     assert new == {today["items"][3]["id"], today["items"][4]["id"]}
     assert page.locator(".tile.new").first.get_attribute("aria-label").endswith(", new")
@@ -687,8 +689,8 @@ def test_the_page_of_an_edition_ignores_a_strange_story(open_page, two_editions_
 def test_the_page_of_an_edition_asks_for_its_own_data(open_page, two_editions_url):
     page = open_page(f"{two_editions_url}2026-12-21/")
     asked = page.evaluate("() => performance.getEntriesByType('resource').map((r) => r.name)")
-    editions = [name for name in asked if "/data/editions/" in name]
-    assert editions == [f"{two_editions_url}data/editions/2026-12-21.json"]
+    maps = [name for name in asked if "/data/panels/" in name or "/data/editions/" in name]
+    assert maps == [f"{two_editions_url}data/panels/2026-12-21.json"]
     assert len(asked) == len(set(asked))
 
 
@@ -749,7 +751,7 @@ def test_the_page_asks_for_everything_at_once(open_page, site_url, two_editions_
       .map((link) => link.getAttribute("href"))"""
     page = open_page(two_editions_url)
     listed = page.evaluate(links)
-    assert "data/editions/2026-12-22.json" in listed
+    assert "data/panels/2026-12-22.json" in listed
     asked = page.evaluate(
         "() => performance.getEntriesByType('resource').map((r) => r.name.replace(document.baseURI, ''))"
     )
@@ -770,3 +772,57 @@ def test_the_briefing_ends_with_the_telegram_channel(open_page, site_url):
     links = page.locator('a[href*="t.me"]')
     assert {link.get_attribute("href") for link in links.all()} == {"https://t.me/ainewsmap"}
     assert links.count() == 3
+
+
+@pytest.fixture(scope="session")
+def rolling_url(serve_site) -> str:
+    """Dec 22 with 30 stories of its own, over the 23 of Dec 21: they don't fit in one map."""
+    own = []
+    for n in range(30):
+        item = copy.deepcopy(EDITION_0["items"][5 + n % 18])
+        own.append({**item, "id": f"own-{n}", "short_name": f"Own {n}", "title": f"Story {n} of Dec 22"})
+    # The last update of Dec 21 came after the post of that day.
+    first = copy.deepcopy(EDITION_0)
+    first.update(schema_version=2, published_at="2026-12-21T20:30:00+01:00")
+    late = next(item for item in first["items"] if item["id"] == "mistral5")
+    late["added"] = "2026-12-21T20:30:00+01:00"
+    return serve_site("rolling", first, _copy("2026-12-22", own))
+
+
+def test_the_map_keeps_the_recent_stories_and_says_what_is_new(open_page, rolling_url):
+    page = open_page(rolling_url)
+    assert _stories(page) == 35
+    assert re.fullmatch(r"35 stories, \d+ of them new today\.", _lede(page))
+    # The three most relevant since the morning of the day before: the one of its evening too.
+    brief = page.locator("#brief")
+    assert brief.locator("h2").inner_text() == "New today"
+    assert set(brief.locator(".tt").all_inner_texts()) == {"Own 0", "Own 18", "Mistral 5 Nano and Flash"}
+    scores = [int(score) for score in brief.locator(".num").all_inner_texts()]
+    assert scores == sorted(scores, reverse=True)
+
+    # An older story says how much it lost, and since when.
+    page.locator('.tile[data-id="perplexity-eng"]').click()
+    parts = " ".join(page.locator("#det .bd").inner_text().split())
+    assert "Age on the map since Dec 21 −10" in parts
+    assert page.locator("#det .big").inner_text() == "74"
+    page.goto(rolling_url + "?d=2026-12-22&item=own-0")
+    expect(page.locator("#det h2")).to_have_text("Story 0 of Dec 22")
+    assert "Age" not in page.locator("#det .bd").inner_text()
+    # The other days say it in another way.
+    assert open_page(rolling_url + "?d=2026-12-21").locator("#brief h2").inner_text() == "New that day"
+
+
+def test_a_link_to_a_story_that_left_the_map_still_opens_it(open_page, rolling_url):
+    shown = open_page(rolling_url).evaluate(
+        "async () => (await (await fetch('data/panels/2026-12-22.json')).json()).items.map((i) => i.id)"
+    )
+    left = next(f"own-{n}" for n in range(30) if f"own-{n}" not in shown)
+    for address in (f"?d=2026-12-22&item={left}", f"2026-12-22/#{left}"):
+        page = open_page(rolling_url + address)
+        assert page.locator("#det h2").inner_text() == f"Story {left[4:]} of Dec 22"
+        assert page.locator(".tile.on").count() == 0 and _stories(page) == 35
+        page.keyboard.press("Escape")
+        expect(page.locator("#det")).to_be_hidden()
+        assert page.locator("#brief").is_visible()
+    # And one that never existed is ignored.
+    assert open_page(rolling_url + "?d=2026-12-22&item=nothing").locator("#det").is_hidden()

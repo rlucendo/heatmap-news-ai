@@ -106,7 +106,8 @@ def test_build_exports_the_rubric_for_the_frontend(tmp_path, rubric):
     out = tmp_path / "out"
     build(out)
     exported = json.loads((out / "data" / "rubric.json").read_text(encoding="utf-8"))
-    assert set(exported) == {"criteria", "penalties", "horizons", "types"}
+    assert set(exported) == {"criteria", "penalties", "horizons", "types", "age"}
+    assert set(exported["age"]) == {"hours", "points_per_day"}
     assert exported["types"] == rubric["types"]
     assert all(p["label"] for p in exported["penalties"].values())
 

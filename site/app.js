@@ -1,4 +1,5 @@
-// The map: one edition (?d=YYYY-MM-DD, the latest by default) or the week that ends on it
+// The map: one day (?d=YYYY-MM-DD, the latest by default), with its edition and the recent
+// stories of the ones before (see pipeline/panel.py), or the week that ends on it
 // (?view=week), with filters, detail and ranking, plus the edition navigation.
 // All text from the data goes in through text nodes (el() below), never as HTML.
 
@@ -124,17 +125,20 @@ async function loadWeek(manifest, id) {
 }
 
 class MapView {
-  constructor(edition, rubric, manifest, { number, view, params }) {
+  constructor(edition, rubric, manifest, { number, view, params, off }) {
     this.edition = edition;
     this.manifest = manifest;
     this.rubric = rubric;
     this.number = number;
     this.items = [...edition.items].sort((a, b) => b.relevance - a.relevance);
+    // The story of a link that no longer has a place on this map.
+    this.off = off;
     this.state = { view, ...this.read(params) };
     // In today's edition, what its last update added.
-    const added = edition.items.map((i) => i.added ?? "").sort().at(-1);
-    const isLatest = view === "day" && edition.edition_id === manifest.editions[0]?.edition_id;
-    this.lastUpdate = isLatest && added ? added : null;
+    this.own = edition.items.filter((i) => i.edition_id === edition.edition_id);
+    this.isLatest = view === "day" && edition.edition_id === manifest.editions[0]?.edition_id;
+    const added = this.own.map((i) => i.added ?? "").sort().at(-1);
+    this.lastUpdate = this.isLatest && added ? added : null;
     this.selected = null;
     this.panel = new Panel(rubric, {
       onChoose: (item) => this.select(item.id),
@@ -156,6 +160,10 @@ class MapView {
     return { ...readFilters(params, this.rubric), by: params.get("by") === "horizon" ? "horizon" : "type" };
   }
 
+  find(id) {
+    return this.items.find((i) => i.id === id) ?? (this.off?.id === id ? this.off : undefined);
+  }
+
   visible() {
     const { horizon, type } = this.state;
     return this.items.filter((i) => (!horizon || i.horizon === horizon) && (!type || i.type === type));
@@ -171,7 +179,7 @@ class MapView {
     this.bindEvents();
 
     this.draw();
-    if (this.items.some((i) => i.id === requestedItem)) this.show(requestedItem);
+    if (this.find(requestedItem)) this.show(requestedItem);
   }
 
   renderHeading() {
@@ -193,6 +201,10 @@ class MapView {
       $("title").textContent = `${formatWeekday(edition.edition_id)}, ${day}`;
     }
     const fresh = items.filter((i) => this.isNew(i)).length;
+    // In the morning, how many come from today's edition. After an update, what it added.
+    if (this.isLatest && !this.lastUpdate && this.own.length && this.own.length < items.length) {
+      stories = `${stories}, ${this.own.length} of them new today`;
+    }
     $("lede").replaceChildren(
       `${stories}. `,
       ...(this.lastUpdate
@@ -246,7 +258,7 @@ class MapView {
       this.draw();
     }
     const item = params.get("item");
-    if (this.items.some((i) => i.id === item)) {
+    if (this.find(item)) {
       this.show(item);
     } else {
       this.clear();
@@ -274,8 +286,19 @@ class MapView {
         this.items.length ? "No stories here. Choose All to see the rest." : "No stories in this edition."
       );
     }
-    this.panel.renderBriefing(`${topTitle(visible.length)}${state.view === "week" ? " this week" : ""}`, visible);
+    this.renderBriefing(visible);
     this.renderRanking(visible);
+  }
+
+  /** What's new, the same stories as in the post of the day. The map already says what matters most. */
+  renderBriefing(visible) {
+    const fresh = visible.filter((i) => i.fresh).sort((a, b) => b.original - a.original);
+    if (fresh.length) {
+      const top = fresh.slice(0, 3).sort((a, b) => b.relevance - a.relevance);
+      this.panel.renderBriefing(this.isLatest ? "New today" : "New that day", visible, top);
+    } else {
+      this.panel.renderBriefing(`${topTitle(visible.length)}${this.state.view === "week" ? " this week" : ""}`, visible);
+    }
   }
 
   /** A "+N" tile opens its block at full size. If it's already alone on the map, the list has the rest. */
@@ -328,7 +351,7 @@ class MapView {
   }
 
   show(id) {
-    const item = this.items.find((i) => i.id === id);
+    const item = this.find(id);
     this.selected = id;
     this.map.select(id);
     this.panel.open(item, { weights: this.edition.weights, when: this.when(item) });
@@ -413,10 +436,16 @@ async function main() {
     }
     const id = requested || ids[0];
     const view = params.get("view") === "week" ? "week" : "day";
-    const edition = view === "week" ? await loadWeek(manifest, id) : await getJSON(`data/editions/${id}.json`);
+    const edition = view === "week" ? await loadWeek(manifest, id) : await getJSON(`data/panels/${id}.json`);
+    const item = params.get("item");
+    let off;
+    if (item && !edition.items.some((i) => i.id === item)) {
+      // A story of that day that isn't relevant enough for its map any more. Links to it still work.
+      off = (await getJSON(`data/editions/${id}.json`)).items.find((i) => i.id === item);
+    }
     const number = ids.length - 1 - ids.indexOf(id);
-    const map = new MapView(edition, rubric, manifest, { number, view, params });
-    map.render(params.get("item"));
+    const map = new MapView(edition, rubric, manifest, { number, view, params, off });
+    map.render(item);
   } catch (error) {
     console.error(error);
     showMessage("AI News Map", "The map couldn't be loaded. Try again in a few minutes.");

@@ -21,28 +21,28 @@ import yaml
 from pipeline.build_site import DEFAULT_OUT_DIR, SITE_CONFIG, picture_url
 from pipeline.validate import load_json
 
-STORIES = 3
 AI_NOTICE = "Written by AI. Check the sources."
 
 
-def compose(edition: dict[str, Any], rubric: dict[str, Any], site_url: str) -> dict[str, Any]:
-    page = f"{site_url}{edition['edition_id']}/"
-    top = sorted(edition["items"], key=lambda item: -item["relevance"])[:STORIES]
+def compose(panel: dict[str, Any], rubric: dict[str, Any], site_url: str) -> dict[str, Any]:
+    """The most relevant stories since the post of the day before (see panel.py)."""
+    page = f"{site_url}{panel['edition_id']}/"
+    items = {item["id"]: item for item in panel["items"]}
     stories = [
         f"<b>{n}. {html.escape(item['short_name'])}</b>\n"
         f"<b>{html.escape(rubric['horizons'][item['horizon']]['label'])}.</b> {html.escape(item['why'])}\n"
         # Without "https://" it's shorter, and Telegram also makes it a link.
         f"{page.removeprefix('https://')}#{item['id']}"
-        for n, item in enumerate(top, start=1)
+        for n, item in enumerate((items[i] for i in panel["news"]), start=1)
     ]
     # The address of the card in full: that's how the apps know that the reader can see it.
     return {
-        "edition": edition["edition_id"],
+        "edition": panel["edition_id"],
         "text": "\n\n".join([*stories, f"<b>The full map:</b> {page}", AI_NOTICE]),
         "card": page,
         # What has to be on the site before the post is sent.
         "published_at": f"{site_url}data/editions.json",
-        "picture": picture_url(edition, site_url),
+        "picture": picture_url(panel, site_url),
     }
 
 
@@ -54,16 +54,17 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     data = args.site / "data"
-    editions = {e["edition_id"]: e["items"] for e in load_json(data / "editions.json")["editions"]}
+    editions = [e["edition_id"] for e in load_json(data / "editions.json")["editions"]]
     edition_id = args.edition or next(iter(editions), None)
-    if not editions.get(edition_id):
-        print(f"error: there is no edition with stories for {edition_id or 'today'}", file=sys.stderr)
+    panel = load_json(data / "panels" / f"{edition_id}.json") if edition_id in editions else None
+    if not panel or not panel["news"]:
+        print(f"error: there is no edition with new stories for {edition_id or 'today'}", file=sys.stderr)
         return 1
     if not (args.site / edition_id / "map.png").exists():
         print(f"error: the edition of {edition_id} is too old, it has no picture", file=sys.stderr)
         return 1
     post = compose(
-        load_json(data / "editions" / f"{edition_id}.json"),
+        panel,
         load_json(data / "rubric.json"),
         yaml.safe_load(SITE_CONFIG.read_text(encoding="utf-8"))["url"],
     )

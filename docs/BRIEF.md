@@ -146,8 +146,10 @@ Mobile first and no build step: HTML, CSS and JavaScript with ES modules. Librar
 
 The two map views are tabs labelled **Day** and **Week** (Day rather than Today, because it also shows past editions).
 
-1. **Day** (the "Today" view): the latest edition, or the one in `?d=`. The title is the date. Under it, the filters, the map and the side panel, which fit in the first screen; then the ranking as a list, the rubric (a strip with the weights, and the detail on demand) and a generic footer.
+1. **Day** (the "Today" view): the latest day, or the one in `?d=`, with the stories of the last 48 hours. The title is the date. Under it, the filters, the map and the side panel, which fit in the first screen; then the ranking as a list, the rubric (a strip with the weights, and the detail on demand) and a generic footer.
 2. **Week** (`?view=week`): the 7 days that end on the edition shown, in a single map. Each story appears once (the same `id`, or the same main link on another day), with its maximum relevance and "seen on N days". Like a single edition, it shows the 30 most relevant stories, and the line under the title says so when there were more.
+
+**What the map of a day shows** (`panel.py`). An edition only has its new stories, and at 8:00 it starts from nothing. So the map also keeps the ones of the last 48 hours, up to 35, and each one loses 10 points a day, counted from when it reached the map: nothing ever goes up. The settings are in `map`, in `config/pipeline.yaml`. `build_site` works it out from the editions every time and writes it in `data/panels/`. The editions don't change, and the archive, the search, the Week view and the feed use them with the original relevance. The link of a story that no longer has a place on the map still opens it. The detail of an older story says since when it's on the map and how many points it lost.
 
 The map (`map.js`, `mapfit.js`) has these rules:
 
@@ -157,7 +159,8 @@ The map (`map.js`, `mapfit.js`) has these rules:
 - **The blocks are clearly apart.** There are 14 px between them (12 on phones) and 2 px between tiles, and their titles are in the color of the text, larger than most names. The titles are never cut.
 - The names are measured with the real font, so the map is drawn again when the font loads.
 
-**The side panel** starts with a briefing: the three most relevant stories with why they matter, how mature the whole set is, and the link to the Telegram channel, which sends those three every morning. It follows the filters. A story takes its place when it's chosen, and "Briefing" or Escape go back. Its order is why it matters, what happened, a button to the main source (which says the site it goes to), the other sources and, only then, the score. On phones the briefing stays under the map and the story opens over the page, as a sheet (a modal `<dialog>`).
+**The side panel** starts with a briefing: what's new ("New today"), with why it matters, how mature the whole set is, and the link to the Telegram channel, which sends the same three in the morning. It follows the filters. A story takes its place when it's chosen, and "Briefing" or Escape go back. Its order is why it matters, what happened, a button to the main source (which says the site it goes to), the other sources and, only then, the score. On phones the briefing stays under the map and the story opens over the page, as a sheet (a modal `<dialog>`).
+The new ones are the stories that came after the morning of the day before, from the most relevant by their original relevance. The biggest tile can be the same for two days, so the briefing doesn't repeat it. The Week view and the search still show the most relevant ones.
 
 **The filters are also the legend**: each one has its color and its count. One press isolates a horizon or a type; another one, or "All", brings the rest back. Each count takes the other filter into account, and a filter without stories can't be pressed.
 
@@ -234,7 +237,7 @@ A post a day in the channel [@ainewsmap](https://t.me/ainewsmap): the map as the
 - **Switch.** Nothing is posted unless the variable `TELEGRAM_ENABLED` of the repo is `true`.
 - **By hand** it goes to the test channel, unless the public one is chosen.
 - **A card, not a photo** (`post.py`). Telegram asks before opening a button or a name with a link, but not an address that can be read, nor the card of that address. So the post is a message with the card of the edition's page, above the text and with a large image, and every address is in sight. On phones they open in Telegram's own browser, unless the reader has turned it off, and on computers in the usual one. There is no button, because the apps always ask before opening one.
-- **Text** (`post.py`). It starts with the news, since a notification only shows the first words. Each story has its name, why it matters and its address, and the address of the map goes last.
+- **Text** (`post.py`). It starts with the news, since a notification only shows the first words. Each story has its name, why it matters and its address, and the address of the map goes last. The three stories are the most relevant ones since the post of the day before, by their original relevance, so no story is told twice unless it comes back with something new.
 - **What was tried** (Dec 22, 2026). With names and a button, Telegram always asked. With the site as the mini app of the bot, it asked in every press on computers, the back button closed it and it took longer to load. An Instant View opens at once, but without the interactive map.
 - **Two jobs.** `prepare` installs libraries, without secrets. `send` (`telegram.py`) has the key of the bot and only uses the standard library. The key is part of the address of the API, so no address or exception is ever printed.
 - **Before sending**, it waits until the site shows the edition and its picture, for up to three minutes, because Telegram takes the image from there. It sends once: when Telegram doesn't answer, the post may have been published, so the owner looks at the channel and decides.
