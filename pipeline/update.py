@@ -4,7 +4,8 @@ The first edition of a day is built from scratch. The later runs only look at wh
 published since the last one, and the map grows:
 - nothing leaves the map, so shared links keep working;
 - a new story joins when it is among the most relevant of the day;
-- another outlet that covers a story already on the map adds its link, and its coverage.
+- another outlet that covers a story already published adds its link, and its coverage
+  (see coverage.py).
 
 `published_at` moves even when there is nothing new: it says until when the news were read.
 
@@ -18,11 +19,8 @@ from datetime import datetime
 from typing import Any
 
 from pipeline.build import EditionSettings, edition_items
-from pipeline.score import relevance
-from pipeline.signals import coverage_score, outlet
+from pipeline.coverage import add_coverage
 from pipeline.window import EDITION_TZ
-
-MAX_SOURCES = 20
 
 
 def can_be_updated(edition: dict[str, Any] | None) -> bool:
@@ -44,13 +42,11 @@ def update_edition(
     updated = copy.deepcopy(edition)
     items = updated["items"]
     weights = updated["weights"]
-    by_id = {item["id"]: item for item in items}
-    for repeat in repeated:
-        if repeat["id"] in by_id:
-            _add_sources(by_id[repeat["id"]], repeat.get("sources", []), weights, rubric)
+    ids = {item["id"] for item in items}
+    add_coverage(updated, repeated, rubric)
 
     stamp = now.astimezone(EDITION_TZ).isoformat(timespec="seconds")
-    new = edition_items(enriched, weights, published_ids | set(by_id), stories=set(by_id))
+    new = edition_items(enriched, weights, published_ids | ids, stories=ids)
     # The relevance an item needs to be among the most relevant of the day.
     ranked = sorted((item["relevance"] for item in items + new), reverse=True)
     needed = ranked[settings.max_items - 1] if len(ranked) > settings.max_items else 0
@@ -59,21 +55,6 @@ def update_edition(
 
     items += [{**item, "added": stamp} for item in joining]
     items.sort(key=lambda item: (-item["relevance"], item["short_name"].lower()))
-    updated.update(schema_version=2, published_at=stamp)
+    updated.update(schema_version=3, published_at=stamp)
     updated.pop("note", None)
     return updated
-
-
-def _add_sources(
-    item: dict[str, Any], sources: list[dict[str, str]], weights: dict[str, float], rubric: dict[str, Any]
-) -> None:
-    known = {source["url"] for source in item["sources"]}
-    new = [source for source in sources if source["url"] not in known]
-    if not new:
-        return
-    item["sources"] = (item["sources"] + new)[:MAX_SOURCES]
-    item["cluster_size"] += len(new)
-    scale = {int(k): int(v) for k, v in rubric["criteria"]["coverage"]["scale"].items()}
-    outlets = {outlet(source["name"]) for source in item["sources"]}
-    item["scores"]["coverage"] = max(item["scores"]["coverage"], coverage_score(len(outlets), scale))
-    item["relevance"] = relevance(item["scores"], weights, item["penalty"])

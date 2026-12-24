@@ -45,6 +45,16 @@ def test_history_has_the_editions_before_a_date(tmp_path, edition):
     assert third["id"] in history.links.values()
 
 
+def test_the_links_of_the_later_coverage_are_known_too(tmp_path, edition):
+    story, other = edition["items"][:2]
+    link = {"name": "Another Outlet", "url": "https://www.another.example/story/"}
+    more = [{"id": story["id"], "sources": [link]}]
+    _write(tmp_path, edition, "2026-12-20", items=[story])
+    _write(tmp_path, edition, "2026-12-21", items=[other], more_coverage=more)
+    history = History.load(tmp_path, before="2026-12-22", days=7)
+    assert history.links["another.example/story"] == story["id"]
+
+
 def test_only_clusters_without_new_links_are_repeats():
     history = History(links={"example.com/old": "old-story"})
     fresh, repeated = history.split(

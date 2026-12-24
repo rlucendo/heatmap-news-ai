@@ -47,8 +47,9 @@ def _first_item(edition):
 @pytest.mark.parametrize(
     ("description", "mutate"),
     [
-        ("schema_version 3", lambda e: e.update(schema_version=3)),
+        ("schema_version 4", lambda e: e.update(schema_version=4)),
         ("missing items", lambda e: e.pop("items")),
+        ("later coverage without links", lambda e: e.update(more_coverage=[{"id": "story", "sources": []}])),
         ("unknown top-level field", lambda e: e.update(extra=True)),
         ("bad edition_id", lambda e: e.update(edition_id="21-12-2026")),
         ("published_at without offset", lambda e: e.update(published_at="2026-12-21T08:00:00")),

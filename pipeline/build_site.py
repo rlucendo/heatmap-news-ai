@@ -118,7 +118,7 @@ def build(out_dir: Path = DEFAULT_OUT_DIR, data_dir: Path = DEFAULT_DATA_DIR) ->
         reverse=True,
     )
     settings = PanelSettings.load()
-    panels = make_panels(editions, settings)
+    panels = make_panels(editions, settings, rubric)
     (out_dir / "data" / "panels").mkdir()
     for panel in panels:
         _write_json(out_dir / "data" / "panels" / f"{panel['edition_id']}.json", panel)

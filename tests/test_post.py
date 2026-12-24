@@ -15,7 +15,7 @@ SITE = "https://ainewsmap.app/"
 
 
 def _post(edition: dict, rubric: dict) -> dict:
-    return compose(make_panel(edition, [], PanelSettings.load()), rubric, SITE)
+    return compose(make_panel(edition, [], PanelSettings.load(), rubric), rubric, SITE)
 
 
 def test_the_post_has_the_top_three_and_the_map_of_the_day(edition, rubric):

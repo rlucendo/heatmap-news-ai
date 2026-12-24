@@ -3,7 +3,8 @@
 At 8:00 an edition starts from nothing, with what came out at night. On its own, its map would
 lose the important stories of the day before, and the ones of the last update would only be
 seen at night. So the map also keeps the recent stories of the earlier editions, and each story
-loses relevance as it gets older, so the new ones take over.
+loses relevance as it gets older, so the new ones take over. If another outlet covers it later,
+it gains the relevance of that coverage.
 
 The editions don't change: build_site.py works this out from them each time. The archive, the
 search and the Week view use the editions, with the original relevance.
@@ -18,6 +19,7 @@ from typing import Any
 
 import yaml
 
+from pipeline.coverage import add_sources
 from pipeline.validate import ROOT
 from pipeline.window import EDITION_TZ
 
@@ -48,7 +50,10 @@ def first_seen(item: dict[str, Any], edition: dict[str, Any]) -> datetime:
 
 
 def make_panel(
-    edition: dict[str, Any], earlier: list[dict[str, Any]], settings: PanelSettings
+    edition: dict[str, Any],
+    earlier: list[dict[str, Any]],
+    settings: PanelSettings,
+    rubric: dict[str, Any],
 ) -> dict[str, Any]:
     """The edition with the stories that its map shows. `earlier` come newest first.
 
@@ -60,24 +65,29 @@ def make_panel(
     now = datetime.fromisoformat(edition["published_at"])
     since = now - timedelta(hours=settings.hours)
     today, before = edition["edition_id"], earlier[0]["edition_id"] if earlier else None
-    stories: dict[str, dict[str, Any]] = {}
     # A story that comes back with something new replaces what it was.
+    told: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
     for source in [*reversed(earlier), edition]:
-        day = source["edition_id"]
-        for item in source["items"]:
-            seen = first_seen(item, source)
-            stories.pop(item["id"], None)
-            if seen <= since:
-                continue
-            points = round(max((now - seen).total_seconds(), 0) / 86400 * settings.points_per_day, 1)
-            stories[item["id"]] = {
-                **item,
-                "relevance": max(round(item["relevance"] - points, 1), 0),
-                "original": item["relevance"],
-                "age_points": points,
-                "edition_id": day,
-                "fresh": day == today or (day == before and "added" in item),
-            }
+        for story in source.get("more_coverage", []):
+            if story["id"] in told:
+                item, own = told[story["id"]]
+                add_sources(item, story["sources"], own["weights"], rubric)
+        told.update({item["id"]: (dict(item), source) for item in source["items"]})
+
+    stories: dict[str, dict[str, Any]] = {}
+    for item, own in told.values():
+        seen, day = first_seen(item, own), own["edition_id"]
+        if seen <= since:
+            continue
+        points = round(max((now - seen).total_seconds(), 0) / 86400 * settings.points_per_day, 1)
+        stories[item["id"]] = {
+            **item,
+            "relevance": max(round(item["relevance"] - points, 1), 0),
+            "original": item["relevance"],
+            "age_points": points,
+            "edition_id": day,
+            "fresh": day == today or (day == before and "added" in item),
+        }
 
     fresh = [story for story in stories.values() if story["fresh"]]
     fresh.sort(key=lambda story: (-story["original"], story["short_name"].lower()))
@@ -95,6 +105,8 @@ def make_panel(
     return {**edition, "window": window, "news": news, "items": items}
 
 
-def make_panels(editions: list[dict[str, Any]], settings: PanelSettings) -> list[dict[str, Any]]:
+def make_panels(
+    editions: list[dict[str, Any]], settings: PanelSettings, rubric: dict[str, Any]
+) -> list[dict[str, Any]]:
     """`editions` come newest first, and so do the panels."""
-    return [make_panel(edition, editions[n + 1 :], settings) for n, edition in enumerate(editions)]
+    return [make_panel(edition, editions[n + 1 :], settings, rubric) for n, edition in enumerate(editions)]
