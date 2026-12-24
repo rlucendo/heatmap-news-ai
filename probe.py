@@ -6,68 +6,55 @@ from urllib.parse import urlsplit
 from pipeline.http import USER_AGENT, HttpClient, SourceError
 from pipeline.sources.rss import ACCEPT, parse
 
-C = """press|Ars Technica AI|https://arstechnica.com/ai/feed/
-press|MIT Technology Review AI|https://www.technologyreview.com/topic/artificial-intelligence/feed
-press|WIRED AI|https://www.wired.com/feed/tag/ai/latest/rss
-press|The Register AI|https://www.theregister.com/software/ai_ml/headlines.atom
-press|InfoQ AI|https://feed.infoq.com/ai-ml-data-eng/
-press|IEEE Spectrum AI|https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss
-press|The Guardian AI|https://www.theguardian.com/technology/artificialintelligenceai/rss
-press|MarkTechPost|https://www.marktechpost.com/feed/
-press|AI News (artificialintelligence-news)|https://www.artificialintelligence-news.com/feed/
-press|ZDNET AI|https://www.zdnet.com/topic/artificial-intelligence/rss.xml
-press|404 Media|https://www.404media.co/rss/
-press|CNBC Technology|https://www.cnbc.com/id/19854910/device/rss/rss.html
-press|BBC Technology|https://feeds.bbci.co.uk/news/technology/rss.xml
-press|The New Stack|https://thenewstack.io/feed/
-press|Techmeme|https://www.techmeme.com/feed.xml
-press|Sifted|https://sifted.eu/feed
-press|Tech.eu|https://tech.eu/feed/
-press|Tom's Hardware AI|https://www.tomshardware.com/feeds/tag/artificial-intelligence
-press|Engadget|https://www.engadget.com/rss.xml
-press|VentureBeat (other feed)|https://venturebeat.com/feed/
-press|Axios|https://api.axios.com/feed/
-press|The Next Web|https://thenextweb.com/feed
-press|Decrypt AI|https://decrypt.co/feed
-press|SD Times|https://sdtimes.com/feed/
-vendor|GitHub Changelog|https://github.blog/changelog/feed/
-vendor|GitHub Blog AI|https://github.blog/ai-and-ml/feed/
-vendor|Cloudflare AI|https://blog.cloudflare.com/tag/ai/rss/
-vendor|NVIDIA Blog|https://blogs.nvidia.com/feed/
-vendor|NVIDIA Developer|https://developer.nvidia.com/blog/feed/
-vendor|Google Developers|https://developers.googleblog.com/feeds/posts/default
-vendor|Google Research|https://research.google/blog/rss/
-vendor|Google Cloud AI|https://cloudblog.withgoogle.com/products/ai-machine-learning/rss/
-vendor|Microsoft Foundry|https://devblogs.microsoft.com/foundry/feed/
-vendor|Microsoft AI blog|https://blogs.microsoft.com/ai/feed/
-vendor|Microsoft Agent Framework|https://devblogs.microsoft.com/agent-framework/feed/
-vendor|VS Code|https://code.visualstudio.com/feed.xml
-vendor|AWS What's New|https://aws.amazon.com/about-aws/whats-new/recent/feed/
-vendor|Apple ML|https://machinelearning.apple.com/rss.xml
-vendor|LangChain|https://blog.langchain.com/rss/
-vendor|Databricks|https://www.databricks.com/feed
-vendor|Vercel|https://vercel.com/atom
-vendor|Cohere|https://cohere.com/blog/rss.xml
-vendor|Qwen|https://qwenlm.github.io/blog/index.xml
-vendor|PyTorch|https://pytorch.org/feed/
-vendor|vLLM|https://blog.vllm.ai/feed.xml
-vendor|Claude Code releases|https://github.com/anthropics/claude-code/releases.atom
-vendor|Cursor changelog|https://cursor.com/changelog/rss.xml
-vendor|Together AI|https://www.together.ai/blog/rss.xml
-vendor|Meta Engineering|https://engineering.fb.com/feed/
-vendor|JetBrains AI|https://blog.jetbrains.com/ai/feed/
-vendor|Red Hat AI|https://www.redhat.com/en/rss/blog/channel/artificial-intelligence
-vendor|Docker|https://www.docker.com/blog/feed/
-news|Ahead of AI|https://magazine.sebastianraschka.com/feed
-news|Last Week in AI|https://lastweekin.ai/feed
-news|TLDR AI|https://tldr.tech/api/rss/ai
-news|One Useful Thing|https://www.oneusefulthing.org/feed
-news|The Gradient|https://thegradient.pub/rss/
-news|METR|https://metr.org/feed.xml
-comm|Lobsters AI|https://lobste.rs/t/ai.rss
-comm|Product Hunt|https://www.producthunt.com/feed
-reg|EU AI Act Newsletter|https://artificialintelligenceact.substack.com/feed
-reg|NIST AI|https://www.nist.gov/news-events/artificial-intelligence/rss.xml"""
+C = """press|AI News (site)|https://www.artificialintelligence-news.com/feed/rss/
+press|InfoWorld|https://www.infoworld.com/feed/
+press|Computerworld|https://www.computerworld.com/feed/
+press|AIwire|https://www.aiwire.net/feed/
+press|TechXplore ML|https://techxplore.com/rss-feed/machine-learning-ai-news/
+press|heise online EN|https://www.heise.de/en/rss/news-atom.xml
+press|TestingCatalog|https://www.testingcatalog.com/rss/
+press|Analytics India Magazine|https://analyticsindiamag.com/feed/
+press|Tech Policy Press|https://www.techpolicy.press/rss/feed.xml
+press|Semafor|https://www.semafor.com/rss.xml
+press|BleepingComputer|https://www.bleepingcomputer.com/feed/
+press|The Hacker News (security)|https://feeds.feedburner.com/TheHackersNews
+press|Gizmodo AI|https://gizmodo.com/category/artificial-intelligence/feed
+press|TechRadar AI|https://www.techradar.com/feeds/tag/artificial-intelligence
+press|Euronews Next|https://www.euronews.com/rss?level=vertical&name=next
+press|Business Insider AI|https://www.businessinsider.com/artificial-intelligence/rss
+press|Neowin|https://www.neowin.net/news/rss/
+press|9to5Google|https://9to5google.com/guides/gemini/feed/
+press|Fast Company AI|https://www.fastcompany.com/section/artificial-intelligence/rss
+press|Rest of World|https://restofworld.org/feed/latest/
+press|HPCwire|https://www.hpcwire.com/feed/
+press|MIT News AI|https://news.mit.edu/rss/topic/artificial-intelligence2
+press|DataCenterDynamics|https://www.datacenterdynamics.com/en/rss/
+press|The Batch alternative (AlphaSignal)|https://alphasignal.ai/rss
+vendor|LangChain (site)|https://www.langchain.com/blog/rss.xml
+vendor|Microsoft Source AI|https://news.microsoft.com/source/topics/ai/feed/
+vendor|Microsoft blog|https://blogs.microsoft.com/feed/
+vendor|Azure blog|https://azure.microsoft.com/en-us/blog/feed/
+vendor|Google Developers (rss)|https://developers.googleblog.com/rss/
+vendor|Google Cloud all|https://cloudblog.withgoogle.com/rss/
+vendor|Amazon Science|https://www.amazon.science/index.rss
+vendor|Snowflake|https://www.snowflake.com/feed/
+vendor|Elastic|https://www.elastic.co/blog/feed
+vendor|Supabase|https://supabase.com/rss.xml
+vendor|Replicate|https://replicate.com/blog/rss
+vendor|OpenRouter|https://openrouter.ai/blog/rss
+vendor|Perplexity|https://www.perplexity.ai/hub/rss.xml
+vendor|xAI|https://x.ai/news/rss.xml
+vendor|Salesforce AI|https://www.salesforce.com/blog/feed/
+vendor|IBM Research|https://research.ibm.com/rss
+vendor|Figma|https://www.figma.com/blog/feed/atom.xml
+vendor|Stack Overflow blog|https://stackoverflow.blog/feed/
+vendor|Trail of Bits|https://blog.trailofbits.com/feed/
+news|Zvi|https://thezvi.wordpress.com/feed/
+news|Pragmatic Engineer|https://blog.pragmaticengineer.com/rss/
+news|Ben's Bites|https://www.bensbites.com/feed
+news|Tomasz Tunguz|https://tomtunguz.com/index.xml
+news|Normal Tech|https://www.normaltech.ai/feed
+news|BAIR|https://bair.berkeley.edu/blog/feed.xml"""
 AI = re.compile(r"\b(A\.?I\.?|LLMs?|GPT|Claude|Gemini|OpenAI|Anthropic|agents?|agentic|models?|machine learning|chatbots?|Copilot|Mistral|DeepSeek|Qwen|Llama|Nvidia|neural|inference|Codex|MCP|Grok|xAI|superintelligence|robots?)\b", re.I)
 TOP = ["Perplexity", "Mistral", "Gemini", "Skydive", "DeepSeek", r"(Sonnet|Opus) 5\.6", "Roam|Earendil", "Kimi", "Muse", "Instinct", "Voyager|GPT-Ada", "INTELLECT-4|Prime Intellect", "METR", "ZDR|OpenRouter", "safety case", "swarm"]
 BOTS = ("ClaudeBot", "anthropic-ai", "GPTBot", "CCBot", "Google-Extended")
@@ -103,3 +90,47 @@ for line in C.splitlines():
     print(f"@@{kind}|{name}|ok|{len(items)}|7d {len(week)}|AI {len(ai)}|4d {len(four)}|last {last:%m-%d %H:%M}|us {'yes' if allowed else 'NO'}|blocks {','.join(blocked) or '-'}|tops {';'.join(hits) or '-'}" if last else f"@@{kind}|{name}|ok|{len(items)}|no dates")
     for i in sorted(ai, key=lambda i: i.published, reverse=True)[:7]:
         print(f"##{name}|{i.published:%m-%d %H:%M}|{(i.title or '')[:120]}")
+
+TERMS = """InfoQ|https://www.infoq.com/terms-and-conditions
+MarkTechPost|https://www.marktechpost.com/terms-conditions/
+MarkTechPost privacy|https://www.marktechpost.com/privacy-policy/
+Techmeme|https://www.techmeme.com/about
+Techmeme robots|https://www.techmeme.com/robots.txt
+Tom's Hardware (Future)|https://www.futureplc.com/terms-conditions/
+Tom's Hardware robots|https://www.tomshardware.com/robots.txt
+404 Media|https://www.404media.co/terms-of-service/
+404 Media terms|https://www.404media.co/terms/
+Axios|https://www.axios.com/terms
+Axios robots|https://www.axios.com/robots.txt
+The Next Web|https://thenextweb.com/terms-of-service
+The Next Web about|https://thenextweb.com/terms
+Decrypt|https://decrypt.co/terms-of-use
+Decrypt terms|https://decrypt.co/terms
+Engadget (Yahoo)|https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html
+Cloudflare|https://www.cloudflare.com/website-terms/
+Databricks|https://www.databricks.com/legal/terms-of-use
+Vercel|https://vercel.com/legal/terms
+NVIDIA|https://www.nvidia.com/en-us/about-nvidia/terms-of-service/
+Docker|https://www.docker.com/legal/docker-terms-service/
+InfoWorld (Foundry)|https://foundryco.com/terms-of-service-agreement/
+TestingCatalog|https://www.testingcatalog.com/terms/
+Analytics India|https://analyticsindiamag.com/terms-of-use/
+heise|https://www.heise.de/en/news-feeds
+BleepingComputer|https://www.bleepingcomputer.com/terms-of-use/
+GitHub RSS|https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"""
+KEY = re.compile(r"robot|spider|scrap|crawl|automated|data mining|text and data|machine learning|artificial intelligence|\bAI\b|\bRSS\b|feeds?\b|commercial|headline|syndicat|excerpt|\blink(s|ing)? to\b", re.I)
+import html as H
+for line in TERMS.splitlines():
+    name, url = line.split("|", 1)
+    try:
+        body = http.get(url).decode("utf-8", "replace")
+    except (SourceError, OSError) as error:
+        print(f"%%{name}|FAIL {str(error)[:80]}"); continue
+    if url.endswith("robots.txt"):
+        text = "\n".join(l for l in body.splitlines() if re.search("user-agent|disallow: /$|claude|anthropic|gpt|ccbot|license|terms|^#", l, re.I))[:1500]
+        print(f"%%{name}|" + text.replace("\n", " / ")); continue
+    text = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style).*?</\1>", " ", body))))
+    hits = [s.strip() for s in re.split(r"(?<=[.;])\s", text) if KEY.search(s) and len(s) > 40]
+    print(f"%%{name}|{len(text)} chars, {len(hits)} sentences")
+    for s in hits[:14]:
+        print(f"%%   - {s[:420]}")
