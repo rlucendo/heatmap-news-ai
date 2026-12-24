@@ -18,7 +18,7 @@ Open a tile to see why it matters, a short summary, its sources and how it was s
 
 ## How it works
 
-1. A Python program reads [about two dozen public sources](config/sources.csv): blogs of AI labs, news outlets, newsletters, Hacker News, GitHub and Hugging Face.
+1. A Python program reads [about thirty public sources](config/sources.csv): blogs of AI labs, news outlets, newsletters, Hacker News, GitHub and Hugging Face.
 2. It groups the entries that tell the same story, and measures how many sources cover it and how much attention it gets.
 3. Claude classifies each story, scores it with a [public rubric](config/rubric.yaml) and writes its title and summary. It also says which stories were already published.
 4. The most relevant ones make the edition of the day, a JSON file in [`data/editions/`](data/editions/).
