@@ -1,0 +1,1108 @@
+{
+  "schema_version": 2,
+  "edition_id": "2026-12-24",
+  "published_at": "2026-12-24T07:59:11+01:00",
+  "window": {
+    "from": "2026-12-23",
+    "to": "2026-12-24"
+  },
+  "weights": {
+    "coverage": 0.25,
+    "traction": 0.2,
+    "fit": 0.25,
+    "applicability": 0.15,
+    "impact": 0.15
+  },
+  "items": [
+    {
+      "id": "relic-y2k-20b-chat",
+      "short_name": "Relic-Y2K-20B-Chat",
+      "title": "Relic-Y2K: a 20B chat model trained only on text from before 2000",
+      "org": "GeneralReasoning",
+      "date": "2026-12-24",
+      "date_label": "Dec 24 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "On Hugging Face",
+        "Knowledge ends 1999"
+      ],
+      "entities": [
+        "GeneralReasoning",
+        "Relic-Y2K",
+        "Hugging Face"
+      ],
+      "summary": "This 20B-parameter chat model saw no writing from the year 2000 or later during pre-training. Its makers argue that its predictions and scientific estimates can therefore be checked against what actually happened since.",
+      "why": "A model with a strict historical cutoff offers a way to test forecasting and scientific reasoning with less risk of the answers leaking from training data.",
+      "scores": {
+        "coverage": 0,
+        "traction": 79,
+        "fit": 42,
+        "applicability": 72,
+        "impact": 48
+      },
+      "penalty": 0,
+      "relevance": 44.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat"
+        }
+      ]
+    },
+    {
+      "id": "agentcore-third-party-guardrails",
+      "short_name": "AgentCore third-party guardrails",
+      "title": "Amazon Bedrock AgentCore adds support for outside guardrail providers",
+      "org": "AWS",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "AWS",
+        "Guardrails",
+        "Agent security"
+      ],
+      "entities": [
+        "AWS",
+        "Amazon Bedrock AgentCore"
+      ],
+      "summary": "Teams can now plug safety checks from their existing vendors into AgentCore, covering what goes into an agent, what the model returns and its tool use. The verdict to permit or block is enforced by AgentCore policy, separately from agent code.",
+      "why": "Keeping enforcement outside the agent lets architects reuse current security vendors without building their checks into each agent.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 74,
+        "applicability": 72,
+        "impact": 45
+      },
+      "penalty": 0,
+      "relevance": 42.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "AWS Machine Learning blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/"
+        }
+      ]
+    },
+    {
+      "id": "a-sonnet-for-another-machine",
+      "short_name": "A sonnet for another machine",
+      "title": "OpenAI publishes “A sonnet for another machine”, on surprising agent behavior",
+      "org": "OpenAI",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Agent behavior",
+        "Safety"
+      ],
+      "entities": [
+        "OpenAI"
+      ],
+      "summary": "An OpenAI post under this title deals with surprising agent behavior, and it drew very heavy discussion on Hacker News.",
+      "why": "Unexpected agent behavior reported by a frontier lab bears on how agent systems are monitored and contained.",
+      "scores": {
+        "coverage": 0,
+        "traction": 80,
+        "fit": 55,
+        "applicability": 15,
+        "impact": 66
+      },
+      "penalty": 0,
+      "relevance": 41.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+        }
+      ]
+    },
+    {
+      "id": "firecracker-vs-gvisor",
+      "short_name": "Firecracker vs gVisor",
+      "title": "E2B compares Firecracker and gVisor for AI agent sandboxes",
+      "org": "E2B",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Sandboxing",
+        "Vendor article"
+      ],
+      "entities": [
+        "E2B",
+        "Firecracker",
+        "gVisor"
+      ],
+      "summary": "An E2B resource page compares Firecracker and gVisor as options for sandboxing AI agents.",
+      "why": "The choice of isolation technology shapes the security, performance and cost of systems that run agent-generated code.",
+      "scores": {
+        "coverage": 0,
+        "traction": 55,
+        "fit": 66,
+        "applicability": 60,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 41.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
+        }
+      ]
+    },
+    {
+      "id": "alienlab",
+      "short_name": "AlienLab",
+      "title": "AlienLab tests whether AI agents can discover unfamiliar scientific laws by experimenting",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Benchmark",
+        "Research paper"
+      ],
+      "entities": [
+        "AlienLab"
+      ],
+      "summary": "The benchmark places agents in 116 virtual 3D labs, rendered with ray tracing and modeled on college-level science experiments. The goal is to find laws through hands-on testing in settings where those laws are counterfactual.",
+      "why": "Altered laws help separate real experimental reasoning from recall of textbook science, which matters when judging agents meant for research work.",
+      "scores": {
+        "coverage": 0,
+        "traction": 85,
+        "fit": 46,
+        "applicability": 30,
+        "impact": 48
+      },
+      "penalty": 0,
+      "relevance": 40.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.37602"
+        }
+      ]
+    },
+    {
+      "id": "zonos3-small",
+      "short_name": "ZONOS3-Small",
+      "title": "Zyphra releases ZONOS3-Small, an open-source MoE audio-language model",
+      "org": "Zyphra",
+      "date": "2026-12-24",
+      "date_label": "Dec 24 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Open weights",
+        "MoE",
+        "Audio"
+      ],
+      "entities": [
+        "Zyphra",
+        "ZONOS3-Small",
+        "Zyphra Audio Codec 1"
+      ],
+      "summary": "ZONOS3-Small is a Mixture-of-Experts audio-language model with 61B total parameters, 3.9B of them active. It uses a 48-layer hybrid backbone paired with the 44.1 kHz Zyphra Audio Codec 1.",
+      "why": "An open audio-language model with a small active parameter count is an option to evaluate for self-hosted audio features.",
+      "scores": {
+        "coverage": 0,
+        "traction": 36,
+        "fit": 55,
+        "applicability": 80,
+        "impact": 42
+      },
+      "penalty": 0,
+      "relevance": 39.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/Zyphra/ZONOS3-Small"
+        }
+      ]
+    },
+    {
+      "id": "altmans-federal-ai-agency-proposal",
+      "short_name": "Altman's federal AI agency proposal",
+      "title": "Sam Altman calls for a new US federal agency to lead AI safety",
+      "org": "OpenAI",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Policy",
+        "US",
+        "Proposal"
+      ],
+      "entities": [
+        "Sam Altman",
+        "OpenAI",
+        "GPT",
+        "US federal government"
+      ],
+      "summary": "OpenAI CEO Sam Altman has proposed a new US federal agency to lead government work on AI safety. It would also be tasked with keeping the technology accessible and beneficial to all citizens.",
+      "why": "A dedicated US regulator for AI could shape the rules under which models are developed and offered.",
+      "scores": {
+        "coverage": 40,
+        "traction": 30,
+        "fit": 40,
+        "applicability": 5,
+        "impact": 76
+      },
+      "penalty": 0,
+      "relevance": 38.2,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+        },
+        {
+          "name": "SiliconANGLE · AI",
+          "url": "https://siliconangle.com/2026/12/23/sam-altman-wants-the-us-government-to-create-a-federal-agency-to-regulate-ai-systems/"
+        }
+      ]
+    },
+    {
+      "id": "jade",
+      "short_name": "Jade",
+      "title": "Jade: a local-first Markdown workspace for humans and AI agents",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "GitHub",
+        "Local-first"
+      ],
+      "entities": [
+        "Jade"
+      ],
+      "summary": "A local-first Markdown workspace meant to be used by both people and AI agents.",
+      "why": "Local Markdown files are a simple way to share context between people and agents.",
+      "scores": {
+        "coverage": 0,
+        "traction": 61,
+        "fit": 45,
+        "applicability": 70,
+        "impact": 22
+      },
+      "penalty": 0,
+      "relevance": 37.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/ianchitdas/Jade"
+        }
+      ]
+    },
+    {
+      "id": "ollama-0-40-26",
+      "short_name": "Ollama 0.40.26",
+      "title": "Ollama 0.40.26 improves Muse Glimmer tool calling",
+      "org": "Ollama",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Local inference"
+      ],
+      "entities": [
+        "Ollama",
+        "Muse Glimmer",
+        "Meta"
+      ],
+      "summary": "The release brings an improved parser for Muse Glimmer tool calls, including keeping explicit calls to undeclared tools. It also buffers streamed text and reasoning by item in the OpenAI-compatible Responses API.",
+      "why": "Reliable tool-call parsing and Responses API streaming matter for agents running on local models.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 57,
+        "applicability": 88,
+        "impact": 20
+      },
+      "penalty": 0,
+      "relevance": 36.5,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "Ollama · releases",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26-rc0"
+        },
+        {
+          "name": "Ollama · releases",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1"
+        }
+      ]
+    },
+    {
+      "id": "noclaim",
+      "short_name": "noclaim",
+      "title": "noclaim catches agent replies that claim actions no tool call performed",
+      "org": "estera-ai",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "GitHub",
+        "Early project"
+      ],
+      "entities": [
+        "noclaim",
+        "estera-ai"
+      ],
+      "summary": "A GitHub project that detects when an LLM agent says an action was done although the tool was never called, and forces the call.",
+      "why": "Falsely reported actions are a real reliability risk in agent systems, and a guard against them is a useful design pattern.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 61,
+        "applicability": 65,
+        "impact": 28
+      },
+      "penalty": 0,
+      "relevance": 35.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/estera-ai/noclaim"
+        }
+      ]
+    },
+    {
+      "id": "agent-leak-scan",
+      "short_name": "agent-leak-scan",
+      "title": "Offline scanner checks Cursor and Claude Code logs for leaked secrets",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Security",
+        "Offline"
+      ],
+      "entities": [
+        "Cursor",
+        "Claude Code"
+      ],
+      "summary": "A tool that scans Cursor and Claude Code logs offline for leaked secrets, described as taking 10 seconds.",
+      "why": "Coding agent logs can hold credentials, a risk worth checking in development environments.",
+      "scores": {
+        "coverage": 0,
+        "traction": 36,
+        "fit": 56,
+        "applicability": 70,
+        "impact": 20
+      },
+      "penalty": 0,
+      "relevance": 34.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://tools.imuxuan.com/agent-leak-scan/"
+        }
+      ]
+    },
+    {
+      "id": "neon-vs-opus",
+      "short_name": "Neon vs. Opus",
+      "title": "Cognition compares Neon with Opus on qualities it says benchmarks miss",
+      "org": "Cognition",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Vendor's figures",
+        "Evaluation"
+      ],
+      "entities": [
+        "Cognition",
+        "Devin",
+        "Neon",
+        "Claude"
+      ],
+      "summary": "A post on the Devin site compares Neon with Opus, reporting measurements of aspects that, according to its title, benchmarks cannot show.",
+      "why": "Evaluation beyond benchmark scores can inform which model to use for agentic coding.",
+      "scores": {
+        "coverage": 0,
+        "traction": 77,
+        "fit": 65,
+        "applicability": 45,
+        "impact": 42
+      },
+      "penalty": 10,
+      "relevance": 34.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://devin.ai/blog/neon-vs-opus"
+        }
+      ]
+    },
+    {
+      "id": "miniskydive",
+      "short_name": "MiniSkydive",
+      "title": "MiniSkydive explores open full-duplex agents for real-time computer use",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Computer use"
+      ],
+      "entities": [
+        "MiniSkydive",
+        "MiniCPM-o 4.5"
+      ],
+      "summary": "The paper argues that open-source computer-use agents are still turn-based and reliant on heavyweight reasoning, so they miss real-time requirements. It explores full-duplex agents for real-time computer use and interaction.",
+      "why": "Real-time, full-duplex computer use could change how desktop agents and their interfaces are designed.",
+      "scores": {
+        "coverage": 0,
+        "traction": 97,
+        "fit": 55,
+        "applicability": 22,
+        "impact": 52
+      },
+      "penalty": 10,
+      "relevance": 34.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.35593"
+        }
+      ]
+    },
+    {
+      "id": "rust-vs-optimized-cuda",
+      "short_name": "Rust vs. optimized CUDA",
+      "title": "VectorWare post reports ordinary Rust beating optimized CUDA",
+      "org": "VectorWare",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "source",
+      "horizon": "H2",
+      "tags": [
+        "Vendor's figures",
+        "GPU programming"
+      ],
+      "entities": [
+        "VectorWare",
+        "Rust",
+        "CUDA"
+      ],
+      "summary": "A VectorWare blog post says ordinary Rust code can outperform optimized CUDA.",
+      "why": "If the result holds up, it widens the options for writing GPU code in AI infrastructure.",
+      "scores": {
+        "coverage": 0,
+        "traction": 84,
+        "fit": 58,
+        "applicability": 35,
+        "impact": 50
+      },
+      "penalty": 10,
+      "relevance": 34.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/"
+        }
+      ]
+    },
+    {
+      "id": "posttrainbench-pro",
+      "short_name": "PostTrainBench-Pro",
+      "title": "PostTrainBench-Pro tests how well AI agents can post-train models on a limited compute budget",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Benchmark",
+        "Agentic post-training"
+      ],
+      "entities": [
+        "PostTrainBench-Pro"
+      ],
+      "summary": "This benchmark asks whether agents can raise a model's abilities through post-training when compute is controlled. Its authors fault earlier tests for targeting a single benchmark per run, counting compute as elapsed time and checking for contamination only once training is over.",
+      "why": "How reliably agents can train models bears on plans to automate fine-tuning and on the longer path of AI helping to build AI.",
+      "scores": {
+        "coverage": 0,
+        "traction": 46,
+        "fit": 50,
+        "applicability": 28,
+        "impact": 46
+      },
+      "penalty": 0,
+      "relevance": 32.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.33171"
+        }
+      ]
+    },
+    {
+      "id": "tinyasr",
+      "short_name": "TinyASR",
+      "title": "Telegram publishes TinyASR, small speech recognition models for 75 languages",
+      "org": "Telegram",
+      "date": "2026-12-24",
+      "date_label": "Dec 24 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Open weights",
+        "On-device",
+        "Vendor's figures"
+      ],
+      "entities": [
+        "Telegram",
+        "TinyASR"
+      ],
+      "summary": "A lightweight speech recognition library with quantized INT4 models and float32 checkpoints covering 75 languages. Each model is a download of about 30–38 MiB, for mobile, desktop and browser use.",
+      "why": "Models this small make on-device, multilingual transcription practical in apps and browsers without a server.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 68,
+        "applicability": 84,
+        "impact": 46
+      },
+      "penalty": 10,
+      "relevance": 32.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR"
+        }
+      ]
+    },
+    {
+      "id": "hermes-inlay",
+      "short_name": "Hermes Inlay",
+      "title": "Hermes Inlay adds visual elements to Hermes Desktop chat answers",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Plugin",
+        "Early project"
+      ],
+      "entities": [
+        "Hermes Desktop",
+        "Hermes Inlay"
+      ],
+      "summary": "An add-on for the Hermes Desktop app that lets responses in a conversation include visuals such as graphs and data tables, along with key figures and small input forms.",
+      "why": "Shows a way to make agent replies richer than plain text, with interface elements placed directly in the conversation.",
+      "scores": {
+        "coverage": 0,
+        "traction": 53,
+        "fit": 38,
+        "applicability": 68,
+        "impact": 12
+      },
+      "penalty": 0,
+      "relevance": 32.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/taylorsegell/hermes-inlay"
+        }
+      ]
+    },
+    {
+      "id": "lumind",
+      "short_name": "lumind",
+      "title": "lumind: inspectable, budgeted memory for AI agents",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "MCP",
+        "Early project"
+      ],
+      "entities": [
+        "lumind",
+        "Model Context Protocol"
+      ],
+      "summary": "A local-first TypeScript project for agent memory, with a ledger, a context compiler that produces a manifest, and an MCP server.",
+      "why": "Being able to inspect and budget what enters an agent's context is a useful pattern for agent design.",
+      "scores": {
+        "coverage": 0,
+        "traction": 34,
+        "fit": 52,
+        "applicability": 62,
+        "impact": 20
+      },
+      "penalty": 0,
+      "relevance": 32.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/orbitnorth/lumind"
+        }
+      ]
+    },
+    {
+      "id": "workx",
+      "short_name": "WorkX",
+      "title": "WorkX paper targets a private, cost-efficient desktop AI assistant",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "On-device"
+      ],
+      "entities": [
+        "WorkX"
+      ],
+      "summary": "The paper addresses privacy and inference-cost concerns over desktop agents that rely on the cloud. It notes that on-device models can now handle many desktop tasks, while complex, long-horizon ones remain a consideration.",
+      "why": "Splitting desktop agent work between local and cloud models is a relevant design question for privacy and cost.",
+      "scores": {
+        "coverage": 0,
+        "traction": 99,
+        "fit": 52,
+        "applicability": 20,
+        "impact": 42
+      },
+      "penalty": 10,
+      "relevance": 32.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.36899"
+        }
+      ]
+    },
+    {
+      "id": "bento",
+      "short_name": "Bento",
+      "title": "Bento: an IDE for backend developers doing agentic coding, built in Go",
+      "org": "Three Dots Labs",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "New launch",
+        "IDE"
+      ],
+      "entities": [
+        "Bento",
+        "Three Dots Labs"
+      ],
+      "summary": "A new IDE that aims to let backend developers do all their work in one window. Its makers see legacy IDEs as weak on agent integration and newer tools as built for vibe coders.",
+      "why": "It is one more option for teams that want agent integration without giving up professional development workflows.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 54,
+        "applicability": 60,
+        "impact": 22
+      },
+      "penalty": 0,
+      "relevance": 31.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://bento.threedots.tech/"
+        }
+      ]
+    },
+    {
+      "id": "decentralized-agent-swarms",
+      "short_name": "Decentralized Agent Swarms",
+      "title": "Study examines how decentralized agent swarms communicate and coordinate",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Multi-agent"
+      ],
+      "entities": [],
+      "summary": "The paper systematically separates design choices in agent swarms to find when they outperform single agents and what makes collaboration effective.",
+      "why": "Knowing when a swarm beats one agent bears directly on multi-agent orchestration and compute budgets.",
+      "scores": {
+        "coverage": 0,
+        "traction": 66,
+        "fit": 66,
+        "applicability": 25,
+        "impact": 54
+      },
+      "penalty": 10,
+      "relevance": 31.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.31265"
+        }
+      ]
+    },
+    {
+      "id": "shelp",
+      "short_name": "Shelp",
+      "title": "Shelp: an open-source AI terminal assistant that runs on CPU",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Runs on CPU"
+      ],
+      "entities": [
+        "Shelp"
+      ],
+      "summary": "An open-source AI assistant for the terminal that runs on a CPU.",
+      "why": "It is an option for local command-line assistance on machines without a GPU.",
+      "scores": {
+        "coverage": 0,
+        "traction": 47,
+        "fit": 38,
+        "applicability": 68,
+        "impact": 10
+      },
+      "penalty": 0,
+      "relevance": 30.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/Kanai2003/shelp"
+        }
+      ]
+    },
+    {
+      "id": "nested-moe",
+      "short_name": "Nested-MoE",
+      "title": "Nested-MoE derives a model family for different memory budgets from one MoE",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Inference efficiency"
+      ],
+      "entities": [
+        "Nested-MoE"
+      ],
+      "summary": "The paper addresses a limit of Mixture-of-Experts models: all routed experts stay in memory, so one checkpoint cannot suit diverse memory budgets. It proposes learning a family of models from a single pretrained MoE.",
+      "why": "One checkpoint serving several memory tiers could simplify deploying models across varied hardware.",
+      "scores": {
+        "coverage": 0,
+        "traction": 91,
+        "fit": 46,
+        "applicability": 18,
+        "impact": 46
+      },
+      "penalty": 10,
+      "relevance": 29.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.37744"
+        }
+      ]
+    },
+    {
+      "id": "feweroc",
+      "short_name": "FewerOC",
+      "title": "FewerOC: a token-saving plugin for OpenCode",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Plugin",
+        "Early project"
+      ],
+      "entities": [
+        "FewerOC",
+        "OpenCode"
+      ],
+      "summary": "A plugin for OpenCode aimed at token economy.",
+      "why": "Cutting token use affects the running cost of coding agents.",
+      "scores": {
+        "coverage": 0,
+        "traction": 47,
+        "fit": 38,
+        "applicability": 58,
+        "impact": 10
+      },
+      "penalty": 0,
+      "relevance": 29.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/RUBRIC2013/FewerOC"
+        }
+      ]
+    },
+    {
+      "id": "agreement-is-not-alignment",
+      "short_name": "Agreement Is Not Alignment",
+      "title": "Study: LLM judges agreeing with each other may not mean they match humans",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Evaluation"
+      ],
+      "entities": [
+        "LLM judges"
+      ],
+      "summary": "Across seven benchmarks covering chatbot preferences, summarization and machine translation, the authors find that six LLM judges agree more with one another than would justify reading that agreement as evidence of tracking human judgment.",
+      "why": "Evaluation pipelines that trust judge-panel consensus may need calibration against human ratings.",
+      "scores": {
+        "coverage": 0,
+        "traction": 46,
+        "fit": 66,
+        "applicability": 38,
+        "impact": 46
+      },
+      "penalty": 10,
+      "relevance": 28.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.36354"
+        }
+      ]
+    },
+    {
+      "id": "singularity-record",
+      "short_name": "Singularity Record",
+      "title": "Singularity Record logs AI outages, breaches, CVEs and capability news from 170+ sources",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Web portal",
+        "Independent project"
+      ],
+      "entities": [
+        "Singularity Record"
+      ],
+      "summary": "An independent portal that pulls from more than 170 sources every 15 minutes to track the pace of frontier AI and its social strain, including outages, breaches, CVEs and capability developments.",
+      "why": "A single feed of AI incidents and vulnerabilities can help with risk monitoring.",
+      "scores": {
+        "coverage": 0,
+        "traction": 36,
+        "fit": 32,
+        "applicability": 70,
+        "impact": 15
+      },
+      "penalty": 0,
+      "relevance": 28.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://singularityrecord.com/"
+        }
+      ]
+    },
+    {
+      "id": "simon",
+      "short_name": "SIMON",
+      "title": "SIMON uses coding agents to synthesize and refine humanoid robot motion",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "entities": [
+        "SIMON"
+      ],
+      "summary": "A paper on humanoid robot learning in which coding agents use reasoning, tools and continual learning to improve motion synthesis on their own. One premise is that whole-body motion can be produced as editable code.",
+      "why": "It points to coding agents as a way to program and refine robot movement, not only software.",
+      "scores": {
+        "coverage": 0,
+        "traction": 95,
+        "fit": 35,
+        "applicability": 15,
+        "impact": 51
+      },
+      "penalty": 10,
+      "relevance": 27.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.35514"
+        }
+      ]
+    },
+    {
+      "id": "opencode-context-panel",
+      "short_name": "opencode-context-panel",
+      "title": "A context and performance panel for OpenCode Desktop",
+      "org": "Independent research",
+      "date": "2026-12-22",
+      "date_label": "Dec 22",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Early project"
+      ],
+      "entities": [
+        "OpenCode"
+      ],
+      "summary": "An add-on for OpenCode Desktop that breaks down context by category, offers adjustable auto-compaction and shows performance statistics.",
+      "why": "Visibility into what fills an agent's context helps control cost and quality in long sessions.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 38,
+        "applicability": 62,
+        "impact": 10
+      },
+      "penalty": 0,
+      "relevance": 26.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/tazmen3/opencode-context-panel"
+        }
+      ]
+    },
+    {
+      "id": "aurorua",
+      "short_name": "AuroRUA",
+      "title": "AuroRUA: training vision-language models into open-source robot-use agents",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "entities": [
+        "AuroRUA"
+      ],
+      "summary": "The paper presents AuroRUA, a robot-use agent trained with a harness and reflective fine-tuning. It addresses how to build an open-source counterpart to proprietary vision-language models for robot manipulation.",
+      "why": "An open training recipe for robot-use agents could reduce dependence on proprietary models in robotics.",
+      "scores": {
+        "coverage": 0,
+        "traction": 78,
+        "fit": 38,
+        "applicability": 28,
+        "impact": 46
+      },
+      "penalty": 10,
+      "relevance": 26.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.31345"
+        }
+      ]
+    },
+    {
+      "id": "deepseek-harness-pojia",
+      "short_name": "deepseek-harness-pojia",
+      "title": "A jailbreak plugin for DeepSeek Harness appears on GitHub",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Jailbreak",
+        "Self-tested",
+        "Chinese-language"
+      ],
+      "entities": [
+        "DeepSeek",
+        "DeepSeek Harness"
+      ],
+      "summary": "A plugin of prompt rules and presets meant to jailbreak DeepSeek Harness on web and desktop, with one-click install and removal. Its author reports a 100% pass rate in self-testing.",
+      "why": "Ready-made jailbreaks for agent harnesses are a security and governance risk to account for in designs.",
+      "scores": {
+        "coverage": 0,
+        "traction": 97,
+        "fit": 32,
+        "applicability": 40,
+        "impact": 18
+      },
+      "penalty": 10,
+      "relevance": 26.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/bharinosha/deepseek-harness-pojia"
+        }
+      ]
+    }
+  ]
+}

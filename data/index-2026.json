@@ -1,7 +1,609 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T19:30:20Z",
+  "generated_at": "2026-12-24T06:59:11Z",
   "items": [
+    {
+      "edition_id": "2026-12-24",
+      "id": "relic-y2k-20b-chat",
+      "date": "2026-12-24",
+      "short_name": "Relic-Y2K-20B-Chat",
+      "title": "Relic-Y2K: a 20B chat model trained only on text from before 2000",
+      "org": "GeneralReasoning",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "GeneralReasoning",
+        "Relic-Y2K",
+        "Hugging Face"
+      ],
+      "tags": [
+        "On Hugging Face",
+        "Knowledge ends 1999"
+      ],
+      "relevance": 44.3,
+      "summary": "This 20B-parameter chat model saw no writing from the year 2000 or later during pre-training. Its makers argue that its predictions and scientific estimates…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "agentcore-third-party-guardrails",
+      "date": "2026-12-24",
+      "short_name": "AgentCore third-party guardrails",
+      "title": "Amazon Bedrock AgentCore adds support for outside guardrail providers",
+      "org": "AWS",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "AWS",
+        "Amazon Bedrock AgentCore"
+      ],
+      "tags": [
+        "AWS",
+        "Guardrails",
+        "Agent security"
+      ],
+      "relevance": 42.1,
+      "summary": "Teams can now plug safety checks from their existing vendors into AgentCore, covering what goes into an agent, what the model returns and its tool use. The…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "a-sonnet-for-another-machine",
+      "date": "2026-12-24",
+      "short_name": "A sonnet for another machine",
+      "title": "OpenAI publishes “A sonnet for another machine”, on surprising agent behavior",
+      "org": "OpenAI",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "OpenAI"
+      ],
+      "tags": [
+        "Agent behavior",
+        "Safety"
+      ],
+      "relevance": 41.9,
+      "summary": "An OpenAI post under this title deals with surprising agent behavior, and it drew very heavy discussion on Hacker News."
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "firecracker-vs-gvisor",
+      "date": "2026-12-23",
+      "short_name": "Firecracker vs gVisor",
+      "title": "E2B compares Firecracker and gVisor for AI agent sandboxes",
+      "org": "E2B",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "E2B",
+        "Firecracker",
+        "gVisor"
+      ],
+      "tags": [
+        "Sandboxing",
+        "Vendor article"
+      ],
+      "relevance": 41.0,
+      "summary": "An E2B resource page compares Firecracker and gVisor as options for sandboxing AI agents."
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "alienlab",
+      "date": "2026-12-23",
+      "short_name": "AlienLab",
+      "title": "AlienLab tests whether AI agents can discover unfamiliar scientific laws by experimenting",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "AlienLab"
+      ],
+      "tags": [
+        "Benchmark",
+        "Research paper"
+      ],
+      "relevance": 40.2,
+      "summary": "The benchmark places agents in 116 virtual 3D labs, rendered with ray tracing and modeled on college-level science experiments. The goal is to find laws…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "zonos3-small",
+      "date": "2026-12-24",
+      "short_name": "ZONOS3-Small",
+      "title": "Zyphra releases ZONOS3-Small, an open-source MoE audio-language model",
+      "org": "Zyphra",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Zyphra",
+        "ZONOS3-Small",
+        "Zyphra Audio Codec 1"
+      ],
+      "tags": [
+        "Open weights",
+        "MoE",
+        "Audio"
+      ],
+      "relevance": 39.3,
+      "summary": "ZONOS3-Small is a Mixture-of-Experts audio-language model with 61B total parameters, 3.9B of them active. It uses a 48-layer hybrid backbone paired with the…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "altmans-federal-ai-agency-proposal",
+      "date": "2026-12-23",
+      "short_name": "Altman's federal AI agency proposal",
+      "title": "Sam Altman calls for a new US federal agency to lead AI safety",
+      "org": "OpenAI",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "Sam Altman",
+        "OpenAI",
+        "GPT",
+        "US federal government"
+      ],
+      "tags": [
+        "Policy",
+        "US",
+        "Proposal"
+      ],
+      "relevance": 38.2,
+      "summary": "OpenAI CEO Sam Altman has proposed a new US federal agency to lead government work on AI safety. It would also be tasked with keeping the technology…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "jade",
+      "date": "2026-12-23",
+      "short_name": "Jade",
+      "title": "Jade: a local-first Markdown workspace for humans and AI agents",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Jade"
+      ],
+      "tags": [
+        "GitHub",
+        "Local-first"
+      ],
+      "relevance": 37.3,
+      "summary": "A local-first Markdown workspace meant to be used by both people and AI agents."
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "ollama-0-40-26",
+      "date": "2026-12-24",
+      "short_name": "Ollama 0.40.26",
+      "title": "Ollama 0.40.26 improves Muse Glimmer tool calling",
+      "org": "Ollama",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Ollama",
+        "Muse Glimmer",
+        "Meta"
+      ],
+      "tags": [
+        "Open source",
+        "Local inference"
+      ],
+      "relevance": 36.5,
+      "summary": "The release brings an improved parser for Muse Glimmer tool calls, including keeping explicit calls to undeclared tools. It also buffers streamed text and…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "noclaim",
+      "date": "2026-12-22",
+      "short_name": "noclaim",
+      "title": "noclaim catches agent replies that claim actions no tool call performed",
+      "org": "estera-ai",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "noclaim",
+        "estera-ai"
+      ],
+      "tags": [
+        "GitHub",
+        "Early project"
+      ],
+      "relevance": 35.2,
+      "summary": "A GitHub project that detects when an LLM agent says an action was done although the tool was never called, and forces the call."
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "agent-leak-scan",
+      "date": "2026-12-23",
+      "short_name": "agent-leak-scan",
+      "title": "Offline scanner checks Cursor and Claude Code logs for leaked secrets",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Cursor",
+        "Claude Code"
+      ],
+      "tags": [
+        "Security",
+        "Offline"
+      ],
+      "relevance": 34.7,
+      "summary": "A tool that scans Cursor and Claude Code logs offline for leaked secrets, described as taking 10 seconds."
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "neon-vs-opus",
+      "date": "2026-12-24",
+      "short_name": "Neon vs. Opus",
+      "title": "Cognition compares Neon with Opus on qualities it says benchmarks miss",
+      "org": "Cognition",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "Cognition",
+        "Devin",
+        "Neon",
+        "Claude"
+      ],
+      "tags": [
+        "Vendor's figures",
+        "Evaluation"
+      ],
+      "relevance": 34.7,
+      "summary": "A post on the Devin site compares Neon with Opus, reporting measurements of aspects that, according to its title, benchmarks cannot show."
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "miniskydive",
+      "date": "2026-12-23",
+      "short_name": "MiniSkydive",
+      "title": "MiniSkydive explores open full-duplex agents for real-time computer use",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "MiniSkydive",
+        "MiniCPM-o 4.5"
+      ],
+      "tags": [
+        "Paper",
+        "Computer use"
+      ],
+      "relevance": 34.3,
+      "summary": "The paper argues that open-source computer-use agents are still turn-based and reliant on heavyweight reasoning, so they miss real-time requirements. It…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "rust-vs-optimized-cuda",
+      "date": "2026-12-23",
+      "short_name": "Rust vs. optimized CUDA",
+      "title": "VectorWare post reports ordinary Rust beating optimized CUDA",
+      "org": "VectorWare",
+      "type": "source",
+      "horizon": "H2",
+      "entities": [
+        "VectorWare",
+        "Rust",
+        "CUDA"
+      ],
+      "tags": [
+        "Vendor's figures",
+        "GPU programming"
+      ],
+      "relevance": 34.1,
+      "summary": "A VectorWare blog post says ordinary Rust code can outperform optimized CUDA."
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "posttrainbench-pro",
+      "date": "2026-12-23",
+      "short_name": "PostTrainBench-Pro",
+      "title": "PostTrainBench-Pro tests how well AI agents can post-train models on a limited compute budget",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "PostTrainBench-Pro"
+      ],
+      "tags": [
+        "Paper",
+        "Benchmark",
+        "Agentic post-training"
+      ],
+      "relevance": 32.8,
+      "summary": "This benchmark asks whether agents can raise a model's abilities through post-training when compute is controlled. Its authors fault earlier tests for…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "tinyasr",
+      "date": "2026-12-24",
+      "short_name": "TinyASR",
+      "title": "Telegram publishes TinyASR, small speech recognition models for 75 languages",
+      "org": "Telegram",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Telegram",
+        "TinyASR"
+      ],
+      "tags": [
+        "Open weights",
+        "On-device",
+        "Vendor's figures"
+      ],
+      "relevance": 32.5,
+      "summary": "A lightweight speech recognition library with quantized INT4 models and float32 checkpoints covering 75 languages. Each model is a download of about 30–38…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "hermes-inlay",
+      "date": "2026-12-23",
+      "short_name": "Hermes Inlay",
+      "title": "Hermes Inlay adds visual elements to Hermes Desktop chat answers",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Hermes Desktop",
+        "Hermes Inlay"
+      ],
+      "tags": [
+        "Open source",
+        "Plugin",
+        "Early project"
+      ],
+      "relevance": 32.1,
+      "summary": "An add-on for the Hermes Desktop app that lets responses in a conversation include visuals such as graphs and data tables, along with key figures and small…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "lumind",
+      "date": "2026-12-23",
+      "short_name": "lumind",
+      "title": "lumind: inspectable, budgeted memory for AI agents",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "lumind",
+        "Model Context Protocol"
+      ],
+      "tags": [
+        "Open source",
+        "MCP",
+        "Early project"
+      ],
+      "relevance": 32.1,
+      "summary": "A local-first TypeScript project for agent memory, with a ledger, a context compiler that produces a manifest, and an MCP server."
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "workx",
+      "date": "2026-12-23",
+      "short_name": "WorkX",
+      "title": "WorkX paper targets a private, cost-efficient desktop AI assistant",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "WorkX"
+      ],
+      "tags": [
+        "Paper",
+        "On-device"
+      ],
+      "relevance": 32.1,
+      "summary": "The paper addresses privacy and inference-cost concerns over desktop agents that rely on the cloud. It notes that on-device models can now handle many desktop…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "bento",
+      "date": "2026-12-22",
+      "short_name": "Bento",
+      "title": "Bento: an IDE for backend developers doing agentic coding, built in Go",
+      "org": "Three Dots Labs",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Bento",
+        "Three Dots Labs"
+      ],
+      "tags": [
+        "New launch",
+        "IDE"
+      ],
+      "relevance": 31.8,
+      "summary": "A new IDE that aims to let backend developers do all their work in one window. Its makers see legacy IDEs as weak on agent integration and newer tools as…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "decentralized-agent-swarms",
+      "date": "2026-12-23",
+      "short_name": "Decentralized Agent Swarms",
+      "title": "Study examines how decentralized agent swarms communicate and coordinate",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [],
+      "tags": [
+        "Paper",
+        "Multi-agent"
+      ],
+      "relevance": 31.5,
+      "summary": "The paper systematically separates design choices in agent swarms to find when they outperform single agents and what makes collaboration effective."
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "shelp",
+      "date": "2026-12-23",
+      "short_name": "Shelp",
+      "title": "Shelp: an open-source AI terminal assistant that runs on CPU",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Shelp"
+      ],
+      "tags": [
+        "Open source",
+        "Runs on CPU"
+      ],
+      "relevance": 30.6,
+      "summary": "An open-source AI assistant for the terminal that runs on a CPU."
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "nested-moe",
+      "date": "2026-12-23",
+      "short_name": "Nested-MoE",
+      "title": "Nested-MoE derives a model family for different memory budgets from one MoE",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Nested-MoE"
+      ],
+      "tags": [
+        "Paper",
+        "Inference efficiency"
+      ],
+      "relevance": 29.3,
+      "summary": "The paper addresses a limit of Mixture-of-Experts models: all routed experts stay in memory, so one checkpoint cannot suit diverse memory budgets. It proposes…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "feweroc",
+      "date": "2026-12-24",
+      "short_name": "FewerOC",
+      "title": "FewerOC: a token-saving plugin for OpenCode",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "FewerOC",
+        "OpenCode"
+      ],
+      "tags": [
+        "Plugin",
+        "Early project"
+      ],
+      "relevance": 29.1,
+      "summary": "A plugin for OpenCode aimed at token economy."
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "agreement-is-not-alignment",
+      "date": "2026-12-23",
+      "short_name": "Agreement Is Not Alignment",
+      "title": "Study: LLM judges agreeing with each other may not mean they match humans",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "LLM judges"
+      ],
+      "tags": [
+        "Paper",
+        "Evaluation"
+      ],
+      "relevance": 28.3,
+      "summary": "Across seven benchmarks covering chatbot preferences, summarization and machine translation, the authors find that six LLM judges agree more with one another…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "singularity-record",
+      "date": "2026-12-23",
+      "short_name": "Singularity Record",
+      "title": "Singularity Record logs AI outages, breaches, CVEs and capability news from 170+ sources",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "Singularity Record"
+      ],
+      "tags": [
+        "Web portal",
+        "Independent project"
+      ],
+      "relevance": 28.0,
+      "summary": "An independent portal that pulls from more than 170 sources every 15 minutes to track the pace of frontier AI and its social strain, including outages…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "simon",
+      "date": "2026-12-23",
+      "short_name": "SIMON",
+      "title": "SIMON uses coding agents to synthesize and refine humanoid robot motion",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "SIMON"
+      ],
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "relevance": 27.7,
+      "summary": "A paper on humanoid robot learning in which coding agents use reasoning, tools and continual learning to improve motion synthesis on their own. One premise is…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "opencode-context-panel",
+      "date": "2026-12-22",
+      "short_name": "opencode-context-panel",
+      "title": "A context and performance panel for OpenCode Desktop",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "OpenCode"
+      ],
+      "tags": [
+        "Open source",
+        "Early project"
+      ],
+      "relevance": 26.3,
+      "summary": "An add-on for OpenCode Desktop that breaks down context by category, offers adjustable auto-compaction and shows performance statistics."
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "aurorua",
+      "date": "2026-12-23",
+      "short_name": "AuroRUA",
+      "title": "AuroRUA: training vision-language models into open-source robot-use agents",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "AuroRUA"
+      ],
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "relevance": 26.2,
+      "summary": "The paper presents AuroRUA, a robot-use agent trained with a harness and reflective fine-tuning. It addresses how to build an open-source counterpart to…"
+    },
+    {
+      "edition_id": "2026-12-24",
+      "id": "deepseek-harness-pojia",
+      "date": "2026-12-23",
+      "short_name": "deepseek-harness-pojia",
+      "title": "A jailbreak plugin for DeepSeek Harness appears on GitHub",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "DeepSeek",
+        "DeepSeek Harness"
+      ],
+      "tags": [
+        "Jailbreak",
+        "Self-tested",
+        "Chinese-language"
+      ],
+      "relevance": 26.1,
+      "summary": "A plugin of prompt rules and presets meant to jailbreak DeepSeek Harness on web and desktop, with one-click install and removal. Its author reports a 100%…"
+    },
     {
       "edition_id": "2026-12-23",
       "id": "intellect-4",
