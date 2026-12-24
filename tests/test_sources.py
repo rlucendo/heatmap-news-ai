@@ -109,6 +109,28 @@ def test_rss_fetch_asks_for_the_endpoint():
     assert client.requested == ["https://example.com/feed/"]
 
 
+@pytest.mark.parametrize(
+    ("stamp", "end", "expected"),
+    [
+        # Only the day: seen that evening, and seen the morning after.
+        ("Mon, 21 Dec 2026 00:00:00 GMT", (21, 19), datetime(2026, 12, 21, 19, tzinfo=UTC)),
+        ("Mon, 21 Dec 2026 00:00:00 GMT", (22, 7), datetime(2026, 12, 21, 22, 59, 59, tzinfo=UTC)),
+        # With its time, or dated in the future.
+        ("Mon, 21 Dec 2026 14:00:00 GMT", (21, 19), datetime(2026, 12, 21, 14, tzinfo=UTC)),
+        ("Wed, 23 Dec 2026 00:00:00 GMT", (22, 7), datetime(2026, 12, 23, tzinfo=UTC)),
+    ],
+)
+def test_an_rss_entry_that_only_gives_its_day_is_not_lost(tmp_path, stamp, end, expected):
+    feed = tmp_path / "feed.xml"
+    feed.write_text(
+        '<rss version="2.0"><channel><title>Feed</title><item><title>A post</title>'
+        f"<link>https://example.com/post</link><pubDate>{stamp}</pubDate></item></channel></rss>"
+    )
+    window = FetchWindow(datetime(2026, 12, 21, 12, tzinfo=UTC), datetime(2026, 12, *end, tzinfo=UTC))
+    [item] = rss.fetch(_source("Feed", "rss", "https://example.com/feed/"), FixtureClient(feed), window)
+    assert item.published == expected
+
+
 @pytest.mark.parametrize("body", [b"", b"not a feed at all", b"<html><body>Login</body></html>"])
 def test_invalid_feed_is_a_source_error(body):
     with pytest.raises(SourceError):

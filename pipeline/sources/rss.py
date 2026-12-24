@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import calendar
-from datetime import UTC, datetime
+from dataclasses import replace
+from datetime import UTC, datetime, time
+from zoneinfo import ZoneInfo
 
 import feedparser
 
@@ -12,10 +14,13 @@ from pipeline.models import RawItem
 from pipeline.sources import FetchWindow, SourceConfig
 
 ACCEPT = "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, */*;q=0.5"
+# The day of an entry ends where editions are dated.
+EDITION_TZ = ZoneInfo("Europe/Madrid")
 
 
 def fetch(source: SourceConfig, http: HttpGetter, window: FetchWindow) -> list[RawItem]:
-    return parse(http.get(source.endpoint, headers={"Accept": ACCEPT}))
+    items = parse(http.get(source.endpoint, headers={"Accept": ACCEPT}))
+    return [replace(item, published=_when(item.published, window)) for item in items]
 
 
 def parse(body: bytes) -> list[RawItem]:
@@ -43,6 +48,18 @@ def parse(body: bytes) -> list[RawItem]:
             )
         )
     return items
+
+
+def _when(published: datetime | None, window: FetchWindow) -> datetime | None:
+    """The time of an entry. One at midnight only says its day, as some of OpenAI do.
+
+    It can come out at any time of that day, when its midnight is already out of the window.
+    So it counts from the end of its day or, until then, as if it had just come out.
+    """
+    if published is None or published.time() != time.min or published > window.end:
+        return published
+    end_of_day = datetime.combine(published.date(), time(23, 59, 59), EDITION_TZ).astimezone(UTC)
+    return min(end_of_day, window.end)
 
 
 def _entry_date(entry) -> datetime | None:
