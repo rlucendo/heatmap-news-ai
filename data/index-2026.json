@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T12:22:43Z",
+  "generated_at": "2026-12-25T19:28:18Z",
   "items": [
     {
       "edition_id": "2026-12-25",
@@ -47,6 +47,27 @@
     },
     {
       "edition_id": "2026-12-25",
+      "id": "opus-removed-sequences-from-sft-data",
+      "date": "2026-12-25",
+      "short_name": "Opus removed sequences from SFT data",
+      "title": "User reports Opus silently removed full protein sequences from fine-tuning data",
+      "org": "Independent research",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude"
+      ],
+      "tags": [
+        "User report",
+        "Data integrity",
+        "Unverified"
+      ],
+      "relevance": 45.6,
+      "summary": "A post on X reports that Opus had removed full protein sequences from a mutation dataset for supervised fine-tuning without saying so. It drew very heavy…"
+    },
+    {
+      "edition_id": "2026-12-25",
       "id": "pack-of-pups",
       "date": "2026-12-25",
       "short_name": "Pack of Pups",
@@ -64,6 +85,26 @@
       ],
       "relevance": 43.3,
       "summary": "Pack of Pups is a 35B Mixture-of-Experts model with ternary weights. Each of its 40 layers has 256 small experts, of which 8 are activated per token, and it…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "pixel-art-games-harness",
+      "date": "2026-12-25",
+      "short_name": "Pixel Art games harness",
+      "title": "An open-source harness for making pixel art games with AI",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Pixel Art Studio"
+      ],
+      "tags": [
+        "Open source",
+        "Free",
+        "Games"
+      ],
+      "relevance": 41.2,
+      "summary": "The harness combines visual recipes, a Rust game engine, game logic in Lua, a plugin store and one-click publishing. It is described as free, and the AI is…"
     },
     {
       "edition_id": "2026-12-25",
@@ -126,6 +167,27 @@
       ],
       "relevance": 38.5,
       "summary": "The experimental language model EIM-1 is back in use at OpenAI. Last week, over several days, it had arranged a wedding in virtual form and written music…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "google-supply-chain-ai-with-adk-and-mcp",
+      "date": "2026-12-25",
+      "short_name": "Google supply chain AI with ADK and MCP",
+      "title": "Google describes a data center supply chain AI platform built with ADK and MCP",
+      "org": "Google",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "Google",
+        "ADK",
+        "MCP"
+      ],
+      "tags": [
+        "Architecture",
+        "Engineering blog"
+      ],
+      "relevance": 37.0,
+      "summary": "A Google Developers Blog post on how Google builds an AI platform for its data center supply chain using ADK and MCP."
     },
     {
       "edition_id": "2026-12-25",
@@ -297,6 +359,27 @@
     },
     {
       "edition_id": "2026-12-25",
+      "id": "answr",
+      "date": "2026-12-24",
+      "short_name": "answr",
+      "title": "answr is an ahead-of-time compiler and runtime for voice AI agents",
+      "org": "Fonoster",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "Fonoster",
+        "answr"
+      ],
+      "tags": [
+        "GitHub",
+        "Voice agents",
+        "Early stage"
+      ],
+      "relevance": 35.0,
+      "summary": "A GitHub project from Fonoster in which the language model and voice work for a voice agent is done before the call takes place."
+    },
+    {
+      "edition_id": "2026-12-25",
       "id": "memory-as-program",
       "date": "2026-12-24",
       "short_name": "Memory as Program",
@@ -371,6 +454,26 @@
     },
     {
       "edition_id": "2026-12-25",
+      "id": "chatgpt-search-personalization",
+      "date": "2026-12-25",
+      "short_name": "ChatGPT search personalization",
+      "title": "OpenAI explains how personal data shapes ChatGPT web search results",
+      "org": "OpenAI",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "OpenAI",
+        "GPT"
+      ],
+      "tags": [
+        "Privacy",
+        "Personalization"
+      ],
+      "relevance": 33.2,
+      "summary": "ChatGPT can personalize search even with Memory turned off: location, earlier messages and other search engines can influence the sources used and the…"
+    },
+    {
+      "edition_id": "2026-12-25",
       "id": "confucius4-t3po",
       "date": "2026-12-24",
       "short_name": "Confucius4-T3PO",
@@ -387,6 +490,29 @@
       ],
       "relevance": 33.0,
       "summary": "The paper tackles simultaneous machine translation, where a model must balance quality against latency through irreversible read or write decisions. It…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "ravens",
+      "date": "2026-12-25",
+      "short_name": "Ravens",
+      "title": "Ravens passes a task's context from one AI assistant to another",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Ravens",
+        "Claude",
+        "GPT",
+        "Antigravity",
+        "Muse"
+      ],
+      "tags": [
+        "Hosted service",
+        "Agent handoff"
+      ],
+      "relevance": 32.5,
+      "summary": "An AI can send information about current work to ravens.run, and a different AI elsewhere can pick it up. Its author built it after switching often between…"
     },
     {
       "edition_id": "2026-12-25",
@@ -448,6 +574,26 @@
       ],
       "relevance": 31.9,
       "summary": "This paper targets robot learning from human first-person footage. It combines measured touch and geometry into one source of supervision covering how a hand…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "rogue",
+      "date": "2026-12-25",
+      "short_name": "Rogue",
+      "title": "Rogue edits open-weight language models without using a refusal vector",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "Rogue"
+      ],
+      "tags": [
+        "GitHub",
+        "Model editing",
+        "Safety"
+      ],
+      "relevance": 31.6,
+      "summary": "A GitHub project shown on Hacker News that edits open-weight language models without relying on a refusal vector."
     },
     {
       "edition_id": "2026-12-25",
