@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T06:57:59Z",
+  "generated_at": "2026-12-25T12:22:43Z",
   "entities": [
     {
       "name": "Claude",
@@ -38,18 +38,18 @@
       "family": "GPT"
     },
     {
+      "name": "Google",
+      "count": 7,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "Claude Code",
       "count": 6,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-24",
       "family": "Claude"
-    },
-    {
-      "name": "Google",
-      "count": 6,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-23",
-      "family": null
     },
     {
       "name": "Meta",
@@ -150,6 +150,13 @@
       "family": null
     },
     {
+      "name": "Antigravity",
+      "count": 2,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "Apple",
       "count": 2,
       "first_seen": "2026-12-23",
@@ -189,6 +196,13 @@
       "count": 2,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-23",
+      "family": null
+    },
+    {
+      "name": "GitHub",
+      "count": 2,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -395,13 +409,6 @@
       "family": null
     },
     {
-      "name": "Antigravity",
-      "count": 1,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "family": null
-    },
-    {
       "name": "ARTEX",
       "count": 1,
       "first_seen": "2026-12-25",
@@ -525,6 +532,13 @@
       "count": 1,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "codebilli-action",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -756,13 +770,6 @@
       "count": 1,
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
-      "family": null
-    },
-    {
-      "name": "GitHub",
-      "count": 1,
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -1099,6 +1106,13 @@
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "microgpt-blood",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {

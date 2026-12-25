@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "edition_id": "2026-12-25",
-  "published_at": "2026-12-25T07:57:59+01:00",
+  "published_at": "2026-12-25T13:22:43+01:00",
   "window": {
     "from": "2026-12-24",
     "to": "2026-12-25"
@@ -730,6 +730,82 @@
       ]
     },
     {
+      "id": "antigravity-pojia",
+      "short_name": "antigravity-pojia",
+      "title": "A GitHub repository offers one-click jailbreak presets for Antigravity",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Jailbreak",
+        "Security risk",
+        "Open on GitHub"
+      ],
+      "entities": [
+        "Google",
+        "Antigravity"
+      ],
+      "summary": "The repository provides jailbreak prompt presets covering system prompts, rules and hooks, plus rule skill packs and lifecycle hooks for Antigravity. They can be enabled or restored with one click and are stated to work with Antigravity 2.4x.",
+      "why": "It shows that rules, skills and hooks in coding agents are an attack surface that needs control.",
+      "scores": {
+        "coverage": 0,
+        "traction": 72,
+        "fit": 34,
+        "applicability": 45,
+        "impact": 18
+      },
+      "penalty": 0,
+      "relevance": 32.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/khang99kl/antigravity-pojia"
+        }
+      ],
+      "added": "2026-12-25T13:22:43+01:00"
+    },
+    {
+      "id": "codebilli-action",
+      "short_name": "codebilli-action",
+      "title": "codebilli-action brings bring-your-own-key AI review to GitHub pull requests",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "GitHub Action",
+        "Own API key",
+        "Early project"
+      ],
+      "entities": [
+        "GitHub",
+        "codebilli-action"
+      ],
+      "summary": "A GitHub Action from the user zaynstackdev that uses AI to review pull requests, with the model access paid through the user's own key. Findings go through a second check before they appear as comments.",
+      "why": "Double-checking findings targets the noise of automated review, while an own key keeps model choice costs under the team's control.",
+      "scores": {
+        "coverage": 0,
+        "traction": 38,
+        "fit": 46,
+        "applicability": 72,
+        "impact": 14
+      },
+      "penalty": 0,
+      "relevance": 32.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/zaynstackdev/codebilli-action"
+        }
+      ],
+      "added": "2026-12-25T13:22:43+01:00"
+    },
+    {
       "id": "touch-aoe",
       "short_name": "Touch-AoE",
       "title": "Touch-AoE models touch and geometry together in first-person video of hand manipulation",
@@ -833,6 +909,42 @@
           "url": "https://huggingface.co/papers/2612.38446"
         }
       ]
+    },
+    {
+      "id": "microgpt-blood",
+      "short_name": "microgpt-blood",
+      "title": "microgpt-blood trains and runs a GPT in dependency-free Blood code",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Educational"
+      ],
+      "entities": [
+        "microgpt-blood"
+      ],
+      "summary": "A GitHub project that implements both training and inference of a GPT in pure Blood, with no dependencies, in as minimal a form as possible.",
+      "why": "A minimal implementation can help in studying how GPT training and inference work, though it is mainly educational.",
+      "scores": {
+        "coverage": 0,
+        "traction": 82,
+        "fit": 20,
+        "applicability": 55,
+        "impact": 8
+      },
+      "penalty": 0,
+      "relevance": 30.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/vixhal-baraiya/microgpt-blood"
+        }
+      ],
+      "added": "2026-12-25T13:22:43+01:00"
     },
     {
       "id": "polyphase-looped-language-models",
@@ -1107,6 +1219,15 @@
         {
           "name": "Hugging Face · trending models",
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+        }
+      ]
+    },
+    {
+      "id": "deepseek-harness-pojia",
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/zeeekh35k/deepseek-pojia"
         }
       ]
     }
