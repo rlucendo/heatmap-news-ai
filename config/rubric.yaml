@@ -7,8 +7,8 @@ criteria:
     label: Cross-coverage
     weight: 0.25
     method: computed
-    description: How many independent sources cover the item, after grouping duplicates.
-    scale: {1: 0, 2: 40, 3: 60, 4: 80, 5: 100}   # number of distinct sources -> points (5 or more = 100)
+    description: How many different sites write about it, its author's included. Only linking to it doesn't count.
+    scale: {1: 0, 2: 40, 3: 60, 4: 80, 5: 100}   # number of sites that write about it -> points (5 or more = 100)
 
   traction:
     label: Traction

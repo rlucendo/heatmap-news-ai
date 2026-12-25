@@ -226,7 +226,10 @@ def test_group_command_after_a_dry_run_fetch(tmp_path, capsys):
         "example/tool-tracer",
         "Example Cloud cuts inference prices for open models & adds EU regions",
     }
-    assert all(c["coverage"] == 40 for c in grouped.values())
+    # The other two are the same link, found in two sources: only one site writes about them.
+    assert {title: c["coverage"] for title, c in grouped.items() if c["coverage"]} == {
+        "Example Cloud cuts inference prices for open models & adds EU regions": 40
+    }
     assert len(result["doubtful"]) == 1
     assert "19 items → 16 clusters, 3 with duplicates, 1 doubtful pairs" in capsys.readouterr().out
 
@@ -237,7 +240,7 @@ def test_group_command_writes_a_summary(tmp_path):
     assert cli.main(["group", "--out", str(tmp_path), "--summary", str(summary)]) == 0
     text = summary.read_text(encoding="utf-8")
     assert "19 items → 16 clusters, 3 with duplicates, 1 doubtful pairs" in text
-    assert "| 2 | Hacker News, TechCrunch | 40 |" in text
+    assert "| 2 | Simon Willison's Weblog, TechCrunch | 40 |" in text
     assert (
         "| 0.69 | New benchmark tests web agents on long tasks | A Benchmark for Long-Horizon Web Agents |"
         in text

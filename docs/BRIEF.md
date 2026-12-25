@@ -28,7 +28,7 @@ GitHub Actions (08:00, 13:30 and 20:30, Europe/Madrid)
        2. normalize   canonical URL, date, source, title, short excerpt
        3. window      only what was published since the previous edition
        4. dedupe      group duplicates (URL + title similarity + LLM confirmation in doubtful cases)
-       5. signals     coverage (number of sources per group) and traction (percentiles per source)
+       5. signals     coverage (number of sites that write about it) and traction (percentiles per source)
        6. enrich      Claude: type, horizon, entities, summary, why it matters, fit, applicability, impact, penalty
        7. score       relevance according to config/rubric.yaml
        8. build       data/editions/YYYY-MM-DD.json, data/index-YYYY.json, data/entities.json
@@ -114,7 +114,11 @@ Entities (`data/entities.json`, schema in `schemas/entities.schema.json`): every
 - `python -m pipeline group` reads `out/fetch/items.json` and writes `out/group/clusters.json`: one cluster per piece of news, with its items, outlets, coverage and traction, plus the doubtful pairs.
 - Two items are grouped when their links match once the variants are removed (`www.`, AMP pages, a final slash, the order of the query), when one is the Hacker News discussion of the other, or when their titles are very similar and they were published less than 48 hours apart. Title similarity is the mean of the word overlap and of how much of the shorter title is in the longer one, ignoring stopwords. At 0.75 or more the items merge. Between 0.5 and 0.75 they stay apart and are listed as a doubtful pair, for the LLM to confirm in the enrichment step. Titles with fewer than three meaningful words need 0.9 to merge.
 - The cluster's title and link come from its lead item: the article rather than a discussion of it, from the highest-weighted source, the earliest on a tie. Cluster ids (`c-` plus a hash of the lead link) are stable between steps.
-- Coverage counts distinct outlets (the part of the source name before " · ", so Hacker News' two feeds count once) and maps them through the rubric scale.
+- Coverage counts how many different sites write about the story, and maps them through the rubric scale (`writers` in `signals.py`). It looks at where the links lead, not at who found them:
+  - Hacker News and Techmeme don't count for linking. An article of TechCrunch that is also there has one writer, and two articles found there have two.
+  - A project, a model or a paper (GitHub, Hugging Face, arXiv) is the word of its author: all of them count once, and not at all if the author's own site is there too. The site is recognized by the name of the account (`mistralai`, `mistral.ai`), so a site with another name counts apart.
+  - A message on a social network (X, Reddit, LinkedIn…) never adds anything.
+  - Two outlets count as two even if one quotes the other. Coverage measures how many decided to tell the story, not how many confirmed it.
 - Traction is the percentile of each item's attention signal (Hacker News points, GitHub stars per day, Hugging Face upvotes or trending score) among the items of the same source in that run; a cluster takes its highest.
 - **The stories that come from other sources are looked up on Hacker News** (`attention.py`). One request brings the posts of the last 4 days with at least 20 points, some 300 (`attention` in `config/pipeline.yaml`). A post with the same link as a story gives it its percentile among them. A post that shares uncommon words with its titles is only a candidate: Claude says which ones are about the same news when it scores the story, without seeing their points.
 - No cluster gets less than the rubric's `unnoticed` value (30), which is what a story gets when it was looked up and nobody noticed it. If Hacker News doesn't answer, these stories get the `neutral` value (50).
