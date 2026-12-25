@@ -392,9 +392,10 @@ def test_readers_only_see_the_final_answers_of_the_best_items(rubric):
 
 
 def test_items_of_one_story_are_merged_and_measured_again(rubric):
+    decoder = _item(2, source="The Decoder", source_weight=3, url="https://decoder.example/story-2")
     clusters = [
         Cluster(id="c-001", items=[_item(1)], outlets=["TechCrunch"]),
-        Cluster(id="c-002", items=[_item(2, source="The Decoder", source_weight=3)], outlets=["The Decoder"]),
+        Cluster(id="c-002", items=[decoder], outlets=["The Decoder"]),
         Cluster(id="c-003", items=[_item(3)], outlets=["TechCrunch"]),
     ]
     client, messages = _scripted(_two_stages(groups=[["c-001", "c-002"]]), finalists=10)
@@ -503,7 +504,8 @@ def test_enrich_command_dry_run(tmp_path, monkeypatch, capsys):
     assert {model: usage["requests"] for model, usage in result["usage"].items()} == {HAIKU: 1, SONNET: 3}
     assert 0 < result["cost_usd"] <= result["forecast"]["cost_usd"]
     item = next(i for i in result["items"] if i["short_name"] == "Example Labs Coder Small")
-    assert item["penalty"] == 10 and item["scores"]["coverage"] == 40
+    # TechCrunch and Hacker News bring the same link, so its coverage is 0.
+    assert item["penalty"] == 10 and item["scores"]["coverage"] == 0
     assert "14 in scope, 1 off-topic, 0 already published, 0 failed, 1 stories merged" in summary.read_text(
         encoding="utf-8"
     )

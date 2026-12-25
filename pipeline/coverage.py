@@ -13,7 +13,7 @@ from __future__ import annotations
 from typing import Any
 
 from pipeline.score import relevance
-from pipeline.signals import coverage_score, outlet
+from pipeline.signals import coverage_score, writers
 
 MAX_SOURCES = 20
 
@@ -44,8 +44,8 @@ def add_sources(
     item["sources"] = _joined(item["sources"], new)
     item["cluster_size"] += len(new)
     scale = {int(k): int(v) for k, v in rubric["criteria"]["coverage"]["scale"].items()}
-    outlets = {outlet(source["name"]) for source in item["sources"]}
-    coverage = max(item["scores"]["coverage"], coverage_score(len(outlets), scale))
+    count = writers(source["url"] for source in item["sources"])
+    coverage = max(item["scores"]["coverage"], coverage_score(count, scale))
     item["scores"] = {**item["scores"], "coverage": coverage}
     item["relevance"] = relevance(item["scores"], weights, item["penalty"])
 
