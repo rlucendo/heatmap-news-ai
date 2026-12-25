@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T19:29:26Z",
+  "generated_at": "2026-12-25T06:57:59Z",
   "entities": [
     {
       "name": "Claude",
@@ -18,9 +18,9 @@
     },
     {
       "name": "OpenAI",
-      "count": 10,
+      "count": 11,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -32,9 +32,9 @@
     },
     {
       "name": "GPT",
-      "count": 7,
+      "count": 8,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
       "family": "GPT"
     },
     {
@@ -52,6 +52,13 @@
       "family": null
     },
     {
+      "name": "Meta",
+      "count": 6,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "Amazon Bedrock AgentCore",
       "count": 5,
       "first_seen": "2026-12-22",
@@ -64,13 +71,6 @@
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-24",
       "family": "DeepSeek"
-    },
-    {
-      "name": "Meta",
-      "count": 5,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-24",
-      "family": null
     },
     {
       "name": "Microsoft",
@@ -120,6 +120,13 @@
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-21",
       "family": "Gemini"
+    },
+    {
+      "name": "MCP",
+      "count": 3,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-25",
+      "family": null
     },
     {
       "name": "OpenCode",
@@ -185,6 +192,13 @@
       "family": null
     },
     {
+      "name": "GitHub Copilot",
+      "count": 2,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "GPT-Ada",
       "count": 2,
       "first_seen": "2026-12-22",
@@ -213,10 +227,10 @@
       "family": null
     },
     {
-      "name": "MCP",
+      "name": "LoyalAI",
       "count": 2,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-23",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -246,6 +260,13 @@
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-24",
       "family": null
+    },
+    {
+      "name": "Muse",
+      "count": 2,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-25",
+      "family": "Muse"
     },
     {
       "name": "Ollama",
@@ -301,6 +322,13 @@
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "Agent-Venus",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -371,6 +399,13 @@
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "ARTEX",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -500,6 +535,13 @@
       "family": null
     },
     {
+      "name": "Confucius4-T3PO",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "CopilotKit",
       "count": 1,
       "first_seen": "2026-12-21",
@@ -591,6 +633,20 @@
       "family": null
     },
     {
+      "name": "EIM-1",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
+      "name": "EmbodiGrade",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "Enterprise Signals",
       "count": 1,
       "first_seen": "2026-12-21",
@@ -602,6 +658,13 @@
       "count": 1,
       "first_seen": "2026-12-24",
       "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
+      "name": "fast-prompt-guard",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -696,10 +759,10 @@
       "family": null
     },
     {
-      "name": "GitHub Copilot",
+      "name": "GitHub",
       "count": 1,
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -787,10 +850,31 @@
       "family": null
     },
     {
+      "name": "Hy",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
+      "name": "Hy4.1 flash",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "Ichnia",
       "count": 1,
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
+      "family": null
+    },
+    {
+      "name": "Imagining",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -843,10 +927,24 @@
       "family": null
     },
     {
+      "name": "JetBrains",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "Jetson Orin Nano",
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "JevBot",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -906,6 +1004,13 @@
       "family": null
     },
     {
+      "name": "LiveGeneBench",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "llama.cpp",
       "count": 1,
       "first_seen": "2026-12-23",
@@ -924,6 +1029,13 @@
       "count": 1,
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
+      "family": null
+    },
+    {
+      "name": "Loyal Puli",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -952,6 +1064,13 @@
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "Memor",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -1053,13 +1172,6 @@
       "family": null
     },
     {
-      "name": "Muse",
-      "count": 1,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "family": "Muse"
-    },
-    {
       "name": "Muse Glimmer",
       "count": 1,
       "first_seen": "2026-12-24",
@@ -1109,10 +1221,24 @@
       "family": null
     },
     {
+      "name": "Neuphonic",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "Neutrino-2",
       "count": 1,
       "first_seen": "2026-12-24",
       "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
+      "name": "neutts-mini-1",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -1134,6 +1260,13 @@
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "Oncebitten",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -1186,10 +1319,24 @@
       "family": null
     },
     {
+      "name": "Pack of Pups",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "Palo Alto Networks",
       "count": 1,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Pangram",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -1232,6 +1379,13 @@
       "count": 1,
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
+      "family": null
+    },
+    {
+      "name": "Polyphase Looped Language Models",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -1354,6 +1508,20 @@
       "family": null
     },
     {
+      "name": "See2Work",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
+      "name": "Session Master Kit",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "Shelp",
       "count": 1,
       "first_seen": "2026-12-24",
@@ -1403,6 +1571,13 @@
       "family": null
     },
     {
+      "name": "SOCRadar",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "SpaceX",
       "count": 1,
       "first_seen": "2026-12-21",
@@ -1438,6 +1613,13 @@
       "family": null
     },
     {
+      "name": "Tencent",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "The Hitchhiker's Guide to Agentic AI",
       "count": 1,
       "first_seen": "2026-12-23",
@@ -1470,6 +1652,13 @@
       "count": 1,
       "first_seen": "2026-12-24",
       "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
+      "name": "Touch-AoE",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -1522,6 +1711,13 @@
       "family": null
     },
     {
+      "name": "vivut-tts",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "vLLM",
       "count": 1,
       "first_seen": "2026-12-23",
@@ -1536,6 +1732,13 @@
       "family": null
     },
     {
+      "name": "WebsiteBench",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "weight-xray",
       "count": 1,
       "first_seen": "2026-12-23",
@@ -1543,10 +1746,24 @@
       "family": null
     },
     {
+      "name": "WorkBuddy",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
       "name": "WorkX",
       "count": 1,
       "first_seen": "2026-12-24",
       "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
+      "name": "WorldRUA",
+      "count": 1,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
       "family": null
     },
     {
@@ -1612,7 +1829,7 @@
         "Dots",
         "GPT-Live"
       ],
-      "count": 10
+      "count": 11
     },
     {
       "name": "Gemini",
@@ -1634,7 +1851,7 @@
         "Muse Glimmer",
         "Llama"
       ],
-      "count": 4
+      "count": 5
     },
     {
       "name": "Mistral",

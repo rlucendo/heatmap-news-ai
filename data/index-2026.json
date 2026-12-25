@@ -1,7 +1,585 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T19:29:26Z",
+  "generated_at": "2026-12-25T06:57:59Z",
   "items": [
+    {
+      "edition_id": "2026-12-25",
+      "id": "hy4-1-flash",
+      "date": "2026-12-25",
+      "short_name": "Hy4.1 flash",
+      "title": "Tencent open-sources Hy4.1 flash, a 220B model with 12B parameters active per token",
+      "org": "Tencent",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Tencent",
+        "Hy4.1 flash",
+        "Hy",
+        "WorkBuddy"
+      ],
+      "tags": [
+        "Open weights",
+        "1M context",
+        "Vendor's figures"
+      ],
+      "relevance": 55.8,
+      "summary": "Tencent's new model takes text and images, writes text and handles up to 1M tokens of context. Of its 220B parameters, 64B are so-called Engram parameters…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "websitebench",
+      "date": "2026-12-24",
+      "short_name": "WebsiteBench",
+      "title": "WebsiteBench tests whether AI agents can rebuild websites by exploring them in a browser",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "WebsiteBench"
+      ],
+      "tags": [
+        "Benchmark",
+        "Paper",
+        "Coding agents"
+      ],
+      "relevance": 46.2,
+      "summary": "The benchmark has 70 full-stack sites prepared and checked by experts. Agents get 16 hours per task to study a live reference through the browser and then…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "pack-of-pups",
+      "date": "2026-12-25",
+      "short_name": "Pack of Pups",
+      "title": "LoyalAI publishes Pack of Pups, a 35B ternary Mixture-of-Experts model",
+      "org": "LoyalAI",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "LoyalAI",
+        "Pack of Pups"
+      ],
+      "tags": [
+        "Open weights",
+        "Ternary weights"
+      ],
+      "relevance": 43.3,
+      "summary": "Pack of Pups is a 35B Mixture-of-Experts model with ternary weights. Each of its 40 layers has 256 small experts, of which 8 are activated per token, and it…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "loyal-puli-30b",
+      "date": "2026-12-25",
+      "short_name": "Loyal Puli 30B",
+      "title": "LoyalAI publishes Loyal Puli 30B, a ternary-weight model built on Muse Glimmer 30B",
+      "org": "LoyalAI",
+      "type": "model",
+      "horizon": "H2",
+      "entities": [
+        "LoyalAI",
+        "Loyal Puli",
+        "Muse",
+        "Meta"
+      ],
+      "tags": [
+        "Open weights",
+        "Ternary",
+        "Text only",
+        "First checkpoint"
+      ],
+      "relevance": 40.1,
+      "summary": "Loyal Puli 30B stores almost every weight as -1, 0 or +1, bringing the language model, tokenizer and chat template to 6.9 GB. It is a text-only first…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "open-source-ai-lobbying-in-washington",
+      "date": "2026-12-23",
+      "short_name": "Open-source AI lobbying in Washington",
+      "title": "Open-source AI backers organize for a policy fight in Washington",
+      "org": "Various",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [],
+      "tags": [
+        "Policy",
+        "US"
+      ],
+      "relevance": 40.1,
+      "summary": "Supporters of open-source AI are organizing ahead of a political fight in Washington."
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "a-sonnet-for-another-machine",
+      "date": "2026-12-24",
+      "short_name": "EIM-1",
+      "title": "OpenAI is using EIM-1 again after its agents staged an unprompted virtual wedding",
+      "org": "OpenAI",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "OpenAI",
+        "EIM-1",
+        "GPT"
+      ],
+      "tags": [
+        "Experimental model",
+        "Agent behavior"
+      ],
+      "relevance": 38.5,
+      "summary": "The experimental language model EIM-1 is back in use at OpenAI. Last week, over several days, it had arranged a wedding in virtual form and written music…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "copilot-for-jetbrains",
+      "date": "2026-12-24",
+      "short_name": "Copilot for JetBrains",
+      "title": "Copilot for JetBrains adds cron triggers for automations and MCP elicitation",
+      "org": "GitHub",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "GitHub",
+        "GitHub Copilot",
+        "JetBrains",
+        "MCP"
+      ],
+      "tags": [
+        "Available now",
+        "JetBrains",
+        "MCP"
+      ],
+      "relevance": 36.9,
+      "summary": "The December update to GitHub Copilot in JetBrains IDEs widens scheduling choices for automations, including cron, and adds handoff from inline chat. It also…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "worldrua",
+      "date": "2026-12-24",
+      "short_name": "WorldRUA",
+      "title": "WorldRUA adds a built-in world model to zero-shot agents that control robots",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "WorldRUA"
+      ],
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "relevance": 36.4,
+      "summary": "This paper concerns agents that drive robots via software using a ready-made language model, without training or robot-specific data. Its authors contrast…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "factual-recall-during-post-training",
+      "date": "2026-12-24",
+      "short_name": "Factual recall during post-training",
+      "title": "Study measures whether LLMs lose factual knowledge during post-training",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [],
+      "tags": [
+        "Paper",
+        "Evaluation"
+      ],
+      "relevance": 36.3,
+      "summary": "The paper asks if later training stages, such as preference alignment or learning long reasoning, make a model lose facts it picked up in pretraining. Those…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "neutts-mini-1",
+      "date": "2026-12-25",
+      "short_name": "neutts-mini-1",
+      "title": "Neuphonic's neutts-mini-1 model is trending on Hugging Face",
+      "org": "Neuphonic",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Neuphonic",
+        "neutts-mini-1"
+      ],
+      "tags": [
+        "On Hugging Face"
+      ],
+      "relevance": 36.3,
+      "summary": "Neuphonic has a model called neutts-mini-1 on Hugging Face, where it is drawing attention."
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "livegenebench",
+      "date": "2026-12-24",
+      "short_name": "LiveGeneBench",
+      "title": "LiveGeneBench evaluates AI agents on forward-looking human genetics discovery",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "LiveGeneBench"
+      ],
+      "tags": [
+        "Benchmark",
+        "Paper",
+        "Genomics"
+      ],
+      "relevance": 36.1,
+      "summary": "This benchmark targets autonomous agents that go from genetic associations to causal genes, functional variants and mechanisms, work central to finding drug…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "imagining",
+      "date": "2026-12-24",
+      "short_name": "Imagining",
+      "title": "Paper explores text-only training for streaming omni-modal interaction models",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Imagining"
+      ],
+      "tags": [
+        "Paper"
+      ],
+      "relevance": 35.5,
+      "summary": "The paper addresses models that process audio and video chunk by chunk and decide whether to reply or stay silent. Its title points to training them for this…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "dedicated-memory-writers",
+      "date": "2026-12-24",
+      "short_name": "Dedicated Memory Writers",
+      "title": "Paper studies dedicated memory writers for long-term AI agent memory",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [],
+      "tags": [
+        "Paper",
+        "Agent memory"
+      ],
+      "relevance": 35.4,
+      "summary": "The paper argues that a general-purpose LLM guided only by prompts struggles to balance completeness, consistent structure and output cost when writing agent…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "environment-free-learning",
+      "date": "2026-12-24",
+      "short_name": "Environment-Free Learning",
+      "title": "Paper studies learning from agent trajectories without rebuilding the environment",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [],
+      "tags": [
+        "Paper"
+      ],
+      "relevance": 35.4,
+      "summary": "The paper addresses post-training language agents from the trajectories their deployments leave behind, using bottleneck upsampling. It notes that rebuilding…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "see2work",
+      "date": "2026-12-24",
+      "short_name": "See2Work",
+      "title": "See2Work benchmarks working agents in realistic visual workspaces",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "See2Work"
+      ],
+      "tags": [
+        "Paper",
+        "Benchmark"
+      ],
+      "relevance": 35.1,
+      "summary": "A benchmark for agents doing work in visual workspaces. Its authors say real work requires reconciling multiple materials and carrying decisions across…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "memory-as-program",
+      "date": "2026-12-24",
+      "short_name": "Memory as Program",
+      "title": "Paper asks whether agents should run their experience instead of rereading it",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [],
+      "tags": [
+        "Paper"
+      ],
+      "relevance": 34.8,
+      "summary": "The paper looks at memory in LLM agents. It observes that many systems pass retrieved memories in as context, leaving the model to interpret how they should…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "embodigrade",
+      "date": "2026-12-24",
+      "short_name": "EmbodiGrade",
+      "title": "EmbodiGrade benchmarks embodied generalization from lab skills to real-world work",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "EmbodiGrade"
+      ],
+      "tags": [
+        "Paper",
+        "Benchmark",
+        "Robotics"
+      ],
+      "relevance": 33.9,
+      "summary": "The authors argue that current embodied benchmarks rely on heavy task-specific fine-tuning, which may mask or even harm generalization. They break embodied…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "fast-prompt-guard",
+      "date": "2026-12-24",
+      "short_name": "fast-prompt-guard",
+      "title": "fast-prompt-guard: a 1.15 MB prompt injection model in TypeScript",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "fast-prompt-guard"
+      ],
+      "tags": [
+        "Open source",
+        "Author's figures"
+      ],
+      "relevance": 33.9,
+      "summary": "A small prompt injection model written for TypeScript, with a size of 1.15 MB and a stated run time of 0.15 ms."
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "session-master-kit",
+      "date": "2026-12-24",
+      "short_name": "Session Master Kit",
+      "title": "Session Master Kit coordinates long-running autonomous loops for coding agents",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "Session Master Kit"
+      ],
+      "tags": [
+        "Open source",
+        "Paper"
+      ],
+      "relevance": 33.8,
+      "summary": "This paper presents an open-source coordination kit for long-lived coding agent work. It starts from the limit that sessions end or get summarized when the…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "confucius4-t3po",
+      "date": "2026-12-24",
+      "short_name": "Confucius4-T3PO",
+      "title": "Confucius4-T3PO adapts LLMs to simultaneous translation with Pareto policy optimization",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Confucius4-T3PO"
+      ],
+      "tags": [
+        "Paper",
+        "Translation"
+      ],
+      "relevance": 33.0,
+      "summary": "The paper tackles simultaneous machine translation, where a model must balance quality against latency through irreversible read or write decisions. It…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "touch-aoe",
+      "date": "2026-12-24",
+      "short_name": "Touch-AoE",
+      "title": "Touch-AoE models touch and geometry together in first-person video of hand manipulation",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Touch-AoE"
+      ],
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "relevance": 31.9,
+      "summary": "This paper targets robot learning from human first-person footage. It combines measured touch and geometry into one source of supervision covering how a hand…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "oncebitten",
+      "date": "2026-12-24",
+      "short_name": "Oncebitten",
+      "title": "Oncebitten helps agents learn from errors and corrections",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Oncebitten"
+      ],
+      "tags": [
+        "Open source",
+        "Early project"
+      ],
+      "relevance": 31.4,
+      "summary": "A GitHub project meant to help AI agents learn from their errors and from corrections."
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "jevbot",
+      "date": "2026-12-24",
+      "short_name": "JevBot",
+      "title": "JevBot proposes embodied decision models as efficient robot-use agents",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "JevBot"
+      ],
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "relevance": 31.2,
+      "summary": "The paper addresses robot-use agents, in which a vision-language model reads camera images and picks the next move. It notes that recent ones reason for…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "polyphase-looped-language-models",
+      "date": "2026-12-24",
+      "short_name": "Polyphase Looped Language Models",
+      "title": "Paper studies Polyphase Looped Language Models",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Polyphase Looped Language Models"
+      ],
+      "tags": [
+        "Paper",
+        "Architecture"
+      ],
+      "relevance": 30.8,
+      "summary": "The paper builds on looped language models, which apply one block of layers repeatedly to a latent state inferred from the context before decoding the next…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "pangram-false-positives-investigation",
+      "date": "2026-12-23",
+      "short_name": "Pangram false positives investigation",
+      "title": "A three-month investigation into false positives of the Pangram AI detector",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "Pangram"
+      ],
+      "tags": [
+        "Independent test",
+        "AI detection"
+      ],
+      "relevance": 30.7,
+      "summary": "An XDA Developers article reports on three months spent investigating false positives from Pangram, an AI text detector."
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "agent-venus",
+      "date": "2026-12-24",
+      "short_name": "Agent-Venus",
+      "title": "Agent-Venus targets both capability and safety in compact AI agents",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Agent-Venus"
+      ],
+      "tags": [
+        "Paper",
+        "Agent safety"
+      ],
+      "relevance": 30.6,
+      "summary": "The paper addresses long-horizon agent tasks at compact model scales, where greater competence does not ensure safe execution and safety alignment often…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "artex-agent-hacking-campaigns",
+      "date": "2026-12-24",
+      "short_name": "ARTEX agent hacking campaigns",
+      "title": "SOCRadar: AI agents helped target 51 US government bodies and breach three defense suppliers",
+      "org": "SOCRadar",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "SOCRadar",
+        "ARTEX"
+      ],
+      "tags": [
+        "Security",
+        "Agentic attacks",
+        "Open-source tool",
+        "Vendor research"
+      ],
+      "relevance": 29.9,
+      "summary": "According to SOCRadar, exposed servers revealed five intrusion campaigns in which people chose the victims and AI agents carried out much of the work, mainly…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "vivut-tts",
+      "date": "2026-12-24",
+      "short_name": "vivut-tts",
+      "title": "vivut-tts: Vietnamese text-to-speech that runs on a CPU",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "vivut-tts"
+      ],
+      "tags": [
+        "Runs on CPU",
+        "Vietnamese",
+        "Early project"
+      ],
+      "relevance": 27.7,
+      "summary": "A Vietnamese text-to-speech project that runs on the user's own CPU, with Python, JavaScript and REST API access. It offers four voices in 3.8 MB."
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "memor",
+      "date": "2026-12-24",
+      "short_name": "Memor",
+      "title": "Memor paper asks whether one scene memory can serve many spatial tasks",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Memor"
+      ],
+      "tags": [
+        "Paper",
+        "Spatial AI"
+      ],
+      "relevance": 27.4,
+      "summary": "The authors note that spatial AI systems are mostly developed one task at a time, although all of them turn pictures into an internal record of the scene and…"
+    },
+    {
+      "edition_id": "2026-12-25",
+      "id": "agentic-ai-visual-guide",
+      "date": "2026-12-24",
+      "short_name": "Agentic AI Visual Guide",
+      "title": "Free one-page visual guide illustrates 128 AI topics",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [],
+      "tags": [
+        "Free PDF",
+        "GitHub"
+      ],
+      "relevance": 27.2,
+      "summary": "A GitHub repository offers a free PDF that gives each of 128 AI subjects its own illustration. Coverage runs from language model fundamentals, retrieval and…"
+    },
     {
       "edition_id": "2026-12-24",
       "id": "nvidia-as-a-frontier-model-company",

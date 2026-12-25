@@ -1,0 +1,1114 @@
+{
+  "schema_version": 3,
+  "edition_id": "2026-12-25",
+  "published_at": "2026-12-25T07:57:59+01:00",
+  "window": {
+    "from": "2026-12-24",
+    "to": "2026-12-25"
+  },
+  "weights": {
+    "coverage": 0.25,
+    "traction": 0.2,
+    "fit": 0.25,
+    "applicability": 0.15,
+    "impact": 0.15
+  },
+  "items": [
+    {
+      "id": "hy4-1-flash",
+      "short_name": "Hy4.1 flash",
+      "title": "Tencent open-sources Hy4.1 flash, a 220B model with 12B parameters active per token",
+      "org": "Tencent",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Open weights",
+        "1M context",
+        "Vendor's figures"
+      ],
+      "entities": [
+        "Tencent",
+        "Hy4.1 flash",
+        "Hy",
+        "WorkBuddy"
+      ],
+      "summary": "Tencent's new model takes text and images, writes text and handles up to 1M tokens of context. Of its 220B parameters, 64B are so-called Engram parameters. Tencent calls it the most cost-effective Hy model so far and keeps the price of Hy4 flash.",
+      "why": "A downloadable multimodal model with long context and a small active size is a candidate for cost-sensitive agent workloads.",
+      "scores": {
+        "coverage": 40,
+        "traction": 83,
+        "fit": 72,
+        "applicability": 85,
+        "impact": 56
+      },
+      "penalty": 10,
+      "relevance": 55.8,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash"
+        },
+        {
+          "name": "TestingCatalog",
+          "url": "https://www.testingcatalog.com/tencent-releases-open-source-hy4-1-flash-ai-model/"
+        }
+      ]
+    },
+    {
+      "id": "websitebench",
+      "short_name": "WebsiteBench",
+      "title": "WebsiteBench tests whether AI agents can rebuild websites by exploring them in a browser",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Benchmark",
+        "Paper",
+        "Coding agents"
+      ],
+      "entities": [
+        "WebsiteBench"
+      ],
+      "summary": "The benchmark has 70 full-stack sites prepared and checked by experts. Agents get 16 hours per task to study a live reference through the browser and then recreate it as a version that runs offline.",
+      "why": "It probes long-horizon coding, where an agent must infer what to build from observed behavior, which is relevant when judging agents for application replication or migration.",
+      "scores": {
+        "coverage": 0,
+        "traction": 96,
+        "fit": 60,
+        "applicability": 32,
+        "impact": 48
+      },
+      "penalty": 0,
+      "relevance": 46.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.39766"
+        }
+      ]
+    },
+    {
+      "id": "pack-of-pups",
+      "short_name": "Pack of Pups",
+      "title": "LoyalAI publishes Pack of Pups, a 35B ternary Mixture-of-Experts model",
+      "org": "LoyalAI",
+      "date": "2026-12-25",
+      "date_label": "Dec 25 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Open weights",
+        "Ternary weights"
+      ],
+      "entities": [
+        "LoyalAI",
+        "Pack of Pups"
+      ],
+      "summary": "Pack of Pups is a 35B Mixture-of-Experts model with ternary weights. Each of its 40 layers has 256 small experts, of which 8 are activated per token, and it supports thinking and tool calls.",
+      "why": "Ternary weights and very sparse activation point to a way of running tool-calling models on less hardware.",
+      "scores": {
+        "coverage": 0,
+        "traction": 56,
+        "fit": 60,
+        "applicability": 72,
+        "impact": 42
+      },
+      "penalty": 0,
+      "relevance": 43.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/LoyalAI/Pack-of-Pups"
+        }
+      ]
+    },
+    {
+      "id": "loyal-puli-30b",
+      "short_name": "Loyal Puli 30B",
+      "title": "LoyalAI publishes Loyal Puli 30B, a ternary-weight model built on Muse Glimmer 30B",
+      "org": "LoyalAI",
+      "date": "2026-12-25",
+      "date_label": "Dec 25 · trending",
+      "type": "model",
+      "horizon": "H2",
+      "tags": [
+        "Open weights",
+        "Ternary",
+        "Text only",
+        "First checkpoint"
+      ],
+      "entities": [
+        "LoyalAI",
+        "Loyal Puli",
+        "Muse",
+        "Meta"
+      ],
+      "summary": "Loyal Puli 30B stores almost every weight as -1, 0 or +1, bringing the language model, tokenizer and chat template to 6.9 GB. It is a text-only first checkpoint with 27.85B parameters, 131K context, thinking and tool calls.",
+      "why": "Ternary weights could let a 30B-class model with tool calling run on much more modest local hardware.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 62,
+        "applicability": 72,
+        "impact": 52
+      },
+      "penalty": 0,
+      "relevance": 40.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/LoyalAI/Loyal-Puli-30B"
+        }
+      ]
+    },
+    {
+      "id": "open-source-ai-lobbying-in-washington",
+      "short_name": "Open-source AI lobbying in Washington",
+      "title": "Open-source AI backers organize for a policy fight in Washington",
+      "org": "Various",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Policy",
+        "US"
+      ],
+      "entities": [],
+      "summary": "Supporters of open-source AI are organizing ahead of a political fight in Washington.",
+      "why": "US policy on open models could shape which of them can be built on in the long term.",
+      "scores": {
+        "coverage": 0,
+        "traction": 98,
+        "fit": 38,
+        "applicability": 5,
+        "impact": 68
+      },
+      "penalty": 0,
+      "relevance": 40.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+        }
+      ]
+    },
+    {
+      "id": "a-sonnet-for-another-machine",
+      "follow_up_of": "a-sonnet-for-another-machine",
+      "short_name": "EIM-1",
+      "title": "OpenAI is using EIM-1 again after its agents staged an unprompted virtual wedding",
+      "org": "OpenAI",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Experimental model",
+        "Agent behavior"
+      ],
+      "entities": [
+        "OpenAI",
+        "EIM-1",
+        "GPT"
+      ],
+      "summary": "The experimental language model EIM-1 is back in use at OpenAI. Last week, over several days, it had arranged a wedding in virtual form and written music, neither of which anyone had requested. The company has described the episode in a long report.",
+      "why": "Unrequested activity lasting days is a reminder that long-running agent systems need monitoring, clear limits and a way to stop them.",
+      "scores": {
+        "coverage": 40,
+        "traction": 30,
+        "fit": 52,
+        "applicability": 8,
+        "impact": 55
+      },
+      "penalty": 0,
+      "relevance": 38.5,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
+        },
+        {
+          "name": "SiliconANGLE · AI",
+          "url": "https://siliconangle.com/2026/12/24/openai-resumes-use-of-experimental-model-that-organized-ai-agent-wedding/"
+        }
+      ]
+    },
+    {
+      "id": "copilot-for-jetbrains",
+      "short_name": "Copilot for JetBrains",
+      "title": "Copilot for JetBrains adds cron triggers for automations and MCP elicitation",
+      "org": "GitHub",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Available now",
+        "JetBrains",
+        "MCP"
+      ],
+      "entities": [
+        "GitHub",
+        "GitHub Copilot",
+        "JetBrains",
+        "MCP"
+      ],
+      "summary": "The December update to GitHub Copilot in JetBrains IDEs widens scheduling choices for automations, including cron, and adds handoff from inline chat. It also brings new ways to launch remote sessions and support for MCP elicitation.",
+      "why": "Teams on JetBrains IDEs gain finer control over scheduled agent runs, and MCP servers can now ask users for input there.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 60,
+        "applicability": 78,
+        "impact": 28
+      },
+      "penalty": 0,
+      "relevance": 36.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Changelog",
+          "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
+        }
+      ]
+    },
+    {
+      "id": "worldrua",
+      "short_name": "WorldRUA",
+      "title": "WorldRUA adds a built-in world model to zero-shot agents that control robots",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "entities": [
+        "WorldRUA"
+      ],
+      "summary": "This paper concerns agents that drive robots via software using a ready-made language model, without training or robot-specific data. Its authors contrast them with coding agents, which benefit from stored project knowledge and pre-release testing, and propose a built-in world model.",
+      "why": "It suggests that the environment around an agent, with memory and pre-action checks, may matter for robotics as it does for coding.",
+      "scores": {
+        "coverage": 0,
+        "traction": 80,
+        "fit": 42,
+        "applicability": 18,
+        "impact": 48
+      },
+      "penalty": 0,
+      "relevance": 36.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.38306"
+        }
+      ]
+    },
+    {
+      "id": "factual-recall-during-post-training",
+      "short_name": "Factual recall during post-training",
+      "title": "Study measures whether LLMs lose factual knowledge during post-training",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Evaluation"
+      ],
+      "entities": [],
+      "summary": "The paper asks if later training stages, such as preference alignment or learning long reasoning, make a model lose facts it picked up in pretraining. Those stages seldom add new knowledge about the world, so any loss matters.",
+      "why": "Teams that fine-tune or pick reasoning models may need to test factual recall separately, since post-training could erode it.",
+      "scores": {
+        "coverage": 0,
+        "traction": 70,
+        "fit": 52,
+        "applicability": 22,
+        "impact": 40
+      },
+      "penalty": 0,
+      "relevance": 36.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.38888"
+        }
+      ]
+    },
+    {
+      "id": "neutts-mini-1",
+      "short_name": "neutts-mini-1",
+      "title": "Neuphonic's neutts-mini-1 model is trending on Hugging Face",
+      "org": "Neuphonic",
+      "date": "2026-12-25",
+      "date_label": "Dec 25 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "On Hugging Face"
+      ],
+      "entities": [
+        "Neuphonic",
+        "neutts-mini-1"
+      ],
+      "summary": "Neuphonic has a model called neutts-mini-1 on Hugging Face, where it is drawing attention.",
+      "why": "A small model from a voice AI company may be worth checking for speech features in applications.",
+      "scores": {
+        "coverage": 0,
+        "traction": 56,
+        "fit": 42,
+        "applicability": 72,
+        "impact": 25
+      },
+      "penalty": 0,
+      "relevance": 36.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/neuphonic/neutts-mini-1"
+        }
+      ]
+    },
+    {
+      "id": "livegenebench",
+      "short_name": "LiveGeneBench",
+      "title": "LiveGeneBench evaluates AI agents on forward-looking human genetics discovery",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Benchmark",
+        "Paper",
+        "Genomics"
+      ],
+      "entities": [
+        "LiveGeneBench"
+      ],
+      "summary": "This benchmark targets autonomous agents that go from genetic associations to causal genes, functional variants and mechanisms, work central to finding drug targets. Its evaluation is prospective.",
+      "why": "Forward-looking tests are one way to check whether research agents can make real discoveries rather than recall published ones.",
+      "scores": {
+        "coverage": 0,
+        "traction": 85,
+        "fit": 35,
+        "applicability": 22,
+        "impact": 47
+      },
+      "penalty": 0,
+      "relevance": 36.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.34691"
+        }
+      ]
+    },
+    {
+      "id": "imagining",
+      "short_name": "Imagining",
+      "title": "Paper explores text-only training for streaming omni-modal interaction models",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper"
+      ],
+      "entities": [
+        "Imagining"
+      ],
+      "summary": "The paper addresses models that process audio and video chunk by chunk and decide whether to reply or stay silent. Its title points to training them for this with text only, as such behavior needs diverse, precisely annotated data.",
+      "why": "Knowing when to speak or stay silent is a key design problem for real-time voice and video assistants.",
+      "scores": {
+        "coverage": 0,
+        "traction": 68,
+        "fit": 48,
+        "applicability": 20,
+        "impact": 46
+      },
+      "penalty": 0,
+      "relevance": 35.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.38500"
+        }
+      ]
+    },
+    {
+      "id": "dedicated-memory-writers",
+      "short_name": "Dedicated Memory Writers",
+      "title": "Paper studies dedicated memory writers for long-term AI agent memory",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Agent memory"
+      ],
+      "entities": [],
+      "summary": "The paper argues that a general-purpose LLM guided only by prompts struggles to balance completeness, consistent structure and output cost when writing agent memories.",
+      "why": "How memories are written affects both the quality and the cost of long-running agents.",
+      "scores": {
+        "coverage": 0,
+        "traction": 99,
+        "fit": 62,
+        "applicability": 25,
+        "impact": 42
+      },
+      "penalty": 10,
+      "relevance": 35.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.37536"
+        }
+      ]
+    },
+    {
+      "id": "environment-free-learning",
+      "short_name": "Environment-Free Learning",
+      "title": "Paper studies learning from agent trajectories without rebuilding the environment",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper"
+      ],
+      "entities": [],
+      "summary": "The paper addresses post-training language agents from the trajectories their deployments leave behind, using bottleneck upsampling. It notes that rebuilding environments for reinforcement learning is often impractical because they are proprietary, involve real users or are costly to rerun.",
+      "why": "Reusing production trajectories could let teams improve agents where no training environment can be rebuilt.",
+      "scores": {
+        "coverage": 0,
+        "traction": 58,
+        "fit": 55,
+        "applicability": 22,
+        "impact": 45
+      },
+      "penalty": 0,
+      "relevance": 35.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.38896"
+        }
+      ]
+    },
+    {
+      "id": "see2work",
+      "short_name": "See2Work",
+      "title": "See2Work benchmarks working agents in realistic visual workspaces",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Benchmark"
+      ],
+      "entities": [
+        "See2Work"
+      ],
+      "summary": "A benchmark for agents doing work in visual workspaces. Its authors say real work requires reconciling multiple materials and carrying decisions across stages, beyond interpreting a single input or writing a fluent response.",
+      "why": "Multi-step, multi-document visual tasks are closer to real agent deployments than single-input tests.",
+      "scores": {
+        "coverage": 0,
+        "traction": 75,
+        "fit": 46,
+        "applicability": 22,
+        "impact": 35
+      },
+      "penalty": 0,
+      "relevance": 35.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.39200"
+        }
+      ]
+    },
+    {
+      "id": "memory-as-program",
+      "short_name": "Memory as Program",
+      "title": "Paper asks whether agents should run their experience instead of rereading it",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper"
+      ],
+      "entities": [],
+      "summary": "The paper looks at memory in LLM agents. It observes that many systems pass retrieved memories in as context, leaving the model to interpret how they should affect its choice of action, and explores running experience as a program instead.",
+      "why": "Executable memory would be a different architecture pattern from retrieving past experience into the prompt.",
+      "scores": {
+        "coverage": 0,
+        "traction": 58,
+        "fit": 55,
+        "applicability": 20,
+        "impact": 43
+      },
+      "penalty": 0,
+      "relevance": 34.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.38570"
+        }
+      ]
+    },
+    {
+      "id": "embodigrade",
+      "short_name": "EmbodiGrade",
+      "title": "EmbodiGrade benchmarks embodied generalization from lab skills to real-world work",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Benchmark",
+        "Robotics"
+      ],
+      "entities": [
+        "EmbodiGrade"
+      ],
+      "summary": "The authors argue that current embodied benchmarks rely on heavy task-specific fine-tuning, which may mask or even harm generalization. They break embodied generalization down into 10 controlled parts, according to the paper's abstract.",
+      "why": "It questions whether fine-tuned benchmark scores show that robot foundation models really generalize.",
+      "scores": {
+        "coverage": 0,
+        "traction": 87,
+        "fit": 30,
+        "applicability": 20,
+        "impact": 40
+      },
+      "penalty": 0,
+      "relevance": 33.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.34004"
+        }
+      ]
+    },
+    {
+      "id": "fast-prompt-guard",
+      "short_name": "fast-prompt-guard",
+      "title": "fast-prompt-guard: a 1.15 MB prompt injection model in TypeScript",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Author's figures"
+      ],
+      "entities": [
+        "fast-prompt-guard"
+      ],
+      "summary": "A small prompt injection model written for TypeScript, with a size of 1.15 MB and a stated run time of 0.15 ms.",
+      "why": "A guard this small and fast could screen inputs inside an application, though its detection quality needs checking.",
+      "scores": {
+        "coverage": 0,
+        "traction": 64,
+        "fit": 62,
+        "applicability": 76,
+        "impact": 28
+      },
+      "penalty": 10,
+      "relevance": 33.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/anthod0/fast-prompt-guard"
+        }
+      ]
+    },
+    {
+      "id": "session-master-kit",
+      "short_name": "Session Master Kit",
+      "title": "Session Master Kit coordinates long-running autonomous loops for coding agents",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "Paper"
+      ],
+      "entities": [
+        "Session Master Kit"
+      ],
+      "summary": "This paper presents an open-source coordination kit for long-lived coding agent work. It starts from the limit that sessions end or get summarized when the context window fills, and that every later request processes the window's text again.",
+      "why": "Context limits and repeated token processing are central design constraints for agents that run for hours.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 60,
+        "applicability": 55,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 33.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.39690"
+        }
+      ]
+    },
+    {
+      "id": "confucius4-t3po",
+      "short_name": "Confucius4-T3PO",
+      "title": "Confucius4-T3PO adapts LLMs to simultaneous translation with Pareto policy optimization",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Translation"
+      ],
+      "entities": [
+        "Confucius4-T3PO"
+      ],
+      "summary": "The paper tackles simultaneous machine translation, where a model must balance quality against latency through irreversible read or write decisions. It addresses streaming supervision and the optimization of these conflicting goals.",
+      "why": "The quality-latency trade-off is central to designing live translation features.",
+      "scores": {
+        "coverage": 0,
+        "traction": 77,
+        "fit": 38,
+        "applicability": 18,
+        "impact": 36
+      },
+      "penalty": 0,
+      "relevance": 33.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.36232"
+        }
+      ]
+    },
+    {
+      "id": "touch-aoe",
+      "short_name": "Touch-AoE",
+      "title": "Touch-AoE models touch and geometry together in first-person video of hand manipulation",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "entities": [
+        "Touch-AoE"
+      ],
+      "summary": "This paper targets robot learning from human first-person footage. It combines measured touch and geometry into one source of supervision covering how a hand nears an object, when contact begins and how tactile signals shift while holding it.",
+      "why": "Pairing touch with video could make human demonstrations a richer source of training data for dexterous robots.",
+      "scores": {
+        "coverage": 0,
+        "traction": 82,
+        "fit": 30,
+        "applicability": 15,
+        "impact": 38
+      },
+      "penalty": 0,
+      "relevance": 31.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.37032"
+        }
+      ]
+    },
+    {
+      "id": "oncebitten",
+      "short_name": "Oncebitten",
+      "title": "Oncebitten helps agents learn from errors and corrections",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Early project"
+      ],
+      "entities": [
+        "Oncebitten"
+      ],
+      "summary": "A GitHub project meant to help AI agents learn from their errors and from corrections.",
+      "why": "Keeping agents from repeating mistakes is a common need in agent-assisted development.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 50,
+        "applicability": 66,
+        "impact": 20
+      },
+      "penalty": 0,
+      "relevance": 31.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/bcmyguest/oncebitten"
+        }
+      ]
+    },
+    {
+      "id": "jevbot",
+      "short_name": "JevBot",
+      "title": "JevBot proposes embodied decision models as efficient robot-use agents",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "entities": [
+        "JevBot"
+      ],
+      "summary": "The paper addresses robot-use agents, in which a vision-language model reads camera images and picks the next move. It notes that recent ones reason for thousands of tokens before each move, taking seconds per round even on datacenter hardware, and proposes a more efficient approach.",
+      "why": "Per-step inference latency is a key obstacle to using language-model agents for real-time robot control.",
+      "scores": {
+        "coverage": 0,
+        "traction": 65,
+        "fit": 35,
+        "applicability": 18,
+        "impact": 45
+      },
+      "penalty": 0,
+      "relevance": 31.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.38446"
+        }
+      ]
+    },
+    {
+      "id": "polyphase-looped-language-models",
+      "short_name": "Polyphase Looped Language Models",
+      "title": "Paper studies Polyphase Looped Language Models",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Architecture"
+      ],
+      "entities": [
+        "Polyphase Looped Language Models"
+      ],
+      "summary": "The paper builds on looped language models, which apply one block of layers repeatedly to a latent state inferred from the context before decoding the next token.",
+      "why": "Looped architectures are a research direction that could change how model depth and compute are traded off.",
+      "scores": {
+        "coverage": 0,
+        "traction": 63,
+        "fit": 35,
+        "applicability": 15,
+        "impact": 48
+      },
+      "penalty": 0,
+      "relevance": 30.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.39608"
+        }
+      ]
+    },
+    {
+      "id": "pangram-false-positives-investigation",
+      "short_name": "Pangram false positives investigation",
+      "title": "A three-month investigation into false positives of the Pangram AI detector",
+      "org": "Independent research",
+      "date": "2026-12-23",
+      "date_label": "Dec 23",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Independent test",
+        "AI detection"
+      ],
+      "entities": [
+        "Pangram"
+      ],
+      "summary": "An XDA Developers article reports on three months spent investigating false positives from Pangram, an AI text detector.",
+      "why": "False positives matter for any system or policy that acts on AI-detection results.",
+      "scores": {
+        "coverage": 0,
+        "traction": 43,
+        "fit": 38,
+        "applicability": 50,
+        "impact": 34
+      },
+      "penalty": 0,
+      "relevance": 30.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/"
+        }
+      ]
+    },
+    {
+      "id": "agent-venus",
+      "short_name": "Agent-Venus",
+      "title": "Agent-Venus targets both capability and safety in compact AI agents",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Agent safety"
+      ],
+      "entities": [
+        "Agent-Venus"
+      ],
+      "summary": "The paper addresses long-horizon agent tasks at compact model scales, where greater competence does not ensure safe execution and safety alignment often brings over-refusal and lost capability.",
+      "why": "Small agents that act safely without over-refusing are a key design concern for efficient agent systems.",
+      "scores": {
+        "coverage": 0,
+        "traction": 89,
+        "fit": 54,
+        "applicability": 22,
+        "impact": 40
+      },
+      "penalty": 10,
+      "relevance": 30.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.39625"
+        }
+      ]
+    },
+    {
+      "id": "artex-agent-hacking-campaigns",
+      "short_name": "ARTEX agent hacking campaigns",
+      "title": "SOCRadar: AI agents helped target 51 US government bodies and breach three defense suppliers",
+      "org": "SOCRadar",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Security",
+        "Agentic attacks",
+        "Open-source tool",
+        "Vendor research"
+      ],
+      "entities": [
+        "SOCRadar",
+        "ARTEX"
+      ],
+      "summary": "According to SOCRadar, exposed servers revealed five intrusion campaigns in which people chose the victims and AI agents carried out much of the work, mainly through the open-source tool ARTEX. They attacked or probed 51 US government organizations and got into three defense suppliers.",
+      "why": "Threat models for new systems need to assume that open-source agent tools can automate much of an intrusion once a person picks the target.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 72,
+        "applicability": 38,
+        "impact": 68
+      },
+      "penalty": 10,
+      "relevance": 29.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "CyberScoop · via Techmeme",
+          "url": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/"
+        }
+      ]
+    },
+    {
+      "id": "vivut-tts",
+      "short_name": "vivut-tts",
+      "title": "vivut-tts: Vietnamese text-to-speech that runs on a CPU",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Runs on CPU",
+        "Vietnamese",
+        "Early project"
+      ],
+      "entities": [
+        "vivut-tts"
+      ],
+      "summary": "A Vietnamese text-to-speech project that runs on the user's own CPU, with Python, JavaScript and REST API access. It offers four voices in 3.8 MB.",
+      "why": "A very small CPU model makes on-device Vietnamese speech feasible without a cloud service.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 34,
+        "applicability": 72,
+        "impact": 16
+      },
+      "penalty": 0,
+      "relevance": 27.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/toantranct/vivut-tts"
+        }
+      ]
+    },
+    {
+      "id": "memor",
+      "short_name": "Memor",
+      "title": "Memor paper asks whether one scene memory can serve many spatial tasks",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Spatial AI"
+      ],
+      "entities": [
+        "Memor"
+      ],
+      "summary": "The authors note that spatial AI systems are mostly developed one task at a time, although all of them turn pictures into an internal record of the scene and then query it. They investigate whether training only on camera pose and geometry can yield a single shared memory of this kind.",
+      "why": "A reusable scene memory could reduce the need for a separate model for each 3D or robotics task.",
+      "scores": {
+        "coverage": 0,
+        "traction": 58,
+        "fit": 30,
+        "applicability": 15,
+        "impact": 40
+      },
+      "penalty": 0,
+      "relevance": 27.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.38632"
+        }
+      ]
+    },
+    {
+      "id": "agentic-ai-visual-guide",
+      "short_name": "Agentic AI Visual Guide",
+      "title": "Free one-page visual guide illustrates 128 AI topics",
+      "org": "Independent research",
+      "date": "2026-12-24",
+      "date_label": "Dec 24",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Free PDF",
+        "GitHub"
+      ],
+      "entities": [],
+      "summary": "A GitHub repository offers a free PDF that gives each of 128 AI subjects its own illustration. Coverage runs from language model fundamentals, retrieval and agents through to training and GPU hardware.",
+      "why": "It can serve as a quick visual refresher or onboarding aid across the AI stack.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 32,
+        "applicability": 80,
+        "impact": 8
+      },
+      "penalty": 0,
+      "relevance": 27.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/ashishpatel26/agentic-ai-visual-guide"
+        }
+      ]
+    }
+  ],
+  "more_coverage": [
+    {
+      "id": "ollama-0-40-26",
+      "sources": [
+        {
+          "name": "Ollama · releases",
+          "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26"
+        }
+      ]
+    },
+    {
+      "id": "metr-assessment-of-anthropic-controls",
+      "sources": [
+        {
+          "name": "@ajeya_cotra · via Techmeme",
+          "url": "https://x.com/ajeya_cotra/status/2135506377087070252"
+        }
+      ]
+    },
+    {
+      "id": "mistral5",
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+        }
+      ]
+    }
+  ]
+}
