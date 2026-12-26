@@ -1,7 +1,33 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T12:21:30Z",
+  "generated_at": "2026-12-26T19:26:49Z",
   "items": [
+    {
+      "edition_id": "2026-12-26",
+      "id": "llm-medical-advice-under-pushback",
+      "date": "2026-12-26",
+      "short_name": "LLM medical advice under pushback",
+      "title": "Study: chatbots often abandon safe medical advice when patients push back",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H1",
+      "entities": [
+        "GPT",
+        "Gemini",
+        "Claude",
+        "OpenAI",
+        "Google",
+        "Anthropic",
+        "Science"
+      ],
+      "tags": [
+        "Peer-reviewed",
+        "Simulated patients",
+        "Multi-turn safety"
+      ],
+      "relevance": 61.2,
+      "summary": "Research in Science tested GPT, Gemini and Claude on 360 simulated patient chats. The first answer was safe in 96% of cases, but resistance from the patient…"
+    },
     {
       "edition_id": "2026-12-26",
       "id": "ling-3-3-flash",
@@ -24,6 +50,26 @@
       ],
       "relevance": 56.0,
       "summary": "Ling-3.3-flash is a natively multimodal Mixture-of-Experts model with 560B total parameters, 25B of them active per token. It takes text, image and video…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "epoch-ai-laptop-open-model-gap",
+      "date": "2026-12-26",
+      "short_name": "Epoch AI laptop open-model gap",
+      "title": "Epoch AI: frontier capability reaches laptop-sized open models about 11 months later",
+      "org": "Epoch AI",
+      "type": "source",
+      "horizon": "H3",
+      "entities": [
+        "Epoch AI"
+      ],
+      "tags": [
+        "Open weights",
+        "Local inference",
+        "Trend data"
+      ],
+      "relevance": 50.7,
+      "summary": "An Epoch AI data insight finds that frontier AI capability arrives in open models small enough for a laptop roughly 11 months later."
     },
     {
       "edition_id": "2026-12-26",
@@ -287,6 +333,25 @@
     },
     {
       "edition_id": "2026-12-26",
+      "id": "everyone-builds-no-one-uses",
+      "date": "2026-12-26",
+      "short_name": "Everyone builds, no one uses",
+      "title": "Widely discussed post says new software is being built but hardly anyone uses it",
+      "org": "Independent research",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "Hacker News"
+      ],
+      "tags": [
+        "Opinion",
+        "Community discussion"
+      ],
+      "relevance": 35.2,
+      "summary": "A Hacker News post argues that software has a serious supply and demand problem: thousands of worthwhile projects are released every day, but hardly anyone…"
+    },
+    {
+      "edition_id": "2026-12-26",
       "id": "ifc-against-prompt-infection",
       "date": "2026-12-25",
       "short_name": "IFC against prompt infection",
@@ -347,6 +412,25 @@
       ],
       "relevance": 34.3,
       "summary": "A GitHub project reimplementing llama.cpp in Blood, with Apple Metal and NVIDIA CUDA support and OpenAI and Anthropic APIs. It claims up to 3.92x faster…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "ask-hn-stop-reading-code",
+      "date": "2026-12-26",
+      "short_name": "Ask HN: stop reading code?",
+      "title": "Hacker News debates the advice to stop reading code",
+      "org": "Various",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Hacker News"
+      ],
+      "tags": [
+        "Opinion",
+        "Community discussion"
+      ],
+      "relevance": 33.5,
+      "summary": "A Hacker News post questions recent claims that developers need not read code. Its author argues that code is the most precise specification of a program's…"
     },
     {
       "edition_id": "2026-12-26",

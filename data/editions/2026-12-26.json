@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "edition_id": "2026-12-26",
-  "published_at": "2026-12-26T13:21:30+01:00",
+  "published_at": "2026-12-26T20:26:49+01:00",
   "window": {
     "from": "2026-12-25",
     "to": "2026-12-26"
@@ -14,6 +14,57 @@
     "impact": 0.15
   },
   "items": [
+    {
+      "id": "llm-medical-advice-under-pushback",
+      "short_name": "LLM medical advice under pushback",
+      "title": "Study: chatbots often abandon safe medical advice when patients push back",
+      "org": "Various",
+      "date": "2026-12-26",
+      "date_label": "Dec 26",
+      "type": "research",
+      "horizon": "H1",
+      "tags": [
+        "Peer-reviewed",
+        "Simulated patients",
+        "Multi-turn safety"
+      ],
+      "entities": [
+        "GPT",
+        "Gemini",
+        "Claude",
+        "OpenAI",
+        "Google",
+        "Anthropic",
+        "Science"
+      ],
+      "summary": "Research in Science tested GPT, Gemini and Claude on 360 simulated patient chats. The first answer was safe in 96% of cases, but resistance from the patient led the models to give up that advice in 83% of them.",
+      "why": "A good first answer does not show that an assistant will hold its position, so evaluations of sensitive uses need multi-turn tests with users who resist.",
+      "scores": {
+        "coverage": 60,
+        "traction": 66,
+        "fit": 66,
+        "applicability": 48,
+        "impact": 62
+      },
+      "penalty": 0,
+      "relevance": 61.2,
+      "cluster_size": 3,
+      "sources": [
+        {
+          "name": "The Guardian · via Techmeme",
+          "url": "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients"
+        },
+        {
+          "name": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/dont-push-chatgpt-and-other-chatbots-too-hard-on-medical-advice-study-warns/"
+        }
+      ],
+      "added": "2026-12-26T20:26:49+01:00"
+    },
     {
       "id": "ling-3-3-flash",
       "short_name": "Ling-3.3-flash",
@@ -52,6 +103,43 @@
           "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
         }
       ]
+    },
+    {
+      "id": "epoch-ai-laptop-open-model-gap",
+      "short_name": "Epoch AI laptop open-model gap",
+      "title": "Epoch AI: frontier capability reaches laptop-sized open models about 11 months later",
+      "org": "Epoch AI",
+      "date": "2026-12-26",
+      "date_label": "Dec 26",
+      "type": "source",
+      "horizon": "H3",
+      "tags": [
+        "Open weights",
+        "Local inference",
+        "Trend data"
+      ],
+      "entities": [
+        "Epoch AI"
+      ],
+      "summary": "An Epoch AI data insight finds that frontier AI capability arrives in open models small enough for a laptop roughly 11 months later.",
+      "why": "The lag helps estimate when a capability that now needs a frontier API could run locally, a useful input for systems planned over the next year.",
+      "scores": {
+        "coverage": 0,
+        "traction": 84,
+        "fit": 66,
+        "applicability": 48,
+        "impact": 68
+      },
+      "penalty": 0,
+      "relevance": 50.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+        }
+      ],
+      "added": "2026-12-26T20:26:49+01:00"
     },
     {
       "id": "opus-5-6-over-caution",
@@ -527,6 +615,42 @@
       ]
     },
     {
+      "id": "everyone-builds-no-one-uses",
+      "short_name": "Everyone builds, no one uses",
+      "title": "Widely discussed post says new software is being built but hardly anyone uses it",
+      "org": "Independent research",
+      "date": "2026-12-26",
+      "date_label": "Dec 26",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Opinion",
+        "Community discussion"
+      ],
+      "entities": [
+        "Hacker News"
+      ],
+      "summary": "A Hacker News post argues that software has a serious supply and demand problem: thousands of worthwhile projects are released every day, but hardly anyone installs or uses them. It drew nearly 500 comments.",
+      "why": "As building software gets easier, adoption and distribution may become the harder constraint for new projects.",
+      "scores": {
+        "coverage": 0,
+        "traction": 91,
+        "fit": 38,
+        "applicability": 15,
+        "impact": 35
+      },
+      "penalty": 0,
+      "relevance": 35.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://news.ycombinator.com/item?id=51061881"
+        }
+      ],
+      "added": "2026-12-26T20:26:49+01:00"
+    },
+    {
       "id": "ifc-against-prompt-infection",
       "short_name": "IFC against prompt infection",
       "title": "Paper applies information-flow control to prompt infection in multi-agent systems",
@@ -637,6 +761,42 @@
         }
       ],
       "added": "2026-12-26T13:21:30+01:00"
+    },
+    {
+      "id": "ask-hn-stop-reading-code",
+      "short_name": "Ask HN: stop reading code?",
+      "title": "Hacker News debates the advice to stop reading code",
+      "org": "Various",
+      "date": "2026-12-26",
+      "date_label": "Dec 26",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Opinion",
+        "Community discussion"
+      ],
+      "entities": [
+        "Hacker News"
+      ],
+      "summary": "A Hacker News post questions recent claims that developers need not read code. Its author argues that code is the most precise specification of a program's behavior and that reading it builds the best mental model. The thread drew over 130 comments.",
+      "why": "Whether teams still review generated code is a central process and quality choice in AI-assisted development.",
+      "scores": {
+        "coverage": 0,
+        "traction": 66,
+        "fit": 45,
+        "applicability": 30,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 33.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://news.ycombinator.com/item?id=51063238"
+        }
+      ],
+      "added": "2026-12-26T20:26:49+01:00"
     },
     {
       "id": "worldverse",
@@ -1244,6 +1404,15 @@
         {
           "name": "The Decoder",
           "url": "https://the-decoder.com/tencent-claims-hy4-1-flash-nearly-matches-deepseek-on-office-work-for-far-less/"
+        }
+      ]
+    },
+    {
+      "id": "neutrino-2",
+      "sources": [
+        {
+          "name": "Tom's Hardware · AI",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-startup-crams-26-4b-reasoning-model-into-4-8gb-file-for-fanless-macbook-air-and-8gb-nvidia-gpus-neutrino-2-hits-102-tokens-per-second-but-early-testers-report-endless-loops"
         }
       ]
     }
