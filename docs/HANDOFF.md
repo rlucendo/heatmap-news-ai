@@ -49,6 +49,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 33. **The map keeps the stories of the last 48 hours** (approved on Dec 24, 2026). Each edition used to start from nothing at 8:00: what came out in the evening was only seen at night, and on Dec 24 no story reached 50 points. Each story loses 10 points a day. With 72 hours, or with fewer points, the older ones weighed too much. It replaces the "top three" of 13 and 28 by "New today", and the post of Telegram tells those three, so it doesn't repeat itself. Two or three posts a day were left for later: the updates bring few relevant stories until there are more sources, and the second one should go in the evening, after the morning of America.
 34. **More press, and later coverage counts** (Dec 24, 2026). Three days of data showed that almost every story had one source, so coverage, a quarter of the relevance, was 0: the news that OpenAI had to stop a model whose agents had their own goals got 42 points, with the title of its post as its name, "A sonnet for another machine". About 100 feeds were checked. Six were added: Techmeme, Tom's Hardware, TestingCatalog, The Hacker News, MarkTechPost and the GitHub Changelog. In reserve: InfoQ, LangChain, AWS What's New, Google Cloud and Google Research, whose posts are mostly tutorials or about their own products. And when another outlet covers a story of an earlier day, the story gains that coverage on the map.
 35. **Coverage counts who writes, not who links** (approved on Dec 25, 2026). It counted sources, so the same link found in two of them had coverage: a project on GitHub and on Hacker News, or the paper and the model of one author on Hugging Face. And two articles found on Hacker News counted as one. Of the 147 stories published from Dec 22 to 25, 14 had coverage, and 3 would change: INTELLECT-4 (68 to 58), Inferrax (53 to 43) and the Dutch ban on the smart glasses of Meta (40 to 45). The published editions stay as they were.
+36. **An address for the project, and the privacy policy of the app** (Dec 26, 2026). The Android app AI News Accordion reads the editions of this site, and Google Play asks for a privacy policy and for a contact by email or phone. info@ainewsmap.app is the only email address that the repo can have: the personal one of the owner never goes in it. The app opens `privacy.html` and `about.html#removal`, so those addresses can't change (a test checks them).
 
 ## Setup status (Dec 21, 2026)
 
@@ -59,7 +60,9 @@ To follow the AI industry visually and share it. It's not only news: also new to
 - [x] The domain `ainewsmap.app`, since Dec 22, 2026. It's set in the Pages settings, so the repo has no `CNAME` file, and its address is in `config/site.yaml`. The first address, `rlucendo.github.io/heatmap-news-ai`, redirects to it.
 - [x] First real run of `daily.yml` on Dec 22, 2026: 30 items for $0.035. From then on it runs by itself.
 - [x] Telegram: the channel is on since Dec 23, 2026. The bot is `@ainewsmap_bot`, and the repo variable `TELEGRAM_ENABLED` turns the posts on and off.
-- [ ] Removal request form: the owner creates it and its link goes in `config/site.yaml`. Until then, the About page points to the issues of the repo.
+- [x] Contact for removal requests: info@ainewsmap.app, on the About page. It replaces the form that was planned.
+- [ ] When the Android app is on Google Play, link `privacy.html` from "Reuse and privacy", on the About page.
+- [ ] List the files of the site that the Android app reads, with a test, so that a change here doesn't break it.
 - [x] GitHub connected to Claude Code. The Claude GitHub App isn't installed: a public repo doesn't need it to clone or push branches. Install it if a push fails or if PR Auto-fix is wanted.
 - [x] Starter kit uploaded (if you're reading this in the repo).
 - [x] Every source in `config/sources.csv` was checked or decided on Dec 21, 2026: 24 were read at first, 9 discarded (covered by another source, blocked for automated clients or without a feed) and 10 out of the MVP (they need a key, or they aren't daily news). The `notes` column gives each reason. Import AI is read through the author's mirror of the newsletter.
@@ -80,7 +83,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 
 ## Removal requests
 
-The form on the About page (or an issue) asks for the date of the edition, the story and what is wrong. To take something down:
+The About page asks, by email or in an issue, for the date of the edition, the story and what is wrong. To take something down:
 
 1. Add it to `config/blocklist.yaml`: a whole site in `domains`, an article in `links`, or an item in `items` as `2026-12-22/some-item`. For an item, add the links of its sources too, so that it doesn't come back. The repo is public: never write who asked for it, or why, in the file, the commit or the PR.
 2. Run `python -m pipeline archive`. It removes the item from the editions in `data/` and rebuilds the index. A test fails if this step is missing.

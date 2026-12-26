@@ -43,7 +43,7 @@ pipeline/            fetch.py, normalize.py, window.py, dedupe.py, attention.py,
                      http.py, robots.py, models.py, history.py, originality.py, blocklist.py, archive.py, claude.py,
                      validate.py, build_site.py
 pipeline/sources/    one adapter per access type (rss.py, hn.py, hf_papers.py, github_search.py, …)
-site/                index.html, about.html, about.js, app.js (editions), search.js, map.js, mapfit.js, treemap.js, controls.js,
+site/                index.html, about.html, about.js, privacy.html (of the Android app), app.js (editions), search.js, map.js, mapfit.js, treemap.js, controls.js,
                      panel.js, detail.js, list.js, rubric.js, dom.js, labels.js, format.js, theme.js, styles.css, the icons,
                      fonts/, vendor/ (MiniSearch)
 data/editions/       one edition per day, which its updates make grow
@@ -282,6 +282,7 @@ What the About page promises, and where it's enforced:
 - **Polite requests.** `http.py` sends one request per second to a host at most, waits for what `Retry-After` asks (a source that asks for more than a minute is skipped until the next edition) and identifies itself as `ai-news-map` with a link to the About page.
 - **`robots.txt`.** Pages that aren't a feed or an official API are opened only if it allows them (`robots.py`, used by the sitemap adapter).
 - **Takedowns.** `config/blocklist.yaml` lists sites, links and items. They stay out of new editions, `python -m pipeline archive` removes them from `data/`, and `build_site` from the published site. The steps are in `docs/HANDOFF.md`.
+- **Contact.** The About page has the address of the project, info@ainewsmap.app, and the link to the issues. It's the only email address in the repo (a test checks it).
 - **Credits.** Each item names its sources and links to them. The About page lists every source that is read, from `config/sources.csv`, and the license of the ones that ask for it (the European Commission, CC BY 4.0).
 - **AI notice.** Every view, the detail of each item and the About page say that AI writes the texts without human review.
 
