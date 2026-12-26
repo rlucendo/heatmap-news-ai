@@ -62,7 +62,7 @@ To follow the AI industry visually and share it. It's not only news: also new to
 - [x] Telegram: the channel is on since Dec 23, 2026. The bot is `@ainewsmap_bot`, and the repo variable `TELEGRAM_ENABLED` turns the posts on and off.
 - [x] Contact for removal requests: info@ainewsmap.app, on the About page. It replaces the form that was planned.
 - [ ] When the Android app is on Google Play, link `privacy.html` from "Reuse and privacy", on the About page.
-- [ ] List the files of the site that the Android app reads, with a test, so that a change here doesn't break it.
+- [x] The files of the site that the Android app reads are in `docs/BRIEF.md` ("What the Android app reads"), with a test, so that a change here doesn't break it.
 - [x] GitHub connected to Claude Code. The Claude GitHub App isn't installed: a public repo doesn't need it to clone or push branches. Install it if a push fails or if PR Auto-fix is wanted.
 - [x] Starter kit uploaded (if you're reading this in the repo).
 - [x] Every source in `config/sources.csv` was checked or decided on Dec 21, 2026: 24 were read at first, 9 discarded (covered by another source, blocked for automated clients or without a feed) and 10 out of the MVP (they need a key, or they aren't daily news). The `notes` column gives each reason. Import AI is read through the author's mirror of the newsletter.

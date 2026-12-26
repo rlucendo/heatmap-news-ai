@@ -23,6 +23,7 @@ Before starting any new task, read:
 - **Tests before every push:** `make lint test` (ruff, JSON Schema validation and pytest). CI runs the same.
 - **Don't hand-edit** `data/editions/*`, `data/index-*.json` or `data/entities.json`: the pipeline generates them (`python -m pipeline archive` rebuilds the last two). Edition 0 is the exception.
 - **Versioned data schema.** If you change the schema, bump `schema_version` and keep the frontend able to read older editions.
+- **The Android app reads the site.** AI News Accordion depends on two files in `data/` and on three pages ("What the Android app reads", in `docs/BRIEF.md`). Before changing any of that, tell the owner and wait: the installed apps can't be changed at once.
 - **Copyright.** Store only the title, the link and an original 2–3 sentence summary. Never the full text of an article.
 - **Language.** Everything that is published is in English: the site UI, the content the pipeline generates (`title`, `summary`, `why`, `tags`, `date_label`), config (`sources.csv`, `rubric.yaml`, `entities.yaml`), docs (`CLAUDE.md`, `BRIEF.md`, `HANDOFF.md`, `README.md`), code, comments, commit messages, branch names, and PR titles and descriptions. Dates shown to readers use the English format (`Dec 17`). The only thing in Spanish is what you write to the repo owner in the Claude Code conversation.
 - **Dependencies.** The `requirements/*.in` files have what the project uses, and the `.txt` files every library with its fingerprint. Never install in a workflow without `--require-hashes`.
