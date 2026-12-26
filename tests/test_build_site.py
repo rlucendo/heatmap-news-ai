@@ -8,7 +8,7 @@ import pytest
 
 from pipeline.build_site import SITE_DIR, BuildError, _check_out_dir, build, load_site_config
 from pipeline.sources import load_sources
-from pipeline.validate import ROOT
+from pipeline.validate import ROOT, load_schema
 
 EDITION_0_PATH = ROOT / "data" / "editions" / "2026-12-21.json"
 
@@ -39,6 +39,37 @@ def test_build_copies_the_site_and_the_data(tmp_path):
         if path.is_file():
             assert (out / path.relative_to(SITE_DIR)).is_file(), path
     assert (out / "data" / "editions" / "2026-12-21.json").read_bytes() == EDITION_0_PATH.read_bytes()
+
+
+def test_the_android_app_can_read_the_editions(tmp_path):
+    # If this fails, the installed apps stop working: see "What the Android app reads" in
+    # docs/BRIEF.md, and talk to the owner before changing it.
+    quiet = {**_edition("2026-12-22"), "items": [], "note": "No AI news made the map today."}
+    out = tmp_path / "out"
+    build(out, _data_dir(tmp_path, _edition("2026-12-21"), quiet))
+
+    def read(name: str) -> dict:
+        path = out / "data" / name
+        assert path.stat().st_size < 2_000_000
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    listed = read("editions.json")["editions"]
+    assert [entry["edition_id"] for entry in listed] == ["2026-12-22", "2026-12-21"]
+    for entry in listed:
+        assert isinstance(entry["items"], int) and isinstance(entry["relevance"], int | float)
+        edition = read(f"editions/{entry['edition_id']}.json")
+        assert edition["edition_id"] == entry["edition_id"]
+        for story in edition["items"]:
+            assert all(story[name] for name in ("id", "short_name", "title", "why", "summary"))
+            assert isinstance(story["relevance"], int | float)
+            assert story["sources"][0]["url"].startswith("https://")
+    assert read("editions/2026-12-22.json")["note"] == quiet["note"]
+    assert len(read("editions/2026-12-21.json")["items"]) == 23
+
+    # The schema doesn't let the pipeline write a story without them.
+    item = load_schema("edition")["$defs"]["item"]
+    needed = {"id", "short_name", "title", "why", "summary", "relevance", "sources"}
+    assert needed <= set(item["required"])
 
 
 def test_build_writes_the_manifest_newest_first(tmp_path):

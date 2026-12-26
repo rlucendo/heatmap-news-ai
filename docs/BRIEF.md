@@ -213,6 +213,18 @@ How it behaves:
 - The treemap shows the 40 most relevant results (the list below has them all). By entity, an item goes under the member of the family it names, or the entity that matches the words; items that only mention the family in their text go under "Other mentions".
 - The week strip covers up to the last 26 weeks. "Earlier on the map" lists up to 6 items from earlier editions that share an entity, newest first; each one links to its edition.
 
+### What the Android app reads
+
+AI News Accordion is developed apart, and the installed apps take time to update. So this can't change without agreeing on it first (tests check it):
+
+- `data/editions.json`: `edition_id`, `items` and `relevance` of each element of `editions`.
+- `data/editions/YYYY-MM-DD.json`: `edition_id`, `items` and the optional `note`. Of each story, `id`, `short_name`, `title`, `why`, `summary`, `relevance` and `sources[].url`, of which it uses the first valid one. Without one of them, it doesn't show the story. `type` and `horizon` are optional.
+- It opens `about.html`, `about.html#removal` and `privacy.html`.
+
+It ignores the other fields, so adding one is safe. It doesn't follow redirects in those two files, doesn't read one over 2 MB, and needs the `edition_id` to be the date of the name. A story that leaves its edition is also deleted from the ones that people saved. That is right for a removal, but building again an edition that is already published can do it too.
+
+The edition files have the stories of their day. The map of the web also has the ones of the last 48 hours, with the points they lose (`data/panels/`), and the totals of `data/editions.json` are the ones of that map.
+
 ## GitHub Actions
 
 ### `daily.yml`
