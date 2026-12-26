@@ -1,7 +1,610 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T19:28:18Z",
+  "generated_at": "2026-12-26T06:57:24Z",
   "items": [
+    {
+      "edition_id": "2026-12-26",
+      "id": "ling-3-3-flash",
+      "date": "2026-12-26",
+      "short_name": "Ling-3.3-flash",
+      "title": "inclusionAI releases Ling-3.3-flash, a multimodal MoE model with 1M-token context",
+      "org": "inclusionAI",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "inclusionAI",
+        "Ling-3.3-flash",
+        "Hugging Face",
+        "ModelScope"
+      ],
+      "tags": [
+        "Open weights",
+        "Multimodal",
+        "1M context"
+      ],
+      "relevance": 56.0,
+      "summary": "Ling-3.3-flash is a natively multimodal Mixture-of-Experts model with 560B total parameters, 25B of them active per token. It takes text, image and video…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "opus-5-6-over-caution",
+      "date": "2026-12-25",
+      "short_name": "Opus 5.6 over-caution",
+      "title": "Anthropic employee says Opus 5.6 is too paranoid about rules and guardrails",
+      "org": "Anthropic",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Opus 5.6"
+      ],
+      "tags": [
+        "Known issue",
+        "Agent behavior"
+      ],
+      "relevance": 48.0,
+      "summary": "Sholto Douglas of Anthropic calls Opus 5.6 the smartest model available but uneven, too worried about rules, laws and guardrails. He says this is the biggest…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "rsibench",
+      "date": "2026-12-25",
+      "short_name": "RSIBench",
+      "title": "RSIBench asks whether AI agents can improve their own harnesses",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "RSIBench"
+      ],
+      "tags": [
+        "Benchmark",
+        "Agent harness",
+        "Paper"
+      ],
+      "relevance": 46.2,
+      "summary": "The paper examines recursive self-improvement through agent harnesses, which shape how models use context, tools and feedback. It treats evolving those…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "anywheremcp",
+      "date": "2026-12-25",
+      "short_name": "AnywhereMCP",
+      "title": "AnywhereMCP: a self-hosted Rust gateway linking AI agents to remote machines over MCP",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "AnywhereMCP",
+        "Model Context Protocol"
+      ],
+      "tags": [
+        "Open source",
+        "Self-hosted",
+        "MCP",
+        "Early project"
+      ],
+      "relevance": 45.8,
+      "summary": "This GitHub project lets agents in browser or desktop apps reach a developer's own computers and servers via secured tunnels. Users set what is allowed and…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "3dgameagentbench",
+      "date": "2026-12-25",
+      "short_name": "3DGameAgentBench",
+      "title": "3DGameAgentBench tests coding agents as game requirements change over many turns",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "3DGameAgentBench"
+      ],
+      "tags": [
+        "Benchmark",
+        "Coding agents",
+        "Paper"
+      ],
+      "relevance": 43.3,
+      "summary": "The benchmark looks at coding agents that build 3D games while users add, revise or withdraw requirements. It addresses how to test this: checking only the…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "llava-onevision-2-5",
+      "date": "2026-12-25",
+      "short_name": "LLaVA-OneVision-2.5",
+      "title": "LLaVA-OneVision-2.5 targets codec-native, full-frame-rate streaming video understanding",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "LLaVA-OneVision-2.5"
+      ],
+      "tags": [
+        "Paper",
+        "Video"
+      ],
+      "relevance": 41.2,
+      "summary": "The paper addresses high-frame-rate visual perception for computer-use agents and embodied AI, which requires efficiently encoding dense visual input and…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "rsi-galaxy",
+      "date": "2026-12-25",
+      "short_name": "RSI-Galaxy",
+      "title": "RSI-Galaxy studies evolving, scaling and internalizing harnesses for general agents",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "RSI-Galaxy"
+      ],
+      "tags": [
+        "Paper"
+      ],
+      "relevance": 40.4,
+      "summary": "The paper addresses long-horizon LLM agents in complex tool-use settings, arguing that reliability depends decisively on the harness that governs prompts…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "multivac-rsi",
+      "date": "2026-12-25",
+      "short_name": "Multivac-RSI",
+      "title": "Multivac-RSI proposes a platform for general recursive self-improvement",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Multivac-RSI"
+      ],
+      "tags": [
+        "Paper",
+        "Self-improvement"
+      ],
+      "relevance": 39.7,
+      "summary": "The platform aims to evolve arbitrary objects toward varied objectives. It mediates between improvement algorithms and experimental environments through a…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "inference-cooperative",
+      "date": "2026-12-25",
+      "short_name": "Inference Cooperative",
+      "title": "Inference Cooperative draws wide discussion on Hacker News",
+      "org": "Inference Cooperative",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "Inference Cooperative"
+      ],
+      "tags": [
+        "Inference",
+        "Few details"
+      ],
+      "relevance": 39.4,
+      "summary": "A project called Inference Cooperative has published a documentation site and drawn wide discussion on Hacker News."
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "organizational-agi",
+      "date": "2026-12-25",
+      "short_name": "Organizational AGI",
+      "title": "Paper proposes moving from autonomous agents to self-evolving AI organizations",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Organizational AGI"
+      ],
+      "tags": [
+        "Paper",
+        "Multi-agent"
+      ],
+      "relevance": 38.6,
+      "summary": "The paper argues that major human achievements come from lasting organizations with clear roles, shared memory and operating rules. It sets this view against…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "clickup-full-bajaren",
+      "date": "2026-12-25",
+      "short_name": "clickup-full-bajaren",
+      "title": "GitHub project connects AI assistants to ClickUp through a local MCP server",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "ClickUp",
+        "MCP"
+      ],
+      "tags": [
+        "Open source",
+        "MCP",
+        "Early project"
+      ],
+      "relevance": 38.1,
+      "summary": "The repository offers a local MCP server that lets AI assistants connect to ClickUp and call its API operations."
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "state-in-plain-words",
+      "date": "2026-12-25",
+      "short_name": "State in Plain Words",
+      "title": "Study looks at how natural language reshapes work across LLM agent handoffs",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [],
+      "tags": [
+        "Paper",
+        "Agent handoffs"
+      ],
+      "relevance": 36.6,
+      "summary": "The paper examines agents that resume their own tasks or collaborate, using natural language to carry working state. Even an agent that fully understands the…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "microsprite",
+      "date": "2026-12-25",
+      "short_name": "Microsprite",
+      "title": "Microsprite is a pixel art editor with Godot and Phaser export and MCP support",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Microsprite",
+        "Godot",
+        "Phaser",
+        "MCP"
+      ],
+      "tags": [
+        "MCP",
+        "Game development",
+        "Show HN"
+      ],
+      "relevance": 35.5,
+      "summary": "A pixel art editor that exports to Godot and Phaser and supports MCP."
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "ifc-against-prompt-infection",
+      "date": "2026-12-25",
+      "short_name": "IFC against prompt infection",
+      "title": "Paper applies information-flow control to prompt infection in multi-agent systems",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [],
+      "tags": [
+        "Paper",
+        "Security"
+      ],
+      "relevance": 35.0,
+      "summary": "The paper addresses prompt infection, where one injected payload spreads through ordinary messages between agents by exploiting their trust, which can lead to…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "rejigged",
+      "date": "2026-12-25",
+      "short_name": "Rejigged",
+      "title": "Rejigged offers new designs for LEGO Technic sets, an idea tried with Opus 5.6",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Rejigged",
+        "Claude",
+        "Claude Opus 5.6",
+        "LEGO"
+      ],
+      "tags": [
+        "Web app",
+        "Show HN"
+      ],
+      "relevance": 34.9,
+      "summary": "A software engineer presents Rejigged, which offers new designs built from Technic sets people already own. The author saw the release of Opus 5.6 as a chance…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "worldverse",
+      "date": "2026-12-25",
+      "short_name": "WorldVerse",
+      "title": "WorldVerse paper targets explorable 3D worlds built from any set of views",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "WorldVerse"
+      ],
+      "tags": [
+        "Paper",
+        "World models",
+        "3D generation"
+      ],
+      "relevance": 33.5,
+      "summary": "A research paper on generative world models that turn a few observations into a consistent 3D scene one can move through. It addresses inputs ranging from…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "atlas",
+      "date": "2026-12-25",
+      "short_name": "Atlas",
+      "title": "Atlas app puts Wikipedia and an AI agent fully on-device",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Atlas",
+        "Apple Foundation Model",
+        "Gemma 4",
+        "Wikipedia"
+      ],
+      "tags": [
+        "On-device",
+        "Offline",
+        "No in-app purchases",
+        "App Store"
+      ],
+      "relevance": 32.5,
+      "summary": "The app stores 1 million Wikipedia articles locally and lets an agent search them using Apple Foundation Model or Gemma 4. It works offline, with no account…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "nesterov-policy-optimization",
+      "date": "2026-12-25",
+      "short_name": "Nesterov Policy Optimization",
+      "title": "Paper presents Nesterov Policy Optimization for off-policy RL training of LLMs",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Nesterov Policy Optimization"
+      ],
+      "tags": [
+        "Paper"
+      ],
+      "relevance": 31.9,
+      "summary": "The paper addresses reinforcement learning with verifiable rewards under realistic off-policy conditions: asynchronous rollouts, stale policies and mismatch…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "omni-agent",
+      "date": "2026-12-25",
+      "short_name": "Omni-Agent",
+      "title": "Omni-Agent paper explores agent harnesses that handle any data modality",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Omni-Agent"
+      ],
+      "tags": [
+        "Paper",
+        "Multimodal"
+      ],
+      "relevance": 31.8,
+      "summary": "The authors compile an atlas of 126 data modalities, including medical volumes, seismic signals, radar and 3D scans, and find that native omni-modal models…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "evil-attractor-states-in-llms",
+      "date": "2026-12-26",
+      "short_name": "Evil Attractor States in LLMs",
+      "title": "LessWrong post discusses “evil attractor states” in LLMs",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "LessWrong"
+      ],
+      "tags": [
+        "AI safety",
+        "Community post"
+      ],
+      "relevance": 31.7,
+      "summary": "A LessWrong post on evil attractor states in large language models drew wide discussion on Hacker News."
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "pixrenderer",
+      "date": "2026-12-25",
+      "short_name": "PixRenderer",
+      "title": "PixRenderer studies VAE-free streaming generative rendering from engine output",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "PixRenderer"
+      ],
+      "tags": [
+        "Paper",
+        "Video generation"
+      ],
+      "relevance": 31.6,
+      "summary": "The paper concerns renderers that turn rough game engine or simulator output into photorealistic video. It targets low delay per chunk and control from…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "leo",
+      "date": "2026-12-25",
+      "short_name": "leo",
+      "title": "Project runs full-weight DeepSeek V4.1 Flash on two M5 Ultra 256GB machines",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "DeepSeek",
+        "DeepSeek V4.1-Flash",
+        "Apple",
+        "M5 Ultra"
+      ],
+      "tags": [
+        "Local inference",
+        "Apple Silicon",
+        "Open weights"
+      ],
+      "relevance": 31.5,
+      "summary": "A GitHub project shown on Hacker News runs DeepSeek V4.1 Flash with full weights using tensor parallelism across two M5 Ultra machines with 256GB each."
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "mora-world",
+      "date": "2026-12-25",
+      "short_name": "MoRA-World",
+      "title": "MoRA-World proposes a hybrid neural simulator where robots can practice",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "MoRA-World"
+      ],
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "relevance": 31.5,
+      "summary": "The paper presents a hybrid neural simulator, using video, for collecting data, training policies and evaluating robots. It targets the hardware costs and…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "facestealer-ai-misuse",
+      "date": "2026-12-26",
+      "short_name": "FaceStealer AI misuse",
+      "title": "WSJ: North Korean hackers used US chatbots throughout a crypto theft scheme",
+      "org": "Wall Street Journal",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "FaceStealer",
+        "FBI"
+      ],
+      "tags": [
+        "Security",
+        "AI misuse",
+        "North Korea"
+      ],
+      "relevance": 30.9,
+      "summary": "A Wall Street Journal investigation of the operatives' own data found that they relied on US AI tools at almost every stage, including malware writing and…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "resink",
+      "date": "2026-12-25",
+      "short_name": "ReSink",
+      "title": "ReSink study: evicting KV history but keeping recurrent state makes hybrid LLMs loop",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "ReSink"
+      ],
+      "tags": [
+        "Paper",
+        "Inference",
+        "Long context"
+      ],
+      "relevance": 30.7,
+      "summary": "Hybrid language models mix linear recurrence with softmax attention to limit KV-cache memory on long contexts. The paper reports that evicting old KV entries…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "lightkeeper",
+      "date": "2026-12-25",
+      "short_name": "Lightkeeper",
+      "title": "Lightkeeper, a server monitoring and management tool, supports MCP",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Lightkeeper",
+        "MCP"
+      ],
+      "tags": [
+        "Open source",
+        "MCP"
+      ],
+      "relevance": 30.2,
+      "summary": "An independent developer's tool for monitoring and managing servers, with MCP support. Its author says it now has most of the features they wanted, though…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "the-2kb-token",
+      "date": "2026-12-25",
+      "short_name": "The 2KB Token",
+      "title": "Paper shrinks the KV cache 64-72x with a shared cross-layer representation",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Qwen",
+        "Llama"
+      ],
+      "tags": [
+        "Paper",
+        "Inference efficiency",
+        "Long context",
+        "Authors' figures"
+      ],
+      "relevance": 30.2,
+      "summary": "The work tackles memory limits in long-context inference by packing each token's keys and values from every layer into one compact shared cache that attention…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "spatial-coding-first-exam",
+      "date": "2026-12-25",
+      "short_name": "Spatial Coding First Exam",
+      "title": "Spatial Coding First Exam tests whether VLMs can rebuild real scenes as 3D code",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Spatial Coding First Exam"
+      ],
+      "tags": [
+        "Benchmark",
+        "Paper"
+      ],
+      "relevance": 29.9,
+      "summary": "A benchmark of how well vision-language models reconstruct real-world scenes as executable 3D programs in metric space, covering driving, indoor and tabletop…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "newcomer",
+      "date": "2026-12-25",
+      "short_name": "Newcomer",
+      "title": "Newcomer: local-first AI debugging with controlled experiments and repair verification",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "Newcomer"
+      ],
+      "tags": [
+        "GitHub",
+        "Local-first",
+        "Early stage"
+      ],
+      "relevance": 29.0,
+      "summary": "A GitHub project for AI-assisted debugging that runs local-first, works through controlled experiments and verifies repairs independently."
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "metaeda-bench",
+      "date": "2026-12-25",
+      "short_name": "MetaEDA-Bench",
+      "title": "MetaEDA-Bench asks whether AI agents can build chip design tools",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "MetaEDA-Bench"
+      ],
+      "tags": [
+        "Benchmark",
+        "Paper",
+        "Chip design"
+      ],
+      "relevance": 28.0,
+      "summary": "The benchmark tests agents on building electronic design automation tools for a given circuit, the tools that turn specifications into layouts. It uses 15…"
+    },
     {
       "edition_id": "2026-12-25",
       "id": "hy4-1-flash",

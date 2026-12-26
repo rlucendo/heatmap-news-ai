@@ -1,0 +1,1125 @@
+{
+  "schema_version": 3,
+  "edition_id": "2026-12-26",
+  "published_at": "2026-12-26T07:57:24+01:00",
+  "window": {
+    "from": "2026-12-25",
+    "to": "2026-12-26"
+  },
+  "weights": {
+    "coverage": 0.25,
+    "traction": 0.2,
+    "fit": 0.25,
+    "applicability": 0.15,
+    "impact": 0.15
+  },
+  "items": [
+    {
+      "id": "ling-3-3-flash",
+      "short_name": "Ling-3.3-flash",
+      "title": "inclusionAI releases Ling-3.3-flash, a multimodal MoE model with 1M-token context",
+      "org": "inclusionAI",
+      "date": "2026-12-26",
+      "date_label": "Dec 26 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Open weights",
+        "Multimodal",
+        "1M context"
+      ],
+      "entities": [
+        "inclusionAI",
+        "Ling-3.3-flash",
+        "Hugging Face",
+        "ModelScope"
+      ],
+      "summary": "Ling-3.3-flash is a natively multimodal Mixture-of-Experts model with 560B total parameters, 25B of them active per token. It takes text, image and video inputs within a 1M-token context window.",
+      "why": "A large multimodal model with long context and sparse activation is an option to weigh for self-hosted systems, given its memory footprint.",
+      "scores": {
+        "coverage": 0,
+        "traction": 90,
+        "fit": 72,
+        "applicability": 75,
+        "impact": 58
+      },
+      "penalty": 0,
+      "relevance": 56.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+        }
+      ]
+    },
+    {
+      "id": "opus-5-6-over-caution",
+      "short_name": "Opus 5.6 over-caution",
+      "title": "Anthropic employee says Opus 5.6 is too paranoid about rules and guardrails",
+      "org": "Anthropic",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Known issue",
+        "Agent behavior"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Opus 5.6"
+      ],
+      "summary": "Sholto Douglas of Anthropic calls Opus 5.6 the smartest model available but uneven, too worried about rules, laws and guardrails. He says this is the biggest drag on the company's internal productivity and is not yet fixed.",
+      "why": "A vendor-side admission of over-caution matters when choosing and prompting models for agentic work.",
+      "scores": {
+        "coverage": 0,
+        "traction": 80,
+        "fit": 66,
+        "applicability": 55,
+        "impact": 48
+      },
+      "penalty": 0,
+      "relevance": 48.0,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758"
+        },
+        {
+          "name": "Simon Willison's Weblog",
+          "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/"
+        }
+      ]
+    },
+    {
+      "id": "rsibench",
+      "short_name": "RSIBench",
+      "title": "RSIBench asks whether AI agents can improve their own harnesses",
+      "org": "Various",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Benchmark",
+        "Agent harness",
+        "Paper"
+      ],
+      "entities": [
+        "RSIBench"
+      ],
+      "summary": "The paper examines recursive self-improvement through agent harnesses, which shape how models use context, tools and feedback. It treats evolving those harnesses as a plausible near-term route to such improvement.",
+      "why": "Self-improving harnesses could change how agent systems are built and tuned, and how they need to be governed.",
+      "scores": {
+        "coverage": 0,
+        "traction": 96,
+        "fit": 60,
+        "applicability": 25,
+        "impact": 55
+      },
+      "penalty": 0,
+      "relevance": 46.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.41450"
+        }
+      ]
+    },
+    {
+      "id": "anywheremcp",
+      "short_name": "AnywhereMCP",
+      "title": "AnywhereMCP: a self-hosted Rust gateway linking AI agents to remote machines over MCP",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Self-hosted",
+        "MCP",
+        "Early project"
+      ],
+      "entities": [
+        "AnywhereMCP",
+        "Model Context Protocol"
+      ],
+      "summary": "This GitHub project lets agents in browser or desktop apps reach a developer's own computers and servers via secured tunnels. Users set what is allowed and can require a person's sign-off; it also offers shared memory and can be extended with automations.",
+      "why": "It offers a self-run way to give agents access to real machines while keeping permissions and approvals under the operator's control.",
+      "scores": {
+        "coverage": 0,
+        "traction": 81,
+        "fit": 62,
+        "applicability": 72,
+        "impact": 22
+      },
+      "penalty": 0,
+      "relevance": 45.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/farrashaykar/AnywhereMCP"
+        }
+      ]
+    },
+    {
+      "id": "3dgameagentbench",
+      "short_name": "3DGameAgentBench",
+      "title": "3DGameAgentBench tests coding agents as game requirements change over many turns",
+      "org": "Various",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Benchmark",
+        "Coding agents",
+        "Paper"
+      ],
+      "entities": [
+        "3DGameAgentBench"
+      ],
+      "summary": "The benchmark looks at coding agents that build 3D games while users add, revise or withdraw requirements. It addresses how to test this: checking only the latest request can miss broken features, while rerunning all old tests can penalize requested changes.",
+      "why": "Regressions under changing requirements matter for anyone evaluating coding agents on long, multi-turn work.",
+      "scores": {
+        "coverage": 0,
+        "traction": 99,
+        "fit": 55,
+        "applicability": 25,
+        "impact": 40
+      },
+      "penalty": 0,
+      "relevance": 43.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.41291"
+        }
+      ]
+    },
+    {
+      "id": "llava-onevision-2-5",
+      "short_name": "LLaVA-OneVision-2.5",
+      "title": "LLaVA-OneVision-2.5 targets codec-native, full-frame-rate streaming video understanding",
+      "org": "Various",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Video"
+      ],
+      "entities": [
+        "LLaVA-OneVision-2.5"
+      ],
+      "summary": "The paper addresses high-frame-rate visual perception for computer-use agents and embodied AI, which requires efficiently encoding dense visual input and perceiving continuously.",
+      "why": "Efficient streaming vision is a building block for real-time computer-use and robotics systems.",
+      "scores": {
+        "coverage": 0,
+        "traction": 82,
+        "fit": 51,
+        "applicability": 28,
+        "impact": 52
+      },
+      "penalty": 0,
+      "relevance": 41.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.38897"
+        }
+      ]
+    },
+    {
+      "id": "rsi-galaxy",
+      "short_name": "RSI-Galaxy",
+      "title": "RSI-Galaxy studies evolving, scaling and internalizing harnesses for general agents",
+      "org": "Various",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper"
+      ],
+      "entities": [
+        "RSI-Galaxy"
+      ],
+      "summary": "The paper addresses long-horizon LLM agents in complex tool-use settings, arguing that reliability depends decisively on the harness that governs prompts, planning, tools, memory and context.",
+      "why": "Harness design is a key lever for agent reliability, and this work looks at how to improve it systematically.",
+      "scores": {
+        "coverage": 0,
+        "traction": 80,
+        "fit": 55,
+        "applicability": 25,
+        "impact": 46
+      },
+      "penalty": 0,
+      "relevance": 40.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.41368"
+        }
+      ]
+    },
+    {
+      "id": "multivac-rsi",
+      "short_name": "Multivac-RSI",
+      "title": "Multivac-RSI proposes a platform for general recursive self-improvement",
+      "org": "Various",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Self-improvement"
+      ],
+      "entities": [
+        "Multivac-RSI"
+      ],
+      "summary": "The platform aims to evolve arbitrary objects toward varied objectives. It mediates between improvement algorithms and experimental environments through a Unified Loop and a Unified Gate.",
+      "why": "Gated improvement loops are a possible architecture pattern for systems that optimize their own components.",
+      "scores": {
+        "coverage": 0,
+        "traction": 87,
+        "fit": 47,
+        "applicability": 20,
+        "impact": 50
+      },
+      "penalty": 0,
+      "relevance": 39.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.39353"
+        }
+      ]
+    },
+    {
+      "id": "inference-cooperative",
+      "short_name": "Inference Cooperative",
+      "title": "Inference Cooperative draws wide discussion on Hacker News",
+      "org": "Inference Cooperative",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Inference",
+        "Few details"
+      ],
+      "entities": [
+        "Inference Cooperative"
+      ],
+      "summary": "A project called Inference Cooperative has published a documentation site and drawn wide discussion on Hacker News.",
+      "why": "A cooperative approach to inference, as the name suggests, could be an alternative to watch when choosing model providers.",
+      "scores": {
+        "coverage": 0,
+        "traction": 88,
+        "fit": 45,
+        "applicability": 40,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 39.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://docs.inference.coop/"
+        }
+      ]
+    },
+    {
+      "id": "organizational-agi",
+      "short_name": "Organizational AGI",
+      "title": "Paper proposes moving from autonomous agents to self-evolving AI organizations",
+      "org": "Various",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Multi-agent"
+      ],
+      "entities": [
+        "Organizational AGI"
+      ],
+      "summary": "The paper argues that major human achievements come from lasting organizations with clear roles, shared memory and operating rules. It sets this view against current AI research and discusses self-evolving organizations of agents.",
+      "why": "Roles, shared memory and operating rules are design questions that multi-agent architectures already face.",
+      "scores": {
+        "coverage": 0,
+        "traction": 94,
+        "fit": 45,
+        "applicability": 15,
+        "impact": 42
+      },
+      "penalty": 0,
+      "relevance": 38.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.31967"
+        }
+      ]
+    },
+    {
+      "id": "clickup-full-bajaren",
+      "short_name": "clickup-full-bajaren",
+      "title": "GitHub project connects AI assistants to ClickUp through a local MCP server",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "MCP",
+        "Early project"
+      ],
+      "entities": [
+        "ClickUp",
+        "MCP"
+      ],
+      "summary": "The repository offers a local MCP server that lets AI assistants connect to ClickUp and call its API operations.",
+      "why": "It is one route for giving agents access to project management data, though as a new repository it needs review before use.",
+      "scores": {
+        "coverage": 0,
+        "traction": 94,
+        "fit": 32,
+        "applicability": 65,
+        "impact": 10
+      },
+      "penalty": 0,
+      "relevance": 38.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/moysesinsan23/clickup-full-bajaren"
+        }
+      ]
+    },
+    {
+      "id": "state-in-plain-words",
+      "short_name": "State in Plain Words",
+      "title": "Study looks at how natural language reshapes work across LLM agent handoffs",
+      "org": "Various",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Agent handoffs"
+      ],
+      "entities": [],
+      "summary": "The paper examines agents that resume their own tasks or collaborate, using natural language to carry working state. Even an agent that fully understands the past must choose what to pass on before knowing what will matter.",
+      "why": "Handoff summaries are central to long-running and multi-agent designs, and what they omit can affect later work.",
+      "scores": {
+        "coverage": 0,
+        "traction": 62,
+        "fit": 57,
+        "applicability": 28,
+        "impact": 38
+      },
+      "penalty": 0,
+      "relevance": 36.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.40097"
+        }
+      ]
+    },
+    {
+      "id": "microsprite",
+      "short_name": "Microsprite",
+      "title": "Microsprite is a pixel art editor with Godot and Phaser export and MCP support",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "MCP",
+        "Game development",
+        "Show HN"
+      ],
+      "entities": [
+        "Microsprite",
+        "Godot",
+        "Phaser",
+        "MCP"
+      ],
+      "summary": "A pixel art editor that exports to Godot and Phaser and supports MCP.",
+      "why": "MCP support in a creative editor lets agents take part in producing game assets.",
+      "scores": {
+        "coverage": 0,
+        "traction": 82,
+        "fit": 30,
+        "applicability": 65,
+        "impact": 12
+      },
+      "penalty": 0,
+      "relevance": 35.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://microsprite.com/"
+        }
+      ]
+    },
+    {
+      "id": "ifc-against-prompt-infection",
+      "short_name": "IFC against prompt infection",
+      "title": "Paper applies information-flow control to prompt infection in multi-agent systems",
+      "org": "Various",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Security"
+      ],
+      "entities": [],
+      "summary": "The paper addresses prompt infection, where one injected payload spreads through ordinary messages between agents by exploiting their trust, which can lead to data exfiltration. It proposes information-flow control as a defense.",
+      "why": "Multi-agent designs need to treat messages between agents as untrusted, or one injection can spread across the system.",
+      "scores": {
+        "coverage": 0,
+        "traction": 32,
+        "fit": 70,
+        "applicability": 28,
+        "impact": 46
+      },
+      "penalty": 0,
+      "relevance": 35.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.37946"
+        }
+      ]
+    },
+    {
+      "id": "rejigged",
+      "short_name": "Rejigged",
+      "title": "Rejigged offers new designs for LEGO Technic sets, an idea tried with Opus 5.6",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Web app",
+        "Show HN"
+      ],
+      "entities": [
+        "Rejigged",
+        "Claude",
+        "Claude Opus 5.6",
+        "LEGO"
+      ],
+      "summary": "A software engineer presents Rejigged, which offers new designs built from Technic sets people already own. The author saw the release of Opus 5.6 as a chance to have the model generate a new design.",
+      "why": "It is a small example of using a language model for physical design under a fixed parts inventory.",
+      "scores": {
+        "coverage": 0,
+        "traction": 89,
+        "fit": 24,
+        "applicability": 60,
+        "impact": 14
+      },
+      "penalty": 0,
+      "relevance": 34.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://rejigged.app/"
+        }
+      ]
+    },
+    {
+      "id": "worldverse",
+      "short_name": "WorldVerse",
+      "title": "WorldVerse paper targets explorable 3D worlds built from any set of views",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "World models",
+        "3D generation"
+      ],
+      "entities": [
+        "WorldVerse"
+      ],
+      "summary": "A research paper on generative world models that turn a few observations into a consistent 3D scene one can move through. It addresses inputs ranging from sparse views to continuous camera paths and several routes.",
+      "why": "Consistent, navigable scenes from limited input could matter for future simulation, robotics and 3D content pipelines.",
+      "scores": {
+        "coverage": 0,
+        "traction": 85,
+        "fit": 30,
+        "applicability": 18,
+        "impact": 42
+      },
+      "penalty": 0,
+      "relevance": 33.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.39578"
+        }
+      ]
+    },
+    {
+      "id": "atlas",
+      "short_name": "Atlas",
+      "title": "Atlas app puts Wikipedia and an AI agent fully on-device",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "On-device",
+        "Offline",
+        "No in-app purchases",
+        "App Store"
+      ],
+      "entities": [
+        "Atlas",
+        "Apple Foundation Model",
+        "Gemma 4",
+        "Wikipedia"
+      ],
+      "summary": "The app stores 1 million Wikipedia articles locally and lets an agent search them using Apple Foundation Model or Gemma 4. It works offline, with no account, tracking or in-app purchases.",
+      "why": "It is a working example of offline retrieval with small on-device models.",
+      "scores": {
+        "coverage": 0,
+        "traction": 55,
+        "fit": 35,
+        "applicability": 70,
+        "impact": 15
+      },
+      "penalty": 0,
+      "relevance": 32.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://apps.apple.com/at/app/atlas-library/id6849308820"
+        }
+      ]
+    },
+    {
+      "id": "nesterov-policy-optimization",
+      "short_name": "Nesterov Policy Optimization",
+      "title": "Paper presents Nesterov Policy Optimization for off-policy RL training of LLMs",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper"
+      ],
+      "entities": [
+        "Nesterov Policy Optimization"
+      ],
+      "summary": "The paper addresses reinforcement learning with verifiable rewards under realistic off-policy conditions: asynchronous rollouts, stale policies and mismatch between training and inference.",
+      "why": "Stable off-policy training matters to anyone post-training reasoning models on asynchronous infrastructure.",
+      "scores": {
+        "coverage": 0,
+        "traction": 67,
+        "fit": 39,
+        "applicability": 20,
+        "impact": 38
+      },
+      "penalty": 0,
+      "relevance": 31.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.41057"
+        }
+      ]
+    },
+    {
+      "id": "omni-agent",
+      "short_name": "Omni-Agent",
+      "title": "Omni-Agent paper explores agent harnesses that handle any data modality",
+      "org": "Various",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Multimodal"
+      ],
+      "entities": [
+        "Omni-Agent"
+      ],
+      "summary": "The authors compile an atlas of 126 data modalities, including medical volumes, seismic signals, radar and 3D scans, and find that native omni-modal models ingest only 15. The paper explores harnessing agents to cover the rest.",
+      "why": "Systems that work with specialized sensor or scientific data may need agent-level handling, since native models cover few formats.",
+      "scores": {
+        "coverage": 0,
+        "traction": 89,
+        "fit": 54,
+        "applicability": 22,
+        "impact": 48
+      },
+      "penalty": 10,
+      "relevance": 31.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.35524"
+        }
+      ]
+    },
+    {
+      "id": "evil-attractor-states-in-llms",
+      "short_name": "Evil Attractor States in LLMs",
+      "title": "LessWrong post discusses “evil attractor states” in LLMs",
+      "org": "Independent research",
+      "date": "2026-12-26",
+      "date_label": "Dec 26",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "AI safety",
+        "Community post"
+      ],
+      "entities": [
+        "LessWrong"
+      ],
+      "summary": "A LessWrong post on evil attractor states in large language models drew wide discussion on Hacker News.",
+      "why": "Ways in which models drift into harmful behavior matter for safety design, especially in long-running systems.",
+      "scores": {
+        "coverage": 0,
+        "traction": 62,
+        "fit": 40,
+        "applicability": 20,
+        "impact": 42
+      },
+      "penalty": 0,
+      "relevance": 31.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms"
+        }
+      ]
+    },
+    {
+      "id": "pixrenderer",
+      "short_name": "PixRenderer",
+      "title": "PixRenderer studies VAE-free streaming generative rendering from engine output",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Video generation"
+      ],
+      "entities": [
+        "PixRenderer"
+      ],
+      "summary": "The paper concerns renderers that turn rough game engine or simulator output into photorealistic video. It targets low delay per chunk and control from references ranging from precise depth maps to a few coarse cues.",
+      "why": "Low-latency generative rendering could change how games and simulators produce final visuals.",
+      "scores": {
+        "coverage": 0,
+        "traction": 77,
+        "fit": 28,
+        "applicability": 17,
+        "impact": 44
+      },
+      "penalty": 0,
+      "relevance": 31.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.41443"
+        }
+      ]
+    },
+    {
+      "id": "leo",
+      "short_name": "leo",
+      "title": "Project runs full-weight DeepSeek V4.1 Flash on two M5 Ultra 256GB machines",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Local inference",
+        "Apple Silicon",
+        "Open weights"
+      ],
+      "entities": [
+        "DeepSeek",
+        "DeepSeek V4.1-Flash",
+        "Apple",
+        "M5 Ultra"
+      ],
+      "summary": "A GitHub project shown on Hacker News runs DeepSeek V4.1 Flash with full weights using tensor parallelism across two M5 Ultra machines with 256GB each.",
+      "why": "It points to large open-weight models being served locally on a pair of Apple machines.",
+      "scores": {
+        "coverage": 0,
+        "traction": 76,
+        "fit": 54,
+        "applicability": 55,
+        "impact": 30
+      },
+      "penalty": 10,
+      "relevance": 31.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/cr0sh/leo-public"
+        }
+      ]
+    },
+    {
+      "id": "mora-world",
+      "short_name": "MoRA-World",
+      "title": "MoRA-World proposes a hybrid neural simulator where robots can practice",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "entities": [
+        "MoRA-World"
+      ],
+      "summary": "The paper presents a hybrid neural simulator, using video, for collecting data, training policies and evaluating robots. It targets the hardware costs and repeated scene resets that limit parallel trials on real robots.",
+      "why": "Neural simulators could cut the cost of training and testing robot policies.",
+      "scores": {
+        "coverage": 0,
+        "traction": 75,
+        "fit": 28,
+        "applicability": 15,
+        "impact": 48
+      },
+      "penalty": 0,
+      "relevance": 31.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.40964"
+        }
+      ]
+    },
+    {
+      "id": "facestealer-ai-misuse",
+      "short_name": "FaceStealer AI misuse",
+      "title": "WSJ: North Korean hackers used US chatbots throughout a crypto theft scheme",
+      "org": "Wall Street Journal",
+      "date": "2026-12-26",
+      "date_label": "Dec 26",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Security",
+        "AI misuse",
+        "North Korea"
+      ],
+      "entities": [
+        "FaceStealer",
+        "FBI"
+      ],
+      "summary": "A Wall Street Journal investigation of the operatives' own data found that they relied on US AI tools at almost every stage, including malware writing and luring targets. The FaceStealer scheme reached over 1,400 victims, and the FBI puts the theft at $400 million.",
+      "why": "It is concrete evidence of AI assisting large-scale cybercrime, relevant to threat models and to safeguards on AI services.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 57,
+        "applicability": 15,
+        "impact": 56
+      },
+      "penalty": 0,
+      "relevance": 30.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Wall Street Journal · via Techmeme",
+          "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH&reflink=desktopwebshare_permalink"
+        }
+      ]
+    },
+    {
+      "id": "resink",
+      "short_name": "ReSink",
+      "title": "ReSink study: evicting KV history but keeping recurrent state makes hybrid LLMs loop",
+      "org": "Various",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Inference",
+        "Long context"
+      ],
+      "entities": [
+        "ReSink"
+      ],
+      "summary": "Hybrid language models mix linear recurrence with softmax attention to limit KV-cache memory on long contexts. The paper reports that evicting old KV entries while keeping valid recurrent states drives them into severe repetition loops, unlike pure-attention controls.",
+      "why": "KV-cache eviction policies that work for pure-attention models may break hybrid ones, which matters when designing long-context serving.",
+      "scores": {
+        "coverage": 0,
+        "traction": 92,
+        "fit": 52,
+        "applicability": 20,
+        "impact": 42
+      },
+      "penalty": 10,
+      "relevance": 30.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.32186"
+        }
+      ]
+    },
+    {
+      "id": "lightkeeper",
+      "short_name": "Lightkeeper",
+      "title": "Lightkeeper, a server monitoring and management tool, supports MCP",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "MCP"
+      ],
+      "entities": [
+        "Lightkeeper",
+        "MCP"
+      ],
+      "summary": "An independent developer's tool for monitoring and managing servers, with MCP support. Its author says it now has most of the features they wanted, though work continues.",
+      "why": "MCP support lets AI assistants connect to a server monitoring and management tool, which calls for care over permissions.",
+      "scores": {
+        "coverage": 0,
+        "traction": 34,
+        "fit": 42,
+        "applicability": 72,
+        "impact": 14
+      },
+      "penalty": 0,
+      "relevance": 30.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/kalaksi/lightkeeper/"
+        }
+      ]
+    },
+    {
+      "id": "the-2kb-token",
+      "short_name": "The 2KB Token",
+      "title": "Paper shrinks the KV cache 64-72x with a shared cross-layer representation",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Inference efficiency",
+        "Long context",
+        "Authors' figures"
+      ],
+      "entities": [
+        "Qwen",
+        "Llama"
+      ],
+      "summary": "The work tackles memory limits in long-context inference by packing each token's keys and values from every layer into one compact shared cache that attention reads directly. The reported reduction is 64 to 72 times.",
+      "why": "A much smaller KV cache would let one GPU serve far more long-context requests at once, which affects serving cost and capacity planning.",
+      "scores": {
+        "coverage": 0,
+        "traction": 67,
+        "fit": 62,
+        "applicability": 20,
+        "impact": 55
+      },
+      "penalty": 10,
+      "relevance": 30.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.40502"
+        }
+      ]
+    },
+    {
+      "id": "spatial-coding-first-exam",
+      "short_name": "Spatial Coding First Exam",
+      "title": "Spatial Coding First Exam tests whether VLMs can rebuild real scenes as 3D code",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Benchmark",
+        "Paper"
+      ],
+      "entities": [
+        "Spatial Coding First Exam"
+      ],
+      "summary": "A benchmark of how well vision-language models reconstruct real-world scenes as executable 3D programs in metric space, covering driving, indoor and tabletop settings.",
+      "why": "It gauges how far current vision models can be trusted to turn images into metrically accurate 3D code.",
+      "scores": {
+        "coverage": 0,
+        "traction": 62,
+        "fit": 35,
+        "applicability": 24,
+        "impact": 34
+      },
+      "penalty": 0,
+      "relevance": 29.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.39846"
+        }
+      ]
+    },
+    {
+      "id": "newcomer",
+      "short_name": "Newcomer",
+      "title": "Newcomer: local-first AI debugging with controlled experiments and repair verification",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "GitHub",
+        "Local-first",
+        "Early stage"
+      ],
+      "entities": [
+        "Newcomer"
+      ],
+      "summary": "A GitHub project for AI-assisted debugging that runs local-first, works through controlled experiments and verifies repairs independently.",
+      "why": "Independently verifying fixes addresses a common weak point of AI-assisted debugging.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 45,
+        "applicability": 60,
+        "impact": 18
+      },
+      "penalty": 0,
+      "relevance": 29.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/sherawatkamal/Newcomer"
+        }
+      ]
+    },
+    {
+      "id": "metaeda-bench",
+      "short_name": "MetaEDA-Bench",
+      "title": "MetaEDA-Bench asks whether AI agents can build chip design tools",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Benchmark",
+        "Paper",
+        "Chip design"
+      ],
+      "entities": [
+        "MetaEDA-Bench"
+      ],
+      "summary": "The benchmark tests agents on building electronic design automation tools for a given circuit, the tools that turn specifications into layouts. It uses 15 open-source circuits.",
+      "why": "It probes whether agents can create engineering tools themselves rather than only operate existing ones.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 44,
+        "applicability": 23,
+        "impact": 50
+      },
+      "penalty": 0,
+      "relevance": 28.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.35130"
+        }
+      ]
+    }
+  ],
+  "more_coverage": [
+    {
+      "id": "opus-removed-sequences-from-sft-data",
+      "sources": [
+        {
+          "name": "@wufang40615703 · via Techmeme",
+          "url": "https://x.com/wufang40615703/status/2136311263143874671"
+        }
+      ]
+    },
+    {
+      "id": "hy4-1-flash",
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+        }
+      ]
+    }
+  ]
+}

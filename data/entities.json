@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T19:28:18Z",
+  "generated_at": "2026-12-26T06:57:24Z",
   "entities": [
     {
       "name": "Claude",
-      "count": 22,
+      "count": 24,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "family": "Claude"
     },
     {
       "name": "Anthropic",
-      "count": 18,
+      "count": 19,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -45,11 +45,25 @@
       "family": null
     },
     {
+      "name": "MCP",
+      "count": 7,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "Claude Code",
       "count": 6,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-24",
       "family": "Claude"
+    },
+    {
+      "name": "DeepSeek",
+      "count": 6,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-26",
+      "family": "DeepSeek"
     },
     {
       "name": "Meta",
@@ -66,18 +80,11 @@
       "family": null
     },
     {
-      "name": "DeepSeek",
+      "name": "Claude Opus 5.6",
       "count": 5,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-24",
-      "family": "DeepSeek"
-    },
-    {
-      "name": "MCP",
-      "count": 4,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-25",
-      "family": null
+      "last_seen": "2026-12-26",
+      "family": "Claude"
     },
     {
       "name": "Microsoft",
@@ -108,18 +115,18 @@
       "family": null
     },
     {
+      "name": "Apple",
+      "count": 3,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "Artificial Analysis",
       "count": 3,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-22",
       "family": null
-    },
-    {
-      "name": "Claude Opus 5.6",
-      "count": 3,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "family": "Claude"
     },
     {
       "name": "Codex",
@@ -134,6 +141,20 @@
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-21",
       "family": "Gemini"
+    },
+    {
+      "name": "Hugging Face",
+      "count": 3,
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
+      "name": "Model Context Protocol",
+      "count": 3,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-26",
+      "family": null
     },
     {
       "name": "Muse",
@@ -160,13 +181,6 @@
       "name": "Amazon Redshift",
       "count": 2,
       "first_seen": "2026-12-22",
-      "last_seen": "2026-12-23",
-      "family": null
-    },
-    {
-      "name": "Apple",
-      "count": 2,
-      "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
       "family": null
     },
@@ -234,13 +248,6 @@
       "family": null
     },
     {
-      "name": "Hugging Face",
-      "count": 2,
-      "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
-      "family": null
-    },
-    {
       "name": "JFrog",
       "count": 2,
       "first_seen": "2026-12-22",
@@ -276,13 +283,6 @@
       "family": "Mistral"
     },
     {
-      "name": "Model Context Protocol",
-      "count": 2,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-24",
-      "family": null
-    },
-    {
       "name": "Ollama",
       "count": 2,
       "first_seen": "2026-12-21",
@@ -301,6 +301,13 @@
       "count": 2,
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
+      "name": "3DGameAgentBench",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -423,10 +430,31 @@
       "family": null
     },
     {
+      "name": "AnywhereMCP",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
+      "name": "Apple Foundation Model",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "ARTEX",
       "count": 1,
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
+      "name": "Atlas",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -528,6 +556,13 @@
       "family": "Claude"
     },
     {
+      "name": "ClickUp",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "Cline",
       "count": 1,
       "first_seen": "2026-12-23",
@@ -626,6 +661,13 @@
       "family": "DeepSeek"
     },
     {
+      "name": "DeepSeek V4.1-Flash",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": "DeepSeek"
+    },
+    {
       "name": "DFlash2",
       "count": 1,
       "first_seen": "2026-12-22",
@@ -689,10 +731,24 @@
       "family": null
     },
     {
+      "name": "FaceStealer",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "fast-prompt-guard",
       "count": 1,
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
+      "name": "FBI",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -773,6 +829,13 @@
       "family": null
     },
     {
+      "name": "Gemma 4",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "GeneralReasoning",
       "count": 1,
       "first_seen": "2026-12-24",
@@ -791,6 +854,13 @@
       "count": 1,
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
+      "family": null
+    },
+    {
+      "name": "Godot",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -906,6 +976,20 @@
       "family": null
     },
     {
+      "name": "inclusionAI",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
+      "name": "Inference Cooperative",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "Inferrax",
       "count": 1,
       "first_seen": "2026-12-23",
@@ -1011,10 +1095,38 @@
       "family": null
     },
     {
+      "name": "LEGO",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
+      "name": "LessWrong",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "LFM3",
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "Lightkeeper",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
+      "name": "Ling-3.3-flash",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -1039,11 +1151,25 @@
       "family": null
     },
     {
+      "name": "Llama",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": "Muse"
+    },
+    {
       "name": "llama.cpp",
       "count": 1,
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
       "family": "Muse"
+    },
+    {
+      "name": "LLaVA-OneVision-2.5",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
     },
     {
       "name": "LLM judges",
@@ -1071,6 +1197,13 @@
       "count": 1,
       "first_seen": "2026-12-24",
       "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
+      "name": "M5 Ultra",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -1106,6 +1239,13 @@
       "count": 1,
       "first_seen": "2026-12-24",
       "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
+      "name": "MetaEDA-Bench",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -1158,6 +1298,13 @@
       "family": null
     },
     {
+      "name": "Microsprite",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "MiniCPM-o 4.5",
       "count": 1,
       "first_seen": "2026-12-24",
@@ -1200,10 +1347,31 @@
       "family": "Mistral"
     },
     {
+      "name": "ModelScope",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "Moonshot AI",
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "MoRA-World",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
+      "name": "Multivac-RSI",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -1256,6 +1424,13 @@
       "family": null
     },
     {
+      "name": "Nesterov Policy Optimization",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "Neuphonic",
       "count": 1,
       "first_seen": "2026-12-25",
@@ -1277,6 +1452,13 @@
       "family": null
     },
     {
+      "name": "Newcomer",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "Noam Brown",
       "count": 1,
       "first_seen": "2026-12-22",
@@ -1295,6 +1477,13 @@
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "Omni-Agent",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -1337,6 +1526,13 @@
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "Organizational AGI",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -1389,6 +1585,13 @@
       "family": null
     },
     {
+      "name": "Phaser",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "Physical Intelligence",
       "count": 1,
       "first_seen": "2026-12-21",
@@ -1414,6 +1617,13 @@
       "count": 1,
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
+      "name": "PixRenderer",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -1480,6 +1690,13 @@
       "family": null
     },
     {
+      "name": "Qwen",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "Qwen3.5",
       "count": 1,
       "first_seen": "2026-12-23",
@@ -1508,10 +1725,24 @@
       "family": null
     },
     {
+      "name": "Rejigged",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "Relic-Y2K",
       "count": 1,
       "first_seen": "2026-12-24",
       "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
+      "name": "ReSink",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -1526,6 +1757,20 @@
       "count": 1,
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
+      "name": "RSI-Galaxy",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
+      "name": "RSIBench",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -1638,6 +1883,13 @@
       "count": 1,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-21",
+      "family": null
+    },
+    {
+      "name": "Spatial Coding First Exam",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -1802,6 +2054,13 @@
       "family": null
     },
     {
+      "name": "Wikipedia",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "WorkBuddy",
       "count": 1,
       "first_seen": "2026-12-25",
@@ -1820,6 +2079,13 @@
       "count": 1,
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
+      "name": "WorldVerse",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -1872,7 +2138,7 @@
         "Claude Code",
         "Claude Conjectures"
       ],
-      "count": 27
+      "count": 29
     },
     {
       "name": "GPT",
@@ -1907,7 +2173,7 @@
         "Muse Glimmer",
         "Llama"
       ],
-      "count": 6
+      "count": 7
     },
     {
       "name": "Mistral",
@@ -1927,7 +2193,7 @@
         "DeepSeek",
         "DeepSeek V4.1"
       ],
-      "count": 5
+      "count": 6
     },
     {
       "name": "Inkling",
