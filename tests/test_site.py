@@ -600,6 +600,38 @@ def test_about_page_sends_removal_requests_to_the_form_when_there_is_one(browser
     page.close()
 
 
+@pytest.mark.parametrize("size", [(390, 844), (1280, 800)])
+def test_a_link_to_the_contact_shows_it(browser, site_url, size):
+    # The Android app opens this address, and Google Play asks for a contact there.
+    page = browser.new_page(viewport={"width": size[0], "height": size[1]})
+
+    def late(route):
+        page.wait_for_timeout(300)
+        route.continue_()
+
+    # On a slow connection, the list of sources pushes down what comes after it.
+    page.route("**/data/site.json", late)
+    page.goto(site_url + "about.html#removal")
+    page.locator("#source-list a").nth(1).wait_for()
+    page.wait_for_timeout(200)
+    mail = page.locator('#removal ~ p a[href="mailto:info@ainewsmap.app"]')
+    expect(page.locator("#removal")).to_be_in_viewport(timeout=1000)
+    expect(mail).to_be_in_viewport(timeout=1000)
+    assert mail.inner_text() == "info@ainewsmap.app"
+    page.close()
+
+
+def test_the_privacy_policy_of_the_android_app(browser, site_url):
+    # The app and Google Play have its address.
+    page = browser.new_page(viewport={"width": 360, "height": 740})
+    assert page.goto(site_url + "privacy.html").ok
+    assert page.locator("h1").inner_text() == page.title() == "Privacy policy of AI News Accordion"
+    assert page.locator('a[href="mailto:info@ainewsmap.app"]').inner_text() == "info@ainewsmap.app"
+    # It fits in a phone.
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
+
+
 def test_an_update_of_the_day_marks_what_it_added(open_page, serve_site):
     today = _copy("2026-12-22", copy.deepcopy(EDITION_0["items"][:5]))
     today.update(schema_version=2, published_at="2026-12-22T20:30:00+01:00")
@@ -642,7 +674,7 @@ def test_the_page_has_an_icon(open_page, site_url):
         assert page.request.get(site_url + icon.get_attribute("href")).ok
 
 
-@pytest.mark.parametrize("path", ["", "about.html"])
+@pytest.mark.parametrize("path", ["", "about.html", "privacy.html"])
 def test_the_page_only_runs_its_own_files(browser, site_url, path):
     page = browser.new_page()
     blocked: list[str] = []

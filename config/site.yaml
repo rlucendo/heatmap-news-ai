@@ -3,6 +3,6 @@
 # Where it's published. The previews of shared links need full addresses.
 url: https://ainewsmap.app/
 
-# Form for removal requests (an https link). While it's empty, the About page sends people
-# to the issues of the repo, which are public. Don't write an email address here.
+# Form for removal requests (an https link). It isn't needed: the About page has the address
+# info@ainewsmap.app. With a form, its link takes the place of the one to the issues of the repo.
 contact_form_url: ""

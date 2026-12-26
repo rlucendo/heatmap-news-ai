@@ -2,6 +2,8 @@
 
 import csv
 import math
+import re
+import subprocess
 from pathlib import Path
 
 import yaml
@@ -25,6 +27,21 @@ SOURCE_COLUMNS = [
     "notes",
 ]
 SOURCE_STATUSES = {"to test", "tested", "discarded", "out of MVP"}
+
+
+def test_the_only_email_address_is_the_one_of_the_project():
+    # The repo is public, so no personal address can get in. data/ has what the news say.
+    allowed = re.compile(r"info@ainewsmap\.app|.+@(users\.noreply\.github\.com|example\.com)")
+    files = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout
+    found = {}
+    for name in files.decode().split("\0"):
+        path = ROOT / name
+        if not path.is_file() or name.startswith("data/") or path.suffix in {".png", ".woff2"}:
+            continue
+        for address in re.findall(r"[\w.%+-]+@[\w-]+(?:\.[\w-]+)+", path.read_text(encoding="utf-8")):
+            if not allowed.fullmatch(address):
+                found.setdefault(name, []).append(address)
+    assert found == {}
 
 
 def test_rubric_weights_add_up_to_one(rubric):
