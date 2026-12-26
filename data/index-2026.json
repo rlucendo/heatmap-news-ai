@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T06:57:24Z",
+  "generated_at": "2026-12-26T12:21:30Z",
   "items": [
     {
       "edition_id": "2026-12-26",
@@ -126,6 +126,28 @@
       ],
       "relevance": 41.2,
       "summary": "The paper addresses high-frame-rate visual perception for computer-use agents and embodied AI, which requires efficiently encoding dense visual input and…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "mistral-vibe-update",
+      "date": "2026-12-26",
+      "short_name": "Mistral Vibe update",
+      "title": "Vibe update lifts Mistral 5 Nano from 31 to 42 on the Coding Agent Index",
+      "org": "Mistral AI",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Mistral",
+        "Mistral 5 Nano",
+        "Vibe",
+        "Artificial Analysis"
+      ],
+      "tags": [
+        "Independent benchmark",
+        "Coding agent"
+      ],
+      "relevance": 40.4,
+      "summary": "Mistral has updated Vibe, its agent for coding. With the change, the small Mistral 5 Nano model gains 11 points on Artificial Analysis's index for coding…"
     },
     {
       "edition_id": "2026-12-26",
@@ -304,6 +326,30 @@
     },
     {
       "edition_id": "2026-12-26",
+      "id": "llama-blood",
+      "date": "2026-12-25",
+      "short_name": "llama.blood",
+      "title": "llama.blood rebuilds llama.cpp in the Blood language for Metal and CUDA",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "llama.blood",
+        "llama.cpp",
+        "Blood",
+        "Apple Metal",
+        "NVIDIA CUDA"
+      ],
+      "tags": [
+        "Open source",
+        "Local inference",
+        "Author's figures"
+      ],
+      "relevance": 34.3,
+      "summary": "A GitHub project reimplementing llama.cpp in Blood, with Apple Metal and NVIDIA CUDA support and OpenAI and Anthropic APIs. It claims up to 3.92x faster…"
+    },
+    {
+      "edition_id": "2026-12-26",
       "id": "worldverse",
       "date": "2026-12-25",
       "short_name": "WorldVerse",
@@ -321,6 +367,27 @@
       ],
       "relevance": 33.5,
       "summary": "A research paper on generative world models that turn a few observations into a consistent 3D scene one can move through. It addresses inputs ranging from…"
+    },
+    {
+      "edition_id": "2026-12-26",
+      "id": "mobaide",
+      "date": "2026-12-25",
+      "short_name": "Mobaide",
+      "title": "Mobaide runs coding agents on your own computers from a phone or browser, without SSH",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Mobaide",
+        "Claude Code",
+        "Codex"
+      ],
+      "tags": [
+        "Open source",
+        "Free"
+      ],
+      "relevance": 33.1,
+      "summary": "Mobaide is a free, open-source app for running AI coding agents, including Claude Code, Codex and six others, on a user's own computers. They are controlled…"
     },
     {
       "edition_id": "2026-12-26",

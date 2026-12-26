@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "edition_id": "2026-12-26",
-  "published_at": "2026-12-26T07:57:24+01:00",
+  "published_at": "2026-12-26T13:21:30+01:00",
   "window": {
     "from": "2026-12-25",
     "to": "2026-12-26"
@@ -238,6 +238,45 @@
           "url": "https://huggingface.co/papers/2612.38897"
         }
       ]
+    },
+    {
+      "id": "mistral-vibe-update",
+      "short_name": "Mistral Vibe update",
+      "title": "Vibe update lifts Mistral 5 Nano from 31 to 42 on the Coding Agent Index",
+      "org": "Mistral AI",
+      "date": "2026-12-26",
+      "date_label": "Dec 26",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Independent benchmark",
+        "Coding agent"
+      ],
+      "entities": [
+        "Mistral",
+        "Mistral 5 Nano",
+        "Vibe",
+        "Artificial Analysis"
+      ],
+      "summary": "Mistral has updated Vibe, its agent for coding. With the change, the small Mistral 5 Nano model gains 11 points on Artificial Analysis's index for coding agents, going from 31 to 42.",
+      "why": "It shows how much the harness around a model can change coding results, so model and agent are worth evaluating together.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 68,
+        "applicability": 76,
+        "impact": 40
+      },
+      "penalty": 0,
+      "relevance": 40.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/mistral-5-nano-jumps-11-points-in-coding-agent-test-after-vibe-update/"
+        }
+      ],
+      "added": "2026-12-26T13:21:30+01:00"
     },
     {
       "id": "rsi-galaxy",
@@ -559,6 +598,47 @@
       ]
     },
     {
+      "id": "llama-blood",
+      "short_name": "llama.blood",
+      "title": "llama.blood rebuilds llama.cpp in the Blood language for Metal and CUDA",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "Local inference",
+        "Author's figures"
+      ],
+      "entities": [
+        "llama.blood",
+        "llama.cpp",
+        "Blood",
+        "Apple Metal",
+        "NVIDIA CUDA"
+      ],
+      "summary": "A GitHub project reimplementing llama.cpp in Blood, with Apple Metal and NVIDIA CUDA support and OpenAI and Anthropic APIs. It claims up to 3.92x faster agents that share a prompt prefix, and a 685 KB CLI that needs no network.",
+      "why": "Faster shared-prefix inference would matter for running several agents locally, though the speedup is only the project's claim.",
+      "scores": {
+        "coverage": 0,
+        "traction": 88,
+        "fit": 54,
+        "applicability": 66,
+        "impact": 22
+      },
+      "penalty": 10,
+      "relevance": 34.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/Heman10x-NGU/llama.blood"
+        }
+      ],
+      "added": "2026-12-26T13:21:30+01:00"
+    },
+    {
       "id": "worldverse",
       "short_name": "WorldVerse",
       "title": "WorldVerse paper targets explorable 3D worlds built from any set of views",
@@ -593,6 +673,44 @@
           "url": "https://huggingface.co/papers/2612.39578"
         }
       ]
+    },
+    {
+      "id": "mobaide",
+      "short_name": "Mobaide",
+      "title": "Mobaide runs coding agents on your own computers from a phone or browser, without SSH",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Free"
+      ],
+      "entities": [
+        "Mobaide",
+        "Claude Code",
+        "Codex"
+      ],
+      "summary": "Mobaide is a free, open-source app for running AI coding agents, including Claude Code, Codex and six others, on a user's own computers. They are controlled from a phone or a desktop browser.",
+      "why": "It offers a way to supervise coding agents remotely across several machines.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 50,
+        "applicability": 82,
+        "impact": 15
+      },
+      "penalty": 0,
+      "relevance": 33.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/syrax90/mobaide"
+        }
+      ],
+      "added": "2026-12-26T13:21:30+01:00"
     },
     {
       "id": "atlas",
@@ -1109,6 +1227,10 @@
         {
           "name": "@wufang40615703 · via Techmeme",
           "url": "https://x.com/wufang40615703/status/2136311263143874671"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/"
         }
       ]
     },
@@ -1118,6 +1240,10 @@
         {
           "name": "Hacker News · front page",
           "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/tencent-claims-hy4-1-flash-nearly-matches-deepseek-on-office-work-for-far-less/"
         }
       ]
     }

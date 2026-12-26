@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T06:57:24Z",
+  "generated_at": "2026-12-26T12:21:30Z",
   "entities": [
     {
       "name": "Claude",
@@ -45,18 +45,18 @@
       "family": null
     },
     {
+      "name": "Claude Code",
+      "count": 7,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-26",
+      "family": "Claude"
+    },
+    {
       "name": "MCP",
       "count": 7,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-26",
       "family": null
-    },
-    {
-      "name": "Claude Code",
-      "count": 6,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-24",
-      "family": "Claude"
     },
     {
       "name": "DeepSeek",
@@ -85,6 +85,20 @@
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-26",
       "family": "Claude"
+    },
+    {
+      "name": "Artificial Analysis",
+      "count": 4,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
+      "name": "Codex",
+      "count": 4,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-26",
+      "family": "GPT"
     },
     {
       "name": "Microsoft",
@@ -122,20 +136,6 @@
       "family": null
     },
     {
-      "name": "Artificial Analysis",
-      "count": 3,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22",
-      "family": null
-    },
-    {
-      "name": "Codex",
-      "count": 3,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-24",
-      "family": "GPT"
-    },
-    {
       "name": "Gemini",
       "count": 3,
       "first_seen": "2026-12-21",
@@ -148,6 +148,13 @@
       "first_seen": "2026-12-24",
       "last_seen": "2026-12-26",
       "family": null
+    },
+    {
+      "name": "Mistral",
+      "count": 3,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-26",
+      "family": "Mistral"
     },
     {
       "name": "Model Context Protocol",
@@ -255,6 +262,13 @@
       "family": null
     },
     {
+      "name": "llama.cpp",
+      "count": 2,
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-26",
+      "family": "Muse"
+    },
+    {
       "name": "LoyalAI",
       "count": 2,
       "first_seen": "2026-12-25",
@@ -269,10 +283,10 @@
       "family": null
     },
     {
-      "name": "Mistral",
+      "name": "Mistral 5 Nano",
       "count": 2,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-23",
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-26",
       "family": "Mistral"
     },
     {
@@ -444,6 +458,13 @@
       "family": null
     },
     {
+      "name": "Apple Metal",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "ARTEX",
       "count": 1,
       "first_seen": "2026-12-25",
@@ -497,6 +518,13 @@
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "Blood",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -1158,10 +1186,10 @@
       "family": "Muse"
     },
     {
-      "name": "llama.cpp",
+      "name": "llama.blood",
       "count": 1,
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-23",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": "Muse"
     },
     {
@@ -1326,13 +1354,6 @@
       "family": "Mistral"
     },
     {
-      "name": "Mistral 5 Nano",
-      "count": 1,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
-      "family": "Mistral"
-    },
-    {
       "name": "Mistral Discovery",
       "count": 1,
       "first_seen": "2026-12-22",
@@ -1345,6 +1366,13 @@
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
       "family": "Mistral"
+    },
+    {
+      "name": "Mobaide",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
     },
     {
       "name": "ModelScope",
@@ -1477,6 +1505,13 @@
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "NVIDIA CUDA",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
       "family": null
     },
     {
@@ -2019,6 +2054,13 @@
       "family": null
     },
     {
+      "name": "Vibe",
+      "count": 1,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
       "name": "vivut-tts",
       "count": 1,
       "first_seen": "2026-12-25",
@@ -2138,7 +2180,7 @@
         "Claude Code",
         "Claude Conjectures"
       ],
-      "count": 29
+      "count": 30
     },
     {
       "name": "GPT",
@@ -2151,7 +2193,7 @@
         "Dots",
         "GPT-Live"
       ],
-      "count": 13
+      "count": 14
     },
     {
       "name": "Gemini",
@@ -2173,7 +2215,7 @@
         "Muse Glimmer",
         "Llama"
       ],
-      "count": 7
+      "count": 8
     },
     {
       "name": "Mistral",
@@ -2184,7 +2226,7 @@
         "Mistral 5 Nano",
         "Mistral 5 Flash"
       ],
-      "count": 3
+      "count": 4
     },
     {
       "name": "DeepSeek",
