@@ -1,7 +1,51 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T12:19:44Z",
+  "generated_at": "2026-12-27T19:25:14Z",
   "items": [
+    {
+      "edition_id": "2026-12-27",
+      "id": "gemini-cryptanalysis-safeguards",
+      "date": "2026-12-27",
+      "short_name": "Gemini cryptanalysis safeguards",
+      "title": "Google adds safeguards to stop Gemini from helping break widely used cryptography",
+      "org": "Google DeepMind",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Google",
+        "Google DeepMind",
+        "Gemini",
+        "Gemini Carbon",
+        "Gemini Neon"
+      ],
+      "tags": [
+        "Usage policy",
+        "Safeguards",
+        "Security"
+      ],
+      "relevance": 52.7,
+      "summary": "Google is introducing limits on Gemini Carbon and Neon against attacks on common encryption schemes, and plans to ban that use explicitly in its policy. Work…"
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "nvidia-as-a-frontier-model-company",
+      "date": "2026-12-27",
+      "short_name": "Nvidia's frontier model plan",
+      "title": "Nvidia's frontier model plan also includes renting out AI hardware and long-term chip monitoring",
+      "org": "Nvidia",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "Nvidia",
+        "Jensen Huang"
+      ],
+      "tags": [
+        "Strategy",
+        "Recurring revenue"
+      ],
+      "relevance": 43.2,
+      "summary": "Alongside becoming a frontier model company, Nvidia plans to rent out AI hardware and monitor chips for decades. Jensen Huang is eyeing large recurring…"
+    },
     {
       "edition_id": "2026-12-27",
       "id": "minimax-h3-singularity-v3",

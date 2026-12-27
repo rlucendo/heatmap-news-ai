@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "edition_id": "2026-12-27",
-  "published_at": "2026-12-27T13:19:44+01:00",
+  "published_at": "2026-12-27T20:25:14+01:00",
   "window": {
     "from": "2026-12-26",
     "to": "2026-12-27"
@@ -14,6 +14,93 @@
     "impact": 0.15
   },
   "items": [
+    {
+      "id": "gemini-cryptanalysis-safeguards",
+      "short_name": "Gemini cryptanalysis safeguards",
+      "title": "Google adds safeguards to stop Gemini from helping break widely used cryptography",
+      "org": "Google DeepMind",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Usage policy",
+        "Safeguards",
+        "Security"
+      ],
+      "entities": [
+        "Google",
+        "Google DeepMind",
+        "Gemini",
+        "Gemini Carbon",
+        "Gemini Neon"
+      ],
+      "summary": "Google is introducing limits on Gemini Carbon and Neon against attacks on common encryption schemes, and plans to ban that use explicitly in its policy. Work on defense and learning from textbooks remain allowed.",
+      "why": "Systems using Gemini for security or cryptography tasks may run into new restrictions, and the move signals that AI is seen as a rising risk to encryption.",
+      "scores": {
+        "coverage": 60,
+        "traction": 34,
+        "fit": 61,
+        "applicability": 42,
+        "impact": 62
+      },
+      "penalty": 0,
+      "relevance": 52.7,
+      "cluster_size": 5,
+      "sources": [
+        {
+          "name": "Google DeepMind · blog",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+        },
+        {
+          "name": "TestingCatalog",
+          "url": "https://www.testingcatalog.com/google-deepmind-adds-cryptanalysis-safeguards-to-gemini/"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/"
+        }
+      ],
+      "added": "2026-12-27T20:25:14+01:00"
+    },
+    {
+      "id": "nvidia-as-a-frontier-model-company",
+      "follow_up_of": "nvidia-as-a-frontier-model-company",
+      "short_name": "Nvidia's frontier model plan",
+      "title": "Nvidia's frontier model plan also includes renting out AI hardware and long-term chip monitoring",
+      "org": "Nvidia",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Strategy",
+        "Recurring revenue"
+      ],
+      "entities": [
+        "Nvidia",
+        "Jensen Huang"
+      ],
+      "summary": "Alongside becoming a frontier model company, Nvidia plans to rent out AI hardware and monitor chips for decades. Jensen Huang is eyeing large recurring revenue, even as this puts the company in competition with its top customers.",
+      "why": "A chip supplier moving into models and rentals could change which vendors system designers depend on for compute and models.",
+      "scores": {
+        "coverage": 0,
+        "traction": 99,
+        "fit": 42,
+        "applicability": 10,
+        "impact": 76
+      },
+      "penalty": 0,
+      "relevance": 43.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Tom's Hardware · AI",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+        }
+      ],
+      "added": "2026-12-27T20:25:14+01:00"
+    },
     {
       "id": "minimax-h3-singularity-v3",
       "short_name": "Minimax-h3 Singularity V3",

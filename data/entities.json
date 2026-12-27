@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T12:19:44Z",
+  "generated_at": "2026-12-27T19:25:14Z",
   "entities": [
     {
       "name": "Claude",
@@ -24,6 +24,13 @@
       "family": null
     },
     {
+      "name": "Google",
+      "count": 11,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-27",
+      "family": null
+    },
+    {
       "name": "GPT",
       "count": 11,
       "first_seen": "2026-12-22",
@@ -31,18 +38,18 @@
       "family": "GPT"
     },
     {
-      "name": "Google",
-      "count": 10,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-27",
-      "family": null
-    },
-    {
       "name": "AWS",
       "count": 9,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-24",
       "family": null
+    },
+    {
+      "name": "Gemini",
+      "count": 8,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-27",
+      "family": "Gemini"
     },
     {
       "name": "MCP",
@@ -64,13 +71,6 @@
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-27",
       "family": "DeepSeek"
-    },
-    {
-      "name": "Gemini",
-      "count": 7,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-27",
-      "family": "Gemini"
     },
     {
       "name": "Meta",
@@ -97,6 +97,13 @@
       "name": "Hugging Face",
       "count": 5,
       "first_seen": "2026-12-24",
+      "last_seen": "2026-12-27",
+      "family": null
+    },
+    {
+      "name": "Nvidia",
+      "count": 5,
+      "first_seen": "2026-12-21",
       "last_seen": "2026-12-27",
       "family": null
     },
@@ -154,13 +161,6 @@
       "count": 4,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-27",
-      "family": null
-    },
-    {
-      "name": "NVIDIA",
-      "count": 4,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-24",
       "family": null
     },
     {
@@ -276,6 +276,13 @@
       "family": null
     },
     {
+      "name": "Google DeepMind",
+      "count": 2,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-27",
+      "family": null
+    },
+    {
       "name": "GPT-Ada",
       "count": 2,
       "first_seen": "2026-12-22",
@@ -286,6 +293,13 @@
       "name": "inclusionAI",
       "count": 2,
       "first_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
+      "family": null
+    },
+    {
+      "name": "Jensen Huang",
+      "count": 2,
+      "first_seen": "2026-12-24",
       "last_seen": "2026-12-27",
       "family": null
     },
@@ -1046,10 +1060,24 @@
       "family": "Gemini"
     },
     {
+      "name": "Gemini Carbon",
+      "count": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "family": "Gemini"
+    },
+    {
       "name": "Gemini Helium",
       "count": 1,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-21",
+      "family": "Gemini"
+    },
+    {
+      "name": "Gemini Neon",
+      "count": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
       "family": "Gemini"
     },
     {
@@ -1106,13 +1134,6 @@
       "count": 1,
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
-      "family": null
-    },
-    {
-      "name": "Google DeepMind",
-      "count": 1,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-21",
       "family": null
     },
     {
@@ -1278,13 +1299,6 @@
     },
     {
       "name": "Jade",
-      "count": 1,
-      "first_seen": "2026-12-24",
-      "last_seen": "2026-12-24",
-      "family": null
-    },
-    {
-      "name": "Jensen Huang",
       "count": 1,
       "first_seen": "2026-12-24",
       "last_seen": "2026-12-24",
@@ -2590,7 +2604,7 @@
         "Gemini Helium",
         "Nano Banana"
       ],
-      "count": 8
+      "count": 9
     },
     {
       "name": "Muse",
