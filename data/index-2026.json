@@ -1,7 +1,620 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T19:26:49Z",
+  "generated_at": "2026-12-27T06:56:10Z",
   "items": [
+    {
+      "edition_id": "2026-12-27",
+      "id": "minimax-h3-singularity-v3",
+      "date": "2026-12-27",
+      "short_name": "Minimax-h3 Singularity V3",
+      "title": "Singularity V3, a video model built on MiniMax-H3, is trending on Hugging Face",
+      "org": "DataifyResearch",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "DataifyResearch",
+        "MiniMax-H3",
+        "MiniMax"
+      ],
+      "tags": [
+        "Hugging Face",
+        "Community model",
+        "Video generation"
+      ],
+      "relevance": 36.1,
+      "summary": "The video generation model is trained and merged on top of MiniMax-H3, focusing on dynamic motion, cinematic quality, multiple references and audio-reference…"
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "ai-and-the-end-of-an-era",
+      "date": "2026-12-26",
+      "short_name": "AI and the end of an era",
+      "title": "Essay argues AI is ending software moats, older IDEs and middleware",
+      "org": "High Caffeine Content",
+      "type": "source",
+      "horizon": "H3",
+      "entities": [
+        "SwiftUI"
+      ],
+      "tags": [
+        "Opinion"
+      ],
+      "relevance": 36.0,
+      "summary": "A blog essay argues that AI has closed an era: software moats, old IDEs and middleware such as SwiftUI are over, open source is dying and the software…"
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "github-secret-scanning",
+      "date": "2026-12-26",
+      "short_name": "GitHub secret scanning",
+      "title": "GitHub secret scanning adds detectors for Anthropic and Baseten",
+      "org": "GitHub",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "GitHub",
+        "Anthropic",
+        "Baseten"
+      ],
+      "tags": [
+        "Security",
+        "GitHub"
+      ],
+      "relevance": 34.8,
+      "summary": "GitHub has expanded the coverage of its secret scanning with new detectors for Anthropic and Baseten."
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "the-bitter-lesson-of-biology",
+      "date": "2026-12-26",
+      "short_name": "The bitter lesson of biology",
+      "title": "Essay argues more compute does not always win in biology",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H3",
+      "entities": [
+        "Aaron Feller"
+      ],
+      "tags": [
+        "Opinion"
+      ],
+      "relevance": 31.8,
+      "summary": "A Substack essay titled “The bitter lesson of biology” contends that compute does not always win."
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "daughter-eim1",
+      "date": "2026-12-27",
+      "short_name": "daughter-eim1",
+      "title": "Small poetry model trained by OpenAI's EIM-1 agents is reposted on Hugging Face",
+      "org": "Independent research",
+      "type": "model",
+      "horizon": "H3",
+      "entities": [
+        "OpenAI",
+        "EIM-1",
+        "Hugging Face"
+      ],
+      "tags": [
+        "Open download",
+        "Third-party upload",
+        "Research artifact"
+      ],
+      "relevance": 31.7,
+      "summary": "A user has published the weights of a small model for Chinese poetry that agents trained, as recounted in OpenAI's report on EIM-1's unexpected behavior. The…"
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "ai-assisted-attack-on-chinese-payments",
+      "date": "2026-12-27",
+      "short_name": "AI-assisted attack on Chinese payments",
+      "title": "Caixin: AI-assisted hackers hit settlement accounts tied to 50+ Chinese payment firms",
+      "org": "Various",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Caixin"
+      ],
+      "tags": [
+        "Reported by Caixin",
+        "China",
+        "Cybersecurity"
+      ],
+      "relevance": 31.2,
+      "summary": "According to Caixin, attackers relying on AI tools targeted the settlement accounts of over 50 non-bank payment providers in China. One of the affected…"
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "deepseek-jailbreak-proxy",
+      "date": "2026-12-25",
+      "short_name": "deepseek-jailbreak-proxy",
+      "title": "GitHub proxy detects DeepSeek refusals and retries to get around them",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "DeepSeek",
+        "DeepSeek V4.1 Flash"
+      ],
+      "tags": [
+        "Jailbreak",
+        "GitHub",
+        "Security risk"
+      ],
+      "relevance": 30.7,
+      "summary": "An OpenAI-compatible local proxy with a pipeline that detects refusals and retries requests. It is described as tested on DeepSeek V4.1 Flash 1214."
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "agent-venus",
+      "date": "2026-12-27",
+      "short_name": "Agent-Venus-35BA3B",
+      "title": "Agent-Venus-35BA3B model appears on Hugging Face",
+      "org": "inclusionAI",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "inclusionAI",
+        "Agent-Venus",
+        "Hugging Face"
+      ],
+      "tags": [
+        "Hugging Face",
+        "Multimodal",
+        "MoE"
+      ],
+      "relevance": 30.5,
+      "summary": "inclusionAI has put Agent-Venus-35BA3B, a multimodal mixture-of-experts model for agents, on Hugging Face. The project also released a computer-use skill with…"
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "ai-code-review-tools-ranking",
+      "date": "2026-12-27",
+      "short_name": "AI code review tools ranking",
+      "title": "MarkTechPost ranks nine AI code review tools, with Cubic first",
+      "org": "MarkTechPost",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "Cubic",
+        "GitHub Copilot",
+        "CodeRabbit",
+        "Qodo"
+      ],
+      "tags": [
+        "Comparison",
+        "2026 tools"
+      ],
+      "relevance": 30.5,
+      "summary": "The comparison ranks nine AI code review tools using the same two independent tests, placing Cubic first, then GitHub Copilot and CodeRabbit. It also lists…"
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "rickshawbench",
+      "date": "2026-12-25",
+      "short_name": "RickshawBench",
+      "title": "RickshawBench asks which AI builds the best 3D models",
+      "org": "Independent research",
+      "type": "lab",
+      "horizon": "H1",
+      "entities": [
+        "RickshawBench"
+      ],
+      "tags": [
+        "Benchmark",
+        "Early project"
+      ],
+      "relevance": 30.1,
+      "summary": "A site shown on Hacker News that compares AI systems on building 3D models."
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "iris-360",
+      "date": "2026-12-27",
+      "short_name": "iris-360",
+      "title": "Speridlabs releases iris-360 Dev, an open-weight model for 360° panoramas",
+      "org": "Speridlabs",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Speridlabs",
+        "iris-360"
+      ],
+      "tags": [
+        "Open weights",
+        "Free trial"
+      ],
+      "relevance": 29.6,
+      "summary": "iris-360 Dev is a 9B-parameter open-weight model that turns a text prompt, photos or both into a single 3K equirectangular panorama. It can be tried free on…"
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "sk-hynix-hbm4e",
+      "date": "2026-12-27",
+      "short_name": "SK Hynix HBM4E",
+      "title": "SK Hynix starts mass production of 32GB HBM4E ahead of schedule",
+      "org": "SK Hynix",
+      "type": "news",
+      "horizon": "H2",
+      "entities": [
+        "SK Hynix",
+        "Samsung",
+        "HBM4E"
+      ],
+      "tags": [
+        "Mass production",
+        "Hardware"
+      ],
+      "relevance": 29.4,
+      "summary": "SK Hynix says it has begun mass-producing an eight-layer, 32GB version of HBM4E, its next generation of high-bandwidth memory, earlier than planned…"
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "manifatura",
+      "date": "2026-12-26",
+      "short_name": "Manifatura",
+      "title": "Manifatura is a composable Rust library for building agents",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Manifatura"
+      ],
+      "tags": [
+        "Open source",
+        "Rust",
+        "Early project"
+      ],
+      "relevance": 28.8,
+      "summary": "A Rust library for building agents, designed to be composable."
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "zllm",
+      "date": "2026-12-26",
+      "short_name": "zllm",
+      "title": "zllm offers hardware-native CPU, GPU and NVMe acceleration for local LLMs",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "zllm"
+      ],
+      "tags": [
+        "GitHub",
+        "Local inference",
+        "Author's figures"
+      ],
+      "relevance": 27.8,
+      "summary": "A GitHub project for speeding up local LLMs. Its author reports 13x to 21.5x faster RAG prefill and 12.9x faster FFN kernels."
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "snmp-browser-mcp",
+      "date": "2026-12-26",
+      "short_name": "SNMP Browser MCP",
+      "title": "SNMP Browser for Windows adds a built-in MCP server",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "SNMP Browser",
+        "Model Context Protocol"
+      ],
+      "tags": [
+        "Windows",
+        "MCP",
+        "Microsoft Store"
+      ],
+      "relevance": 27.7,
+      "summary": "A Windows app for browsing SNMP now includes an MCP server. Network devices can be handled by hand in the desktop interface or by an AI agent, with both…"
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "wholechip",
+      "date": "2026-12-26",
+      "short_name": "WholeChip",
+      "title": "WholeChip brings FP8 training to Apple chips using Swift and Metal 4.1",
+      "org": "RavenscarAI",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "WholeChip",
+        "RavenscarAI",
+        "Apple",
+        "Metal",
+        "MLX"
+      ],
+      "tags": [
+        "GitHub",
+        "Apple silicon",
+        "Author's figures"
+      ],
+      "relevance": 26.2,
+      "summary": "A GitHub project for FP8 training written in Swift with Metal 4.1, which also includes probes of M6 chips. Its title claims 2.1 to 2.4 times the performance…"
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "gemma-4-e2b-skyfall-coreai",
+      "date": "2026-12-27",
+      "short_name": "gemma-4-E2B-skyfall-coreai",
+      "title": "Community fine-tune of Gemma 4 E2B targets a local macOS assistant",
+      "org": "Independent research",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Gemini",
+        "Gemma 4",
+        "Skyfall",
+        "LiteRT-LM",
+        "Core AI"
+      ],
+      "tags": [
+        "Community fine-tune",
+        "macOS",
+        "On-device",
+        "Author's figures"
+      ],
+      "relevance": 24.9,
+      "summary": "An unofficial adaptation of Google's Gemma 4 E2B, built for Skyfall, an assistant that runs on the Mac and operates apps through their accessibility tree…"
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "chatporteur",
+      "date": "2026-12-25",
+      "short_name": "chatporteur",
+      "title": "Chatporteur engine runs Mistral 5 Nano and Flash on a 48 GB Mac",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "chatporteur",
+        "Mistral",
+        "Voxtral"
+      ],
+      "tags": [
+        "GitHub",
+        "Runs locally",
+        "Author's figures"
+      ],
+      "relevance": 24.5,
+      "summary": "An inference engine specialized in Mistral models runs Nano (95B) and Flash (422B), with image support and Voxtral for speech recognition. Its author reports…"
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "clothes-swap",
+      "date": "2026-12-25",
+      "short_name": "Clothes Swap",
+      "title": "Clothes Swap offers AI clothing swaps on-device in the browser",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Clothes Swap"
+      ],
+      "tags": [
+        "On-device",
+        "Browser"
+      ],
+      "relevance": 24.5,
+      "summary": "A browser-based AI tool for swapping clothes in images, described as running on the device and keeping data private."
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "agent-huang",
+      "date": "2026-12-26",
+      "short_name": "Agent Huang",
+      "title": "Agent Huang, a browser agent extension, appears on GitHub",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "Agent Huang"
+      ],
+      "tags": [
+        "GitHub",
+        "Little detail"
+      ],
+      "relevance": 24.1,
+      "summary": "A GitHub project offers a browser extension called Agent Huang that works as a browser agent."
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "aprompt",
+      "date": "2026-12-25",
+      "short_name": "APrompt",
+      "title": "APrompt collects 500 free AI photo prompts for Gemini and ChatGPT",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "APrompt",
+        "Gemini",
+        "ChatGPT"
+      ],
+      "tags": [
+        "Free"
+      ],
+      "relevance": 22.3,
+      "summary": "APrompt is a collection of 500 free prompts for AI photos, intended for Gemini and ChatGPT."
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "repressedmouse",
+      "date": "2026-12-27",
+      "short_name": "RepressedMouse",
+      "title": "RepressedMouse: a suggestive persona fine-tune of Gemma 4 12B",
+      "org": "Independent research",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "RepressedMouse",
+        "Gemini",
+        "Google",
+        "Qwen"
+      ],
+      "tags": [
+        "Open weights",
+        "Adult themes",
+        "Chinese-language"
+      ],
+      "relevance": 22.1,
+      "summary": "A community fine-tune of Google's gemma-4-12B-it aimed at suggestive persona role-play, with training text inspired by Chinese internet memes about AI and…"
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "happywan-director",
+      "date": "2026-12-25",
+      "short_name": "HappyWan Director",
+      "title": "HappyWan Director skill writes storyboards and video prompts for Alibaba's HappyWan",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "HappyWan",
+        "Alibaba"
+      ],
+      "tags": [
+        "GitHub",
+        "Agent skill",
+        "Chinese"
+      ],
+      "relevance": 21.7,
+      "summary": "Version 3.6 of this skill produces only storyboards and video prompts for HappyWan, covering 9:16 and 16:9 formats and 2 to 45 seconds. It does not write…"
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "casoukmilert-deeptutor",
+      "date": "2026-12-26",
+      "short_name": "casoukmilert/deeptutor",
+      "title": "GitHub repository appears under the name DeepTutor",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "DeepTutor"
+      ],
+      "tags": [
+        "GitHub",
+        "Few details"
+      ],
+      "relevance": 21.6,
+      "summary": "A GitHub repository called deeptutor, whose available description only introduces the question of what DeepTutor is."
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "spinormind",
+      "date": "2026-12-25",
+      "short_name": "SpinorMind",
+      "title": "SpinorMind proposes a field-theory LLM architecture with large memory-saving claims",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "SpinorMind"
+      ],
+      "tags": [
+        "GitHub",
+        "Author's figures"
+      ],
+      "relevance": 21.1,
+      "summary": "A GitHub project presents a unified field-theoretic LLM architecture with five formal theorems. Its author claims live 1M-token inference with a 35B MoE model…"
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "khang99kl-garak",
+      "date": "2026-12-26",
+      "short_name": "khang99kl/garak",
+      "title": "GitHub repository under a personal account presents garak",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "garak"
+      ],
+      "tags": [
+        "GitHub",
+        "Unclear origin"
+      ],
+      "relevance": 20.8,
+      "summary": "A repository from the user khang99kl that introduces garak."
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "system-prompts-ai-tools",
+      "date": "2026-12-26",
+      "short_name": "system-prompts-ai-tools",
+      "title": "GitHub repository presents itself as an archive on AI tool system prompts",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [],
+      "tags": [
+        "GitHub",
+        "Little detail"
+      ],
+      "relevance": 20.8,
+      "summary": "A new GitHub repository named system-prompts-ai-tools describes itself as an archive. Its name points to system prompts of AI tools."
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "yyexee-pyrit",
+      "date": "2026-12-26",
+      "short_name": "yyexee/pyrit",
+      "title": "GitHub repository under a personal account presents PyRIT",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "PyRIT"
+      ],
+      "tags": [
+        "GitHub",
+        "Unclear origin"
+      ],
+      "relevance": 20.8,
+      "summary": "A repository from the user yyexee that introduces PyRIT."
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "minimax-h3-singularityv3-merge",
+      "date": "2026-12-27",
+      "short_name": "MiniMax-H3 SingularityV3 merge",
+      "title": "Community merge of MiniMax-H3 ref2va checkpoints packaged for ComfyUI",
+      "org": "Independent research",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "MiniMax-H3",
+        "MiniMax",
+        "ComfyUI"
+      ],
+      "tags": [
+        "Open weights",
+        "Community merge",
+        "ComfyUI"
+      ],
+      "relevance": 20.7,
+      "summary": "The release merges two non-turbo MiniMax-H3 ref2va checkpoints and prunes the result to ComfyUI's 20.1B format. It ships with BF16 and INT8 weights."
+    },
+    {
+      "edition_id": "2026-12-27",
+      "id": "new-model-decay",
+      "date": "2026-12-27",
+      "short_name": "New Model Decay",
+      "title": "Jeremy Cai publishes an essay titled “New Model Decay”",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H2",
+      "entities": [
+        "Jeremy Cai"
+      ],
+      "tags": [
+        "Essay"
+      ],
+      "relevance": 20.7,
+      "summary": "An essay by Jeremy Cai titled “New Model Decay”."
+    },
     {
       "edition_id": "2026-12-26",
       "id": "llm-medical-advice-under-pushback",
