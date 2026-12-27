@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T06:56:10Z",
+  "generated_at": "2026-12-27T12:19:44Z",
   "entities": [
     {
       "name": "Claude",
@@ -18,7 +18,7 @@
     },
     {
       "name": "OpenAI",
-      "count": 14,
+      "count": 15,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-27",
       "family": null
@@ -45,6 +45,13 @@
       "family": null
     },
     {
+      "name": "MCP",
+      "count": 8,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-27",
+      "family": null
+    },
+    {
       "name": "Claude Code",
       "count": 7,
       "first_seen": "2026-12-21",
@@ -64,13 +71,6 @@
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-27",
       "family": "Gemini"
-    },
-    {
-      "name": "MCP",
-      "count": 7,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-26",
-      "family": null
     },
     {
       "name": "Meta",
@@ -113,6 +113,13 @@
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-26",
       "family": null
+    },
+    {
+      "name": "ChatGPT",
+      "count": 4,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-27",
+      "family": "GPT"
     },
     {
       "name": "Codex",
@@ -171,13 +178,6 @@
       "family": null
     },
     {
-      "name": "ChatGPT",
-      "count": 3,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-27",
-      "family": "GPT"
-    },
-    {
       "name": "GitHub",
       "count": 3,
       "first_seen": "2026-12-25",
@@ -224,6 +224,13 @@
       "count": 2,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-23",
+      "family": null
+    },
+    {
+      "name": "ARTEX",
+      "count": 2,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-27",
       "family": null
     },
     {
@@ -290,6 +297,13 @@
       "family": null
     },
     {
+      "name": "LessWrong",
+      "count": 2,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
+      "family": null
+    },
+    {
       "name": "llama.cpp",
       "count": 2,
       "first_seen": "2026-12-23",
@@ -343,6 +357,13 @@
       "count": 2,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
+      "name": "Pangram",
+      "count": 2,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-27",
       "family": null
     },
     {
@@ -479,6 +500,13 @@
       "family": null
     },
     {
+      "name": "AlphaForge-Agent",
+      "count": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "family": null
+    },
+    {
       "name": "Amazon Nova 2 Lite",
       "count": 1,
       "first_seen": "2026-12-23",
@@ -535,10 +563,17 @@
       "family": null
     },
     {
-      "name": "ARTEX",
+      "name": "ARC-AGI-3",
       "count": 1,
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "family": null
+    },
+    {
+      "name": "Armin Ronacher",
+      "count": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
       "family": null
     },
     {
@@ -773,6 +808,13 @@
       "family": null
     },
     {
+      "name": "CrowdStrike",
+      "count": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "family": null
+    },
+    {
       "name": "Cubic",
       "count": 1,
       "first_seen": "2026-12-27",
@@ -791,6 +833,13 @@
       "count": 1,
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
+      "family": null
+    },
+    {
+      "name": "CyberTofue",
+      "count": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
       "family": null
     },
     {
@@ -962,6 +1011,13 @@
       "family": null
     },
     {
+      "name": "François Chollet",
+      "count": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "family": null
+    },
+    {
       "name": "Freehands",
       "count": 1,
       "first_seen": "2026-12-23",
@@ -1065,6 +1121,13 @@
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
       "family": null
+    },
+    {
+      "name": "GPT-6 Astra",
+      "count": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "family": "GPT"
     },
     {
       "name": "GPT-6.1 Terra",
@@ -1292,13 +1355,6 @@
     },
     {
       "name": "LEGO",
-      "count": 1,
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-26",
-      "family": null
-    },
-    {
-      "name": "LessWrong",
       "count": 1,
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-26",
@@ -1795,13 +1851,6 @@
       "family": null
     },
     {
-      "name": "Pangram",
-      "count": 1,
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
-      "family": null
-    },
-    {
       "name": "Perplexity",
       "count": 1,
       "first_seen": "2026-12-21",
@@ -1929,6 +1978,13 @@
     },
     {
       "name": "Qodo",
+      "count": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "family": null
+    },
+    {
+      "name": "Qwen3-32B",
       "count": 1,
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27",
@@ -2110,6 +2166,13 @@
       "family": null
     },
     {
+      "name": "Simon Willison",
+      "count": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "family": null
+    },
+    {
       "name": "Singularity Record",
       "count": 1,
       "first_seen": "2026-12-24",
@@ -2212,6 +2275,13 @@
       "count": 1,
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
+      "family": null
+    },
+    {
+      "name": "Superintelligence 1",
+      "count": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
       "family": null
     },
     {
@@ -2411,6 +2481,13 @@
       "family": null
     },
     {
+      "name": "WorldFlow",
+      "count": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "family": null
+    },
+    {
       "name": "WorldRUA",
       "count": 1,
       "first_seen": "2026-12-25",
@@ -2422,6 +2499,13 @@
       "count": 1,
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
+      "name": "XDA Developers",
+      "count": 1,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
       "family": null
     },
     {
@@ -2494,7 +2578,7 @@
         "Dots",
         "GPT-Live"
       ],
-      "count": 16
+      "count": 18
     },
     {
       "name": "Gemini",

@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "edition_id": "2026-12-27",
-  "published_at": "2026-12-27T07:56:10+01:00",
+  "published_at": "2026-12-27T13:19:44+01:00",
   "window": {
     "from": "2026-12-26",
     "to": "2026-12-27"
@@ -124,6 +124,119 @@
       ]
     },
     {
+      "id": "arc-agi-3-progress",
+      "short_name": "ARC-AGI-3 progress",
+      "title": "ARC-AGI-3 top scores went from 0.5% in March to 100% with GPT-6 Astra",
+      "org": "Various",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "source",
+      "horizon": "H3",
+      "tags": [
+        "Benchmark"
+      ],
+      "entities": [
+        "ARC-AGI-3",
+        "François Chollet",
+        "GPT-6 Astra",
+        "OpenAI"
+      ],
+      "summary": "ARC-AGI-3, François Chollet's set of puzzle games testing the problem-solving of AI agents, was unveiled in March with high scores of 0.5%. They reached 100% with the release of GPT-6 Astra.",
+      "why": "A test built to challenge agents was saturated within months, so capability assumptions in system designs can age quickly.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 52,
+        "applicability": 20,
+        "impact": 75
+      },
+      "penalty": 0,
+      "relevance": 33.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "New York Times · via Techmeme",
+          "url": "https://www.nytimes.com/2026/12/24/science/ai-2026-puzzle-games.html?unlocked_article_code=1.aVE.JE0H.qDAKoy4X8ZqK&smid=url-share"
+        }
+      ],
+      "added": "2026-12-27T13:19:44+01:00"
+    },
+    {
+      "id": "endings-and-beginnings",
+      "short_name": "Endings and Beginnings",
+      "title": "Armin Ronacher's year-end review takes stock of agentic engineering",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Opinion",
+        "Year in review",
+        "Agentic coding"
+      ],
+      "entities": [
+        "Armin Ronacher",
+        "Simon Willison"
+      ],
+      "summary": "Simon Willison points to Armin Ronacher's look back at the year, which covers where building software with agents stands and what should happen next. Willison shares the worry about hearing from people who have stayed out of this shift.",
+      "why": "A practitioner's assessment of agentic engineering can help when weighing how development practices and teams should adapt.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 58,
+        "applicability": 45,
+        "impact": 35
+      },
+      "penalty": 0,
+      "relevance": 32.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Simon Willison's Weblog",
+          "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/"
+        }
+      ],
+      "added": "2026-12-27T13:19:44+01:00"
+    },
+    {
+      "id": "ai-driven-attacks-on-banks",
+      "short_name": "AI-driven attacks on banks",
+      "title": "Cyber responders face extreme workloads as banks fight AI-driven attacks",
+      "org": "Various",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Security",
+        "Finance"
+      ],
+      "entities": [
+        "CrowdStrike",
+        "ARTEX"
+      ],
+      "summary": "Industry experts say incident response firms such as CrowdStrike are under extreme strain as corporate breaches soar, with financial institutions hit especially hard. Some banks are using ARTEX for red teaming.",
+      "why": "AI-driven attacks are raising the bar for security design and incident response, above all in finance.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 55,
+        "applicability": 25,
+        "impact": 55
+      },
+      "penalty": 0,
+      "relevance": 31.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Financial Times · via Techmeme",
+          "url": "https://www.ft.com/content/9b2d18ba-b173-4bb6-9609-c71bb02b536b?accessToken=zwAAAaKw61vVkdObLRi6sXNLttOWCccbsCtTaw.MEQCICB7OsNxf7Gw1bazl9fsMyTgZSEc75D0wrPU5CTq-cSLAiBmhaMsb4OivWLh9sJqnpDxccKoYyZFVv989ogwYJjxuQ&sharetype=gift&token=f0fcb9a7-65ea-4d64-ab99-08365abb8eb2"
+        }
+      ],
+      "added": "2026-12-27T13:19:44+01:00"
+    },
+    {
       "id": "the-bitter-lesson-of-biology",
       "short_name": "The bitter lesson of biology",
       "title": "Essay argues more compute does not always win in biology",
@@ -194,6 +307,42 @@
           "url": "https://huggingface.co/Sauers/daughter-eim1"
         }
       ]
+    },
+    {
+      "id": "qwen3-32b-buffer-overflow-detection",
+      "short_name": "Qwen3-32B buffer overflow detection",
+      "title": "LessWrong post asks if Qwen3-32B already detects buffer overflows cleanly",
+      "org": "Independent research",
+      "date": "2026-12-26",
+      "date_label": "Dec 26",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Open-weight model studied"
+      ],
+      "entities": [
+        "Qwen3-32B",
+        "LessWrong"
+      ],
+      "summary": "A LessWrong post examines whether buffer overflow detection is already clean in the Qwen3-32B model. It drew discussion on Hacker News.",
+      "why": "How reliably open models spot memory bugs matters when considering them for code security work.",
+      "scores": {
+        "coverage": 0,
+        "traction": 60,
+        "fit": 42,
+        "applicability": 30,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 31.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b"
+        }
+      ],
+      "added": "2026-12-27T13:19:44+01:00"
     },
     {
       "id": "ai-assisted-attack-on-chinese-payments",
@@ -563,6 +712,45 @@
       ]
     },
     {
+      "id": "pangram-false-positives-investigation",
+      "follow_up_of": "pangram-false-positives-investigation",
+      "short_name": "Pangram false positives",
+      "title": "Tests find Pangram flags dictated human text as 100% AI-generated",
+      "org": "XDA Developers",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "research",
+      "horizon": "H1",
+      "tags": [
+        "AI detection",
+        "Single tester"
+      ],
+      "entities": [
+        "Pangram",
+        "XDA Developers",
+        "ChatGPT"
+      ],
+      "summary": "In weeks of testing, an XDA Developers editor found Pangram rated text dictated into Apple Voice Memos as fully AI-generated, even after hand edits. ChatGPT text written in a 2001 style passed as human.",
+      "why": "AI text detectors can fail in both directions, so they are risky as the sole basis for decisions in a product or process.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 42,
+        "applicability": 40,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 27.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows/"
+        }
+      ],
+      "added": "2026-12-27T13:19:44+01:00"
+    },
+    {
       "id": "wholechip",
       "short_name": "WholeChip",
       "title": "WholeChip brings FP8 training to Apple chips using Swift and Metal 4.1",
@@ -642,6 +830,44 @@
           "url": "https://huggingface.co/KamilPyc/gemma-4-E2B-skyfall-coreai"
         }
       ]
+    },
+    {
+      "id": "superintelligence-1",
+      "short_name": "Superintelligence 1",
+      "title": "CyberTofue releases Superintelligence 1, a 72.9M-parameter reasoning model",
+      "org": "CyberTofue",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "model",
+      "horizon": "H3",
+      "tags": [
+        "Small model",
+        "Reasoning",
+        "Vendor's figures"
+      ],
+      "entities": [
+        "CyberTofue",
+        "Superintelligence 1"
+      ],
+      "summary": "This very small reasoning model learned from 20 billion tokens in pretraining. For version 1.1.0, the reported scores are 79.40% on the SciQ science questions and 18.95% on the GSM8K math problems.",
+      "why": "It gives a data point on how much reasoning a model of under 100M parameters can manage, though its math score remains low.",
+      "scores": {
+        "coverage": 0,
+        "traction": 80,
+        "fit": 30,
+        "applicability": 55,
+        "impact": 20
+      },
+      "penalty": 10,
+      "relevance": 24.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/27/cybertofue-superintelligence-1-release/"
+        }
+      ],
+      "added": "2026-12-27T13:19:44+01:00"
     },
     {
       "id": "chatporteur",
@@ -750,6 +976,80 @@
           "url": "https://github.com/beverlymatildausa2/agent-huang"
         }
       ]
+    },
+    {
+      "id": "worldflow",
+      "short_name": "WorldFlow",
+      "title": "WorldFlow explores large-scale text-to-video generation in representation space",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Research",
+        "Video generation"
+      ],
+      "entities": [
+        "WorldFlow"
+      ],
+      "summary": "A project called WorldFlow addresses large-scale generation of video from text, working in representation space.",
+      "why": "It points to a possible design direction for future video generation models.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 35,
+        "applicability": 20,
+        "impact": 42
+      },
+      "penalty": 0,
+      "relevance": 24.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://tianxingwu.github.io/pages/WorldFlow/"
+        }
+      ],
+      "added": "2026-12-27T13:19:44+01:00"
+    },
+    {
+      "id": "alphaforge-agent",
+      "short_name": "AlphaForge-Agent",
+      "title": "AlphaForge-Agent applies an AI agent to China A-share quantitative research",
+      "org": "Independent research",
+      "date": "2026-12-25",
+      "date_label": "Dec 25",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "GitHub",
+        "China A-shares",
+        "MCP"
+      ],
+      "entities": [
+        "AlphaForge-Agent",
+        "MCP"
+      ],
+      "summary": "An agent for quantitative research on China's A-shares, going from factor backtesting and deduplication to release and one-click rollback. It offers stock diagnosis, multi-strategy screening, a web UI, a CLI and MCP.",
+      "why": "It shows an agent workflow with impact previews and rollback before changes go live in a finance setting.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 32,
+        "applicability": 55,
+        "impact": 10
+      },
+      "penalty": 0,
+      "relevance": 23.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/Zsolver1/AlphaForge-Agent"
+        }
+      ],
+      "added": "2026-12-27T13:19:44+01:00"
     },
     {
       "id": "aprompt",
