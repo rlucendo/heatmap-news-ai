@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T12:18:14Z",
+  "generated_at": "2026-12-28T19:23:28Z",
   "entities": [
     {
       "name": "Claude",
@@ -122,6 +122,13 @@
       "family": "Mistral"
     },
     {
+      "name": "Model Context Protocol",
+      "count": 5,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-28",
+      "family": null
+    },
+    {
       "name": "Apple",
       "count": 4,
       "first_seen": "2026-12-23",
@@ -154,13 +161,6 @@
       "count": 4,
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-24",
-      "family": null
-    },
-    {
-      "name": "Model Context Protocol",
-      "count": 4,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-27",
       "family": null
     },
     {
@@ -1120,6 +1120,20 @@
       "count": 1,
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
+      "name": "FastAPI",
+      "count": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "family": null
+    },
+    {
+      "name": "FastMCP",
+      "count": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
       "family": null
     },
     {

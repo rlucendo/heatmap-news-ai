@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T12:18:14Z",
+  "generated_at": "2026-12-28T19:23:28Z",
   "items": [
     {
       "edition_id": "2026-12-28",
@@ -21,8 +21,30 @@
         "Test disabled",
         "Privacy"
       ],
-      "relevance": 49.5,
+      "relevance": 59.5,
       "summary": "After users found a module in Claude Desktop that profiled PCs, Anthropic said it was a test on some accounts to catch account farms and access resellers. The…"
+    },
+    {
+      "edition_id": "2026-12-28",
+      "id": "fastapi-mcp-support",
+      "date": "2026-12-28",
+      "short_name": "FastAPI MCP support",
+      "title": "FastAPI adds MCP support powered by FastMCP",
+      "org": "FastAPI",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "FastAPI",
+        "FastMCP",
+        "Model Context Protocol"
+      ],
+      "tags": [
+        "Open source",
+        "Python",
+        "MCP"
+      ],
+      "relevance": 49.5,
+      "summary": "FastAPI now supports the Model Context Protocol, built on FastMCP, and documents it in its tutorial."
     },
     {
       "edition_id": "2026-12-28",
