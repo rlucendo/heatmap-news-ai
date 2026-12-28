@@ -1,0 +1,1142 @@
+{
+  "schema_version": 3,
+  "edition_id": "2026-12-28",
+  "published_at": "2026-12-28T07:54:19+01:00",
+  "window": {
+    "from": "2026-12-27",
+    "to": "2026-12-28"
+  },
+  "weights": {
+    "coverage": 0.25,
+    "traction": 0.2,
+    "fit": 0.25,
+    "applicability": 0.15,
+    "impact": 0.15
+  },
+  "items": [
+    {
+      "id": "mistral-vibe-sandbox-breach",
+      "short_name": "Mistral Vibe sandbox breach",
+      "title": "Mistral tells customers an intruder accessed some Vibe sandboxes in November",
+      "org": "Mistral AI",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Security incident",
+        "EU vendor",
+        "Scope unclear"
+      ],
+      "entities": [
+        "Mistral AI",
+        "Mistral",
+        "Vibe"
+      ],
+      "summary": "An unidentified third party accessed a limited number of Vibe sandboxes, the temporary cloud workspaces where the assistant runs coding and office tasks. Source code, files and session histories may have been exposed.",
+      "why": "Cloud sandboxes for agents can hold code and secrets, so affected users may need to rotate credentials and designs should limit what agents can reach.",
+      "scores": {
+        "coverage": 40,
+        "traction": 30,
+        "fit": 72,
+        "applicability": 45,
+        "impact": 52
+      },
+      "penalty": 0,
+      "relevance": 48.6,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "Bloomberg · via Techmeme",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-27/france-s-mistral-ai-suffered-cyberattack-in-november-afp-says"
+        },
+        {
+          "name": "The Hacker News · security",
+          "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html"
+        }
+      ]
+    },
+    {
+      "id": "epoch-ai-nvidias-euv-share",
+      "short_name": "Epoch AI: Nvidia's EUV share",
+      "title": "Epoch AI: Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "org": "Epoch AI",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "source",
+      "horizon": "H3",
+      "tags": [
+        "Data insight",
+        "Estimate",
+        "Chip supply"
+      ],
+      "entities": [
+        "Epoch AI",
+        "NVIDIA",
+        "EUV lithography"
+      ],
+      "summary": "An Epoch AI data insight estimates that Nvidia's AI chips now take 6–9% of global EUV lithography capacity, compared with 1% in 2023.",
+      "why": "It gauges how much of a key chipmaking bottleneck AI accelerators absorb, which bears on future compute supply and cost.",
+      "scores": {
+        "coverage": 0,
+        "traction": 80,
+        "fit": 45,
+        "applicability": 30,
+        "impact": 68
+      },
+      "penalty": 0,
+      "relevance": 42.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+        }
+      ]
+    },
+    {
+      "id": "chip-export-bill",
+      "short_name": "Chip export bill",
+      "title": "White House warns GOP lawmakers against chip export bill as Trump reverses pledge to sign it",
+      "org": "White House",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Regulation",
+        "US-China",
+        "Chips"
+      ],
+      "entities": [
+        "Donald Trump",
+        "White House",
+        "US Congress",
+        "China",
+        "Taiwan"
+      ],
+      "summary": "Trump now says he won't sign the unanimously passed bill limiting advanced chip exports to China, though he will let it move forward. A text sent on his behalf reportedly told Republicans it makes a Chinese attack on Taiwan inevitable.",
+      "why": "Limits on advanced chip exports and tension over Taiwan can affect the supply and cost of the compute that AI systems depend on.",
+      "scores": {
+        "coverage": 60,
+        "traction": 30,
+        "fit": 30,
+        "applicability": 8,
+        "impact": 80
+      },
+      "penalty": 0,
+      "relevance": 41.7,
+      "cluster_size": 3,
+      "sources": [
+        {
+          "name": "Axios · via Techmeme",
+          "url": "https://www.axios.com/2026/12/27/trump-china-taiwan-invasion"
+        },
+        {
+          "name": "CNN · via Techmeme",
+          "url": "https://cnn.com/2026/12/27/politics/trump-ai-chip-smuggling-bill-sign"
+        },
+        {
+          "name": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/"
+        }
+      ]
+    },
+    {
+      "id": "tundra",
+      "short_name": "Tundra",
+      "title": "Tundra: an LLM inference engine built for Ampere first",
+      "org": "Independent research",
+      "date": "2026-12-26",
+      "date_label": "Dec 26",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "Early project"
+      ],
+      "entities": [
+        "Tundra",
+        "Ampere"
+      ],
+      "summary": "A new GitHub project offering an LLM inference engine designed primarily for Ampere.",
+      "why": "Engines tuned to specific hardware can widen the options for self-hosted LLM deployment.",
+      "scores": {
+        "coverage": 0,
+        "traction": 71,
+        "fit": 44,
+        "applicability": 55,
+        "impact": 22
+      },
+      "penalty": 0,
+      "relevance": 36.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/alesha-pro/Tundra"
+        }
+      ]
+    },
+    {
+      "id": "chord",
+      "short_name": "Chord",
+      "title": "Chord is a multiplayer agent development environment for aligning teams before builds",
+      "org": "Independent research",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "MVP",
+        "Early stage"
+      ],
+      "entities": [
+        "Chord"
+      ],
+      "summary": "Chord lets teams agree on what to build before agents start, collaborate in agent sessions and parallelize work. Its author built it as a hobby project and has finished an MVP to pilot with customers.",
+      "why": "Team alignment around shared agent sessions is an emerging design concern as agentic coding spreads beyond single users.",
+      "scores": {
+        "coverage": 0,
+        "traction": 76,
+        "fit": 46,
+        "applicability": 45,
+        "impact": 18
+      },
+      "penalty": 0,
+      "relevance": 36.2,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://chord.xerus.ai/"
+        }
+      ]
+    },
+    {
+      "id": "tokenview",
+      "short_name": "TokenView",
+      "title": "TokenView: a local dashboard for coding agents' token use, caching and speed",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "GitHub",
+        "Local",
+        "Early project"
+      ],
+      "entities": [
+        "TokenView"
+      ],
+      "summary": "A zero-dependency project that shows token usage, prompt-cache efficiency, speed in tokens per second and model fingerprints for coding agents, running locally.",
+      "why": "Tracking cache efficiency and token use helps control the cost of working with coding agents.",
+      "scores": {
+        "coverage": 0,
+        "traction": 54,
+        "fit": 46,
+        "applicability": 70,
+        "impact": 10
+      },
+      "penalty": 0,
+      "relevance": 34.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/Fei2411/TokenView"
+        }
+      ]
+    },
+    {
+      "id": "open-3d-london",
+      "short_name": "Open 3D London",
+      "title": "Open 3D model of London built with AI coding agents invites crowdsourced help",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "lab",
+      "horizon": "H1",
+      "tags": [
+        "Web demo",
+        "Crowdsourced"
+      ],
+      "entities": [
+        "Open 3D London"
+      ],
+      "summary": "A browsable 3D model of London that can be explored on foot, by car or from the air. Its author is using AI coding agents to make it accurate and recognizable, and hopes people with spare AI tokens will help model it.",
+      "why": "It is a live test of how far coding agents can go in large-scale 3D modeling with crowdsourced compute.",
+      "scores": {
+        "coverage": 0,
+        "traction": 70,
+        "fit": 30,
+        "applicability": 68,
+        "impact": 15
+      },
+      "penalty": 0,
+      "relevance": 34.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://open-3d-london.maxharrison.me/"
+        }
+      ]
+    },
+    {
+      "id": "ai-linked-credit-default-swaps",
+      "short_name": "AI-linked credit default swaps",
+      "title": "Cost of insuring Oracle, Meta, Nvidia and other bonds against default hit records in December",
+      "org": "Various",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Markets",
+        "AI debt"
+      ],
+      "entities": [
+        "Oracle",
+        "Meta",
+        "NVIDIA",
+        "Morgan Stanley"
+      ],
+      "summary": "Credit default swaps on bonds from Oracle, Meta, Nvidia and others reached record prices in December after rising through the year. Morgan Stanley says trading in this insurance grew more than sixfold in 2026.",
+      "why": "Rising credit risk pricing is a signal about how durably AI infrastructure build-out can be financed, and so about future capacity and prices.",
+      "scores": {
+        "coverage": 0,
+        "traction": 77,
+        "fit": 28,
+        "applicability": 8,
+        "impact": 66
+      },
+      "penalty": 0,
+      "relevance": 33.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Financial Times · via Techmeme",
+          "url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de"
+        }
+      ]
+    },
+    {
+      "id": "cs329z-chinese-notes",
+      "short_name": "CS329Z Chinese notes",
+      "title": "Chinese study materials for Stanford's CS329Z course on engineering AI agents",
+      "org": "Independent research",
+      "date": "2026-12-26",
+      "date_label": "Dec 26",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Free",
+        "Chinese",
+        "Course material"
+      ],
+      "entities": [
+        "Stanford University",
+        "CS329Z"
+      ],
+      "summary": "A GitHub repository offers Chinese notes for all 19 lectures of Stanford's CS329Z, bilingual Chinese-English PDFs, and the course's list of 57 readings with a guide.",
+      "why": "It gathers a structured path through AI agent engineering for those who read Chinese.",
+      "scores": {
+        "coverage": 0,
+        "traction": 62,
+        "fit": 38,
+        "applicability": 65,
+        "impact": 12
+      },
+      "penalty": 0,
+      "relevance": 33.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/LingJingMaster/CS329Z_CN"
+        }
+      ]
+    },
+    {
+      "id": "megaspeed-charges",
+      "short_name": "Megaspeed charges",
+      "title": "Singapore files criminal charges against Megaspeed over transfer of Nvidia servers",
+      "org": "Government of Singapore",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Legal",
+        "Singapore",
+        "Allegations"
+      ],
+      "entities": [
+        "Megaspeed",
+        "NVIDIA",
+        "Aperia",
+        "Superphi",
+        "Singapore"
+      ],
+      "summary": "Singapore charged Megaspeed, a former Nvidia customer, with conspiring with Aperia in 2024 to transfer 576 H800 servers worth $161.84M, alleged proceeds of fraud. Aperia later sold them to Superphi. A court hearing is set for February 22.",
+      "why": "The case may affect how AI hardware supply chains and customers are scrutinized.",
+      "scores": {
+        "coverage": 40,
+        "traction": 30,
+        "fit": 28,
+        "applicability": 5,
+        "impact": 60
+      },
+      "penalty": 0,
+      "relevance": 32.8,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "BBC · via Techmeme",
+          "url": "https://www.bbc.com/news/articles/c6wyy9080x2mo"
+        },
+        {
+          "name": "CNBC · via Techmeme",
+          "url": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html"
+        }
+      ]
+    },
+    {
+      "id": "top-12-voice-ai-technologies-of-2026",
+      "short_name": "Top 12 Voice AI Technologies of 2026",
+      "title": "MarkTechPost surveys 12 voice AI technologies that shaped 2026",
+      "org": "MarkTechPost",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Roundup",
+        "Voice AI"
+      ],
+      "entities": [
+        "MarkTechPost"
+      ],
+      "summary": "This year-end overview picks a dozen developments in speech AI, ranging from models that listen and talk at once to detecting fake voices. For every entry it explains the mechanics, recommends tools and points out weak spots.",
+      "why": "A compact map of options and limitations that can help when choosing components for a voice product.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 50,
+        "applicability": 55,
+        "impact": 22
+      },
+      "penalty": 0,
+      "relevance": 30.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/27/top-12-voice-ai-technologies-of-2026/"
+        }
+      ]
+    },
+    {
+      "id": "amuse-glummer-30b-v1",
+      "short_name": "Amuse-Glummer-30B-v1",
+      "title": "TheDrummer's Amuse-Glummer-30B-v1 fine-tune is trending on Hugging Face",
+      "org": "TheDrummer",
+      "date": "2026-12-28",
+      "date_label": "Dec 28 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Open weights",
+        "Community fine-tune"
+      ],
+      "entities": [
+        "TheDrummer",
+        "Amuse-Glummer-30B-v1"
+      ],
+      "summary": "A community fine-tune with 30B in its name, published by TheDrummer on Hugging Face, where it is drawing attention.",
+      "why": "It shows community interest in adapting mid-size open models that can be run locally.",
+      "scores": {
+        "coverage": 0,
+        "traction": 50,
+        "fit": 26,
+        "applicability": 72,
+        "impact": 14
+      },
+      "penalty": 0,
+      "relevance": 29.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/TheDrummer/Amuse-Glummer-30B-v1"
+        }
+      ]
+    },
+    {
+      "id": "awesome-blood-agents",
+      "short_name": "awesome-blood-agents",
+      "title": "Curated list gathers 34 agent and AI infrastructure projects written in Blood",
+      "org": "Independent research",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "source",
+      "horizon": "H2",
+      "tags": [
+        "GitHub",
+        "Curated list",
+        "Open source"
+      ],
+      "entities": [
+        "Anomaly",
+        "Blood"
+      ],
+      "summary": "A GitHub list of 34 verified agent and AI infrastructure projects written in Blood, Anomaly's programming language.",
+      "why": "It gives a view of the agent ecosystem forming around the Blood language.",
+      "scores": {
+        "coverage": 0,
+        "traction": 46,
+        "fit": 34,
+        "applicability": 62,
+        "impact": 16
+      },
+      "penalty": 0,
+      "relevance": 29.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/yanstd888/awesome-blood-agents"
+        }
+      ]
+    },
+    {
+      "id": "claude-desktop-trojan-claim",
+      "short_name": "Claude Desktop trojan claim",
+      "title": "Post claiming an Anthropic engineer confirmed a trojan in Claude Desktop draws wide discussion",
+      "org": "Anthropic",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Security",
+        "Unconfirmed claim"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Desktop"
+      ],
+      "summary": "A Hacker News submission linking to a post on X says an Anthropic engineer confirmed putting a trojan in Claude Desktop. It drew over 900 points and 250 comments.",
+      "why": "A claim of hidden behavior in a widely used desktop AI client is worth verifying before trusting it on sensitive machines.",
+      "scores": {
+        "coverage": 0,
+        "traction": 94,
+        "fit": 60,
+        "applicability": 25,
+        "impact": 45
+      },
+      "penalty": 15,
+      "relevance": 29.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://twitter.com/addyosmani/status/2137276318526148657"
+        }
+      ]
+    },
+    {
+      "id": "kite",
+      "short_name": "Kite",
+      "title": "Kite is a single-binary Kafka CLI in Zig for shell pipelines and AI agents",
+      "org": "Independent research",
+      "date": "2026-12-26",
+      "date_label": "Dec 26",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "CLI",
+        "Kafka"
+      ],
+      "entities": [
+        "Kite",
+        "Apache Kafka",
+        "Zig"
+      ],
+      "summary": "Kite is a lightweight Kafka command-line client inspired by kcat, designed for both agents and people. It is written in Zig and ships as a binary of about 1 MB that needs no JVM.",
+      "why": "Small command-line tools give agents a simple way to read and write Kafka streams from the shell.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 42,
+        "applicability": 74,
+        "impact": 10
+      },
+      "penalty": 0,
+      "relevance": 29.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/addisonhuddy/kite"
+        }
+      ]
+    },
+    {
+      "id": "agent-browser-personal-repo",
+      "short_name": "agent-browser (personal repo)",
+      "title": "GitHub repository under a personal account presents agent-browser",
+      "org": "Independent research",
+      "date": "2026-12-26",
+      "date_label": "Dec 26",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "GitHub",
+        "Unverified source"
+      ],
+      "entities": [
+        "agent-browser"
+      ],
+      "summary": "A repository from the user zeeekh35k that introduces agent-browser.",
+      "why": "A repository under a personal account is worth checking against the original project before use.",
+      "scores": {
+        "coverage": 0,
+        "traction": 83,
+        "fit": 22,
+        "applicability": 40,
+        "impact": 5
+      },
+      "penalty": 0,
+      "relevance": 28.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/zeeekh35k/agent-browser"
+        }
+      ]
+    },
+    {
+      "id": "anthropics-skills-personal-repo",
+      "short_name": "anthropics-skills (personal repo)",
+      "title": "GitHub repository under a personal account presents Agent Skills",
+      "org": "Independent research",
+      "date": "2026-12-26",
+      "date_label": "Dec 26",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "GitHub",
+        "Unofficial"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Agent Skills"
+      ],
+      "summary": "A repository from the user binkljinokef, named anthropics-skills, introduces Agent Skills.",
+      "why": "A personal account using a vendor's name is worth checking against the official source before installing any skill.",
+      "scores": {
+        "coverage": 0,
+        "traction": 83,
+        "fit": 22,
+        "applicability": 40,
+        "impact": 5
+      },
+      "penalty": 0,
+      "relevance": 28.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/binkljinokef/anthropics-skills"
+        }
+      ]
+    },
+    {
+      "id": "lithium",
+      "short_name": "lithium",
+      "title": "lithium: an open-source on-device AI inference engine with memory budgets",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "On-device",
+        "Early project"
+      ],
+      "entities": [
+        "lithium"
+      ],
+      "summary": "The engine runs inference on the device, with memory budgets, explained execution plans and lossless streaming of Mixture-of-Experts experts.",
+      "why": "Explicit memory budgets and expert streaming are useful ideas for running MoE models on limited hardware.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 44,
+        "applicability": 60,
+        "impact": 16
+      },
+      "penalty": 0,
+      "relevance": 28.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/badirj/lithium"
+        }
+      ]
+    },
+    {
+      "id": "fitcheck",
+      "short_name": "FitCheck",
+      "title": "FitCheck estimates which local AI models a GPU can run",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Local AI",
+        "Estimates only"
+      ],
+      "entities": [
+        "FitCheck"
+      ],
+      "summary": "A tool that estimates which AI models can run locally on a given GPU.",
+      "why": "It can help with a first sizing of hardware for local model deployment.",
+      "scores": {
+        "coverage": 0,
+        "traction": 43,
+        "fit": 33,
+        "applicability": 70,
+        "impact": 6
+      },
+      "penalty": 0,
+      "relevance": 28.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://redlinecortex.itch.io/fitcheck"
+        }
+      ]
+    },
+    {
+      "id": "kicad-agent",
+      "short_name": "kicad-agent",
+      "title": "kicad-agent uses a local LLM to turn board descriptions into KiCad designs",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Early project",
+        "Local"
+      ],
+      "entities": [
+        "kicad-agent",
+        "KiCad"
+      ],
+      "summary": "A GitHub project with a local LLM agent that takes a description of a circuit board and produces a KiCad schematic and a routed PCB.",
+      "why": "It is an example of local agents reaching into hardware design workflows.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 35,
+        "applicability": 52,
+        "impact": 22
+      },
+      "penalty": 0,
+      "relevance": 25.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/cfscewed/kicad-agent"
+        }
+      ]
+    },
+    {
+      "id": "deepseek-v4-1-flash-on-gb10",
+      "short_name": "DeepSeek V4.1 Flash on GB10",
+      "title": "Write-up covers optimizing DeepSeek V4.1-Flash-1214 inference on a single GB10",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Local inference",
+        "Technical write-up"
+      ],
+      "entities": [
+        "DeepSeek",
+        "DeepSeek V4.1-Flash",
+        "NVIDIA",
+        "GB10"
+      ],
+      "summary": "A technical blog post on tuning inference of the DeepSeek V4.1-Flash-1214 model on one NVIDIA GB10 system.",
+      "why": "Useful reference for anyone weighing local deployment of large open-weight models on desktop-class hardware.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 62,
+        "applicability": 62,
+        "impact": 28
+      },
+      "penalty": 10,
+      "relevance": 25.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/"
+        }
+      ]
+    },
+    {
+      "id": "startscreen",
+      "short_name": "StartScreen",
+      "title": "StartScreen lets coding agents publish vibe-coded games for sharing",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Available now"
+      ],
+      "entities": [
+        "StartScreen"
+      ],
+      "summary": "A site for sharing games built with AI. Users point their coding agent to its llms.txt file to publish, which aims to remove the hassle of releasing a game.",
+      "why": "It shows llms.txt being used as an entry point for agents to publish on a service directly.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 27,
+        "applicability": 68,
+        "impact": 11
+      },
+      "penalty": 0,
+      "relevance": 24.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://startscreen.gg/"
+        }
+      ]
+    },
+    {
+      "id": "one-million-token",
+      "short_name": "One Million Token",
+      "title": "Web app turns Claude Code and Codex logs into a 3D planet",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Browser-based"
+      ],
+      "entities": [
+        "Claude Code",
+        "Codex"
+      ],
+      "summary": "A browser-based project that visualizes Claude Code and Codex session logs as a 3D planet.",
+      "why": "It is a playful way to look at coding agent usage, with limited practical value for system design.",
+      "scores": {
+        "coverage": 0,
+        "traction": 43,
+        "fit": 17,
+        "applicability": 68,
+        "impact": 5
+      },
+      "penalty": 0,
+      "relevance": 23.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://onemilliontoken.com/"
+        }
+      ]
+    },
+    {
+      "id": "minicpm5-2b-med",
+      "short_name": "MiniCPM5-2B-Med",
+      "title": "MiniCPM5-2B-Med: a bilingual medical question answering model for research",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "model",
+      "horizon": "H3",
+      "tags": [
+        "Research use",
+        "Small model",
+        "Medical"
+      ],
+      "entities": [
+        "MiniCPM5-2B-Med",
+        "MiniCPM5-2B"
+      ],
+      "summary": "A bilingual medical question answering model built on MiniCPM5-2B, trained with full-parameter supervised fine-tuning and DAPO for research use.",
+      "why": "It is an example of adapting a 2B model to a specialized domain with SFT followed by DAPO.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 27,
+        "applicability": 43,
+        "impact": 10
+      },
+      "penalty": 0,
+      "relevance": 20.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/FTP2026/MiniCPM5-2B-Med"
+        }
+      ]
+    },
+    {
+      "id": "yougov-ai-opinion-poll",
+      "short_name": "YouGov AI opinion poll",
+      "title": "YouGov poll finds deep distrust of AI in Western Europe and the US",
+      "org": "YouGov",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "source",
+      "horizon": "H3",
+      "tags": [
+        "Survey",
+        "Europe and US",
+        "Regulation"
+      ],
+      "entities": [
+        "YouGov"
+      ],
+      "summary": "A transatlantic YouGov poll shows Western Europeans and Americans are largely skeptical of AI and want more regulation. In France 49% say AI companies face too little regulation, and in the UK 71%.",
+      "why": "Public distrust and demand for rules can shape future regulation and how users receive AI features.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 24,
+        "applicability": 12,
+        "impact": 45
+      },
+      "penalty": 0,
+      "relevance": 20.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "The Guardian · via Techmeme",
+          "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds"
+        }
+      ]
+    },
+    {
+      "id": "ra-l-torrez-profile",
+      "short_name": "Raúl Torrez profile",
+      "title": "WSJ profiles the New Mexico attorney general taking on Meta and AI developers",
+      "org": "Wall Street Journal",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "US",
+        "Litigation",
+        "Regulation"
+      ],
+      "entities": [
+        "Raúl Torrez",
+        "New Mexico",
+        "Meta"
+      ],
+      "summary": "Raúl Torrez secured court awards against Meta totaling almost $26 billion this year. He has also headed a cross-party coalition of state prosecutors in legal action against leading AI companies, and likens the competition in AI to the nuclear arms question.",
+      "why": "State-level litigation is a source of legal risk that could shape how AI developers build and release their products.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 22,
+        "applicability": 5,
+        "impact": 48
+      },
+      "penalty": 0,
+      "relevance": 19.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Wall Street Journal · via Techmeme",
+          "url": "https://www.wsj.com/us-news/law/big-techs-worst-nightmare-is-a-lawyer-from-new-mexico-84b8e3cb?st=Pufc3T"
+        }
+      ]
+    },
+    {
+      "id": "ai-in-2050",
+      "short_name": "AI in 2050",
+      "title": "Royal Society opinion piece looks at AI in 2050: three obsessions and a utopia",
+      "org": "Royal Society",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "source",
+      "horizon": "H3",
+      "tags": [
+        "Opinion"
+      ],
+      "entities": [
+        "Royal Society"
+      ],
+      "summary": "An opinion piece published by the Royal Society about AI in 2050, framed around three obsessions and a utopia.",
+      "why": "It offers a long-range perspective on where AI could lead, and drew discussion on Hacker News.",
+      "scores": {
+        "coverage": 0,
+        "traction": 46,
+        "fit": 15,
+        "applicability": 12,
+        "impact": 28
+      },
+      "penalty": 0,
+      "relevance": 19.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/"
+        }
+      ]
+    },
+    {
+      "id": "bareinference",
+      "short_name": "BareInference",
+      "title": "BareInference: an inference engine for Apple Silicon Macs, aimed at MoE models",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Early project",
+        "macOS",
+        "Author's claims"
+      ],
+      "entities": [
+        "BareInference",
+        "Apple Silicon"
+      ],
+      "summary": "A new GitHub project providing a fast inference engine for macOS on Apple Silicon, which its author says excels with Mixture-of-Experts models.",
+      "why": "It is another option for running MoE models locally on Macs.",
+      "scores": {
+        "coverage": 0,
+        "traction": 38,
+        "fit": 39,
+        "applicability": 57,
+        "impact": 15
+      },
+      "penalty": 10,
+      "relevance": 18.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/Vitruves/BareInference"
+        }
+      ]
+    },
+    {
+      "id": "ai-safety-talent-crunch",
+      "short_name": "AI safety talent crunch",
+      "title": "AI safety groups struggle to hire experts despite a surge in applications",
+      "org": "Various",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Job market"
+      ],
+      "entities": [
+        "METR",
+        "Apollo Research",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "summary": "Business Insider reports that AI safety companies and nonprofits are short of talent even as job applications surge. Groups such as METR compete with frontier labs for scarce expertise.",
+      "why": "Limited independent safety expertise may affect how well frontier models and agents are evaluated.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 20,
+        "applicability": 4,
+        "impact": 38
+      },
+      "penalty": 0,
+      "relevance": 17.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Business Insider · via Techmeme",
+          "url": "https://www.businessinsider.com/metr-apollo-compete-with-openai-anthropic-safety-staff-2026-12"
+        }
+      ]
+    },
+    {
+      "id": "venice-ai",
+      "short_name": "Venice AI",
+      "title": "A look at Venice AI, the $1B service offering access to 200+ AI models",
+      "org": "Venice AI",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Company's figures",
+        "200+ models"
+      ],
+      "entities": [
+        "Venice AI",
+        "Erik Voorhees"
+      ],
+      "summary": "CoinDesk profiles Venice AI, founded by Bitcoin pioneer Erik Voorhees and valued at $1B in July. It gives users access to more than 200 AI models and claims $15M-$17M in revenue for November.",
+      "why": "It signals market demand for services that bring many models together behind one point of access.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 34,
+        "applicability": 55,
+        "impact": 30
+      },
+      "penalty": 10,
+      "relevance": 17.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "CoinDesk · via Techmeme",
+          "url": "https://www.coindesk.com/business/2026/12/25/inside-venice-bitcoin-pioneer-erik-voorhees-usd1-billion-private-ai-company"
+        }
+      ]
+    }
+  ],
+  "more_coverage": [
+    {
+      "id": "gemini-cryptanalysis-safeguards",
+      "sources": [
+        {
+          "name": "TechCrunch · AI",
+          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+        }
+      ]
+    }
+  ]
+}
