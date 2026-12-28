@@ -1,7 +1,29 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T06:54:19Z",
+  "generated_at": "2026-12-28T12:18:14Z",
   "items": [
+    {
+      "edition_id": "2026-12-28",
+      "id": "claude-desktop-profiling-module",
+      "date": "2026-12-28",
+      "short_name": "Claude Desktop profiling module",
+      "title": "Anthropic says the Claude Desktop PC-profiling module was an anti-abuse test, now turned off",
+      "org": "Anthropic",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Desktop"
+      ],
+      "tags": [
+        "Vendor's explanation",
+        "Test disabled",
+        "Privacy"
+      ],
+      "relevance": 49.5,
+      "summary": "After users found a module in Claude Desktop that profiled PCs, Anthropic said it was a test on some accounts to catch account farms and access resellers. The…"
+    },
     {
       "edition_id": "2026-12-28",
       "id": "mistral-vibe-sandbox-breach",
@@ -217,6 +239,104 @@
     },
     {
       "edition_id": "2026-12-28",
+      "id": "google-ad-manager-ai-agent-limits",
+      "date": "2026-12-28",
+      "short_name": "Google Ad Manager AI agent limits",
+      "title": "Google to require permission for AI agents on Ad Manager from January 2027",
+      "org": "Google",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Google",
+        "Google Ad Manager",
+        "Google Ads"
+      ],
+      "tags": [
+        "From January 2027",
+        "Permission required"
+      ],
+      "relevance": 32.3,
+      "summary": "Automated tools such as AI agents and agentic browsers will have to be cleared by Google before using Ad Manager, starting in January 2027. Google Ads has…"
+    },
+    {
+      "edition_id": "2026-12-28",
+      "id": "buncha-ai",
+      "date": "2026-12-27",
+      "short_name": "Buncha.ai",
+      "title": "Buncha.ai: an AI router for sharing self-hosted models and servers",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "Buncha.ai"
+      ],
+      "tags": [
+        "Self-hosted",
+        "GitHub",
+        "Early project"
+      ],
+      "relevance": 31.7,
+      "summary": "An open project on GitHub that routes AI requests across self-hosted setups. It lets a small group pool hardware and models and rank tasks by priority."
+    },
+    {
+      "edition_id": "2026-12-28",
+      "id": "im-exhausted",
+      "date": "2026-12-28",
+      "short_name": "I'm Exhausted",
+      "title": "A developer's post on exhaustion amid fast change in software work draws wide discussion",
+      "org": "Independent research",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [],
+      "tags": [
+        "Opinion",
+        "Widely discussed"
+      ],
+      "relevance": 31.5,
+      "summary": "A developer with 15 years in software writes about feeling exhausted as ways of working change quickly, with AI part of the picture. The post drew over 800…"
+    },
+    {
+      "edition_id": "2026-12-28",
+      "id": "china-draft-ai-law",
+      "date": "2026-12-28",
+      "short_name": "China draft AI law",
+      "title": "China's top legislature to review a draft AI law this week",
+      "org": "China National People's Congress",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "National People's Congress",
+        "China"
+      ],
+      "tags": [
+        "Draft law",
+        "China",
+        "Regulation"
+      ],
+      "relevance": 31.2,
+      "summary": "Xinhua reports that the National People's Congress will review a draft AI law this week. The bill sets up tiered governance of AI and liability for failing to…"
+    },
+    {
+      "edition_id": "2026-12-28",
+      "id": "decision-model-guide",
+      "date": "2026-12-28",
+      "short_name": "Decision model guide",
+      "title": "MarkTechPost explains decision models: how they work, leading options and limits",
+      "org": "MarkTechPost",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "MarkTechPost"
+      ],
+      "tags": [
+        "Explainer",
+        "Free to read"
+      ],
+      "relevance": 31.0,
+      "summary": "A guide to decision models, which choose among user-defined answers and return a probability for each. It compares them with LLMs, names leading models and…"
+    },
+    {
+      "edition_id": "2026-12-28",
       "id": "top-12-voice-ai-technologies-of-2026",
       "date": "2026-12-27",
       "short_name": "Top 12 Voice AI Technologies of 2026",
@@ -399,6 +519,42 @@
     },
     {
       "edition_id": "2026-12-28",
+      "id": "deepmind-mosaic-intelligence",
+      "date": "2026-12-28",
+      "short_name": "DeepMind mosaic intelligence",
+      "title": "DeepMind researchers link AI's limited economic impact to weak teamwork between models",
+      "org": "Google DeepMind",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Google DeepMind"
+      ],
+      "tags": [
+        "Theoretical model",
+        "Multi-agent"
+      ],
+      "relevance": 27.3,
+      "summary": "A theoretical model by Google DeepMind researchers proposes that models do well on single tasks but poorly as a group, which may explain why the economy has…"
+    },
+    {
+      "edition_id": "2026-12-28",
+      "id": "prompt-generation-skill",
+      "date": "2026-12-27",
+      "short_name": "prompt-generation-skill",
+      "title": "Agent skill turns rough ideas into structured XML prompts",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [],
+      "tags": [
+        "Open source",
+        "Early project"
+      ],
+      "relevance": 26.5,
+      "summary": "A GitHub skill that turns raw ideas into XML prompts meant for production. It asks clarifying questions, adds guards against hallucination and writes…"
+    },
+    {
+      "edition_id": "2026-12-28",
       "id": "kicad-agent",
       "date": "2026-12-27",
       "short_name": "kicad-agent",
@@ -438,6 +594,25 @@
       ],
       "relevance": 25.0,
       "summary": "A technical blog post on tuning inference of the DeepSeek V4.1-Flash-1214 model on one NVIDIA GB10 system."
+    },
+    {
+      "edition_id": "2026-12-28",
+      "id": "kamangar-muse-skills",
+      "date": "2026-12-27",
+      "short_name": "kamangar-muse-skills",
+      "title": "Hand-audited list of Muse agent skills in English and Persian",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "Muse"
+      ],
+      "tags": [
+        "Open source",
+        "English and Persian"
+      ],
+      "relevance": 24.7,
+      "summary": "A GitHub selection of Muse agent skills that ranks a top ten and also lists adopted, unaudited and rejected ones, with reasons for rejection."
     },
     {
       "edition_id": "2026-12-28",

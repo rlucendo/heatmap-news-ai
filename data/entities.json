@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T06:54:19Z",
+  "generated_at": "2026-12-28T12:18:14Z",
   "entities": [
     {
       "name": "Claude",
-      "count": 27,
+      "count": 28,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-28",
       "family": "Claude"
     },
     {
       "name": "Anthropic",
-      "count": 24,
+      "count": 25,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-28",
       "family": null
@@ -25,9 +25,9 @@
     },
     {
       "name": "Google",
-      "count": 11,
+      "count": 12,
       "first_seen": "2026-12-21",
-      "last_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
       "family": null
     },
     {
@@ -164,6 +164,13 @@
       "family": null
     },
     {
+      "name": "Muse",
+      "count": 4,
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-28",
+      "family": "Muse"
+    },
+    {
       "name": "Amazon Bedrock",
       "count": 3,
       "first_seen": "2026-12-22",
@@ -192,6 +199,13 @@
       "family": null
     },
     {
+      "name": "Google DeepMind",
+      "count": 3,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-28",
+      "family": null
+    },
+    {
       "name": "METR",
       "count": 3,
       "first_seen": "2026-12-23",
@@ -204,13 +218,6 @@
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-28",
       "family": "Mistral"
-    },
-    {
-      "name": "Muse",
-      "count": 3,
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-25",
-      "family": "Muse"
     },
     {
       "name": "OpenCode",
@@ -253,6 +260,20 @@
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-28",
       "family": null
+    },
+    {
+      "name": "China",
+      "count": 2,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "family": null
+    },
+    {
+      "name": "Claude Desktop",
+      "count": 2,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "family": "Claude"
     },
     {
       "name": "Cognition",
@@ -311,13 +332,6 @@
       "family": null
     },
     {
-      "name": "Google DeepMind",
-      "count": 2,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-27",
-      "family": null
-    },
-    {
       "name": "GPT-Ada",
       "count": 2,
       "first_seen": "2026-12-22",
@@ -364,6 +378,13 @@
       "count": 2,
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
+      "name": "MarkTechPost",
+      "count": 2,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
       "family": null
     },
     {
@@ -752,6 +773,13 @@
       "family": null
     },
     {
+      "name": "Buncha.ai",
+      "count": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "family": null
+    },
+    {
       "name": "Caixin",
       "count": 1,
       "first_seen": "2026-12-27",
@@ -773,13 +801,6 @@
       "family": null
     },
     {
-      "name": "China",
-      "count": 1,
-      "first_seen": "2026-12-28",
-      "last_seen": "2026-12-28",
-      "family": null
-    },
-    {
       "name": "Chord",
       "count": 1,
       "first_seen": "2026-12-28",
@@ -791,13 +812,6 @@
       "count": 1,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-21",
-      "family": "Claude"
-    },
-    {
-      "name": "Claude Desktop",
-      "count": 1,
-      "first_seen": "2026-12-28",
-      "last_seen": "2026-12-28",
       "family": "Claude"
     },
     {
@@ -1263,6 +1277,20 @@
       "family": null
     },
     {
+      "name": "Google Ad Manager",
+      "count": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "family": null
+    },
+    {
+      "name": "Google Ads",
+      "count": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "family": null
+    },
+    {
       "name": "Google Cloud",
       "count": 1,
       "first_seen": "2026-12-22",
@@ -1662,13 +1690,6 @@
       "family": null
     },
     {
-      "name": "MarkTechPost",
-      "count": 1,
-      "first_seen": "2026-12-28",
-      "last_seen": "2026-12-28",
-      "family": null
-    },
-    {
       "name": "Matilda Quokka 1",
       "count": 1,
       "first_seen": "2026-12-23",
@@ -1897,6 +1918,13 @@
       "count": 1,
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
+      "family": null
+    },
+    {
+      "name": "National People's Congress",
+      "count": 1,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
       "family": null
     },
     {
@@ -2901,7 +2929,7 @@
         "Claude Code",
         "Claude Conjectures"
       ],
-      "count": 34
+      "count": 35
     },
     {
       "name": "GPT",
@@ -2936,7 +2964,7 @@
         "Muse Glimmer",
         "Llama"
       ],
-      "count": 8
+      "count": 9
     },
     {
       "name": "Mistral",

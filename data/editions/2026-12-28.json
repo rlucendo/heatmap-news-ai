@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "edition_id": "2026-12-28",
-  "published_at": "2026-12-28T07:54:19+01:00",
+  "published_at": "2026-12-28T13:18:14+01:00",
   "window": {
     "from": "2026-12-27",
     "to": "2026-12-28"
@@ -14,6 +14,46 @@
     "impact": 0.15
   },
   "items": [
+    {
+      "id": "claude-desktop-profiling-module",
+      "follow_up_of": "claude-desktop-trojan-claim",
+      "short_name": "Claude Desktop profiling module",
+      "title": "Anthropic says the Claude Desktop PC-profiling module was an anti-abuse test, now turned off",
+      "org": "Anthropic",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Vendor's explanation",
+        "Test disabled",
+        "Privacy"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Desktop"
+      ],
+      "summary": "After users found a module in Claude Desktop that profiled PCs, Anthropic said it was a test on some accounts to catch account farms and access resellers. The company says it did not read chats and has been switched off.",
+      "why": "Desktop AI clients may inspect the host machine, which matters for security reviews and software approval in organizations.",
+      "scores": {
+        "coverage": 0,
+        "traction": 100,
+        "fit": 68,
+        "applicability": 35,
+        "impact": 48
+      },
+      "penalty": 0,
+      "relevance": 49.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "@addyosmani · via Techmeme",
+          "url": "https://x.com/addyosmani/status/2137276318526148657"
+        }
+      ],
+      "added": "2026-12-28T13:18:14+01:00"
+    },
     {
       "id": "mistral-vibe-sandbox-breach",
       "short_name": "Mistral Vibe sandbox breach",
@@ -404,6 +444,189 @@
       ]
     },
     {
+      "id": "google-ad-manager-ai-agent-limits",
+      "short_name": "Google Ad Manager AI agent limits",
+      "title": "Google to require permission for AI agents on Ad Manager from January 2027",
+      "org": "Google",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "From January 2027",
+        "Permission required"
+      ],
+      "entities": [
+        "Google",
+        "Google Ad Manager",
+        "Google Ads"
+      ],
+      "summary": "Automated tools such as AI agents and agentic browsers will have to be cleared by Google before using Ad Manager, starting in January 2027. Google Ads has comparable limits, and the company denies that agents are banned outright.",
+      "why": "Workflows that let agents operate Google's ad consoles need an authorized route, so designs should not assume open browser automation.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 50,
+        "applicability": 40,
+        "impact": 52
+      },
+      "penalty": 0,
+      "relevance": 32.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/"
+        }
+      ],
+      "added": "2026-12-28T13:18:14+01:00"
+    },
+    {
+      "id": "buncha-ai",
+      "short_name": "Buncha.ai",
+      "title": "Buncha.ai: an AI router for sharing self-hosted models and servers",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Self-hosted",
+        "GitHub",
+        "Early project"
+      ],
+      "entities": [
+        "Buncha.ai"
+      ],
+      "summary": "An open project on GitHub that routes AI requests across self-hosted setups. It lets a small group pool hardware and models and rank tasks by priority.",
+      "why": "It offers a pattern for getting more out of mixed local hardware shared by several people.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 50,
+        "applicability": 70,
+        "impact": 18
+      },
+      "penalty": 0,
+      "relevance": 31.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/boristsr/buncha.ai"
+        }
+      ],
+      "added": "2026-12-28T13:18:14+01:00"
+    },
+    {
+      "id": "im-exhausted",
+      "short_name": "I'm Exhausted",
+      "title": "A developer's post on exhaustion amid fast change in software work draws wide discussion",
+      "org": "Independent research",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Opinion",
+        "Widely discussed"
+      ],
+      "entities": [],
+      "summary": "A developer with 15 years in software writes about feeling exhausted as ways of working change quickly, with AI part of the picture. The post drew over 800 points and 300 comments on Hacker News.",
+      "why": "The strong response is a signal of the strain that changing engineering practices put on developers.",
+      "scores": {
+        "coverage": 0,
+        "traction": 90,
+        "fit": 30,
+        "applicability": 10,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 31.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://news.ycombinator.com/item?id=51083345"
+        }
+      ],
+      "added": "2026-12-28T13:18:14+01:00"
+    },
+    {
+      "id": "china-draft-ai-law",
+      "short_name": "China draft AI law",
+      "title": "China's top legislature to review a draft AI law this week",
+      "org": "China National People's Congress",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Draft law",
+        "China",
+        "Regulation"
+      ],
+      "entities": [
+        "National People's Congress",
+        "China"
+      ],
+      "summary": "Xinhua reports that the National People's Congress will review a draft AI law this week. The bill sets up tiered governance of AI and liability for failing to meet safety obligations.",
+      "why": "A national AI law with tiers and liability would shape how AI systems are built and deployed for China.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 48,
+        "applicability": 10,
+        "impact": 78
+      },
+      "penalty": 0,
+      "relevance": 31.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "The Information · via Techmeme",
+          "url": "https://www.theinformation.com/briefings/chinas-legislature-reviews-draft-ai-law"
+        }
+      ],
+      "added": "2026-12-28T13:18:14+01:00"
+    },
+    {
+      "id": "decision-model-guide",
+      "short_name": "Decision model guide",
+      "title": "MarkTechPost explains decision models: how they work, leading options and limits",
+      "org": "MarkTechPost",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Explainer",
+        "Free to read"
+      ],
+      "entities": [
+        "MarkTechPost"
+      ],
+      "summary": "A guide to decision models, which choose among user-defined answers and return a probability for each. It compares them with LLMs, names leading models and describes where they fail.",
+      "why": "Models that return probabilities over fixed choices can be an option for routing and classification steps in a system design.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 52,
+        "applicability": 50,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 31.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/28/what-is-a-decision-model/"
+        }
+      ],
+      "added": "2026-12-28T13:18:14+01:00"
+    },
+    {
       "id": "top-12-voice-ai-technologies-of-2026",
       "short_name": "Top 12 Voice AI Technologies of 2026",
       "title": "MarkTechPost surveys 12 voice AI technologies that shaped 2026",
@@ -730,6 +953,76 @@
       ]
     },
     {
+      "id": "deepmind-mosaic-intelligence",
+      "short_name": "DeepMind mosaic intelligence",
+      "title": "DeepMind researchers link AI's limited economic impact to weak teamwork between models",
+      "org": "Google DeepMind",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Theoretical model",
+        "Multi-agent"
+      ],
+      "entities": [
+        "Google DeepMind"
+      ],
+      "summary": "A theoretical model by Google DeepMind researchers proposes that models do well on single tasks but poorly as a group, which may explain why the economy has not yet been upended. Human teams keep an advantage the authors name \"mosaic intelligence\".",
+      "why": "It suggests that coordination among agents, more than individual skill, is a limit to weigh when designing multi-agent systems.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 45,
+        "applicability": 15,
+        "impact": 52
+      },
+      "penalty": 0,
+      "relevance": 27.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/your-job-is-safe-for-now-only-because-ai-is-still-terrible-at-working-together-deepmind-researchers-say/"
+        }
+      ],
+      "added": "2026-12-28T13:18:14+01:00"
+    },
+    {
+      "id": "prompt-generation-skill",
+      "short_name": "prompt-generation-skill",
+      "title": "Agent skill turns rough ideas into structured XML prompts",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Early project"
+      ],
+      "entities": [],
+      "summary": "A GitHub skill that turns raw ideas into XML prompts meant for production. It asks clarifying questions, adds guards against hallucination and writes engineering briefs with tests.",
+      "why": "It offers a reusable pattern for turning vague requests into testable prompts.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 35,
+        "applicability": 70,
+        "impact": 8
+      },
+      "penalty": 0,
+      "relevance": 26.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/Noop-P/prompt-generation-skill"
+        }
+      ],
+      "added": "2026-12-28T13:18:14+01:00"
+    },
+    {
       "id": "kicad-agent",
       "short_name": "kicad-agent",
       "title": "kicad-agent uses a local LLM to turn board descriptions into KiCad designs",
@@ -802,6 +1095,42 @@
           "url": "https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/"
         }
       ]
+    },
+    {
+      "id": "kamangar-muse-skills",
+      "short_name": "kamangar-muse-skills",
+      "title": "Hand-audited list of Muse agent skills in English and Persian",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "English and Persian"
+      ],
+      "entities": [
+        "Muse"
+      ],
+      "summary": "A GitHub selection of Muse agent skills that ranks a top ten and also lists adopted, unaudited and rejected ones, with reasons for rejection.",
+      "why": "Audited skill lists can help with vetting third-party agent skills before adopting them.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 32,
+        "applicability": 65,
+        "impact": 6
+      },
+      "penalty": 0,
+      "relevance": 24.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/farouq11/kamangar-muse-skills"
+        }
+      ],
+      "added": "2026-12-28T13:18:14+01:00"
     },
     {
       "id": "startscreen",
