@@ -1,7 +1,52 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T12:24:02Z",
+  "generated_at": "2026-12-29T19:29:30Z",
   "items": [
+    {
+      "edition_id": "2026-12-29",
+      "id": "gemini-4-code-theft",
+      "date": "2026-12-29",
+      "short_name": "Gemini 4 code theft",
+      "title": "Google says an attacker copied Gemini 4 Hydrogen and Carbon code from a test environment",
+      "org": "Google",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "Google",
+        "Gemini",
+        "Gemini 4 Hydrogen",
+        "Gemini 4 Carbon"
+      ],
+      "tags": [
+        "Security incident",
+        "Code theft"
+      ],
+      "relevance": 76.1,
+      "summary": "An attacker used a flaw involving an employee credential to take copies of code for Gemini 4 Hydrogen and Carbon from a standalone cloud testing environment…"
+    },
+    {
+      "edition_id": "2026-12-29",
+      "id": "claude-desktop-fingerprinting",
+      "date": "2026-12-29",
+      "short_name": "Claude Desktop fingerprinting",
+      "title": "Anthropic apologizes for Claude Desktop fingerprinting and says it is deleting the data",
+      "org": "Anthropic",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Desktop",
+        "Addy Osmani"
+      ],
+      "tags": [
+        "Privacy",
+        "Apology",
+        "Data deletion"
+      ],
+      "relevance": 69.1,
+      "summary": "Anthropic's Addy Osmani apologized, saying the check needed far more transparency and collected more broadly than necessary, and promised stronger pre-release…"
+    },
     {
       "edition_id": "2026-12-29",
       "id": "claude-desktop-profiling-module",
@@ -87,6 +132,47 @@
     },
     {
       "edition_id": "2026-12-29",
+      "id": "playstation-ai-training-policy",
+      "date": "2026-12-29",
+      "short_name": "PlayStation AI training policy",
+      "title": "Sony tells PlayStation users its privacy policy allows AI training on personal information",
+      "org": "Sony",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "Sony",
+        "PlayStation"
+      ],
+      "tags": [
+        "Privacy",
+        "No clear opt-out"
+      ],
+      "relevance": 42.6,
+      "summary": "Sony is notifying PlayStation users of a privacy policy change, in effect since September 29, that lets it use personal information to train AI. The policy…"
+    },
+    {
+      "edition_id": "2026-12-29",
+      "id": "agentcore-machine-identities",
+      "date": "2026-12-29",
+      "short_name": "AgentCore machine identities",
+      "title": "AWS explains how to govern model access for unattended coding agents",
+      "org": "AWS",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "AWS",
+        "Amazon Bedrock AgentCore"
+      ],
+      "tags": [
+        "How-to guide",
+        "AWS",
+        "Security"
+      ],
+      "relevance": 40.2,
+      "summary": "An AWS guide covers coding agents that work with nobody around to log in. Each agent gets a temporary machine credential that can be revoked, and reaches…"
+    },
+    {
+      "edition_id": "2026-12-29",
       "id": "time-to-declaude",
       "date": "2026-12-28",
       "short_name": "Time to DeClaude",
@@ -167,6 +253,29 @@
     },
     {
       "edition_id": "2026-12-29",
+      "id": "kanti-tts",
+      "date": "2026-12-29",
+      "short_name": "Kanti TTS",
+      "title": "Kanti TTS previews tiny open-source text-to-speech models that run on CPU",
+      "org": "Kanti AI",
+      "type": "model",
+      "horizon": "H2",
+      "entities": [
+        "Kanti TTS",
+        "Kanti Tiny",
+        "Kanti Small"
+      ],
+      "tags": [
+        "Open source",
+        "Preview",
+        "CPU only",
+        "Vendor's figures"
+      ],
+      "relevance": 37.4,
+      "summary": "Kanti TTS is an open-source series of very small neural text-to-speech models optimized for commonly used words. Two are previewed: Kanti Tiny at 254 KB and…"
+    },
+    {
+      "edition_id": "2026-12-29",
       "id": "magi-2",
       "date": "2026-12-29",
       "short_name": "MAGI-2",
@@ -185,6 +294,23 @@
       ],
       "relevance": 36.1,
       "summary": "MAGI-2 has 482B parameters, about 27B active per token, and generates video and audio in one pass. It works from a text prompt, a prompt with a first-frame…"
+    },
+    {
+      "edition_id": "2026-12-29",
+      "id": "trust-in-vibe-coded-projects",
+      "date": "2026-12-29",
+      "short_name": "Trust in vibe-coded projects",
+      "title": "Article warns that vibe-coded projects cannot be trusted even when open source",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [],
+      "tags": [
+        "Opinion",
+        "Supply chain"
+      ],
+      "relevance": 36.1,
+      "summary": "An article cautions against trusting vibe-coded projects, including open-source ones. It drew discussion on Hacker News."
     },
     {
       "edition_id": "2026-12-29",
@@ -266,6 +392,26 @@
       ],
       "relevance": 35.0,
       "summary": "A developer released Kalino, an open-source alternative to OpenAI's Skydive, saying Skydive is expensive and other open alternatives had problems."
+    },
+    {
+      "edition_id": "2026-12-29",
+      "id": "reuse-layer",
+      "date": "2026-12-29",
+      "short_name": "Reuse Layer",
+      "title": "AWS describes a Reuse Layer to keep AI engineering work after teams move on",
+      "org": "AWS",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "AWS"
+      ],
+      "tags": [
+        "Architecture pattern",
+        "AWS",
+        "Governance"
+      ],
+      "relevance": 34.0,
+      "summary": "AWS outlines an architecture for a managed catalog of proven AI building blocks, such as prompts and pipelines. People and agents can find them according to…"
     },
     {
       "edition_id": "2026-12-29",

@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "edition_id": "2026-12-29",
-  "published_at": "2026-12-29T13:24:02+01:00",
+  "published_at": "2026-12-29T20:29:30+01:00",
   "window": {
     "from": "2026-12-28",
     "to": "2026-12-29"
@@ -14,6 +14,118 @@
     "impact": 0.15
   },
   "items": [
+    {
+      "id": "gemini-4-code-theft",
+      "short_name": "Gemini 4 code theft",
+      "title": "Google says an attacker copied Gemini 4 Hydrogen and Carbon code from a test environment",
+      "org": "Google",
+      "date": "2026-12-29",
+      "date_label": "Dec 29",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Security incident",
+        "Code theft"
+      ],
+      "entities": [
+        "Google",
+        "Gemini",
+        "Gemini 4 Hydrogen",
+        "Gemini 4 Carbon"
+      ],
+      "summary": "An attacker used a flaw involving an employee credential to take copies of code for Gemini 4 Hydrogen and Carbon from a standalone cloud testing environment over Christmas. Google says there is no sign of model tampering or of access to user or training data.",
+      "why": "A code theft at a leading AI lab puts credential handling and test environment isolation at the center of AI security and supplier risk reviews.",
+      "scores": {
+        "coverage": 100,
+        "traction": 98,
+        "fit": 66,
+        "applicability": 20,
+        "impact": 80
+      },
+      "penalty": 0,
+      "relevance": 76.1,
+      "cluster_size": 6,
+      "sources": [
+        {
+          "name": "Google · via Techmeme",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+        },
+        {
+          "name": "Bloomberg · via Techmeme",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-29/google-system-breached-by-hacker-who-stole-gemini-ai-model-code"
+        },
+        {
+          "name": "Reuters · via Techmeme",
+          "url": "https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/"
+        },
+        {
+          "name": "The Hacker News · security",
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+        }
+      ],
+      "added": "2026-12-29T20:29:30+01:00"
+    },
+    {
+      "id": "claude-desktop-fingerprinting",
+      "follow_up_of": "claude-desktop-profiling-module",
+      "short_name": "Claude Desktop fingerprinting",
+      "title": "Anthropic apologizes for Claude Desktop fingerprinting and says it is deleting the data",
+      "org": "Anthropic",
+      "date": "2026-12-29",
+      "date_label": "Dec 29",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Privacy",
+        "Apology",
+        "Data deletion"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Desktop",
+        "Addy Osmani"
+      ],
+      "summary": "Anthropic's Addy Osmani apologized, saying the check needed far more transparency and collected more broadly than necessary, and promised stronger pre-release reviews. The module ran from December 15 to 27, and data such as device IDs and VPN use is being deleted.",
+      "why": "Desktop AI clients can collect device data without clear disclosure, which matters when approving them for managed or sensitive environments.",
+      "scores": {
+        "coverage": 80,
+        "traction": 98,
+        "fit": 62,
+        "applicability": 35,
+        "impact": 58
+      },
+      "penalty": 0,
+      "relevance": 69.1,
+      "cluster_size": 5,
+      "sources": [
+        {
+          "name": "@addyosmani · via Techmeme",
+          "url": "https://x.com/addyosmani/status/2137782466043654191"
+        },
+        {
+          "name": "CyberInsider · via Techmeme",
+          "url": "https://cyberinsider.com/anthropic-removes-claude-desktop-device-fingerprinting/"
+        },
+        {
+          "name": "Axios · via Techmeme",
+          "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/"
+        },
+        {
+          "name": "The Hacker News · security",
+          "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html"
+        }
+      ],
+      "added": "2026-12-29T20:29:30+01:00"
+    },
     {
       "id": "claude-desktop-profiling-module",
       "follow_up_of": "claude-desktop-profiling-module",
@@ -181,6 +293,85 @@
       "added": "2026-12-29T13:24:02+01:00"
     },
     {
+      "id": "playstation-ai-training-policy",
+      "short_name": "PlayStation AI training policy",
+      "title": "Sony tells PlayStation users its privacy policy allows AI training on personal information",
+      "org": "Sony",
+      "date": "2026-12-29",
+      "date_label": "Dec 29",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Privacy",
+        "No clear opt-out"
+      ],
+      "entities": [
+        "Sony",
+        "PlayStation"
+      ],
+      "summary": "Sony is notifying PlayStation users of a privacy policy change, in effect since September 29, that lets it use personal information to train AI. The policy gives no clear way to opt out.",
+      "why": "It shows consumer platforms widening data use for AI training, a point to watch for privacy compliance and user trust.",
+      "scores": {
+        "coverage": 40,
+        "traction": 90,
+        "fit": 27,
+        "applicability": 12,
+        "impact": 40
+      },
+      "penalty": 0,
+      "relevance": 42.6,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "The Verge · via Techmeme",
+          "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training"
+        },
+        {
+          "name": "Hacker News · front page",
+          "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"
+        }
+      ],
+      "added": "2026-12-29T20:29:30+01:00"
+    },
+    {
+      "id": "agentcore-machine-identities",
+      "short_name": "AgentCore machine identities",
+      "title": "AWS explains how to govern model access for unattended coding agents",
+      "org": "AWS",
+      "date": "2026-12-29",
+      "date_label": "Dec 29",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "How-to guide",
+        "AWS",
+        "Security"
+      ],
+      "entities": [
+        "AWS",
+        "Amazon Bedrock AgentCore"
+      ],
+      "summary": "An AWS guide covers coding agents that work with nobody around to log in. Each agent gets a temporary machine credential that can be revoked, and reaches models through a controlled Amazon Bedrock AgentCore gateway using OAuth 2.0.",
+      "why": "It offers a pattern for authenticating and controlling autonomous agents without relying on a person's browser session.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 72,
+        "applicability": 70,
+        "impact": 38
+      },
+      "penalty": 0,
+      "relevance": 40.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "AWS Machine Learning blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/"
+        }
+      ],
+      "added": "2026-12-29T20:29:30+01:00"
+    },
+    {
       "id": "time-to-declaude",
       "short_name": "Time to DeClaude",
       "title": "A site titled “Time to DeClaude” draws wide discussion on Hacker News",
@@ -329,6 +520,46 @@
       ]
     },
     {
+      "id": "kanti-tts",
+      "short_name": "Kanti TTS",
+      "title": "Kanti TTS previews tiny open-source text-to-speech models that run on CPU",
+      "org": "Kanti AI",
+      "date": "2026-12-29",
+      "date_label": "Dec 29",
+      "type": "model",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "Preview",
+        "CPU only",
+        "Vendor's figures"
+      ],
+      "entities": [
+        "Kanti TTS",
+        "Kanti Tiny",
+        "Kanti Small"
+      ],
+      "summary": "Kanti TTS is an open-source series of very small neural text-to-speech models optimized for commonly used words. Two are previewed: Kanti Tiny at 254 KB and Kanti Small at 5.4 MB.",
+      "why": "Speech models this small could put voice output on constrained devices without a GPU or cloud calls.",
+      "scores": {
+        "coverage": 0,
+        "traction": 98,
+        "fit": 50,
+        "applicability": 72,
+        "impact": 30
+      },
+      "penalty": 10,
+      "relevance": 37.4,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://kantiai.com/"
+        }
+      ],
+      "added": "2026-12-29T20:29:30+01:00"
+    },
+    {
       "id": "magi-2",
       "short_name": "MAGI-2",
       "title": "Sand AI publishes MAGI-2, a 482B MoE model that generates video with sound",
@@ -364,6 +595,40 @@
           "url": "https://huggingface.co/sand-ai/MAGI-2"
         }
       ]
+    },
+    {
+      "id": "trust-in-vibe-coded-projects",
+      "short_name": "Trust in vibe-coded projects",
+      "title": "Article warns that vibe-coded projects cannot be trusted even when open source",
+      "org": "Independent research",
+      "date": "2026-12-29",
+      "date_label": "Dec 29",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Opinion",
+        "Supply chain"
+      ],
+      "entities": [],
+      "summary": "An article cautions against trusting vibe-coded projects, including open-source ones. It drew discussion on Hacker News.",
+      "why": "Open source code produced with AI may need closer vetting before it is adopted as a dependency.",
+      "scores": {
+        "coverage": 0,
+        "traction": 69,
+        "fit": 50,
+        "applicability": 35,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 36.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://unixdigest.com/articles/be-careful-you-cannot-trust-vibe-coded-projects-even-if-they-are-open-source.html"
+        }
+      ],
+      "added": "2026-12-29T20:29:30+01:00"
     },
     {
       "id": "chorus-review",
@@ -509,6 +774,43 @@
           "url": "https://github.com/anycua/kalino"
         }
       ]
+    },
+    {
+      "id": "reuse-layer",
+      "short_name": "Reuse Layer",
+      "title": "AWS describes a Reuse Layer to keep AI engineering work after teams move on",
+      "org": "AWS",
+      "date": "2026-12-29",
+      "date_label": "Dec 29",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Architecture pattern",
+        "AWS",
+        "Governance"
+      ],
+      "entities": [
+        "AWS"
+      ],
+      "summary": "AWS outlines an architecture for a managed catalog of proven AI building blocks, such as prompts and pipelines. People and agents can find them according to what they want to do, so the know-how stays when embedded engineers leave.",
+      "why": "A shared, governed catalog is a design option for organizations that want AI work to carry over between projects.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 62,
+        "applicability": 48,
+        "impact": 35
+      },
+      "penalty": 0,
+      "relevance": 34.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "AWS Machine Learning blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/"
+        }
+      ],
+      "added": "2026-12-29T20:29:30+01:00"
     },
     {
       "id": "artex-devsecops",
