@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T06:52:06Z",
+  "generated_at": "2026-12-29T12:24:02Z",
   "entities": [
     {
       "name": "Claude",
@@ -185,6 +185,13 @@
       "family": "Muse"
     },
     {
+      "name": "Amazon",
+      "count": 3,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-29",
+      "family": null
+    },
+    {
       "name": "Amazon Bedrock",
       "count": 3,
       "first_seen": "2026-12-22",
@@ -259,13 +266,6 @@
       "count": 2,
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-27",
-      "family": null
-    },
-    {
-      "name": "Amazon",
-      "count": 2,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-22",
       "family": null
     },
     {
@@ -605,6 +605,13 @@
       "family": null
     },
     {
+      "name": "Amazon Health AI",
+      "count": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "family": null
+    },
+    {
       "name": "Amazon Nova 2 Lite",
       "count": 1,
       "first_seen": "2026-12-23",
@@ -822,6 +829,13 @@
       "family": null
     },
     {
+      "name": "ByteDance",
+      "count": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "family": null
+    },
+    {
       "name": "Caixin",
       "count": 1,
       "first_seen": "2026-12-27",
@@ -904,6 +918,13 @@
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
       "family": "Claude"
+    },
+    {
+      "name": "claw-shield",
+      "count": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "family": null
     },
     {
       "name": "ClickUp",
@@ -2488,6 +2509,13 @@
       "family": null
     },
     {
+      "name": "Rein Security",
+      "count": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "family": null
+    },
+    {
       "name": "Rejigged",
       "count": 1,
       "first_seen": "2026-12-26",
@@ -2933,6 +2961,13 @@
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "UI-TARS",
+      "count": 1,
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
       "family": null
     },
     {

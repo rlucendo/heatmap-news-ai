@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T06:52:06Z",
+  "generated_at": "2026-12-29T12:24:02Z",
   "items": [
     {
       "edition_id": "2026-12-29",
@@ -21,7 +21,7 @@
         "Removed by update",
         "Vendor's figures"
       ],
-      "relevance": 52.4,
+      "relevance": 57.4,
       "summary": "The anti-fraud experiment reached less than one in ten Free, Pro, Max and Ultra accounts and has been taken out of Claude Desktop by an update. Anthropic also…"
     },
     {
@@ -42,8 +42,48 @@
         "Cloud",
         "iOS"
       ],
-      "relevance": 43.1,
+      "relevance": 53.1,
       "summary": "Developers using Codex Cloud can now create iOS and iPadOS apps and see them running, working from either a computer or a phone, without setting up Xcode."
+    },
+    {
+      "edition_id": "2026-12-29",
+      "id": "claw-shield",
+      "date": "2026-12-29",
+      "short_name": "claw-shield",
+      "title": "claw-shield: a zero-trust firewall and sandbox for local AI agents",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "claw-shield"
+      ],
+      "tags": [
+        "Open source",
+        "Early project"
+      ],
+      "relevance": 44.9,
+      "summary": "A GitHub project offering a firewall and sandbox for AI agents running locally. It aims to stop them from deleting production resources or leaking .env files."
+    },
+    {
+      "edition_id": "2026-12-29",
+      "id": "ui-tars-cve-2026-81735",
+      "date": "2026-12-29",
+      "short_name": "UI-TARS CVE-2026-81735",
+      "title": "Attackers exploit critical UI-TARS flaw still unpatched in three npm packages",
+      "org": "ByteDance",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "ByteDance",
+        "UI-TARS"
+      ],
+      "tags": [
+        "Security",
+        "Actively exploited",
+        "Unpatched"
+      ],
+      "relevance": 44.3,
+      "summary": "CVE-2026-81735, rated CVSS 10.0, is a missing authentication flaw in ByteDance's open-source AI agent UI-TARS. It is being actively exploited and remains…"
     },
     {
       "edition_id": "2026-12-29",
@@ -351,6 +391,28 @@
       ],
       "relevance": 31.0,
       "summary": "A GitHub project that aims to catch hidden Unicode characters and unpinned npx usage in agent rules and MCP setups."
+    },
+    {
+      "edition_id": "2026-12-29",
+      "id": "amazon-health-ai",
+      "date": "2026-12-29",
+      "short_name": "Amazon Health AI",
+      "title": "Researchers say Amazon's Health AI described its own code and a possible security flaw",
+      "org": "Amazon",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Amazon",
+        "Amazon Health AI",
+        "Rein Security"
+      ],
+      "tags": [
+        "Security",
+        "Healthcare",
+        "Disputed by Amazon"
+      ],
+      "relevance": 31.0,
+      "summary": "Security firm Rein Security reports that plain-language prompts led Amazon's health assistant to reveal how its code works and to point to a possible exposure…"
     },
     {
       "edition_id": "2026-12-29",
