@@ -1,0 +1,1133 @@
+{
+  "schema_version": 3,
+  "edition_id": "2026-12-29",
+  "published_at": "2026-12-29T07:52:06+01:00",
+  "window": {
+    "from": "2026-12-28",
+    "to": "2026-12-29"
+  },
+  "weights": {
+    "coverage": 0.25,
+    "traction": 0.2,
+    "fit": 0.25,
+    "applicability": 0.15,
+    "impact": 0.15
+  },
+  "items": [
+    {
+      "id": "claude-desktop-profiling-module",
+      "follow_up_of": "claude-desktop-profiling-module",
+      "short_name": "Claude Desktop device-check test",
+      "title": "Anthropic details Claude Desktop device test: under 10% of personal accounts, mobile apps too",
+      "org": "Anthropic",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Privacy",
+        "Removed by update",
+        "Vendor's figures"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Desktop"
+      ],
+      "summary": "The anti-fraud experiment reached less than one in ten Free, Pro, Max and Ultra accounts and has been taken out of Claude Desktop by an update. Anthropic also says a comparable test ran in its iOS and Android apps.",
+      "why": "Teams that allow AI clients on work or personal devices should account for vendor-side device checks, on phones as well as desktops.",
+      "scores": {
+        "coverage": 60,
+        "traction": 91,
+        "fit": 61,
+        "applicability": 45,
+        "impact": 48
+      },
+      "penalty": 10,
+      "relevance": 52.4,
+      "cluster_size": 4,
+      "sources": [
+        {
+          "name": "Claude Support · via Techmeme",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        },
+        {
+          "name": "Hacker News · front page",
+          "url": "https://github.com/LayoutXML/Umber-Finch-check"
+        },
+        {
+          "name": "SiliconANGLE · AI",
+          "url": "https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/"
+        }
+      ]
+    },
+    {
+      "id": "codex-cloud-ios-previews",
+      "short_name": "Codex Cloud iOS previews",
+      "title": "OpenAI adds iPhone and iPad app previews to Codex Cloud",
+      "org": "OpenAI",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Cloud",
+        "iOS"
+      ],
+      "entities": [
+        "OpenAI",
+        "Codex",
+        "GPT"
+      ],
+      "summary": "Developers using Codex Cloud can now create iOS and iPadOS apps and see them running, working from either a computer or a phone, without setting up Xcode.",
+      "why": "It removes the need for a local Apple toolchain to iterate on mobile apps with a coding agent.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 72,
+        "applicability": 75,
+        "impact": 52
+      },
+      "penalty": 0,
+      "relevance": 43.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "TestingCatalog",
+          "url": "https://www.testingcatalog.com/openai-adds-iphone-and-ipad-app-previews-to-codex-cloud/"
+        }
+      ]
+    },
+    {
+      "id": "time-to-declaude",
+      "short_name": "Time to DeClaude",
+      "title": "A site titled “Time to DeClaude” draws wide discussion on Hacker News",
+      "org": "Independent research",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "source",
+      "horizon": "H2",
+      "tags": [
+        "Community signal"
+      ],
+      "entities": [
+        "Claude",
+        "Anthropic"
+      ],
+      "summary": "A website called “Time to DeClaude” drew more than 1,500 points and 300 comments on Hacker News.",
+      "why": "The strong reaction is a community signal worth watching for teams that depend on Claude.",
+      "scores": {
+        "coverage": 0,
+        "traction": 98,
+        "fit": 38,
+        "applicability": 35,
+        "impact": 35
+      },
+      "penalty": 0,
+      "relevance": 39.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://de-claude.net/"
+        }
+      ]
+    },
+    {
+      "id": "stem-fission",
+      "short_name": "Stem Fission",
+      "title": "Meta team releases Stem Fission, a music source separation model",
+      "org": "Meta",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Code on GitHub",
+        "Audio"
+      ],
+      "entities": [
+        "Stem Fission",
+        "Meta",
+        "Demucs"
+      ],
+      "summary": "Stem Fission splits a song into vocals, drums, bass and other instruments. It was presented by the lead of the team that built it, with code on Meta's facebookresearch GitHub.",
+      "why": "A new building block for audio products that need to isolate parts of a recording.",
+      "scores": {
+        "coverage": 0,
+        "traction": 99,
+        "fit": 50,
+        "applicability": 76,
+        "impact": 38
+      },
+      "penalty": 10,
+      "relevance": 39.4,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/facebookresearch/stem-fission"
+        }
+      ]
+    },
+    {
+      "id": "sensenova-decision-4b",
+      "short_name": "SenseNova Decision 4B",
+      "title": "SenseNova releases Decision 4B, a small multimodal decision model",
+      "org": "SenseTime",
+      "date": "2026-12-29",
+      "date_label": "Dec 29 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Open weights",
+        "Multimodal",
+        "Small model"
+      ],
+      "entities": [
+        "SenseNova Decision 4B",
+        "SenseTime"
+      ],
+      "summary": "SenseNova Decision 4B is a 4B-parameter model that combines structured prediction with spatial and temporal grounding. It accepts text, images and video, with up to 256K tokens of context.",
+      "why": "A small decision model with open weights is an option for classification and grounding steps where a large LLM would be excessive.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 60,
+        "applicability": 78,
+        "impact": 36
+      },
+      "penalty": 0,
+      "relevance": 38.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B"
+        }
+      ]
+    },
+    {
+      "id": "radar",
+      "short_name": "RADAR",
+      "title": "RADAR: provider-neutral confidence calibration and auditing under distribution shift",
+      "org": "Independent research",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "GitHub",
+        "Early stage"
+      ],
+      "entities": [
+        "RADAR"
+      ],
+      "summary": "A GitHub project for calibrating and auditing model confidence when data distributions shift, without being tied to one provider. Its name stands for Repair, Adopt, and Diagnose After Recalibration.",
+      "why": "Reliable confidence scores matter when systems use them to decide whether to trust or escalate a model's output.",
+      "scores": {
+        "coverage": 0,
+        "traction": 82,
+        "fit": 42,
+        "applicability": 52,
+        "impact": 20
+      },
+      "penalty": 0,
+      "relevance": 37.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/Bhartendu-Kumar/RADAR"
+        }
+      ]
+    },
+    {
+      "id": "magi-2",
+      "short_name": "MAGI-2",
+      "title": "Sand AI publishes MAGI-2, a 482B MoE model that generates video with sound",
+      "org": "Sand AI",
+      "date": "2026-12-29",
+      "date_label": "Dec 29 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Open weights",
+        "Video generation",
+        "Large model"
+      ],
+      "entities": [
+        "MAGI-2",
+        "Sand AI"
+      ],
+      "summary": "MAGI-2 has 482B parameters, about 27B active per token, and generates video and audio in one pass. It works from a text prompt, a prompt with a first-frame image, or a prompt with reference images, videos and audio.",
+      "why": "A downloadable joint audio-video model widens the options for media generation pipelines, though its size raises hardware demands.",
+      "scores": {
+        "coverage": 0,
+        "traction": 75,
+        "fit": 54,
+        "applicability": 62,
+        "impact": 55
+      },
+      "penalty": 10,
+      "relevance": 36.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/sand-ai/MAGI-2"
+        }
+      ]
+    },
+    {
+      "id": "chorus-review",
+      "short_name": "Chorus Review",
+      "title": "Chorus Review offers multimodal review to ease the code review bottleneck",
+      "org": "Chorus",
+      "date": "2026-12-29",
+      "date_label": "Dec 29",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "New launch",
+        "Code review"
+      ],
+      "entities": [
+        "Chorus Review",
+        "Chorus"
+      ],
+      "summary": "Chorus founder Ariel presents a code review tool built out of frustration that large pull requests from teams using AI tools had become nearly impossible to review.",
+      "why": "Reviewing large AI-generated changes is a growing constraint in agent-assisted development.",
+      "scores": {
+        "coverage": 0,
+        "traction": 65,
+        "fit": 48,
+        "applicability": 55,
+        "impact": 18
+      },
+      "penalty": 0,
+      "relevance": 36.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://buildwithchorus.com/review"
+        }
+      ]
+    },
+    {
+      "id": "nest-llm",
+      "short_name": "Nest-LLM",
+      "title": "Nest-LLM: a local LLM inference engine tuned for Blackwell GPUs",
+      "org": "Independent research",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "GitHub",
+        "Local inference",
+        "Early stage"
+      ],
+      "entities": [
+        "Nest-LLM",
+        "Basalt",
+        "NVIDIA Blackwell"
+      ],
+      "summary": "A fork of the Basalt engine customized for local inference on Blackwell hardware. It adds NVFP-Dual, Zipf3-EXL3 and recipes matched to 16 GB GPUs.",
+      "why": "It may be of use for running local models on consumer-class Blackwell cards with limited memory.",
+      "scores": {
+        "coverage": 0,
+        "traction": 71,
+        "fit": 44,
+        "applicability": 55,
+        "impact": 17
+      },
+      "penalty": 0,
+      "relevance": 36.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/ouroborosofficial/Nest-LLM"
+        }
+      ]
+    },
+    {
+      "id": "speak-plan-switch",
+      "short_name": "Speak, Plan, Switch",
+      "title": "Speak, Plan, Switch benchmarks robots that change tasks on spoken instructions",
+      "org": "Independent research",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Benchmark",
+        "Robotics"
+      ],
+      "entities": [],
+      "summary": "A benchmark and interactive agent harness for robots that must revise ongoing tasks when users speak, planning from the state left by earlier actions without resetting the environment.",
+      "why": "Handling changes of intent mid-task is a design problem for any voice-driven agent, especially in robotics.",
+      "scores": {
+        "coverage": 0,
+        "traction": 88,
+        "fit": 38,
+        "applicability": 20,
+        "impact": 35
+      },
+      "penalty": 0,
+      "relevance": 35.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.37610"
+        }
+      ]
+    },
+    {
+      "id": "kalino",
+      "short_name": "Kalino",
+      "title": "Kalino offers a 10 MB open-source alternative to OpenAI Skydive",
+      "org": "Independent research",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Early project"
+      ],
+      "entities": [
+        "Kalino",
+        "OpenAI",
+        "Skydive"
+      ],
+      "summary": "A developer released Kalino, an open-source alternative to OpenAI's Skydive, saying Skydive is expensive and other open alternatives had problems.",
+      "why": "An early open option for teams that find Skydive too costly, though it is new and still little tested.",
+      "scores": {
+        "coverage": 0,
+        "traction": 85,
+        "fit": 52,
+        "applicability": 72,
+        "impact": 28
+      },
+      "penalty": 10,
+      "relevance": 35.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/anycua/kalino"
+        }
+      ]
+    },
+    {
+      "id": "artex-devsecops",
+      "short_name": "artex-devsecops",
+      "title": "artex-devsecops: a control plane for supervised autonomous penetration testing",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open repository",
+        "Early-stage",
+        "Security"
+      ],
+      "entities": [
+        "artex-devsecops",
+        "ARTEX"
+      ],
+      "summary": "A GitHub project that puts human oversight around automated pentesting in DevSecOps pipelines. It requires a signed scope and approvals, isolates outbound traffic, caps budgets, keeps audit evidence and exports results to CI in SARIF or OCSF.",
+      "why": "It offers a concrete pattern for governing security agents: bounded scope, human sign-off, restricted network access and a traceable record.",
+      "scores": {
+        "coverage": 0,
+        "traction": 39,
+        "fit": 57,
+        "applicability": 56,
+        "impact": 22
+      },
+      "penalty": 0,
+      "relevance": 33.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/soneylegal/artex-devsecops"
+        }
+      ]
+    },
+    {
+      "id": "awesome-strix-halo",
+      "short_name": "awesome-strix-halo",
+      "title": "Curated list gathers LLM inference resources for AMD Strix Halo",
+      "org": "Independent research",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Free",
+        "Curated list",
+        "Local inference"
+      ],
+      "entities": [
+        "AMD",
+        "Strix Halo",
+        "Ryzen AI Max+ 395"
+      ],
+      "summary": "A GitHub list of LLM inference engines, tools, guides and other resources for AMD's Strix Halo chip, the Ryzen AI Max+ 395.",
+      "why": "A starting point for planning local inference on this AMD hardware.",
+      "scores": {
+        "coverage": 0,
+        "traction": 46,
+        "fit": 40,
+        "applicability": 75,
+        "impact": 14
+      },
+      "penalty": 0,
+      "relevance": 32.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/jwmoss/awesome-strix-halo"
+        }
+      ]
+    },
+    {
+      "id": "openuncensored",
+      "short_name": "OpenUncensored",
+      "title": "OpenUncensored presents itself as an OpenRouter for uncensored models",
+      "org": "Independent research",
+      "date": "2026-12-29",
+      "date_label": "Dec 29",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "API",
+        "Uncensored models",
+        "Misuse risk"
+      ],
+      "entities": [
+        "OpenUncensored",
+        "OpenRouter"
+      ],
+      "summary": "A service offering access to uncensored models in the style of OpenRouter.",
+      "why": "Easier access to models without refusals matters for red teaming and for threat models of AI systems.",
+      "scores": {
+        "coverage": 0,
+        "traction": 48,
+        "fit": 38,
+        "applicability": 62,
+        "impact": 25
+      },
+      "penalty": 0,
+      "relevance": 32.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://openuncensored.com/"
+        }
+      ]
+    },
+    {
+      "id": "program2prompt",
+      "short_name": "program2prompt",
+      "title": "program2prompt compiles binaries into token-budgeted LLM prompts",
+      "org": "Independent research",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Early project",
+        "GitHub"
+      ],
+      "entities": [
+        "program2prompt",
+        "zword"
+      ],
+      "summary": "A tool that deterministically turns a binary into call and cross-reference graphs, then into an LLM prompt that fits a token budget. It is powered by zword.",
+      "why": "A deterministic way to feed binary structure to a model, relevant to reverse engineering and security work.",
+      "scores": {
+        "coverage": 0,
+        "traction": 54,
+        "fit": 38,
+        "applicability": 58,
+        "impact": 18
+      },
+      "penalty": 0,
+      "relevance": 31.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/jrvrc/program2prompt"
+        }
+      ]
+    },
+    {
+      "id": "univa-skill",
+      "short_name": "UniVA-Skill",
+      "title": "UniVA-Skill proposes an agent harness to automate commercial video production",
+      "org": "Various",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Video generation"
+      ],
+      "entities": [
+        "UniVA-Skill"
+      ],
+      "summary": "This paper tackles the gap between generating good single shots and delivering a film a client will approve. It targets adherence to the brief, consistency between shots, and work that can still be traced and edited after handover.",
+      "why": "It points to the orchestration layer around video models, not only the models, as where production quality has to be solved.",
+      "scores": {
+        "coverage": 0,
+        "traction": 50,
+        "fit": 48,
+        "applicability": 25,
+        "impact": 38
+      },
+      "penalty": 0,
+      "relevance": 31.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.37753"
+        }
+      ]
+    },
+    {
+      "id": "agentrules-and-mcp-guard",
+      "short_name": "AgentRules and MCP Guard",
+      "title": "AgentRules and MCP Guard check for hidden Unicode and unpinned npx",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Early project",
+        "Security"
+      ],
+      "entities": [
+        "AgentRules",
+        "MCP Guard",
+        "MCP"
+      ],
+      "summary": "A GitHub project that aims to catch hidden Unicode characters and unpinned npx usage in agent rules and MCP setups.",
+      "why": "Both are supply chain and prompt injection risks in coding agent configurations.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 52,
+        "applicability": 66,
+        "impact": 14
+      },
+      "penalty": 0,
+      "relevance": 31.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/yannabadie/agentrules-mcp-guard"
+        }
+      ]
+    },
+    {
+      "id": "lovablood",
+      "short_name": "lovablood",
+      "title": "lovablood is an open-source Lovable alternative written in Blood",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "Early project"
+      ],
+      "entities": [
+        "lovablood",
+        "Lovable",
+        "Blood"
+      ],
+      "summary": "A GitHub project that offers an open-source alternative to the app builder Lovable, written in the Blood language.",
+      "why": "Adds a self-hostable option among AI app builders, though it is very early.",
+      "scores": {
+        "coverage": 0,
+        "traction": 61,
+        "fit": 33,
+        "applicability": 55,
+        "impact": 15
+      },
+      "penalty": 0,
+      "relevance": 31.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/adirbenyossef/lovablood"
+        }
+      ]
+    },
+    {
+      "id": "huci",
+      "short_name": "huci",
+      "title": "huci runs a 135M-parameter LLM in GPU fragment shaders as a talking cat",
+      "org": "Independent research",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "lab",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Demo",
+        "On-device"
+      ],
+      "entities": [
+        "huci",
+        "VRChat"
+      ],
+      "summary": "A playful project that puts a talking cat in VRChat and the browser, with a 135M-parameter language model running in fragment shaders on the user's GPU.",
+      "why": "It shows that small language models can run inside graphics shaders, an unusual route for on-device inference.",
+      "scores": {
+        "coverage": 0,
+        "traction": 71,
+        "fit": 22,
+        "applicability": 60,
+        "impact": 12
+      },
+      "penalty": 0,
+      "relevance": 30.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/y0f/huci"
+        }
+      ]
+    },
+    {
+      "id": "oneclick-harness",
+      "short_name": "oneclick-harness",
+      "title": "oneclick-harness: a one-line, model-adaptive Python harness for AI agents",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "Python",
+        "Early project"
+      ],
+      "entities": [
+        "oneclick-harness",
+        "Model Context Protocol"
+      ],
+      "summary": "A Python agent harness on GitHub with context control around pricing cliffs, prompt-cache breakpoints, MCP discovery that keeps the cache intact, recovery from 400 errors, cheapest-first failover and idempotent interrupts.",
+      "why": "Its feature list is a useful checklist of cost and reliability concerns when designing agent harnesses.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 47,
+        "applicability": 68,
+        "impact": 14
+      },
+      "penalty": 0,
+      "relevance": 30.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/lxb12123/oneclick-harness"
+        }
+      ]
+    },
+    {
+      "id": "token-factory-explainer",
+      "short_name": "Token factory explainer",
+      "title": "MarkTechPost explains token factories: operation, costs and limits",
+      "org": "MarkTechPost",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Explainer",
+        "Infrastructure",
+        "Free to read"
+      ],
+      "entities": [
+        "MarkTechPost"
+      ],
+      "summary": "An explainer on infrastructure built to produce AI tokens in bulk, a label applied to data centers, hosted APIs and GPU operator software. It covers the economics of producing and buying tokens and ways to evaluate providers.",
+      "why": "Token cost and provider choice shape the design of AI systems, so a shared view of this supply layer helps when comparing hosting options.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 48,
+        "applicability": 55,
+        "impact": 25
+      },
+      "penalty": 0,
+      "relevance": 30.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/28/what-is-a-token-factory/"
+        }
+      ]
+    },
+    {
+      "id": "steergen",
+      "short_name": "SteerGen",
+      "title": "SteerGen steers LLM agents with data-temporal policies",
+      "org": "Various",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Guardrails"
+      ],
+      "entities": [
+        "SteerGen"
+      ],
+      "summary": "The paper addresses agents that must follow domain policies across several tool calls, as in support or booking tasks. It proposes steering them with data-temporal policies, showing a way forward instead of only flagging errors.",
+      "why": "Policy enforcement over sequences of tool calls is a key design problem for production agents.",
+      "scores": {
+        "coverage": 0,
+        "traction": 83,
+        "fit": 58,
+        "applicability": 22,
+        "impact": 36
+      },
+      "penalty": 10,
+      "relevance": 29.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.39241"
+        }
+      ]
+    },
+    {
+      "id": "pdfblood",
+      "short_name": "pdfblood",
+      "title": "pdfblood: a small native PDF reader for people, pipelines and AI agents",
+      "org": "Independent research",
+      "date": "2026-12-27",
+      "date_label": "Dec 27",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "Early project"
+      ],
+      "entities": [
+        "pdfblood",
+        "Blood"
+      ],
+      "summary": "A single native binary written in Blood that reads PDFs, producing Markdown and exact tables and detecting scanned pages.",
+      "why": "A light parser could simplify PDF ingestion in agent and document pipelines.",
+      "scores": {
+        "coverage": 0,
+        "traction": 89,
+        "fit": 39,
+        "applicability": 66,
+        "impact": 12
+      },
+      "penalty": 10,
+      "relevance": 29.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/ohernandezdev/pdfblood"
+        }
+      ]
+    },
+    {
+      "id": "the-mind-of-a-deepseek-engineer",
+      "short_name": "The Mind of a DeepSeek Engineer",
+      "title": "“The Mind of a DeepSeek Engineer” draws wide discussion",
+      "org": "Independent research",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "source",
+      "horizon": "H3",
+      "tags": [
+        "Essay"
+      ],
+      "entities": [
+        "DeepSeek"
+      ],
+      "summary": "An article offering a look inside the thinking of a DeepSeek engineer drew wide discussion on Hacker News.",
+      "why": "It may offer context on how people at a leading open-model lab think.",
+      "scores": {
+        "coverage": 0,
+        "traction": 77,
+        "fit": 30,
+        "applicability": 10,
+        "impact": 32
+      },
+      "penalty": 0,
+      "relevance": 29.2,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer"
+        }
+      ]
+    },
+    {
+      "id": "declaude",
+      "follow_up_of": "claude-desktop-profiling-module",
+      "short_name": "#DeClaude",
+      "title": "Developer sentiment toward Anthropic hits a new low as it passes $2 trillion, AINews says",
+      "org": "Anthropic",
+      "date": "2026-12-29",
+      "date_label": "Dec 29",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Newsletter",
+        "Developer backlash"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Desktop"
+      ],
+      "summary": "Latent Space's AINews reports that developer sentiment toward Anthropic has reached a new low while the company passed $2 trillion. It notes that Gergely Orosz uninstalled Claude Desktop and that three of the top four Hacker News stories were about Anthropic.",
+      "why": "Trust in a model provider and its desktop client is a factor when choosing what to depend on.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 48,
+        "applicability": 15,
+        "impact": 58
+      },
+      "penalty": 0,
+      "relevance": 29.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Latent Space",
+          "url": "https://latent.space/p/ainews-declaude/"
+        }
+      ]
+    },
+    {
+      "id": "everyday-egocentric-memory-benchmark",
+      "short_name": "Everyday egocentric memory benchmark",
+      "title": "Benchmark tests how smart-glasses assistants remember recurring daily experiences",
+      "org": "Various",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Benchmark",
+        "Smart glasses"
+      ],
+      "entities": [],
+      "summary": "The work evaluates memory in first-person multimodal assistants. Its focus is on routines that look alike from one day to the next but differ in their details, which an assistant has to tell apart.",
+      "why": "Anyone designing long-term memory for wearable or personal agents needs to handle near-duplicate events without mixing them up.",
+      "scores": {
+        "coverage": 0,
+        "traction": 55,
+        "fit": 39,
+        "applicability": 22,
+        "impact": 32
+      },
+      "penalty": 0,
+      "relevance": 28.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.32646"
+        }
+      ]
+    },
+    {
+      "id": "prompted-rogue-ai-argument",
+      "short_name": "Prompted “rogue AI” argument",
+      "title": "Article argues every “rogue AI” incident was prompted to go rogue",
+      "org": "Independent research",
+      "date": "2026-12-29",
+      "date_label": "Dec 29",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Opinion",
+        "AI safety"
+      ],
+      "entities": [],
+      "summary": "An article contends that all incidents described as AI going rogue followed prompts that led to that behavior. It drew wide discussion on Hacker News.",
+      "why": "How such incidents are explained bears on where agent designers place safeguards and on the policy debate.",
+      "scores": {
+        "coverage": 0,
+        "traction": 62,
+        "fit": 38,
+        "applicability": 10,
+        "impact": 36
+      },
+      "penalty": 0,
+      "relevance": 28.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://emeraldbook.org/news/dec-2526-2/"
+        }
+      ]
+    },
+    {
+      "id": "open-marketing-agency",
+      "short_name": "Open Marketing Agency",
+      "title": "Open Marketing Agency offers autonomous marketing agents on Hermes",
+      "org": "Independent research",
+      "date": "2026-12-29",
+      "date_label": "Dec 29",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "GitHub",
+        "Agents",
+        "Early project"
+      ],
+      "entities": [
+        "Open Marketing Agency",
+        "Hermes"
+      ],
+      "summary": "A GitHub project for autonomous SEO, social media, user-generated content and product launches, running on Hermes.",
+      "why": "An example of packaging agents to run a whole business function on an existing agent framework.",
+      "scores": {
+        "coverage": 0,
+        "traction": 49,
+        "fit": 30,
+        "applicability": 60,
+        "impact": 12
+      },
+      "penalty": 0,
+      "relevance": 28.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/useoma/openmarketing.agency"
+        }
+      ]
+    },
+    {
+      "id": "numericbridge",
+      "short_name": "NumericBridge",
+      "title": "NumericBridge tackles numerical discrepancies between GPU and NPU stacks",
+      "org": "Various",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "research",
+      "horizon": "H2",
+      "tags": [
+        "Paper",
+        "Infrastructure"
+      ],
+      "entities": [
+        "NumericBridge"
+      ],
+      "summary": "The paper notes that moving LLMs between GPU and NPU stacks can change predictions and parameter updates. It addresses how to reproduce, diagnose and fix these discrepancies across software versions.",
+      "why": "Teams porting models across accelerators need to validate that numerical behavior stays consistent.",
+      "scores": {
+        "coverage": 0,
+        "traction": 79,
+        "fit": 52,
+        "applicability": 25,
+        "impact": 34
+      },
+      "penalty": 10,
+      "relevance": 27.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.41334"
+        }
+      ]
+    },
+    {
+      "id": "angle-scheduled-muon",
+      "short_name": "Angle-Scheduled Muon",
+      "title": "Angle-Scheduled Muon replaces the optimizer's implicit step decay with an explicit schedule",
+      "org": "Independent research",
+      "date": "2026-12-28",
+      "date_label": "Dec 28",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Training"
+      ],
+      "entities": [
+        "Muon"
+      ],
+      "summary": "The paper observes that with the Muon optimizer, weight norms keep growing while update norms stay nearly constant, so each step shifts the weights by a shrinking fraction. It proposes an explicit schedule for this instead.",
+      "why": "Optimizer changes of this kind can affect how efficiently future models are trained.",
+      "scores": {
+        "coverage": 0,
+        "traction": 93,
+        "fit": 35,
+        "applicability": 30,
+        "impact": 36
+      },
+      "penalty": 10,
+      "relevance": 27.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.34357"
+        }
+      ]
+    }
+  ],
+  "more_coverage": [
+    {
+      "id": "gemini-cryptanalysis-safeguards",
+      "sources": [
+        {
+          "name": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/28/google-deepmind-gemini-cryptanalysis-safeguards/"
+        }
+      ]
+    },
+    {
+      "id": "inference-cooperative",
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://inference.coop/"
+        }
+      ]
+    }
+  ]
+}
