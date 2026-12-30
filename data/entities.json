@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T06:58:48Z",
+  "generated_at": "2026-12-30T12:23:16Z",
   "entities": [
     {
       "name": "Claude",
@@ -25,7 +25,7 @@
     },
     {
       "name": "Google",
-      "count": 14,
+      "count": 15,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-30",
       "family": null
@@ -45,18 +45,18 @@
       "family": null
     },
     {
+      "name": "Gemini",
+      "count": 11,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-30",
+      "family": "Gemini"
+    },
+    {
       "name": "MCP",
       "count": 11,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-30",
       "family": null
-    },
-    {
-      "name": "Gemini",
-      "count": 10,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-30",
-      "family": "Gemini"
     },
     {
       "name": "Meta",
@@ -199,6 +199,13 @@
       "family": null
     },
     {
+      "name": "MarkTechPost",
+      "count": 4,
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-30",
+      "family": null
+    },
+    {
       "name": "Microsoft",
       "count": 4,
       "first_seen": "2026-12-23",
@@ -234,6 +241,13 @@
       "family": null
     },
     {
+      "name": "Gemini 4 Carbon",
+      "count": 3,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-30",
+      "family": "Gemini"
+    },
+    {
       "name": "GitHub",
       "count": 3,
       "first_seen": "2026-12-25",
@@ -252,13 +266,6 @@
       "count": 3,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-28",
-      "family": null
-    },
-    {
-      "name": "MarkTechPost",
-      "count": 3,
-      "first_seen": "2026-12-28",
-      "last_seen": "2026-12-29",
       "family": null
     },
     {
@@ -283,6 +290,13 @@
       "family": null
     },
     {
+      "name": "Qwen",
+      "count": 3,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-30",
+      "family": null
+    },
+    {
       "name": "Skydive",
       "count": 3,
       "first_seen": "2026-12-21",
@@ -293,6 +307,13 @@
       "name": "Alexandr Wang",
       "count": 2,
       "first_seen": "2026-12-22",
+      "last_seen": "2026-12-30",
+      "family": null
+    },
+    {
+      "name": "Alibaba",
+      "count": 2,
+      "first_seen": "2026-12-27",
       "last_seen": "2026-12-30",
       "family": null
     },
@@ -360,10 +381,10 @@
       "family": null
     },
     {
-      "name": "Gemini 4 Carbon",
+      "name": "Gemini 4 Hydrogen",
       "count": 2,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-29",
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-30",
       "family": "Gemini"
     },
     {
@@ -462,13 +483,6 @@
       "count": 2,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
-      "family": null
-    },
-    {
-      "name": "Qwen",
-      "count": 2,
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-27",
       "family": null
     },
     {
@@ -619,17 +633,17 @@
       "family": null
     },
     {
-      "name": "Alibaba",
-      "count": 1,
-      "first_seen": "2026-12-27",
-      "last_seen": "2026-12-27",
-      "family": null
-    },
-    {
       "name": "AlienLab",
       "count": 1,
       "first_seen": "2026-12-24",
       "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
+      "name": "Alphabet",
+      "count": 1,
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
       "family": null
     },
     {
@@ -777,6 +791,13 @@
       "count": 1,
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27",
+      "family": null
+    },
+    {
+      "name": "Arena",
+      "count": 1,
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
       "family": null
     },
     {
@@ -1415,13 +1436,6 @@
       "first_seen": "2026-12-28",
       "last_seen": "2026-12-28",
       "family": null
-    },
-    {
-      "name": "Gemini 4 Hydrogen",
-      "count": 1,
-      "first_seen": "2026-12-29",
-      "last_seen": "2026-12-29",
-      "family": "Gemini"
     },
     {
       "name": "Gemini agent",
@@ -2691,6 +2705,13 @@
       "family": null
     },
     {
+      "name": "Qwen-Image-3.5",
+      "count": 1,
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
+      "family": null
+    },
+    {
       "name": "Qwen3-32B",
       "count": 1,
       "first_seen": "2026-12-27",
@@ -3556,7 +3577,7 @@
         "Gemini Helium",
         "Nano Banana"
       ],
-      "count": 11
+      "count": 12
     },
     {
       "name": "Muse",

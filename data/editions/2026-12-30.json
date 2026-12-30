@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "edition_id": "2026-12-30",
-  "published_at": "2026-12-30T07:58:48+01:00",
+  "published_at": "2026-12-30T13:23:16+01:00",
   "window": {
     "from": "2026-12-29",
     "to": "2026-12-30"
@@ -52,6 +52,48 @@
         {
           "name": "Hugging Face · trending models",
           "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live"
+        }
+      ]
+    },
+    {
+      "id": "opus-5-6-data-retention",
+      "short_name": "Opus 5.6 data retention",
+      "title": "Anthropic keeps Opus 5.6 API data for 30 days by default, drawing backlash",
+      "org": "Anthropic",
+      "date": "2026-12-30",
+      "date_label": "Dec 30",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Data retention",
+        "API",
+        "Policy change"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Opus 5.6"
+      ],
+      "summary": "Anthropic now retains Opus 5.6 API usage data for 30 days by default, after widely offering zero data retention for Opus. The Information reports that some companies have pushed back.",
+      "why": "Data retention terms can decide whether a model is acceptable for sensitive or regulated workloads, so designs that assume zero retention need checking.",
+      "scores": {
+        "coverage": 40,
+        "traction": 30,
+        "fit": 82,
+        "applicability": 65,
+        "impact": 60
+      },
+      "penalty": 0,
+      "relevance": 55.3,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "The Information · via Techmeme",
+          "url": "https://www.theinformation.com/articles/anthropics-new-data-policy-opus-model-sparks-backlash"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/"
         }
       ]
     },
@@ -210,44 +252,6 @@
       ]
     },
     {
-      "id": "opus-5-6-data-retention",
-      "short_name": "Opus 5.6 data retention",
-      "title": "Anthropic keeps Opus 5.6 API data for 30 days by default, drawing backlash",
-      "org": "Anthropic",
-      "date": "2026-12-30",
-      "date_label": "Dec 30",
-      "type": "news",
-      "horizon": "H1",
-      "tags": [
-        "Data retention",
-        "API",
-        "Policy change"
-      ],
-      "entities": [
-        "Anthropic",
-        "Claude",
-        "Opus 5.6"
-      ],
-      "summary": "Anthropic now retains Opus 5.6 API usage data for 30 days by default, after widely offering zero data retention for Opus. The Information reports that some companies have pushed back.",
-      "why": "Data retention terms can decide whether a model is acceptable for sensitive or regulated workloads, so designs that assume zero retention need checking.",
-      "scores": {
-        "coverage": 0,
-        "traction": 30,
-        "fit": 82,
-        "applicability": 65,
-        "impact": 60
-      },
-      "penalty": 0,
-      "relevance": 45.3,
-      "cluster_size": 1,
-      "sources": [
-        {
-          "name": "The Information · via Techmeme",
-          "url": "https://www.theinformation.com/articles/anthropics-new-data-policy-opus-model-sparks-backlash"
-        }
-      ]
-    },
-    {
       "id": "skydive-sdk",
       "short_name": "skydive-sdk",
       "title": "skydive-sdk runs ChatGPT's Skydive computer-use client against a local server",
@@ -284,6 +288,51 @@
           "url": "https://github.com/vibheksoni/skydive-sdk"
         }
       ]
+    },
+    {
+      "id": "gemini-4-code-theft",
+      "follow_up_of": "gemini-4-code-theft",
+      "short_name": "Gemini 4 code theft",
+      "title": "Alphabet calls the Gemini 4 code theft a material cybersecurity incident in SEC filing",
+      "org": "Google",
+      "date": "2026-12-30",
+      "date_label": "Dec 30",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Security incident",
+        "SEC filing"
+      ],
+      "entities": [
+        "Alphabet",
+        "Google",
+        "Gemini",
+        "Gemini 4 Hydrogen",
+        "Gemini 4 Carbon"
+      ],
+      "summary": "Alphabet has filed an SEC 8-K describing the theft of Gemini 4 Hydrogen and Carbon code as a material cybersecurity incident. It has not said whether model weights were also stolen.",
+      "why": "A material filing signals that the breach may be more serious for Google and Gemini users than a test-environment incident suggests.",
+      "scores": {
+        "coverage": 40,
+        "traction": 30,
+        "fit": 55,
+        "applicability": 10,
+        "impact": 70
+      },
+      "penalty": 0,
+      "relevance": 41.8,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/"
+        },
+        {
+          "name": "Tom's Hardware · AI",
+          "url": "https://www.tomshardware.com/tech-industry/cyber-security/google-reports-that-hackers-got-their-hands-on-copies-of-code-related-to-its-latest-gemini-4-models-company-stops-short-of-saying-that-crucial-model-weights-were-stolen"
+        }
+      ],
+      "added": "2026-12-30T13:23:16+01:00"
     },
     {
       "id": "sharedraft",
@@ -551,6 +600,46 @@
       ]
     },
     {
+      "id": "qwen-image-3-5",
+      "short_name": "Qwen-Image-3.5",
+      "title": "Alibaba's Qwen team launches Qwen-Image-3.5 for image generation and editing",
+      "org": "Alibaba",
+      "date": "2026-12-30",
+      "date_label": "Dec 30",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Hosted only",
+        "No open weights",
+        "Paid"
+      ],
+      "entities": [
+        "Alibaba",
+        "Qwen",
+        "Qwen-Image-3.5",
+        "Arena"
+      ],
+      "summary": "The new model is offered only as a hosted service, with no downloadable weights. Output costs $0.012 per 1K, edits can draw on up to 10 reference images, and Arena's single-image editing leaderboard rates it at 1,481.",
+      "why": "A low-priced hosted option for products that generate or edit images, though it cannot be self-hosted.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 58,
+        "applicability": 72,
+        "impact": 42
+      },
+      "penalty": 0,
+      "relevance": 37.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/"
+        }
+      ],
+      "added": "2026-12-30T13:23:16+01:00"
+    },
+    {
       "id": "antigravity",
       "short_name": "Antigravity",
       "title": "Google adds remote session forking and plugin sync to Antigravity",
@@ -770,6 +859,42 @@
           "url": "https://huggingface.co/papers/2612.31986"
         }
       ]
+    },
+    {
+      "id": "agent-harness-guide",
+      "short_name": "Agent harness guide",
+      "title": "MarkTechPost explains agent harnesses: how they work, costs and failures",
+      "org": "MarkTechPost",
+      "date": "2026-12-30",
+      "date_label": "Dec 30",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Explainer",
+        "Free"
+      ],
+      "entities": [
+        "MarkTechPost"
+      ],
+      "summary": "A guide to the software around a model that runs the agent loop, provides tools, checks actions and decides when to stop. It covers costs and failure points.",
+      "why": "The harness is a central design choice when building agent systems.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 55,
+        "applicability": 65,
+        "impact": 20
+      },
+      "penalty": 0,
+      "relevance": 32.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/30/what-is-an-agent-harness/"
+        }
+      ],
+      "added": "2026-12-30T13:23:16+01:00"
     },
     {
       "id": "alexandr-wangs-private-remarks",
@@ -1140,6 +1265,24 @@
         {
           "name": "Hugging Face · trending models",
           "url": "https://huggingface.co/facebook/stem-fission"
+        }
+      ]
+    },
+    {
+      "id": "deepseek-jailbreak-proxy",
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/antonio-ivanovski/opencode-jb-proxy"
+        }
+      ]
+    },
+    {
+      "id": "claude-desktop-fingerprinting",
+      "sources": [
+        {
+          "name": "CNBC · via Techmeme",
+          "url": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html"
         }
       ]
     }

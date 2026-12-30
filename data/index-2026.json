@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T06:58:48Z",
+  "generated_at": "2026-12-30T12:23:16Z",
   "items": [
     {
       "edition_id": "2026-12-30",
@@ -22,6 +22,28 @@
       ],
       "relevance": 56.1,
       "summary": "The model can listen while it speaks and handle interruptions. It combines a streaming audio encoder, a 7.9B mixture-of-experts backbone with 1.3B active…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "opus-5-6-data-retention",
+      "date": "2026-12-30",
+      "short_name": "Opus 5.6 data retention",
+      "title": "Anthropic keeps Opus 5.6 API data for 30 days by default, drawing backlash",
+      "org": "Anthropic",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Opus 5.6"
+      ],
+      "tags": [
+        "Data retention",
+        "API",
+        "Policy change"
+      ],
+      "relevance": 55.3,
+      "summary": "Anthropic now retains Opus 5.6 API usage data for 30 days by default, after widely offering zero data retention for Opus. The Information reports that some…"
     },
     {
       "edition_id": "2026-12-30",
@@ -110,28 +132,6 @@
     },
     {
       "edition_id": "2026-12-30",
-      "id": "opus-5-6-data-retention",
-      "date": "2026-12-30",
-      "short_name": "Opus 5.6 data retention",
-      "title": "Anthropic keeps Opus 5.6 API data for 30 days by default, drawing backlash",
-      "org": "Anthropic",
-      "type": "news",
-      "horizon": "H1",
-      "entities": [
-        "Anthropic",
-        "Claude",
-        "Opus 5.6"
-      ],
-      "tags": [
-        "Data retention",
-        "API",
-        "Policy change"
-      ],
-      "relevance": 45.3,
-      "summary": "Anthropic now retains Opus 5.6 API usage data for 30 days by default, after widely offering zero data retention for Opus. The Information reports that some…"
-    },
-    {
-      "edition_id": "2026-12-30",
       "id": "skydive-sdk",
       "date": "2026-12-30",
       "short_name": "skydive-sdk",
@@ -151,6 +151,29 @@
       ],
       "relevance": 42.9,
       "summary": "A proof of concept that connects the Skydive client to a user's own server and any vision model, without a ChatGPT login. It includes a Python SDK, an MCP…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "gemini-4-code-theft",
+      "date": "2026-12-30",
+      "short_name": "Gemini 4 code theft",
+      "title": "Alphabet calls the Gemini 4 code theft a material cybersecurity incident in SEC filing",
+      "org": "Google",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "Alphabet",
+        "Google",
+        "Gemini",
+        "Gemini 4 Hydrogen",
+        "Gemini 4 Carbon"
+      ],
+      "tags": [
+        "Security incident",
+        "SEC filing"
+      ],
+      "relevance": 41.8,
+      "summary": "Alphabet has filed an SEC 8-K describing the theft of Gemini 4 Hydrogen and Carbon code as a material cybersecurity incident. It has not said whether model…"
     },
     {
       "edition_id": "2026-12-30",
@@ -307,6 +330,29 @@
     },
     {
       "edition_id": "2026-12-30",
+      "id": "qwen-image-3-5",
+      "date": "2026-12-30",
+      "short_name": "Qwen-Image-3.5",
+      "title": "Alibaba's Qwen team launches Qwen-Image-3.5 for image generation and editing",
+      "org": "Alibaba",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Alibaba",
+        "Qwen",
+        "Qwen-Image-3.5",
+        "Arena"
+      ],
+      "tags": [
+        "Hosted only",
+        "No open weights",
+        "Paid"
+      ],
+      "relevance": 37.6,
+      "summary": "The new model is offered only as a hosted service, with no downloadable weights. Output costs $0.012 per 1K, edits can draw on up to 10 reference images, and…"
+    },
+    {
+      "edition_id": "2026-12-30",
       "id": "antigravity",
       "date": "2026-12-29",
       "short_name": "Antigravity",
@@ -428,6 +474,25 @@
       ],
       "relevance": 33.4,
       "summary": "The paper notes that the ability of omni-modal models to understand vision, audio and text does not necessarily carry over to interaction, where users…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "agent-harness-guide",
+      "date": "2026-12-30",
+      "short_name": "Agent harness guide",
+      "title": "MarkTechPost explains agent harnesses: how they work, costs and failures",
+      "org": "MarkTechPost",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "MarkTechPost"
+      ],
+      "tags": [
+        "Explainer",
+        "Free"
+      ],
+      "relevance": 32.5,
+      "summary": "A guide to the software around a model that runs the agent loop, provides tools, checks actions and decides when to stop. It covers costs and failure points."
     },
     {
       "edition_id": "2026-12-30",
