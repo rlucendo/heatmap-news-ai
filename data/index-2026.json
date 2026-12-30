@@ -1,7 +1,631 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T19:29:30Z",
+  "generated_at": "2026-12-30T06:58:48Z",
   "items": [
+    {
+      "edition_id": "2026-12-30",
+      "id": "llada3-0-live",
+      "date": "2026-12-29",
+      "short_name": "LLaDA3.0-Live",
+      "title": "LLaDA3.0-Live is an open-source full-duplex speech-to-speech model for Chinese and English",
+      "org": "inclusionAI",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "inclusionAI",
+        "LLaDA3.0-Live"
+      ],
+      "tags": [
+        "Open source",
+        "Voice",
+        "Chinese and English"
+      ],
+      "relevance": 56.1,
+      "summary": "The model can listen while it speaks and handle interruptions. It combines a streaming audio encoder, a 7.9B mixture-of-experts backbone with 1.3B active…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "trapman",
+      "date": "2026-12-29",
+      "short_name": "Trapman",
+      "title": "Trapman builds a honeypot maze to stall AI attack agents such as ARTEX",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Trapman",
+        "ARTEX"
+      ],
+      "tags": [
+        "Open on GitHub",
+        "Security"
+      ],
+      "relevance": 50.8,
+      "summary": "Trapman combines a honeytrap, a tarpit and a maze that unfolds as an attacking agent explores it. Its author aims to keep such agents busy, slow them down and…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "tinyasr",
+      "date": "2026-12-29",
+      "short_name": "TinyASR",
+      "title": "Telegram relicenses TinyASR speech recognition from GPL-3.0 to Apache 2.0",
+      "org": "Telegram",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Telegram",
+        "TinyASR",
+        "Apple Speech"
+      ],
+      "tags": [
+        "Apache 2.0",
+        "On-device",
+        "Open source"
+      ],
+      "relevance": 50.3,
+      "summary": "Telegram's on-device speech recognition library is now under the permissive Apache 2.0 license instead of GPL-3.0. MarkTechPost notes that Apple Speech…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "demiurge",
+      "date": "2026-12-29",
+      "short_name": "demiurge",
+      "title": "demiurge lets an AI agent inspect the inside of another model over MCP",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "demiurge",
+        "Qwen4",
+        "MCP"
+      ],
+      "tags": [
+        "GitHub",
+        "No GPU needed",
+        "Early project"
+      ],
+      "relevance": 48.4,
+      "summary": "The tool lets an agent ask why a running Qwen4 35B preferred a word, remove suspected attention heads and experts, rerun the decision and compare against…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "minicpm-o-5-5",
+      "date": "2026-12-30",
+      "short_name": "MiniCPM-o 5.5",
+      "title": "OpenBMB releases MiniCPM-o 5.5, a full-duplex omni-modal agent model",
+      "org": "OpenBMB",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "OpenBMB",
+        "MiniCPM-o 5.5"
+      ],
+      "tags": [
+        "Open weights",
+        "Multimodal",
+        "Vendor's claims"
+      ],
+      "relevance": 47.7,
+      "summary": "MiniCPM-o 5.5 is built on a 35B mixture-of-experts architecture with about 3B active parameters. It sees, listens and speaks in real time while thinking and…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "opus-5-6-data-retention",
+      "date": "2026-12-30",
+      "short_name": "Opus 5.6 data retention",
+      "title": "Anthropic keeps Opus 5.6 API data for 30 days by default, drawing backlash",
+      "org": "Anthropic",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Opus 5.6"
+      ],
+      "tags": [
+        "Data retention",
+        "API",
+        "Policy change"
+      ],
+      "relevance": 45.3,
+      "summary": "Anthropic now retains Opus 5.6 API usage data for 30 days by default, after widely offering zero data retention for Opus. The Information reports that some…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "skydive-sdk",
+      "date": "2026-12-30",
+      "short_name": "skydive-sdk",
+      "title": "skydive-sdk runs ChatGPT's Skydive computer-use client against a local server",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "OpenAI",
+        "Skydive",
+        "MCP"
+      ],
+      "tags": [
+        "Proof of concept",
+        "GitHub",
+        "Unofficial"
+      ],
+      "relevance": 42.9,
+      "summary": "A proof of concept that connects the Skydive client to a user's own server and any vision model, without a ChatGPT login. It includes a Python SDK, an MCP…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "sharedraft",
+      "date": "2026-12-29",
+      "short_name": "ShareDraft",
+      "title": "ShareDraft reuses one speculative decoding drafter across different target LLMs",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "ShareDraft",
+        "SGLang",
+        "SpecForge",
+        "EAGLE-3"
+      ],
+      "tags": [
+        "GitHub",
+        "Inference",
+        "Early project"
+      ],
+      "relevance": 40.6,
+      "summary": "The project uses linear interfaces so a single drafting core can serve any target model in speculative decoding. It covers DFlash, EAGLE-3 and DSpark with…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "chronicle",
+      "date": "2026-12-29",
+      "short_name": "Chronicle",
+      "title": "Chronicle: a data, post-training and evaluation framework for dual-brain voice agents",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Chronicle",
+        "WavAgentBench"
+      ],
+      "tags": [
+        "Paper",
+        "Voice agents",
+        "Benchmark"
+      ],
+      "relevance": 39.7,
+      "summary": "The paper presents Chronicle and WavAgentBench for voice agents that pair a real-time full-duplex front model with an asynchronous general-purpose back model…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "no-slop",
+      "date": "2026-12-29",
+      "short_name": "no-slop",
+      "title": "no-slop: a skill that pushes coding agents toward brevity and verified work",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Claude",
+        "GPT",
+        "Gemini",
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ],
+      "tags": [
+        "Open source",
+        "Agent skill",
+        "Early project"
+      ],
+      "relevance": 38.9,
+      "summary": "A GitHub project packaging a single skill that asks coding agents for concise replies, minimal edits and evidence that a task works before calling it…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "filemem",
+      "date": "2026-12-29",
+      "short_name": "FileMem",
+      "title": "FileMem studies how much detail assistants should remember about personal files",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "FileMem"
+      ],
+      "tags": [
+        "Paper",
+        "Memory",
+        "Multimodal"
+      ],
+      "relevance": 38.7,
+      "summary": "The paper concerns assistants that search a user's documents, pictures, recordings and videos. Storing processed versions saves repeated work, but a form good…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "marlin-4b",
+      "date": "2026-12-29",
+      "short_name": "Marlin-4B",
+      "title": "Marlin-4B, a 2.6 GB model, claims to beat Mistral 24B and Gemma 12B",
+      "org": "simeronAI",
+      "type": "model",
+      "horizon": "H2",
+      "entities": [
+        "Marlin-4B",
+        "simeronAI",
+        "Mistral",
+        "Gemma"
+      ],
+      "tags": [
+        "Small model",
+        "Local inference",
+        "Vendor's figures"
+      ],
+      "relevance": 38.7,
+      "summary": "Marlin-4B is presented as a 2.6 GB model that outperforms Mistral 24B and Gemma 12B while running at 115 tokens per second. The project is on GitHub and drew…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "c2a-kernel-bench",
+      "date": "2026-12-29",
+      "short_name": "C2A-Kernel-Bench",
+      "title": "C2A-Kernel-Bench tests continuous kernel evolution for moving CUDA code to Ascend",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "CUDA",
+        "Huawei Ascend",
+        "C2A-Kernel-Bench"
+      ],
+      "tags": [
+        "Paper",
+        "Benchmark"
+      ],
+      "relevance": 38.4,
+      "summary": "The benchmark addresses migrating compute kernels from CUDA to Ascend hardware, where code must be both correct and fast. This calls for repeated profiling…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "building-language-models-from-scratch",
+      "date": "2026-12-29",
+      "short_name": "Building language models from scratch",
+      "title": "Conference talk video covers building small language models from scratch",
+      "org": "Chaos Computer Club",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "Chaos Computer Club"
+      ],
+      "tags": [
+        "Free",
+        "Video"
+      ],
+      "relevance": 38.1,
+      "summary": "A video on media.ccc.de titled “Small, quirky, needy” is about building language models from scratch."
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "antigravity",
+      "date": "2026-12-29",
+      "short_name": "Antigravity",
+      "title": "Google adds remote session forking and plugin sync to Antigravity",
+      "org": "Google",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Google",
+        "Antigravity"
+      ],
+      "tags": [
+        "Coding agents",
+        "MCP"
+      ],
+      "relevance": 37.1,
+      "summary": "A new Antigravity release brings the ability to branch off remote sessions and to keep plugins in sync. It also adds remote file previews and interactive MCP…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "agent-venus",
+      "date": "2026-12-30",
+      "short_name": "Agent-Venus-125BA6B",
+      "title": "Agent-Venus also comes in a larger 125BA6B size on Hugging Face",
+      "org": "inclusionAI",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "inclusionAI",
+        "Agent-Venus"
+      ],
+      "tags": [
+        "Hugging Face",
+        "Agents",
+        "MoE"
+      ],
+      "relevance": 37.0,
+      "summary": "inclusionAI lists an Agent-Venus-125BA6B model on Hugging Face alongside the 35BA3B version. The project describes its aim as advancing both capability and…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "amafloat",
+      "date": "2026-12-29",
+      "short_name": "AmaFloat",
+      "title": "AmaFloat project runs Qwen4-35B-A3B unquantized on a 4GB laptop GPU",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "AmaFloat",
+        "Qwen4-35B-A3B"
+      ],
+      "tags": [
+        "GitHub",
+        "Local inference",
+        "Author's claim"
+      ],
+      "relevance": 35.6,
+      "summary": "A GitHub project shown on Hacker News reports running the Qwen4-35B-A3B model without quantization on a laptop GPU with 4GB of memory."
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "code2pref",
+      "date": "2026-12-29",
+      "short_name": "Code2Pref",
+      "title": "Code2Pref uses visual code to build multimodal preference data",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Code2Pref"
+      ],
+      "tags": [
+        "Paper",
+        "Reward models",
+        "Multimodal"
+      ],
+      "relevance": 35.1,
+      "summary": "The paper addresses preference data for reward models that evaluate and align visual generative models. It proposes visual code as an interface for…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "mobius-1-flash",
+      "date": "2026-12-30",
+      "short_name": "Mobius-1-flash",
+      "title": "Mobius-1-flash answers questions on mixed media and reports its confidence",
+      "org": "vllm-sr",
+      "type": "model",
+      "horizon": "H2",
+      "entities": [
+        "vllm-sr",
+        "Mobius-1-flash",
+        "Claude",
+        "Decision Bench"
+      ],
+      "tags": [
+        "On Hugging Face",
+        "Multimodal",
+        "Vendor's figures"
+      ],
+      "relevance": 34.5,
+      "summary": "A model on Hugging Face that accepts text, images, video or PDFs and returns an answer with a confidence level. It reuses its middle layers to get 44 layers…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "transferable-interaction-in-omni-llms",
+      "date": "2026-12-29",
+      "short_name": "Transferable interaction in Omni-LLMs",
+      "title": "Paper studies how omni-modal LLMs can learn transferable interaction abilities",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Omni-LLM"
+      ],
+      "tags": [
+        "Paper",
+        "Multimodal"
+      ],
+      "relevance": 33.4,
+      "summary": "The paper notes that the ability of omni-modal models to understand vision, audio and text does not necessarily carry over to interaction, where users…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "alexandr-wangs-private-remarks",
+      "date": "2026-12-30",
+      "short_name": "Alexandr Wang's private remarks",
+      "title": "Meta AI chief Alexandr Wang recorded privately disparaging humans next to AI",
+      "org": "Meta",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "Meta",
+        "Alexandr Wang",
+        "Muse"
+      ],
+      "tags": [
+        "Controversy",
+        "Leadership"
+      ],
+      "relevance": 32.5,
+      "summary": "Meta's Chief AI Officer Alexandr Wang was recorded telling a private meeting of startup founders that humans compare very poorly with AI, using a slur, and…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "team-agents",
+      "date": "2026-12-29",
+      "short_name": "Team Agents",
+      "title": "Paper examines coordination and governance of agents serving multi-user teams",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [],
+      "tags": [
+        "Paper",
+        "Multi-user agents",
+        "Governance"
+      ],
+      "relevance": 32.0,
+      "summary": "The paper argues that LLM agents designed for single users fall short in group work, overlooking distributed knowledge, diverging goals and unequal decision…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "kwindla-kramer-on-conversational-ai",
+      "date": "2026-12-29",
+      "short_name": "Kwindla Kramer on conversational AI",
+      "title": "Latent Space features Deepgram's Kwindla Hultman Kramer on computing as conversation",
+      "org": "Latent Space",
+      "type": "source",
+      "horizon": "H2",
+      "entities": [
+        "Deepgram",
+        "Daily",
+        "Kwindla Hultman Kramer",
+        "Latent Space"
+      ],
+      "tags": [
+        "Voice AI",
+        "Interview",
+        "Latency"
+      ],
+      "relevance": 31.5,
+      "summary": "Latent Space presents Daily co-founder Kwindla Hultman Kramer, who leads open source at Deepgram, on conversation as the future of computing. The framing…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "tideglow",
+      "date": "2026-12-28",
+      "short_name": "tideglow",
+      "title": "tideglow offers generative UI for LLM chats and agents",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "tideglow"
+      ],
+      "tags": [
+        "GitHub",
+        "Early project"
+      ],
+      "relevance": 31.1,
+      "summary": "A GitHub project for generative UI in any LLM chat or agent, turning answers into interfaces that people can use."
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "asymmetric-self-play-for-cuas",
+      "date": "2026-12-29",
+      "short_name": "Asymmetric Self-Play for CUAs",
+      "title": "Paper studies asymmetric self-play for real-time computer-use agents",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [],
+      "tags": [
+        "Paper",
+        "Computer use",
+        "Latency"
+      ],
+      "relevance": 31.0,
+      "summary": "The research targets the delay that holds back computer-use agents where the screen changes while they are still reasoning. It starts from a trade-off: small…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "gif-generation-benchmark",
+      "date": "2026-12-29",
+      "short_name": "GIF generation benchmark",
+      "title": "Benchmark asks whether image models can produce requested animations as sprite sheets",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [],
+      "tags": [
+        "Paper",
+        "Benchmark"
+      ],
+      "relevance": 29.4,
+      "summary": "The paper tests image models that draw animation frames on a single sprite sheet, later cut and played as a GIF. It proposes a benchmark and an agentic…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "interconnects-2026-review",
+      "date": "2026-12-29",
+      "short_name": "Interconnects 2026 review",
+      "title": "Interconnects publishes its 2026 year in review",
+      "org": "Interconnects",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "Interconnects"
+      ],
+      "tags": [
+        "Year in review",
+        "Newsletter"
+      ],
+      "relevance": 29.0,
+      "summary": "The Interconnects newsletter looks back on 2026, after four years of weekly writing about AI."
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "uncraq",
+      "date": "2026-12-29",
+      "short_name": "Uncraq",
+      "title": "Uncraq removes cracks from old paintings with a small model in the browser",
+      "org": "Independent research",
+      "type": "lab",
+      "horizon": "H1",
+      "entities": [
+        "Uncraq",
+        "OpenAI",
+        "Image 2.6"
+      ],
+      "tags": [
+        "Runs in browser",
+        "Author's claims",
+        "Demo"
+      ],
+      "relevance": 28.7,
+      "summary": "The author trained a 29M-parameter model to remove cracks from old paintings and offers it as a browser app. They say it beats OpenAI's Image 2.6 models on…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "emergent-worlds",
+      "date": "2026-12-29",
+      "short_name": "Emergent-Worlds",
+      "title": "Emergent-Worlds simulates a society of 100 LLM agents",
+      "org": "Independent research",
+      "type": "lab",
+      "horizon": "H2",
+      "entities": [
+        "Emergent-Worlds"
+      ],
+      "tags": [
+        "GitHub",
+        "Multi-agent",
+        "Simulation"
+      ],
+      "relevance": 27.5,
+      "summary": "This GitHub project runs a simulated society of 100 inhabitants powered by language models. Social ties, inventions, rule changes and exploration can be…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "wetrain",
+      "date": "2026-12-29",
+      "short_name": "WeTrain",
+      "title": "WeTrain proposes a control plane that lets AI agents steer distributed model training",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "WeTrain"
+      ],
+      "tags": [
+        "Paper",
+        "Model training",
+        "Agents"
+      ],
+      "relevance": 27.1,
+      "summary": "The paper addresses the fact that training frameworks differ in how external agents can step into optimizer updates. Its design keeps what an agent suggests…"
+    },
     {
       "edition_id": "2026-12-29",
       "id": "gemini-4-code-theft",
