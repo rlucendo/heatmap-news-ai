@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T12:23:16Z",
+  "generated_at": "2026-12-30T19:28:39Z",
   "items": [
     {
       "edition_id": "2026-12-30",
@@ -44,6 +44,29 @@
       ],
       "relevance": 55.3,
       "summary": "Anthropic now retains Opus 5.6 API usage data for 30 days by default, after widely offering zero data retention for Opus. The Information reports that some…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "qwen-image-3-5",
+      "date": "2026-12-30",
+      "short_name": "Qwen-Image-3.5",
+      "title": "Alibaba's Qwen team launches Qwen-Image-3.5 for image generation and editing",
+      "org": "Alibaba",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Alibaba",
+        "Qwen",
+        "Qwen-Image-3.5",
+        "Arena"
+      ],
+      "tags": [
+        "Hosted only",
+        "No open weights",
+        "Paid"
+      ],
+      "relevance": 52.6,
+      "summary": "The new model is offered only as a hosted service, with no downloadable weights. Output costs $0.012 per 1K, edits can draw on up to 10 reference images, and…"
     },
     {
       "edition_id": "2026-12-30",
@@ -132,6 +155,29 @@
     },
     {
       "edition_id": "2026-12-30",
+      "id": "gemini-4-code-theft",
+      "date": "2026-12-30",
+      "short_name": "Gemini 4 code theft",
+      "title": "Alphabet calls the Gemini 4 code theft a material cybersecurity incident in SEC filing",
+      "org": "Google",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "Alphabet",
+        "Google",
+        "Gemini",
+        "Gemini 4 Hydrogen",
+        "Gemini 4 Carbon"
+      ],
+      "tags": [
+        "Security incident",
+        "SEC filing"
+      ],
+      "relevance": 46.8,
+      "summary": "Alphabet has filed an SEC 8-K describing the theft of Gemini 4 Hydrogen and Carbon code as a material cybersecurity incident. It has not said whether model…"
+    },
+    {
+      "edition_id": "2026-12-30",
       "id": "skydive-sdk",
       "date": "2026-12-30",
       "short_name": "skydive-sdk",
@@ -151,29 +197,6 @@
       ],
       "relevance": 42.9,
       "summary": "A proof of concept that connects the Skydive client to a user's own server and any vision model, without a ChatGPT login. It includes a Python SDK, an MCP…"
-    },
-    {
-      "edition_id": "2026-12-30",
-      "id": "gemini-4-code-theft",
-      "date": "2026-12-30",
-      "short_name": "Gemini 4 code theft",
-      "title": "Alphabet calls the Gemini 4 code theft a material cybersecurity incident in SEC filing",
-      "org": "Google",
-      "type": "news",
-      "horizon": "H3",
-      "entities": [
-        "Alphabet",
-        "Google",
-        "Gemini",
-        "Gemini 4 Hydrogen",
-        "Gemini 4 Carbon"
-      ],
-      "tags": [
-        "Security incident",
-        "SEC filing"
-      ],
-      "relevance": 41.8,
-      "summary": "Alphabet has filed an SEC 8-K describing the theft of Gemini 4 Hydrogen and Carbon code as a material cybersecurity incident. It has not said whether model…"
     },
     {
       "edition_id": "2026-12-30",
@@ -197,6 +220,25 @@
       ],
       "relevance": 40.6,
       "summary": "The project uses linear interfaces so a single drafting core can serve any target model in speculative decoding. It covers DFlash, EAGLE-3 and DSpark with…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "california-right-to-a-human",
+      "date": "2026-12-30",
+      "short_name": "California right to a human",
+      "title": "California will soon give customers a right to speak to a human",
+      "org": "State of California",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "California"
+      ],
+      "tags": [
+        "Regulation",
+        "California"
+      ],
+      "relevance": 39.7,
+      "summary": "The Washington Post reports that asking to speak to a human will soon be a right in California."
     },
     {
       "edition_id": "2026-12-30",
@@ -330,26 +372,42 @@
     },
     {
       "edition_id": "2026-12-30",
-      "id": "qwen-image-3-5",
+      "id": "how-llms-work",
       "date": "2026-12-30",
-      "short_name": "Qwen-Image-3.5",
-      "title": "Alibaba's Qwen team launches Qwen-Image-3.5 for image generation and editing",
-      "org": "Alibaba",
-      "type": "model",
+      "short_name": "How LLMs work",
+      "title": "A visual, intuitive guide explains how LLMs work",
+      "org": "Independent research",
+      "type": "source",
       "horizon": "H1",
       "entities": [
-        "Alibaba",
-        "Qwen",
-        "Qwen-Image-3.5",
-        "Arena"
+        "Jonathan Huang"
       ],
       "tags": [
-        "Hosted only",
-        "No open weights",
-        "Paid"
+        "Free",
+        "Explainer"
       ],
-      "relevance": 37.6,
-      "summary": "The new model is offered only as a hosted service, with no downloadable weights. Output costs $0.012 per 1K, edits can draw on up to 10 reference images, and…"
+      "relevance": 37.8,
+      "summary": "An online guide by Jonathan L. Huang explains how large language models work in an intuitive and visual way. It drew wide discussion on Hacker News."
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "gpu-taxi-cloud",
+      "date": "2026-12-29",
+      "short_name": "gpu-taxi-cloud",
+      "title": "gpu-taxi-cloud exposes a Google Colab GPU at a local address for AI apps",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "Google Colab",
+        "Unsloth"
+      ],
+      "tags": [
+        "Free",
+        "Beta"
+      ],
+      "relevance": 37.7,
+      "summary": "A free beta project that makes a Google Colab GPU available at one local address, for Unsloth and any OpenAI-compatible app."
     },
     {
       "edition_id": "2026-12-30",
@@ -514,6 +572,46 @@
       ],
       "relevance": 32.5,
       "summary": "Meta's Chief AI Officer Alexandr Wang was recorded telling a private meeting of startup founders that humans compare very poorly with AI, using a slur, and…"
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "proofsheet",
+      "date": "2026-12-29",
+      "short_name": "Proofsheet",
+      "title": "Proofsheet offers open-source agentic video editing",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "Proofsheet"
+      ],
+      "tags": [
+        "Open source"
+      ],
+      "relevance": 32.3,
+      "summary": "Proofsheet is presented as an open-source project for video editing driven by AI agents."
+    },
+    {
+      "edition_id": "2026-12-30",
+      "id": "douheng",
+      "date": "2026-12-29",
+      "short_name": "DouHeng",
+      "title": "DouHeng manages Kubernetes clusters, NVIDIA GPUs and Ascend NPUs in one platform",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "DouHeng",
+        "Kubernetes",
+        "NVIDIA",
+        "Ascend"
+      ],
+      "tags": [
+        "GitHub",
+        "Early project"
+      ],
+      "relevance": 32.1,
+      "summary": "A platform for cloud-native and AI computing that manages multiple Kubernetes clusters and monitors NVIDIA GPUs and Ascend NPUs. It also supports model…"
     },
     {
       "edition_id": "2026-12-30",

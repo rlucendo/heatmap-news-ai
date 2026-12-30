@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "edition_id": "2026-12-30",
-  "published_at": "2026-12-30T13:23:16+01:00",
+  "published_at": "2026-12-30T20:28:39+01:00",
   "window": {
     "from": "2026-12-29",
     "to": "2026-12-30"
@@ -96,6 +96,54 @@
           "url": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/"
         }
       ]
+    },
+    {
+      "id": "qwen-image-3-5",
+      "short_name": "Qwen-Image-3.5",
+      "title": "Alibaba's Qwen team launches Qwen-Image-3.5 for image generation and editing",
+      "org": "Alibaba",
+      "date": "2026-12-30",
+      "date_label": "Dec 30",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Hosted only",
+        "No open weights",
+        "Paid"
+      ],
+      "entities": [
+        "Alibaba",
+        "Qwen",
+        "Qwen-Image-3.5",
+        "Arena"
+      ],
+      "summary": "The new model is offered only as a hosted service, with no downloadable weights. Output costs $0.012 per 1K, edits can draw on up to 10 reference images, and Arena's single-image editing leaderboard rates it at 1,481.",
+      "why": "A low-priced hosted option for products that generate or edit images, though it cannot be self-hosted.",
+      "scores": {
+        "coverage": 60,
+        "traction": 30,
+        "fit": 58,
+        "applicability": 72,
+        "impact": 42
+      },
+      "penalty": 0,
+      "relevance": 52.6,
+      "cluster_size": 3,
+      "sources": [
+        {
+          "name": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/"
+        },
+        {
+          "name": "Qwen · via Techmeme",
+          "url": "https://qwen.ai/blog?id=qwen-image-3.5"
+        }
+      ],
+      "added": "2026-12-30T13:23:16+01:00"
     },
     {
       "id": "trapman",
@@ -252,6 +300,55 @@
       ]
     },
     {
+      "id": "gemini-4-code-theft",
+      "follow_up_of": "gemini-4-code-theft",
+      "short_name": "Gemini 4 code theft",
+      "title": "Alphabet calls the Gemini 4 code theft a material cybersecurity incident in SEC filing",
+      "org": "Google",
+      "date": "2026-12-30",
+      "date_label": "Dec 30",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Security incident",
+        "SEC filing"
+      ],
+      "entities": [
+        "Alphabet",
+        "Google",
+        "Gemini",
+        "Gemini 4 Hydrogen",
+        "Gemini 4 Carbon"
+      ],
+      "summary": "Alphabet has filed an SEC 8-K describing the theft of Gemini 4 Hydrogen and Carbon code as a material cybersecurity incident. It has not said whether model weights were also stolen.",
+      "why": "A material filing signals that the breach may be more serious for Google and Gemini users than a test-environment incident suggests.",
+      "scores": {
+        "coverage": 60,
+        "traction": 30,
+        "fit": 55,
+        "applicability": 10,
+        "impact": 70
+      },
+      "penalty": 0,
+      "relevance": 46.8,
+      "cluster_size": 3,
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/"
+        },
+        {
+          "name": "Tom's Hardware · AI",
+          "url": "https://www.tomshardware.com/tech-industry/cyber-security/google-reports-that-hackers-got-their-hands-on-copies-of-code-related-to-its-latest-gemini-4-models-company-stops-short-of-saying-that-crucial-model-weights-were-stolen"
+        },
+        {
+          "name": "Simon Willison's Weblog",
+          "url": "https://simonwillison.net/2026/Dec/30/helen-toner/"
+        }
+      ],
+      "added": "2026-12-30T13:23:16+01:00"
+    },
+    {
       "id": "skydive-sdk",
       "short_name": "skydive-sdk",
       "title": "skydive-sdk runs ChatGPT's Skydive computer-use client against a local server",
@@ -288,51 +385,6 @@
           "url": "https://github.com/vibheksoni/skydive-sdk"
         }
       ]
-    },
-    {
-      "id": "gemini-4-code-theft",
-      "follow_up_of": "gemini-4-code-theft",
-      "short_name": "Gemini 4 code theft",
-      "title": "Alphabet calls the Gemini 4 code theft a material cybersecurity incident in SEC filing",
-      "org": "Google",
-      "date": "2026-12-30",
-      "date_label": "Dec 30",
-      "type": "news",
-      "horizon": "H3",
-      "tags": [
-        "Security incident",
-        "SEC filing"
-      ],
-      "entities": [
-        "Alphabet",
-        "Google",
-        "Gemini",
-        "Gemini 4 Hydrogen",
-        "Gemini 4 Carbon"
-      ],
-      "summary": "Alphabet has filed an SEC 8-K describing the theft of Gemini 4 Hydrogen and Carbon code as a material cybersecurity incident. It has not said whether model weights were also stolen.",
-      "why": "A material filing signals that the breach may be more serious for Google and Gemini users than a test-environment incident suggests.",
-      "scores": {
-        "coverage": 40,
-        "traction": 30,
-        "fit": 55,
-        "applicability": 10,
-        "impact": 70
-      },
-      "penalty": 0,
-      "relevance": 41.8,
-      "cluster_size": 2,
-      "sources": [
-        {
-          "name": "The Decoder",
-          "url": "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/"
-        },
-        {
-          "name": "Tom's Hardware · AI",
-          "url": "https://www.tomshardware.com/tech-industry/cyber-security/google-reports-that-hackers-got-their-hands-on-copies-of-code-related-to-its-latest-gemini-4-models-company-stops-short-of-saying-that-crucial-model-weights-were-stolen"
-        }
-      ],
-      "added": "2026-12-30T13:23:16+01:00"
     },
     {
       "id": "sharedraft",
@@ -372,6 +424,42 @@
           "url": "https://github.com/Lazycat1119/ShareDraft"
         }
       ]
+    },
+    {
+      "id": "california-right-to-a-human",
+      "short_name": "California right to a human",
+      "title": "California will soon give customers a right to speak to a human",
+      "org": "State of California",
+      "date": "2026-12-30",
+      "date_label": "Dec 30",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Regulation",
+        "California"
+      ],
+      "entities": [
+        "California"
+      ],
+      "summary": "The Washington Post reports that asking to speak to a human will soon be a right in California.",
+      "why": "Automated customer service designs may need a reliable path to hand users over to a person.",
+      "scores": {
+        "coverage": 0,
+        "traction": 77,
+        "fit": 52,
+        "applicability": 20,
+        "impact": 55
+      },
+      "penalty": 0,
+      "relevance": 39.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human/"
+        }
+      ],
+      "added": "2026-12-30T20:28:39+01:00"
     },
     {
       "id": "chronicle",
@@ -600,44 +688,77 @@
       ]
     },
     {
-      "id": "qwen-image-3-5",
-      "short_name": "Qwen-Image-3.5",
-      "title": "Alibaba's Qwen team launches Qwen-Image-3.5 for image generation and editing",
-      "org": "Alibaba",
+      "id": "how-llms-work",
+      "short_name": "How LLMs work",
+      "title": "A visual, intuitive guide explains how LLMs work",
+      "org": "Independent research",
       "date": "2026-12-30",
       "date_label": "Dec 30",
-      "type": "model",
+      "type": "source",
       "horizon": "H1",
       "tags": [
-        "Hosted only",
-        "No open weights",
-        "Paid"
+        "Free",
+        "Explainer"
       ],
       "entities": [
-        "Alibaba",
-        "Qwen",
-        "Qwen-Image-3.5",
-        "Arena"
+        "Jonathan Huang"
       ],
-      "summary": "The new model is offered only as a hosted service, with no downloadable weights. Output costs $0.012 per 1K, edits can draw on up to 10 reference images, and Arena's single-image editing leaderboard rates it at 1,481.",
-      "why": "A low-priced hosted option for products that generate or edit images, though it cannot be self-hosted.",
+      "summary": "An online guide by Jonathan L. Huang explains how large language models work in an intuitive and visual way. It drew wide discussion on Hacker News.",
+      "why": "It can help teams build a shared understanding of the models they design around.",
       "scores": {
         "coverage": 0,
-        "traction": 30,
-        "fit": 58,
-        "applicability": 72,
-        "impact": 42
+        "traction": 69,
+        "fit": 42,
+        "applicability": 75,
+        "impact": 15
       },
       "penalty": 0,
-      "relevance": 37.6,
+      "relevance": 37.8,
       "cluster_size": 1,
       "sources": [
         {
-          "name": "MarkTechPost",
-          "url": "https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/"
+          "name": "Hacker News · front page",
+          "url": "https://www.jonathanlhuang.com/llms/"
         }
       ],
-      "added": "2026-12-30T13:23:16+01:00"
+      "added": "2026-12-30T20:28:39+01:00"
+    },
+    {
+      "id": "gpu-taxi-cloud",
+      "short_name": "gpu-taxi-cloud",
+      "title": "gpu-taxi-cloud exposes a Google Colab GPU at a local address for AI apps",
+      "org": "Independent research",
+      "date": "2026-12-29",
+      "date_label": "Dec 29",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Free",
+        "Beta"
+      ],
+      "entities": [
+        "Google Colab",
+        "Unsloth"
+      ],
+      "summary": "A free beta project that makes a Google Colab GPU available at one local address, for Unsloth and any OpenAI-compatible app.",
+      "why": "It offers a low-cost way to try local-style model workflows without owning a GPU.",
+      "scores": {
+        "coverage": 0,
+        "traction": 81,
+        "fit": 38,
+        "applicability": 68,
+        "impact": 12
+      },
+      "penalty": 0,
+      "relevance": 37.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/thetinyfoundry/gpu-taxi-cloud"
+        }
+      ],
+      "added": "2026-12-30T20:28:39+01:00"
     },
     {
       "id": "antigravity",
@@ -936,6 +1057,80 @@
           "url": "https://siliconangle.com/2026/12/29/metas-ai-chief-alexandr-wang-said-humans-are-retards-and-predicted-theyll-soon-become-obsolete/"
         }
       ]
+    },
+    {
+      "id": "proofsheet",
+      "short_name": "Proofsheet",
+      "title": "Proofsheet offers open-source agentic video editing",
+      "org": "Independent research",
+      "date": "2026-12-29",
+      "date_label": "Dec 29",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source"
+      ],
+      "entities": [
+        "Proofsheet"
+      ],
+      "summary": "Proofsheet is presented as an open-source project for video editing driven by AI agents.",
+      "why": "It is an example of agent workflows being applied to media editing.",
+      "scores": {
+        "coverage": 0,
+        "traction": 54,
+        "fit": 36,
+        "applicability": 65,
+        "impact": 18
+      },
+      "penalty": 0,
+      "relevance": 32.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://proofsheet.cc/"
+        }
+      ],
+      "added": "2026-12-30T20:28:39+01:00"
+    },
+    {
+      "id": "douheng",
+      "short_name": "DouHeng",
+      "title": "DouHeng manages Kubernetes clusters, NVIDIA GPUs and Ascend NPUs in one platform",
+      "org": "Independent research",
+      "date": "2026-12-29",
+      "date_label": "Dec 29",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "GitHub",
+        "Early project"
+      ],
+      "entities": [
+        "DouHeng",
+        "Kubernetes",
+        "NVIDIA",
+        "Ascend"
+      ],
+      "summary": "A platform for cloud-native and AI computing that manages multiple Kubernetes clusters and monitors NVIDIA GPUs and Ascend NPUs. It also supports model inference, cluster health diagnosis and offline deployment.",
+      "why": "It addresses operating mixed accelerator fleets, including in offline environments.",
+      "scores": {
+        "coverage": 0,
+        "traction": 44,
+        "fit": 45,
+        "applicability": 62,
+        "impact": 18
+      },
+      "penalty": 0,
+      "relevance": 32.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/douheng/douheng"
+        }
+      ],
+      "added": "2026-12-30T20:28:39+01:00"
     },
     {
       "id": "team-agents",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T12:23:16Z",
+  "generated_at": "2026-12-30T19:28:39Z",
   "entities": [
     {
       "name": "Claude",
@@ -66,6 +66,13 @@
       "family": null
     },
     {
+      "name": "NVIDIA",
+      "count": 10,
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-30",
+      "family": null
+    },
+    {
       "name": "Claude Code",
       "count": 9,
       "first_seen": "2026-12-21",
@@ -78,13 +85,6 @@
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-29",
       "family": "DeepSeek"
-    },
-    {
-      "name": "NVIDIA",
-      "count": 9,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-28",
-      "family": null
     },
     {
       "name": "Codex",
@@ -815,6 +815,13 @@
       "family": null
     },
     {
+      "name": "Ascend",
+      "count": 1,
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
+      "family": null
+    },
+    {
       "name": "Atlas",
       "count": 1,
       "first_seen": "2026-12-26",
@@ -917,6 +924,13 @@
       "count": 1,
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27",
+      "family": null
+    },
+    {
+      "name": "California",
+      "count": 1,
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
       "family": null
     },
     {
@@ -1263,6 +1277,13 @@
       "family": null
     },
     {
+      "name": "DouHeng",
+      "count": 1,
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
+      "family": null
+    },
+    {
       "name": "E2B",
       "count": 1,
       "first_seen": "2026-12-24",
@@ -1536,6 +1557,13 @@
       "family": null
     },
     {
+      "name": "Google Colab",
+      "count": 1,
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
+      "family": null
+    },
+    {
       "name": "Google Creative Lab",
       "count": 1,
       "first_seen": "2026-12-23",
@@ -1774,6 +1802,13 @@
       "family": null
     },
     {
+      "name": "Jonathan Huang",
+      "count": 1,
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
+      "family": null
+    },
+    {
       "name": "Kalino",
       "count": 1,
       "first_seen": "2026-12-29",
@@ -1848,6 +1883,13 @@
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "Kubernetes",
+      "count": 1,
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
       "family": null
     },
     {
@@ -2684,6 +2726,13 @@
       "family": null
     },
     {
+      "name": "Proofsheet",
+      "count": 1,
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
+      "family": null
+    },
+    {
       "name": "PyRIT",
       "count": 1,
       "first_seen": "2026-12-27",
@@ -3297,6 +3346,13 @@
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "Unsloth",
+      "count": 1,
+      "first_seen": "2026-12-30",
+      "last_seen": "2026-12-30",
       "family": null
     },
     {
