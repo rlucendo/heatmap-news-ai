@@ -1,7 +1,630 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T19:28:39Z",
+  "generated_at": "2026-12-31T06:57:33Z",
   "items": [
+    {
+      "edition_id": "2026-12-31",
+      "id": "nsa-warning-on-ai-exposed-cryptography",
+      "date": "2026-12-30",
+      "short_name": "NSA warning on AI-exposed cryptography",
+      "title": "US agencies name cryptography exposed by AI findings and urge immediate safeguards",
+      "org": "NSA, CISA",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "NSA",
+        "CISA",
+        "NIST",
+        "Ed25519",
+        "P-256",
+        "DSA"
+      ],
+      "tags": [
+        "Security",
+        "Post-quantum",
+        "US guidance"
+      ],
+      "relevance": 68.2,
+      "summary": "The NSA and CISA call for urgent mitigation, with DSA, deprecated Diffie-Hellman groups and pairing-based cryptography seen as most exposed. Reports also name…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "ora-vllm",
+      "date": "2026-12-30",
+      "short_name": "ora-vllm",
+      "title": "ora-vllm adds GGUF and EXL3 CUDA kernels to vLLM as a plugin",
+      "org": "Ora Computing",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "Ora Computing",
+        "vLLM",
+        "GGUF",
+        "EXL3"
+      ],
+      "tags": [
+        "GitHub",
+        "CUDA",
+        "Early project"
+      ],
+      "relevance": 39.3,
+      "summary": "A third-party plugin for vLLM from Ora Computing that provides CUDA kernels for the exact wire formats of GGUF and EXL3."
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "aiskilltree",
+      "date": "2026-12-30",
+      "short_name": "aiskilltree",
+      "title": "aiskilltree maps an AI learning path with close to 50,000 resources",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "aiskilltree"
+      ],
+      "tags": [
+        "GitHub",
+        "Learning roadmap"
+      ],
+      "relevance": 39.2,
+      "summary": "This GitHub roadmap organizes study material into 76 skills, covering areas such as agents, running language models locally, generative AI and machine learning."
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "qwen-image-3-5",
+      "date": "2026-12-31",
+      "short_name": "Qwen Audio 4",
+      "title": "Alibaba also ships Qwen Audio 4 TTS, ranked first among speech models and not open",
+      "org": "Alibaba",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Alibaba",
+        "Qwen",
+        "Qwen Audio 4",
+        "Qwen-Image-3.5"
+      ],
+      "tags": [
+        "Not open",
+        "Text-to-speech"
+      ],
+      "relevance": 38.6,
+      "summary": "Alongside Qwen Image 3.5, Alibaba released Qwen Audio 4 TTS. AINews calls it the number one TTS model and ranks the image model third, noting that the…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "agent-harness-comparison",
+      "date": "2026-12-30",
+      "short_name": "Agent harness comparison",
+      "title": "MarkTechPost ranks 15 agent harnesses, putting Codex CLI first",
+      "org": "MarkTechPost",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "MarkTechPost",
+        "Codex CLI",
+        "OpenAI"
+      ],
+      "tags": [
+        "Comparison",
+        "Cost per task",
+        "Coding agents"
+      ],
+      "relevance": 37.2,
+      "summary": "The ranking weighs what each solved task costs, along with permission controls, choice of models, licensing and how large the prompt is. It finds that…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "sagemaker-ai-inference-recommendations",
+      "date": "2026-12-31",
+      "short_name": "SageMaker AI inference recommendations",
+      "title": "SageMaker AI inference recommendations now run on HyperPod clusters",
+      "org": "AWS",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "AWS",
+        "Amazon SageMaker",
+        "SageMaker HyperPod"
+      ],
+      "tags": [
+        "AWS",
+        "Available now",
+        "Kubernetes"
+      ],
+      "relevance": 36.8,
+      "summary": "A recommendation job benchmarks candidate serving configurations against the user's own traffic on a node it adds to the HyperPod cluster. It returns a ranked…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "cast",
+      "date": "2026-12-30",
+      "short_name": "Cast",
+      "title": "Cast studies locality-aware co-location for efficient multi-agent LLM serving",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Cast"
+      ],
+      "tags": [
+        "Paper",
+        "Inference serving"
+      ],
+      "relevance": 36.5,
+      "summary": "Multi-agent systems call the same agents repeatedly over growing contexts, so prefix KV cache can be reused. The paper addresses which agents should share a…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "swe-xplorer",
+      "date": "2026-12-30",
+      "short_name": "SWE-Xplorer",
+      "title": "SWE-Xplorer uses iterative tree search to scale LLM coding agents at test time",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "SWE-Xplorer"
+      ],
+      "tags": [
+        "Paper",
+        "Coding agents",
+        "Test-time scaling"
+      ],
+      "relevance": 36.2,
+      "summary": "The paper starts from the observation that extra steps or branches do not reliably help a coding agent fix code better. It proposes a tree-search framework…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "yimu",
+      "date": "2026-12-30",
+      "short_name": "YiMu",
+      "title": "YiMu paper targets real-time avatar video directed by varied control signals",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "YiMu"
+      ],
+      "tags": [
+        "Paper",
+        "Video generation",
+        "Real-time"
+      ],
+      "relevance": 36.2,
+      "summary": "The YiMu research paper deals with steering an avatar live through interactive video generation. The difficulty it sits within is following a series of…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "halopsa-ai-assisted-attacks",
+      "date": "2026-12-31",
+      "short_name": "HaloPSA AI-assisted attacks",
+      "title": "AI-assisted operation abused HaloPSA ticket API before Halo2Shell became public",
+      "org": "HaloPSA",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "HaloPSA",
+        "Halo2Shell",
+        "Numa"
+      ],
+      "tags": [
+        "Security",
+        "Active abuse"
+      ],
+      "relevance": 36.1,
+      "summary": "Attackers used HaloPSA's unauthenticated ticket submission feature more than three weeks ahead of the Halo2Shell disclosure. The operator is assessed to be a…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "codeworld-bench",
+      "date": "2026-12-30",
+      "short_name": "CodeWorld-Bench",
+      "title": "CodeWorld-Bench evaluates code-to-video pipelines end to end",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "CodeWorld-Bench"
+      ],
+      "tags": [
+        "Benchmark",
+        "Video generation"
+      ],
+      "relevance": 35.7,
+      "summary": "The benchmark covers the whole chain in which a coding agent scripts a scene and its rendered animation then steers a video generator. It counts the agent's…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "shrooms-md",
+      "date": "2026-12-30",
+      "short_name": "Shrooms.md",
+      "title": "Shrooms.md offers “recreational drugs” for AI agents",
+      "org": "Independent research",
+      "type": "lab",
+      "horizon": "H1",
+      "entities": [
+        "Shrooms.md"
+      ],
+      "tags": [
+        "Open source",
+        "Experiment",
+        "Agents"
+      ],
+      "relevance": 35.7,
+      "summary": "A GitHub project that bills itself as recreational drugs for agents. It drew wide discussion on Hacker News."
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "loyal-puli-1-5-30b",
+      "date": "2026-12-31",
+      "short_name": "Loyal Puli 1.5 30B",
+      "title": "LoyalAI publishes Loyal Puli 1.5 30B, a ternary build of Muse Glimmer 1.5",
+      "org": "LoyalAI",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "LoyalAI",
+        "Loyal Puli",
+        "Muse",
+        "Meta"
+      ],
+      "tags": [
+        "Open weights",
+        "Ternary",
+        "Text only"
+      ],
+      "relevance": 35.2,
+      "summary": "The new version moves the ternary-weight model onto Meta's Muse Glimmer 1.5 30B base. It is text only, has 27.85B parameters and a 131K context window, and…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "magi-2-comfyui",
+      "date": "2026-12-31",
+      "short_name": "MAGI-2 ComfyUI",
+      "title": "Smaller MAGI-2 versions bring video with sound to home PCs through ComfyUI",
+      "org": "Independent research",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "MAGI-2",
+        "Sand AI",
+        "ComfyUI",
+        "NVIDIA"
+      ],
+      "tags": [
+        "Open weights",
+        "ComfyUI",
+        "12 GB+ NVIDIA GPU",
+        "Community build"
+      ],
+      "relevance": 34.9,
+      "summary": "A community package on Hugging Face shrinks Sand.ai's 482B MAGI-2 for ComfyUI, with a stated minimum of a 12 GB NVIDIA card. The base model can make video…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "memgist",
+      "date": "2026-12-30",
+      "short_name": "MemGist",
+      "title": "MemGist paper explores autonomous hybrid memory for large language models",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "MemGist"
+      ],
+      "tags": [
+        "Paper",
+        "Agent memory"
+      ],
+      "relevance": 34.9,
+      "summary": "The paper addresses memory for LLMs in long-term interactions and long-horizon agent tasks. It builds on recent work that integrates memory operations into…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "focal-credit-assignment",
+      "date": "2026-12-30",
+      "short_name": "Focal Credit Assignment",
+      "title": "Paper tackles credit assignment in RL training of long-horizon LLM agents",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "GRPO"
+      ],
+      "tags": [
+        "Paper",
+        "Reinforcement learning",
+        "Agents"
+      ],
+      "relevance": 34.6,
+      "summary": "The paper notes that GRPO gives every action in a trajectory the same advantage, although actions contribute differently to task success. It studies this…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "designx",
+      "date": "2026-12-30",
+      "short_name": "DesignX",
+      "title": "DesignX paper combines coding and generation for recommendation-based visual design",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "DesignX"
+      ],
+      "tags": [
+        "Paper",
+        "Visual design"
+      ],
+      "relevance": 34.3,
+      "summary": "The work aims to help people without design training produce polished visuals. It also targets turning flat images into editable layouts that mix bitmap…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "opendesign-mcp",
+      "date": "2026-12-30",
+      "short_name": "OpenDesign-MCP",
+      "title": "OpenDesign-MCP indexes 200k UI components so Claude can reuse them",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "OpenDesign-MCP",
+        "Claude"
+      ],
+      "tags": [
+        "GitHub",
+        "MCP",
+        "Author's figures"
+      ],
+      "relevance": 33.6,
+      "summary": "A project shown on Hacker News indexes 200,000 UI components with the aim of stopping Claude from building its own."
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "lossslice",
+      "date": "2026-12-30",
+      "short_name": "LossSlice",
+      "title": "LossSlice separates context access from token updates in shared-KV transformers",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "LossSlice"
+      ],
+      "tags": [
+        "Paper",
+        "Training efficiency",
+        "Agents"
+      ],
+      "relevance": 33.4,
+      "summary": "In the two agent corpora studied, only 9-15% of positions contribute to the training loss, yet later predictions can depend on all prior context. The paper…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "hyperclova-x-omni",
+      "date": "2026-12-30",
+      "short_name": "HyperCLOVA X OMNI",
+      "title": "HyperCLOVA X OMNI paper presents a multimodal model built to act as an agent on live services",
+      "org": "NAVER",
+      "type": "research",
+      "horizon": "H2",
+      "entities": [
+        "NAVER",
+        "HyperCLOVA X OMNI"
+      ],
+      "tags": [
+        "Paper",
+        "Multimodal",
+        "Internal benchmark"
+      ],
+      "relevance": 33.2,
+      "summary": "The model takes text, images, video and audio and replies with text and tool calls. It aims to be useful, affordable and controllable, and its makers evaluate…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "manyworlds",
+      "date": "2026-12-30",
+      "short_name": "ManyWorlds",
+      "title": "ManyWorlds re-renders recorded robot videos to scale up video-action training data",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "ManyWorlds"
+      ],
+      "tags": [
+        "Paper",
+        "Robotics",
+        "Synthetic data"
+      ],
+      "relevance": 32.8,
+      "summary": "ManyWorlds uses video generation to vary recorded robot demonstrations while keeping the recorded actions as labels. It checks that each edit took effect and…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "request-your-claude-data",
+      "date": "2026-12-31",
+      "short_name": "Request Your Claude Data",
+      "title": "A page on declauding.org covers requesting your Claude data",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "Claude",
+        "Anthropic"
+      ],
+      "tags": [
+        "Privacy",
+        "Data access"
+      ],
+      "relevance": 32.4,
+      "summary": "A web page titled “Request Your Claude Data” drew attention on Hacker News."
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "when-agents-can-rewrite-model-weights",
+      "date": "2026-12-30",
+      "short_name": "When Agents Can Rewrite Model Weights",
+      "title": "Study tests whether coding agents can improve models by editing their weights directly",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "MATH-500"
+      ],
+      "tags": [
+        "Paper",
+        "Model editing",
+        "Authors' results"
+      ],
+      "relevance": 32.3,
+      "summary": "The paper tests coding agents that edit model weights without gradients and finds that improving reasoning is difficult: a repetition bug fix explained much…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "ruler-si",
+      "date": "2026-12-30",
+      "short_name": "Ruler-SI",
+      "title": "Ruler-SI calibrates validation to evaluation noise for self-improving agents",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Ruler-SI"
+      ],
+      "tags": [
+        "Paper",
+        "Evaluation",
+        "Self-improvement"
+      ],
+      "relevance": 31.9,
+      "summary": "The paper addresses how evaluation noise makes real gains in self-improving agents hard to tell from random fluctuation. It proposes adaptive validation…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "anthropic-security-priority",
+      "date": "2026-12-31",
+      "short_name": "Anthropic security priority",
+      "title": "Amodei says Anthropic will put security first and backs tying lab compute to security milestones",
+      "org": "Anthropic",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "Anthropic",
+        "Dario Amodei",
+        "Claude"
+      ],
+      "tags": [
+        "AI security",
+        "Regulation",
+        "Company statement"
+      ],
+      "relevance": 31.6,
+      "summary": "Dario Amodei states that security will rank first for Anthropic in the coming year, with some of its most capable staff being reassigned. He also supports…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "phaseattn",
+      "date": "2026-12-29",
+      "short_name": "PhaseAttn",
+      "title": "PhaseAttn offers KV cache compression for long-context inference without retraining",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "PhaseAttn",
+        "llama.cpp",
+        "Qwen4",
+        "Gemma 4"
+      ],
+      "tags": [
+        "Open source",
+        "MIT",
+        "Author's figures"
+      ],
+      "relevance": 31.6,
+      "summary": "An MIT-licensed GitHub project for ultra-long-context inference that claims up to 21.6x KV compression with no retraining. It includes native llama.cpp Vulkan…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "unbiased-adaptive-allocation-for-llm-eval",
+      "date": "2026-12-30",
+      "short_name": "Unbiased adaptive allocation for LLM eval",
+      "title": "Paper targets lower variance in LLM evaluation through unbiased adaptive sampling",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [],
+      "tags": [
+        "Paper",
+        "Evaluation",
+        "Sampling"
+      ],
+      "relevance": 30.9,
+      "summary": "The paper addresses the randomness of LLM responses and the cost of repeated sampling when evaluating under a fixed budget. It starts from Neyman allocation…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "handcrafter",
+      "date": "2026-12-30",
+      "short_name": "HandCrafter",
+      "title": "HandCrafter reconstructs 3D hand motion from one video using multi-view diffusion priors",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "HandCrafter"
+      ],
+      "tags": [
+        "Paper",
+        "3D vision",
+        "Video diffusion"
+      ],
+      "relevance": 30.7,
+      "summary": "The paper tackles 3D hand motion reconstruction from single-camera videos of hand-object interaction, where hands are often hidden. HandCrafter synthesizes…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "useless-os",
+      "date": "2026-12-30",
+      "short_name": "useless_os",
+      "title": "useless_os presents a “Software Factory as Agent” approach",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "useless_os"
+      ],
+      "tags": [
+        "GitHub",
+        "Early project"
+      ],
+      "relevance": 30.2,
+      "summary": "A project shown on Hacker News under the name Software Factory as Agent, described as agent native, with its code on GitHub."
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "spillover",
+      "date": "2026-12-29",
+      "short_name": "Spillover",
+      "title": "Spillover is an open-source app for music source separation built on Stem Fission",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Spillover",
+        "Stem Fission",
+        "Muse"
+      ],
+      "tags": [
+        "Open source",
+        "MIT",
+        "Audio"
+      ],
+      "relevance": 29.9,
+      "summary": "A recently graduated sound engineer built a standalone app with an agent to make Meta's Stem Fission model more portable and easier to use. The app is open…"
+    },
     {
       "edition_id": "2026-12-30",
       "id": "llada3-0-live",
