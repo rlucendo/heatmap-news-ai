@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T06:57:33Z",
+  "generated_at": "2026-12-31T12:21:40Z",
   "items": [
     {
       "edition_id": "2026-12-31",
@@ -24,8 +24,88 @@
         "Post-quantum",
         "US guidance"
       ],
-      "relevance": 68.2,
+      "relevance": 73.2,
       "summary": "The NSA and CISA call for urgent mitigation, with DSA, deprecated Diffie-Hellman groups and pairing-based cryptography seen as most exposed. Reports also name…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "picgrep",
+      "date": "2026-12-31",
+      "short_name": "Picgrep",
+      "title": "Picgrep brings ripgrep-style search to images using OCR and CLIP",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Picgrep",
+        "CLIP"
+      ],
+      "tags": [
+        "Open source",
+        "CLI"
+      ],
+      "relevance": 42.3,
+      "summary": "Picgrep is a GitHub project for searching images with query expressions that can count or exclude objects, using OCR and CLIP."
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "qwen-audio-4",
+      "date": "2026-12-31",
+      "short_name": "Qwen-Audio-4",
+      "title": "Qwen-Audio-4 adds hosted Live and ASR voice models, with Live at $0.039 per active minute",
+      "org": "Alibaba",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Alibaba",
+        "Qwen",
+        "Qwen-Audio-4"
+      ],
+      "tags": [
+        "Hosted API",
+        "Not open weights",
+        "$0.039/min Live"
+      ],
+      "relevance": 41.4,
+      "summary": "Alongside TTS, the Qwen-Audio-4 series includes Live for full-duplex conversation at $0.039 per active minute and ASR covering 153 languages. TTS covers 138…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "calimsha-magi",
+      "date": "2026-12-30",
+      "short_name": "calimsha/magi",
+      "title": "MAGI is a harness for running security assessments with AI models",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "MAGI harness"
+      ],
+      "tags": [
+        "Early project",
+        "Security"
+      ],
+      "relevance": 39.7,
+      "summary": "A GitHub project that provides a harness for carrying out security assessments using AI models."
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "warp-stt",
+      "date": "2026-12-31",
+      "short_name": "warp-stt",
+      "title": "Demo runs speech recognition in WebAssembly in 16 MB",
+      "org": "Independent research",
+      "type": "lab",
+      "horizon": "H2",
+      "entities": [
+        "warp-stt"
+      ],
+      "tags": [
+        "Browser demo",
+        "WebAssembly"
+      ],
+      "relevance": 39.7,
+      "summary": "A web demo shows speech recognition running in WebAssembly with a size of 16 MB."
     },
     {
       "edition_id": "2026-12-31",
@@ -361,6 +441,46 @@
     },
     {
       "edition_id": "2026-12-31",
+      "id": "ixway",
+      "date": "2026-12-29",
+      "short_name": "Ixway",
+      "title": "Ixway, an AI gateway for coding agents, apps and teams written in Elixir, is open-sourced",
+      "org": "Ixway Labs",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Ixway",
+        "Elixir"
+      ],
+      "tags": [
+        "Open source",
+        "AGPL-3.0",
+        "Self-hosted"
+      ],
+      "relevance": 34.1,
+      "summary": "Ixway is an AI gateway written in Elixir and released as open source under AGPL-3.0. It grew out of concerns about AI visibility, governance and cost control."
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "stop-artex-ttps",
+      "date": "2026-12-31",
+      "short_name": "Stop ARTEX TTPs",
+      "title": "A page on stopartex.com lays out ARTEX attack techniques and how to stop them",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "ARTEX"
+      ],
+      "tags": [
+        "Security",
+        "Defense guide"
+      ],
+      "relevance": 34.0,
+      "summary": "A web page covers the tactics of ARTEX attacks and ways to stop them."
+    },
+    {
+      "edition_id": "2026-12-31",
       "id": "opendesign-mcp",
       "date": "2026-12-30",
       "short_name": "OpenDesign-MCP",
@@ -379,6 +499,29 @@
       ],
       "relevance": 33.6,
       "summary": "A project shown on Hacker News indexes 200,000 UI components with the aim of stopping Claude from building its own."
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "claude-sift-tracker-claim",
+      "date": "2026-12-31",
+      "short_name": "Claude Sift tracker claim",
+      "title": "Researcher says Claude ran a Sift Science fraud tracker that sent private chat titles",
+      "org": "Anthropic",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Sift Science",
+        "David Bellamy"
+      ],
+      "tags": [
+        "Privacy",
+        "Researcher's claim",
+        "Third-party tracking"
+      ],
+      "relevance": 33.5,
+      "summary": "David Bellamy reports finding a third-party Sift Science fraud tracker served under an Anthropic domain without his knowledge. He says his Mac's local cache…"
     },
     {
       "edition_id": "2026-12-31",
@@ -440,6 +583,26 @@
       ],
       "relevance": 32.8,
       "summary": "ManyWorlds uses video generation to vary recorded robot demonstrations while keeping the recorded actions as labels. It checks that each edit took effect and…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "intersection",
+      "date": "2026-12-30",
+      "short_name": "Intersection",
+      "title": "Intersection is a self-hosted LLM gateway with keys, limits, usage tracking and SSO",
+      "org": "CoolThingsInc",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "CoolThingsInc",
+        "Intersection"
+      ],
+      "tags": [
+        "Self-hosted",
+        "Early project"
+      ],
+      "relevance": 32.5,
+      "summary": "A GitHub project offering a self-hosted gateway for LLMs that covers keys, limits, usage and single sign-on."
     },
     {
       "edition_id": "2026-12-31",

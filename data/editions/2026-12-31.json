@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "edition_id": "2026-12-31",
-  "published_at": "2026-12-31T07:57:33+01:00",
+  "published_at": "2026-12-31T13:21:40+01:00",
   "window": {
     "from": "2026-12-30",
     "to": "2026-12-31"
@@ -39,15 +39,15 @@
       "summary": "The NSA and CISA call for urgent mitigation, with DSA, deprecated Diffie-Hellman groups and pairing-based cryptography seen as most exposed. Reports also name P-256-based algorithms and Ed25519, and urge a faster move to post-quantum standards.",
       "why": "Systems being designed or run now may need a cryptographic inventory and an earlier migration to post-quantum algorithms.",
       "scores": {
-        "coverage": 60,
+        "coverage": 80,
         "traction": 30,
         "fit": 89,
         "applicability": 72,
         "impact": 94
       },
       "penalty": 0,
-      "relevance": 68.2,
-      "cluster_size": 3,
+      "relevance": 73.2,
+      "cluster_size": 4,
       "sources": [
         {
           "name": "Reuters · via Techmeme",
@@ -60,8 +60,161 @@
         {
           "name": "The Hacker News · security",
           "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/washingtons-latest-encryption-warning-names-the-algorithms-companies-should-replace-first/"
         }
       ]
+    },
+    {
+      "id": "picgrep",
+      "short_name": "Picgrep",
+      "title": "Picgrep brings ripgrep-style search to images using OCR and CLIP",
+      "org": "Independent research",
+      "date": "2026-12-31",
+      "date_label": "Dec 31",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "CLI"
+      ],
+      "entities": [
+        "Picgrep",
+        "CLIP"
+      ],
+      "summary": "Picgrep is a GitHub project for searching images with query expressions that can count or exclude objects, using OCR and CLIP.",
+      "why": "It offers a command-line pattern for finding images by their content that could fit into scripts and agent workflows.",
+      "scores": {
+        "coverage": 0,
+        "traction": 94,
+        "fit": 40,
+        "applicability": 76,
+        "impact": 14
+      },
+      "penalty": 0,
+      "relevance": 42.3,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/sunmodza/picgrep"
+        }
+      ],
+      "added": "2026-12-31T13:21:40+01:00"
+    },
+    {
+      "id": "qwen-audio-4",
+      "follow_up_of": "qwen-image-3-5",
+      "short_name": "Qwen-Audio-4",
+      "title": "Qwen-Audio-4 adds hosted Live and ASR voice models, with Live at $0.039 per active minute",
+      "org": "Alibaba",
+      "date": "2026-12-31",
+      "date_label": "Dec 31",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Hosted API",
+        "Not open weights",
+        "$0.039/min Live"
+      ],
+      "entities": [
+        "Alibaba",
+        "Qwen",
+        "Qwen-Audio-4"
+      ],
+      "summary": "Alongside TTS, the Qwen-Audio-4 series includes Live for full-duplex conversation at $0.039 per active minute and ASR covering 153 languages. TTS covers 138 languages, with separate control of voice and style. All three are hosted models.",
+      "why": "Published pricing and broad language coverage make it an option to compare when designing voice agents.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 72,
+        "applicability": 68,
+        "impact": 48
+      },
+      "penalty": 0,
+      "relevance": 41.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/"
+        }
+      ],
+      "added": "2026-12-31T13:21:40+01:00"
+    },
+    {
+      "id": "calimsha-magi",
+      "short_name": "calimsha/magi",
+      "title": "MAGI is a harness for running security assessments with AI models",
+      "org": "Independent research",
+      "date": "2026-12-30",
+      "date_label": "Dec 30",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Early project",
+        "Security"
+      ],
+      "entities": [
+        "MAGI harness"
+      ],
+      "summary": "A GitHub project that provides a harness for carrying out security assessments using AI models.",
+      "why": "It is an early example of agent harnesses applied to security testing.",
+      "scores": {
+        "coverage": 0,
+        "traction": 93,
+        "fit": 40,
+        "applicability": 62,
+        "impact": 12
+      },
+      "penalty": 0,
+      "relevance": 39.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/calimsha/magi"
+        }
+      ],
+      "added": "2026-12-31T13:21:40+01:00"
+    },
+    {
+      "id": "warp-stt",
+      "short_name": "warp-stt",
+      "title": "Demo runs speech recognition in WebAssembly in 16 MB",
+      "org": "Independent research",
+      "date": "2026-12-31",
+      "date_label": "Dec 31",
+      "type": "lab",
+      "horizon": "H2",
+      "tags": [
+        "Browser demo",
+        "WebAssembly"
+      ],
+      "entities": [
+        "warp-stt"
+      ],
+      "summary": "A web demo shows speech recognition running in WebAssembly with a size of 16 MB.",
+      "why": "Such a small footprint points to speech input that could run in the browser without a server.",
+      "scores": {
+        "coverage": 0,
+        "traction": 72,
+        "fit": 46,
+        "applicability": 72,
+        "impact": 20
+      },
+      "penalty": 0,
+      "relevance": 39.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://chuanqisun.github.io/warp-stt/"
+        }
+      ],
+      "added": "2026-12-31T13:21:40+01:00"
     },
     {
       "id": "ora-vllm",
@@ -653,6 +806,80 @@
       ]
     },
     {
+      "id": "ixway",
+      "short_name": "Ixway",
+      "title": "Ixway, an AI gateway for coding agents, apps and teams written in Elixir, is open-sourced",
+      "org": "Ixway Labs",
+      "date": "2026-12-29",
+      "date_label": "Dec 29",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "AGPL-3.0",
+        "Self-hosted"
+      ],
+      "entities": [
+        "Ixway",
+        "Elixir"
+      ],
+      "summary": "Ixway is an AI gateway written in Elixir and released as open source under AGPL-3.0. It grew out of concerns about AI visibility, governance and cost control.",
+      "why": "A self-hostable gateway is an option for governing model usage and spend across agents and teams, subject to AGPL terms.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 56,
+        "applicability": 76,
+        "impact": 18
+      },
+      "penalty": 0,
+      "relevance": 34.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/Ixway-Labs/ixway"
+        }
+      ],
+      "added": "2026-12-31T13:21:40+01:00"
+    },
+    {
+      "id": "stop-artex-ttps",
+      "short_name": "Stop ARTEX TTPs",
+      "title": "A page on stopartex.com lays out ARTEX attack techniques and how to stop them",
+      "org": "Independent research",
+      "date": "2026-12-31",
+      "date_label": "Dec 31",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Security",
+        "Defense guide"
+      ],
+      "entities": [
+        "ARTEX"
+      ],
+      "summary": "A web page covers the tactics of ARTEX attacks and ways to stop them.",
+      "why": "Attacks run with AI agents such as ARTEX are a threat to account for when securing internet-facing systems.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 55,
+        "applicability": 65,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 34.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://stopartex.com/ttps"
+        }
+      ],
+      "added": "2026-12-31T13:21:40+01:00"
+    },
+    {
       "id": "opendesign-mcp",
       "short_name": "OpenDesign-MCP",
       "title": "OpenDesign-MCP indexes 200k UI components so Claude can reuse them",
@@ -688,6 +915,50 @@
           "url": "https://github.com/mishafyi/OpenDesign-MCP"
         }
       ]
+    },
+    {
+      "id": "claude-sift-tracker-claim",
+      "short_name": "Claude Sift tracker claim",
+      "title": "Researcher says Claude ran a Sift Science fraud tracker that sent private chat titles",
+      "org": "Anthropic",
+      "date": "2026-12-31",
+      "date_label": "Dec 31",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Privacy",
+        "Researcher's claim",
+        "Third-party tracking"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Sift Science",
+        "David Bellamy"
+      ],
+      "summary": "David Bellamy reports finding a third-party Sift Science fraud tracker served under an Anthropic domain without his knowledge. He says his Mac's local cache shows hundreds of background requests, and that plaintext titles of private chats were sent.",
+      "why": "If confirmed, chat titles reaching a third party would matter for data protection reviews of any system or team that relies on Claude.",
+      "scores": {
+        "coverage": 0,
+        "traction": 84,
+        "fit": 60,
+        "applicability": 30,
+        "impact": 48
+      },
+      "penalty": 10,
+      "relevance": 33.5,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "@davidrbellamy · via Techmeme",
+          "url": "https://x.com/davidrbellamy/status/2138458339247833340"
+        },
+        {
+          "name": "Hacker News · front page",
+          "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+        }
+      ],
+      "added": "2026-12-31T13:21:40+01:00"
     },
     {
       "id": "lossslice",
@@ -797,6 +1068,43 @@
           "url": "https://huggingface.co/papers/2612.43752"
         }
       ]
+    },
+    {
+      "id": "intersection",
+      "short_name": "Intersection",
+      "title": "Intersection is a self-hosted LLM gateway with keys, limits, usage tracking and SSO",
+      "org": "CoolThingsInc",
+      "date": "2026-12-30",
+      "date_label": "Dec 30",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Self-hosted",
+        "Early project"
+      ],
+      "entities": [
+        "CoolThingsInc",
+        "Intersection"
+      ],
+      "summary": "A GitHub project offering a self-hosted gateway for LLMs that covers keys, limits, usage and single sign-on.",
+      "why": "It is a candidate building block for access control and usage tracking in front of model APIs, though still very early.",
+      "scores": {
+        "coverage": 0,
+        "traction": 50,
+        "fit": 45,
+        "applicability": 65,
+        "impact": 10
+      },
+      "penalty": 0,
+      "relevance": 32.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/CoolThingsInc/intersection"
+        }
+      ],
+      "added": "2026-12-31T13:21:40+01:00"
     },
     {
       "id": "request-your-claude-data",
@@ -1080,11 +1388,15 @@
       },
       "penalty": 0,
       "relevance": 30.2,
-      "cluster_size": 1,
+      "cluster_size": 2,
       "sources": [
         {
           "name": "Hacker News · Show HN",
           "url": "https://news.ycombinator.com/item?id=51123482"
+        },
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/rpgeeganage/useless_os"
         }
       ]
     },

@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T06:57:33Z",
+  "generated_at": "2026-12-31T12:21:40Z",
   "entities": [
     {
       "name": "Claude",
-      "count": 38,
+      "count": 39,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-31",
       "family": "Claude"
     },
     {
       "name": "Anthropic",
-      "count": 32,
+      "count": 33,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-31",
       "family": null
@@ -129,6 +129,13 @@
       "family": null
     },
     {
+      "name": "ARTEX",
+      "count": 5,
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-31",
+      "family": null
+    },
+    {
       "name": "Claude Desktop",
       "count": 5,
       "first_seen": "2026-12-28",
@@ -157,17 +164,24 @@
       "family": null
     },
     {
+      "name": "Qwen",
+      "count": 5,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-31",
+      "family": null
+    },
+    {
+      "name": "Alibaba",
+      "count": 4,
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-31",
+      "family": null
+    },
+    {
       "name": "Apple",
       "count": 4,
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-27",
-      "family": null
-    },
-    {
-      "name": "ARTEX",
-      "count": 4,
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-30",
       "family": null
     },
     {
@@ -213,24 +227,10 @@
       "family": null
     },
     {
-      "name": "Qwen",
-      "count": 4,
-      "first_seen": "2026-12-26",
-      "last_seen": "2026-12-31",
-      "family": null
-    },
-    {
       "name": "Agent-Venus",
       "count": 3,
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-30",
-      "family": null
-    },
-    {
-      "name": "Alibaba",
-      "count": 3,
-      "first_seen": "2026-12-27",
-      "last_seen": "2026-12-31",
       "family": null
     },
     {
@@ -1130,6 +1130,13 @@
       "family": null
     },
     {
+      "name": "CLIP",
+      "count": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "family": null
+    },
+    {
       "name": "Clothes Swap",
       "count": 1,
       "first_seen": "2026-12-27",
@@ -1197,6 +1204,13 @@
       "count": 1,
       "first_seen": "2026-12-25",
       "last_seen": "2026-12-25",
+      "family": null
+    },
+    {
+      "name": "CoolThingsInc",
+      "count": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
       "family": null
     },
     {
@@ -1288,6 +1302,13 @@
       "count": 1,
       "first_seen": "2026-12-27",
       "last_seen": "2026-12-27",
+      "family": null
+    },
+    {
+      "name": "David Bellamy",
+      "count": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
       "family": null
     },
     {
@@ -1418,6 +1439,13 @@
     },
     {
       "name": "Ed25519",
+      "count": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "family": null
+    },
+    {
+      "name": "Elixir",
       "count": 1,
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31",
@@ -1921,6 +1949,13 @@
       "family": null
     },
     {
+      "name": "Intersection",
+      "count": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "family": null
+    },
+    {
       "name": "iris-360",
       "count": 1,
       "first_seen": "2026-12-27",
@@ -1932,6 +1967,13 @@
       "count": 1,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-22",
+      "family": null
+    },
+    {
+      "name": "Ixway",
+      "count": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
       "family": null
     },
     {
@@ -2219,6 +2261,13 @@
       "count": 1,
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-26",
+      "family": null
+    },
+    {
+      "name": "MAGI harness",
+      "count": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
       "family": null
     },
     {
@@ -2873,6 +2922,13 @@
       "family": null
     },
     {
+      "name": "Picgrep",
+      "count": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "family": null
+    },
+    {
       "name": "Pirate Context Protocol",
       "count": 1,
       "first_seen": "2026-12-24",
@@ -2993,6 +3049,13 @@
     },
     {
       "name": "Qwen Audio 4",
+      "count": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "family": null
+    },
+    {
+      "name": "Qwen-Audio-4",
       "count": 1,
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31",
@@ -3259,6 +3322,13 @@
     },
     {
       "name": "Shrooms.md",
+      "count": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "family": null
+    },
+    {
+      "name": "Sift Science",
       "count": 1,
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31",
@@ -3692,6 +3762,13 @@
       "family": null
     },
     {
+      "name": "warp-stt",
+      "count": 1,
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "family": null
+    },
+    {
       "name": "WavAgentBench",
       "count": 1,
       "first_seen": "2026-12-30",
@@ -3867,7 +3944,7 @@
         "Claude Code",
         "Claude Conjectures"
       ],
-      "count": 45
+      "count": 46
     },
     {
       "name": "GPT",
