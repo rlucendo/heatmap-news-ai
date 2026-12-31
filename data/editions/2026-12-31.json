@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "edition_id": "2026-12-31",
-  "published_at": "2026-12-31T13:21:40+01:00",
+  "published_at": "2026-12-31T20:26:36+01:00",
   "window": {
     "from": "2026-12-30",
     "to": "2026-12-31"
@@ -39,15 +39,15 @@
       "summary": "The NSA and CISA call for urgent mitigation, with DSA, deprecated Diffie-Hellman groups and pairing-based cryptography seen as most exposed. Reports also name P-256-based algorithms and Ed25519, and urge a faster move to post-quantum standards.",
       "why": "Systems being designed or run now may need a cryptographic inventory and an earlier migration to post-quantum algorithms.",
       "scores": {
-        "coverage": 80,
+        "coverage": 100,
         "traction": 30,
         "fit": 89,
         "applicability": 72,
         "impact": 94
       },
       "penalty": 0,
-      "relevance": 73.2,
-      "cluster_size": 4,
+      "relevance": 78.2,
+      "cluster_size": 5,
       "sources": [
         {
           "name": "Reuters · via Techmeme",
@@ -64,8 +64,140 @@
         {
           "name": "The Decoder",
           "url": "https://the-decoder.com/washingtons-latest-encryption-warning-names-the-algorithms-companies-should-replace-first/"
+        },
+        {
+          "name": "Hacker News · front page",
+          "url": "https://csrc.nist.gov/projects/crypto-transitions"
         }
       ]
+    },
+    {
+      "id": "chatgpt-mac-app-code-upload",
+      "short_name": "ChatGPT Mac app code upload",
+      "title": "OpenAI's Mac app sent local code changes despite opt-outs; OpenAI cites a bug and disables feature",
+      "org": "OpenAI",
+      "date": "2026-12-31",
+      "date_label": "Dec 31",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Privacy",
+        "Coding agents",
+        "macOS"
+      ],
+      "entities": [
+        "OpenAI",
+        "GPT",
+        "Codex",
+        "Mooth"
+      ],
+      "summary": "Security company Mooth reports that ChatGPT's Mac app sent uncommitted code and untracked Git files to OpenAI with training and analytics off. OpenAI says a bug dating from June made the Codex app send local code changes even with analytics off, and it has disabled the related feature.",
+      "why": "Coding assistants with access to repositories can send proprietary code off the machine despite privacy settings, so their traffic needs checking.",
+      "scores": {
+        "coverage": 0,
+        "traction": 98,
+        "fit": 84,
+        "applicability": 62,
+        "impact": 65
+      },
+      "penalty": 0,
+      "relevance": 59.7,
+      "cluster_size": 3,
+      "sources": [
+        {
+          "name": "Mooth · via Techmeme",
+          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+        },
+        {
+          "name": "@thsottiaux · via Techmeme",
+          "url": "https://x.com/thsottiaux/status/2138705110570336332"
+        }
+      ],
+      "added": "2026-12-31T20:26:36+01:00"
+    },
+    {
+      "id": "claude-sift-tracker-claim",
+      "short_name": "Claude Sift tracker claim",
+      "title": "Researcher says Claude ran a Sift Science fraud tracker that sent private chat titles",
+      "org": "Anthropic",
+      "date": "2026-12-31",
+      "date_label": "Dec 31",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Privacy",
+        "Researcher's claim",
+        "Third-party tracking"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Sift Science",
+        "David Bellamy"
+      ],
+      "summary": "David Bellamy reports finding a third-party Sift Science fraud tracker served under an Anthropic domain without his knowledge. He says his Mac's local cache shows hundreds of background requests, and that plaintext titles of private chats were sent.",
+      "why": "If confirmed, chat titles reaching a third party would matter for data protection reviews of any system or team that relies on Claude.",
+      "scores": {
+        "coverage": 40,
+        "traction": 84,
+        "fit": 60,
+        "applicability": 30,
+        "impact": 48
+      },
+      "penalty": 10,
+      "relevance": 43.5,
+      "cluster_size": 3,
+      "sources": [
+        {
+          "name": "@davidrbellamy · via Techmeme",
+          "url": "https://x.com/davidrbellamy/status/2138458339247833340"
+        },
+        {
+          "name": "Hacker News · front page",
+          "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+        },
+        {
+          "name": "Hacker News · front page",
+          "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers"
+        }
+      ],
+      "added": "2026-12-31T13:21:40+01:00"
+    },
+    {
+      "id": "performance-prompts",
+      "short_name": "Performance Prompts",
+      "title": "Brendan Gregg publishes a post titled “Performance Prompts”",
+      "org": "Independent research",
+      "date": "2026-12-31",
+      "date_label": "Dec 31",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Prompting",
+        "Performance"
+      ],
+      "entities": [
+        "Brendan Gregg"
+      ],
+      "summary": "Performance engineer Brendan Gregg has published a post on prompts related to performance.",
+      "why": "Prompting methods from a known performance engineer may help when using AI to diagnose system speed problems.",
+      "scores": {
+        "coverage": 0,
+        "traction": 66,
+        "fit": 60,
+        "applicability": 68,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 42.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html"
+        }
+      ],
+      "added": "2026-12-31T20:26:36+01:00"
     },
     {
       "id": "picgrep",
@@ -915,50 +1047,6 @@
           "url": "https://github.com/mishafyi/OpenDesign-MCP"
         }
       ]
-    },
-    {
-      "id": "claude-sift-tracker-claim",
-      "short_name": "Claude Sift tracker claim",
-      "title": "Researcher says Claude ran a Sift Science fraud tracker that sent private chat titles",
-      "org": "Anthropic",
-      "date": "2026-12-31",
-      "date_label": "Dec 31",
-      "type": "news",
-      "horizon": "H1",
-      "tags": [
-        "Privacy",
-        "Researcher's claim",
-        "Third-party tracking"
-      ],
-      "entities": [
-        "Anthropic",
-        "Claude",
-        "Sift Science",
-        "David Bellamy"
-      ],
-      "summary": "David Bellamy reports finding a third-party Sift Science fraud tracker served under an Anthropic domain without his knowledge. He says his Mac's local cache shows hundreds of background requests, and that plaintext titles of private chats were sent.",
-      "why": "If confirmed, chat titles reaching a third party would matter for data protection reviews of any system or team that relies on Claude.",
-      "scores": {
-        "coverage": 0,
-        "traction": 84,
-        "fit": 60,
-        "applicability": 30,
-        "impact": 48
-      },
-      "penalty": 10,
-      "relevance": 33.5,
-      "cluster_size": 2,
-      "sources": [
-        {
-          "name": "@davidrbellamy · via Techmeme",
-          "url": "https://x.com/davidrbellamy/status/2138458339247833340"
-        },
-        {
-          "name": "Hacker News · front page",
-          "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
-        }
-      ],
-      "added": "2026-12-31T13:21:40+01:00"
     },
     {
       "id": "lossslice",

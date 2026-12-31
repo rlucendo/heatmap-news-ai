@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T12:21:40Z",
+  "generated_at": "2026-12-31T19:26:36Z",
   "items": [
     {
       "edition_id": "2026-12-31",
@@ -24,8 +24,73 @@
         "Post-quantum",
         "US guidance"
       ],
-      "relevance": 73.2,
+      "relevance": 78.2,
       "summary": "The NSA and CISA call for urgent mitigation, with DSA, deprecated Diffie-Hellman groups and pairing-based cryptography seen as most exposed. Reports also name…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "chatgpt-mac-app-code-upload",
+      "date": "2026-12-31",
+      "short_name": "ChatGPT Mac app code upload",
+      "title": "OpenAI's Mac app sent local code changes despite opt-outs; OpenAI cites a bug and disables feature",
+      "org": "OpenAI",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "OpenAI",
+        "GPT",
+        "Codex",
+        "Mooth"
+      ],
+      "tags": [
+        "Privacy",
+        "Coding agents",
+        "macOS"
+      ],
+      "relevance": 59.7,
+      "summary": "Security company Mooth reports that ChatGPT's Mac app sent uncommitted code and untracked Git files to OpenAI with training and analytics off. OpenAI says a…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "claude-sift-tracker-claim",
+      "date": "2026-12-31",
+      "short_name": "Claude Sift tracker claim",
+      "title": "Researcher says Claude ran a Sift Science fraud tracker that sent private chat titles",
+      "org": "Anthropic",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Sift Science",
+        "David Bellamy"
+      ],
+      "tags": [
+        "Privacy",
+        "Researcher's claim",
+        "Third-party tracking"
+      ],
+      "relevance": 43.5,
+      "summary": "David Bellamy reports finding a third-party Sift Science fraud tracker served under an Anthropic domain without his knowledge. He says his Mac's local cache…"
+    },
+    {
+      "edition_id": "2026-12-31",
+      "id": "performance-prompts",
+      "date": "2026-12-31",
+      "short_name": "Performance Prompts",
+      "title": "Brendan Gregg publishes a post titled “Performance Prompts”",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "Brendan Gregg"
+      ],
+      "tags": [
+        "Prompting",
+        "Performance"
+      ],
+      "relevance": 42.9,
+      "summary": "Performance engineer Brendan Gregg has published a post on prompts related to performance."
     },
     {
       "edition_id": "2026-12-31",
@@ -499,29 +564,6 @@
       ],
       "relevance": 33.6,
       "summary": "A project shown on Hacker News indexes 200,000 UI components with the aim of stopping Claude from building its own."
-    },
-    {
-      "edition_id": "2026-12-31",
-      "id": "claude-sift-tracker-claim",
-      "date": "2026-12-31",
-      "short_name": "Claude Sift tracker claim",
-      "title": "Researcher says Claude ran a Sift Science fraud tracker that sent private chat titles",
-      "org": "Anthropic",
-      "type": "news",
-      "horizon": "H1",
-      "entities": [
-        "Anthropic",
-        "Claude",
-        "Sift Science",
-        "David Bellamy"
-      ],
-      "tags": [
-        "Privacy",
-        "Researcher's claim",
-        "Third-party tracking"
-      ],
-      "relevance": 33.5,
-      "summary": "David Bellamy reports finding a third-party Sift Science fraud tracker served under an Anthropic domain without his knowledge. He says his Mac's local cache…"
     },
     {
       "edition_id": "2026-12-31",
