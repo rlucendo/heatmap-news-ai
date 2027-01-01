@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "edition_id": "2027-01-01",
-  "published_at": "2027-01-01T13:18:22+01:00",
+  "published_at": "2027-01-01T20:21:50+01:00",
   "window": {
     "from": "2026-12-31",
     "to": "2027-01-01"
@@ -45,7 +45,7 @@
       },
       "penalty": 0,
       "relevance": 88.8,
-      "cluster_size": 7,
+      "cluster_size": 8,
       "sources": [
         {
           "name": "SpaceX Super Intelligence · via Techmeme",
@@ -70,6 +70,10 @@
         {
           "name": "SiliconANGLE · AI",
           "url": "https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/"
         }
       ]
     },
@@ -192,6 +196,46 @@
           "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
         }
       ]
+    },
+    {
+      "id": "river-1",
+      "follow_up_of": "river-1-base",
+      "short_name": "River-1",
+      "title": "River AI says four people built River-1 in weeks on under $8 million of hardware",
+      "org": "River AI",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Open weights",
+        "Vendor's figures",
+        "Training efficiency"
+      ],
+      "entities": [
+        "River AI",
+        "River-1",
+        "Igor Babuschkin"
+      ],
+      "summary": "River AI says its 2.66-trillion-parameter River-1 beat every open model it tested, and that four people built it in a few weeks with under $8 million in hardware. CEO Igor Babuschkin, an xAI co-founder, sees faster, cheaper training as key to competing with closed-model labs.",
+      "why": "If the efficiency claims hold, very large open-weight models could be trained by much smaller teams and budgets.",
+      "scores": {
+        "coverage": 0,
+        "traction": 97,
+        "fit": 62,
+        "applicability": 55,
+        "impact": 76
+      },
+      "penalty": 10,
+      "relevance": 44.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/"
+        }
+      ],
+      "added": "2027-01-01T20:21:50+01:00"
     },
     {
       "id": "opus-5-5-license-checks",
@@ -344,6 +388,42 @@
       "added": "2027-01-01T13:18:22+01:00"
     },
     {
+      "id": "trellis-3",
+      "short_name": "TRELLIS.3",
+      "title": "Microsoft publishes a project page for TRELLIS.3",
+      "org": "Microsoft",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "model",
+      "horizon": "H2",
+      "tags": [
+        "3D generation"
+      ],
+      "entities": [
+        "Microsoft",
+        "TRELLIS.3"
+      ],
+      "summary": "Microsoft has put up a project page for TRELLIS.3, a new version in its TRELLIS line of 3D generation work.",
+      "why": "A new TRELLIS version is worth checking for pipelines that need generated 3D assets.",
+      "scores": {
+        "coverage": 0,
+        "traction": 74,
+        "fit": 48,
+        "applicability": 45,
+        "impact": 52
+      },
+      "penalty": 0,
+      "relevance": 41.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://microsoft.github.io/TRELLIS.3/"
+        }
+      ],
+      "added": "2027-01-01T20:21:50+01:00"
+    },
+    {
       "id": "baton",
       "short_name": "Baton",
       "title": "Baton is a local-first workbench for running and reviewing AI coding agents",
@@ -416,6 +496,45 @@
           "url": "https://github.com/pgmesa/raxis"
         }
       ]
+    },
+    {
+      "id": "anthropic-sift-data-sharing",
+      "follow_up_of": "claude-sift-tracker-claim",
+      "short_name": "Anthropic Sift data sharing",
+      "title": "Anthropic says data mistakenly sent to Sift also included mobile location in some cases",
+      "org": "Anthropic",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Privacy",
+        "Third-party vendor"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Sift"
+      ],
+      "summary": "Anthropic says it unintentionally sent Claude chat, project and artifact titles to Sift, its fraud and fake-account detection vendor, from June 2024 to December 2026. In some cases mobile location data was shared too.",
+      "why": "It widens the known exposure and is a reason to review what data model vendors pass to third parties.",
+      "scores": {
+        "coverage": 0,
+        "traction": 53,
+        "fit": 60,
+        "applicability": 40,
+        "impact": 50
+      },
+      "penalty": 0,
+      "relevance": 39.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Claude Support · via Techmeme",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+        }
+      ],
+      "added": "2027-01-01T20:21:50+01:00"
     },
     {
       "id": "deepseek-pojia",
@@ -1415,6 +1534,15 @@
         {
           "name": "Hacker News · front page",
           "url": "https://github.com/openai/codex/issues/71902"
+        }
+      ]
+    },
+    {
+      "id": "everyone-builds-no-one-uses",
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/"
         }
       ]
     }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T12:18:22Z",
+  "generated_at": "2027-01-01T19:21:50Z",
   "items": [
     {
       "edition_id": "2027-01-01",
@@ -92,6 +92,28 @@
     },
     {
       "edition_id": "2027-01-01",
+      "id": "river-1",
+      "date": "2027-01-01",
+      "short_name": "River-1",
+      "title": "River AI says four people built River-1 in weeks on under $8 million of hardware",
+      "org": "River AI",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "River AI",
+        "River-1",
+        "Igor Babuschkin"
+      ],
+      "tags": [
+        "Open weights",
+        "Vendor's figures",
+        "Training efficiency"
+      ],
+      "relevance": 44.6,
+      "summary": "River AI says its 2.66-trillion-parameter River-1 beat every open model it tested, and that four people built it in a few weeks with under $8 million in…"
+    },
+    {
+      "edition_id": "2027-01-01",
       "id": "opus-5-5-license-checks",
       "date": "2026-12-31",
       "short_name": "Opus 5.5 license checks",
@@ -174,6 +196,25 @@
     },
     {
       "edition_id": "2027-01-01",
+      "id": "trellis-3",
+      "date": "2027-01-01",
+      "short_name": "TRELLIS.3",
+      "title": "Microsoft publishes a project page for TRELLIS.3",
+      "org": "Microsoft",
+      "type": "model",
+      "horizon": "H2",
+      "entities": [
+        "Microsoft",
+        "TRELLIS.3"
+      ],
+      "tags": [
+        "3D generation"
+      ],
+      "relevance": 41.4,
+      "summary": "Microsoft has put up a project page for TRELLIS.3, a new version in its TRELLIS line of 3D generation work."
+    },
+    {
+      "edition_id": "2027-01-01",
       "id": "baton",
       "date": "2026-12-30",
       "short_name": "Baton",
@@ -213,6 +254,27 @@
       ],
       "relevance": 39.3,
       "summary": "A developer reimplemented the core of PyTorch to understand what happens in tensor operations and why it is fast."
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "anthropic-sift-data-sharing",
+      "date": "2027-01-01",
+      "short_name": "Anthropic Sift data sharing",
+      "title": "Anthropic says data mistakenly sent to Sift also included mobile location in some cases",
+      "org": "Anthropic",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Sift"
+      ],
+      "tags": [
+        "Privacy",
+        "Third-party vendor"
+      ],
+      "relevance": 39.1,
+      "summary": "Anthropic says it unintentionally sent Claude chat, project and artifact titles to Sift, its fraud and fake-account detection vendor, from June 2024 to…"
     },
     {
       "edition_id": "2027-01-01",

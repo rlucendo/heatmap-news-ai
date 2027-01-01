@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T12:18:22Z",
+  "generated_at": "2027-01-01T19:21:50Z",
   "entities": [
     {
       "name": "Claude",
-      "count": 45,
+      "count": 46,
       "first_seen": "2026-12-21",
       "last_seen": "2027-01-01",
       "family": "Claude"
     },
     {
       "name": "Anthropic",
-      "count": 39,
+      "count": 40,
       "first_seen": "2026-12-21",
       "last_seen": "2027-01-01",
       "family": null
@@ -185,6 +185,13 @@
       "family": null
     },
     {
+      "name": "Microsoft",
+      "count": 5,
+      "first_seen": "2026-12-23",
+      "last_seen": "2027-01-01",
+      "family": null
+    },
+    {
       "name": "Alibaba",
       "count": 4,
       "first_seen": "2026-12-27",
@@ -217,13 +224,6 @@
       "count": 4,
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-30",
-      "family": null
-    },
-    {
-      "name": "Microsoft",
-      "count": 4,
-      "first_seen": "2026-12-23",
-      "last_seen": "2026-12-24",
       "family": null
     },
     {
@@ -584,6 +584,13 @@
       "family": null
     },
     {
+      "name": "River AI",
+      "count": 2,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "family": null
+    },
+    {
       "name": "River-1-Base",
       "count": 2,
       "first_seen": "2027-01-01",
@@ -608,6 +615,13 @@
       "name": "Science",
       "count": 2,
       "first_seen": "2026-12-26",
+      "last_seen": "2027-01-01",
+      "family": null
+    },
+    {
+      "name": "Sift",
+      "count": 2,
+      "first_seen": "2027-01-01",
       "last_seen": "2027-01-01",
       "family": null
     },
@@ -2054,6 +2068,13 @@
       "family": null
     },
     {
+      "name": "Igor Babuschkin",
+      "count": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
+      "family": null
+    },
+    {
       "name": "Image 2.6",
       "count": 1,
       "first_seen": "2026-12-30",
@@ -3433,7 +3454,7 @@
       "family": null
     },
     {
-      "name": "River AI",
+      "name": "River-1",
       "count": 1,
       "first_seen": "2027-01-01",
       "last_seen": "2027-01-01",
@@ -3591,13 +3612,6 @@
       "count": 1,
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31",
-      "family": null
-    },
-    {
-      "name": "Sift",
-      "count": 1,
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
       "family": null
     },
     {
@@ -3906,6 +3920,13 @@
       "count": 1,
       "first_seen": "2026-12-30",
       "last_seen": "2026-12-30",
+      "family": null
+    },
+    {
+      "name": "TRELLIS.3",
+      "count": 1,
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01",
       "family": null
     },
     {
@@ -4252,7 +4273,7 @@
         "Claude Code",
         "Claude Conjectures"
       ],
-      "count": 53
+      "count": 54
     },
     {
       "name": "GPT",
