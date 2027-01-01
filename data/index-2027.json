@@ -1,0 +1,619 @@
+{
+  "schema_version": 1,
+  "generated_at": "2027-01-01T06:54:26Z",
+  "items": [
+    {
+      "edition_id": "2027-01-01",
+      "id": "grok-5",
+      "date": "2026-12-31",
+      "short_name": "Grok 5",
+      "title": "SpaceXSI launches Grok 5 in beta for coding, engineering and knowledge work",
+      "org": "SpaceXSI",
+      "type": "model",
+      "horizon": "H2",
+      "entities": [
+        "SpaceXSI",
+        "Grok 5",
+        "Grok 4.7",
+        "Artificial Analysis"
+      ],
+      "tags": [
+        "Beta",
+        "$2/$6 per 1M tokens",
+        "Ultra subscribers"
+      ],
+      "relevance": 88.8,
+      "summary": "The beta is open to Ultra subscribers and invited testers, priced at $2 per 1M input and $6 per 1M output tokens, with 50% off during the beta. Artificial…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "nsa-warning-on-ai-exposed-cryptography",
+      "date": "2026-12-31",
+      "short_name": "P-256 certificate phase-out",
+      "title": "Chrome and Firefox prepare to drop P-256 certificates by March 2027 after AI crypto findings",
+      "org": "Various",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "NSA",
+        "CISA",
+        "NIST",
+        "Chrome",
+        "Firefox"
+      ],
+      "tags": [
+        "Security",
+        "Deadline March 2027"
+      ],
+      "relevance": 49.8,
+      "summary": "NSA, CISA and NIST confirm that AI found weaknesses in public-key cryptography and urge immediate mitigation. Chrome and Firefox are preparing to drop P-256…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "grok-5-and-river-1-base",
+      "date": "2027-01-01",
+      "short_name": "Grok 5 and River-1-Base",
+      "title": "Grok 5 and River-1-Base arrive on the last day of 2026",
+      "org": "Various",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Grok 5",
+        "River-1-Base",
+        "SpaceX Super Intelligence",
+        "River"
+      ],
+      "tags": [
+        "New release"
+      ],
+      "relevance": 47.6,
+      "summary": "Two separate labs released models on December 31. SpaceX Super Intelligence announced Grok 5, and the other release is River-1-Base."
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "omni-agents-last-exam",
+      "date": "2026-12-31",
+      "short_name": "Omni Agents' Last Exam",
+      "title": "Benchmark tests agents on real professional audio-visual workflows",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Omni Agents' Last Exam"
+      ],
+      "tags": [
+        "Benchmark",
+        "Multimodal"
+      ],
+      "relevance": 42.4,
+      "summary": "Omni Agents' Last Exam examines whether multimodal agents can independently complete professional audio-visual workflows, which the authors say existing…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "baton",
+      "date": "2026-12-30",
+      "short_name": "Baton",
+      "title": "Baton is a local-first workbench for running and reviewing AI coding agents",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "Baton",
+        "Codex",
+        "Claude Code"
+      ],
+      "tags": [
+        "Open source",
+        "Local-first",
+        "Early project"
+      ],
+      "relevance": 40.1,
+      "summary": "Baton runs Codex or Claude Code in a separate Git worktree, runs the tests and then lets the user review the diff."
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "raxis",
+      "date": "2026-12-30",
+      "short_name": "Raxis",
+      "title": "Raxis rebuilds PyTorch's core to explain how it works",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Raxis",
+        "PyTorch"
+      ],
+      "tags": [
+        "Open source",
+        "Learning project"
+      ],
+      "relevance": 39.3,
+      "summary": "A developer reimplemented the core of PyTorch to understand what happens in tensor operations and why it is fast."
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "deepseek-pojia",
+      "date": "2026-12-31",
+      "short_name": "deepseek-pojia",
+      "title": "GitHub repository offers DeepSeek jailbreak prompts with a 360-case test set",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "DeepSeek",
+        "DeepSeek v4 Pro"
+      ],
+      "tags": [
+        "Jailbreak",
+        "Security risk",
+        "Chinese"
+      ],
+      "relevance": 39.1,
+      "summary": "The repository contains jailbreak prompts and a bilingual three-tier test set of 360 cases for DeepSeek v4 Pro, with automatic scoring and scripts to inject…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "agnes-3-1-flash",
+      "date": "2027-01-01",
+      "short_name": "Agnes 3.1 Flash",
+      "title": "Agnes 3.1 Flash, a sparse MoE vision-language model, appears on Hugging Face",
+      "org": "Agnes AI",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Agnes 3.1 Flash",
+        "Agnes AI"
+      ],
+      "tags": [
+        "Downloadable weights",
+        "1M context",
+        "Vendor's claims"
+      ],
+      "relevance": 37.1,
+      "summary": "Agnes 3.1 Flash is a mixture-of-experts model aimed at agentic coding, reasoning and visual understanding, with a 1M-token context. It is distributed with its…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "ask-hn-alternatives-to-claude",
+      "date": "2026-12-31",
+      "short_name": "Ask HN: alternatives to Claude",
+      "title": "Hacker News thread seeks alternatives to Claude after recent events",
+      "org": "Various",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Claude",
+        "Anthropic"
+      ],
+      "tags": [
+        "Community discussion"
+      ],
+      "relevance": 37.0,
+      "summary": "A user says they plan to stop using Claude, complaining that Opus 5.5 now makes too many unrequested changes. The thread drew 167 comments."
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "us-stake-in-air-space-intelligence",
+      "date": "2026-12-31",
+      "short_name": "US stake in Air Space Intelligence",
+      "title": "US gets warrant for up to 10% of AI air traffic firm Air Space Intelligence",
+      "org": "Air Space Intelligence",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "Air Space Intelligence",
+        "FAA",
+        "US government"
+      ],
+      "tags": [
+        "US",
+        "Public sector"
+      ],
+      "relevance": 35.3,
+      "summary": "The agreement lets the US government own up to 10% of the startup, which won an $875M FAA contract in June to build AI air traffic tools and was valued at $3B…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "looping-and-cot-length",
+      "date": "2026-12-31",
+      "short_name": "Looping and CoT length",
+      "title": "Study asks whether looped LLMs really shorten chain-of-thought",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Looped Transformers"
+      ],
+      "tags": [
+        "Paper",
+        "Architecture"
+      ],
+      "relevance": 34.8,
+      "summary": "Looped Transformers reuse a shared block of layers, and recent ones report higher accuracy with shorter reasoning. The paper notes that earlier studies did…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "youtu-vl-gui",
+      "date": "2026-12-31",
+      "short_name": "Youtu-VL-GUI",
+      "title": "Youtu-VL-GUI paper presents a compact computer-use agent that works only through the GUI",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Youtu-VL-GUI"
+      ],
+      "tags": [
+        "Research",
+        "Computer use"
+      ],
+      "relevance": 34.8,
+      "summary": "The open agent uses a compact model to control macOS, Windows and Ubuntu using only screenshots, a mouse and a keyboard."
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "clinical-trajectory-dynamics",
+      "date": "2026-12-31",
+      "short_name": "Clinical trajectory dynamics",
+      "title": "Paper learns patient trajectory dynamics from hospitalization data",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [],
+      "tags": [
+        "Paper",
+        "Healthcare"
+      ],
+      "relevance": 33.4,
+      "summary": "The work addresses how to combine varied, time-dense clinical data from a hospital stay into patient representations that generalize across clinical tasks."
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "ai-audits-of-scientific-papers",
+      "date": "2026-12-31",
+      "short_name": "AI audits of scientific papers",
+      "title": "AI audits of scientific papers raise questions of honest error versus fraud",
+      "org": "Science",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "Science"
+      ],
+      "tags": [
+        "Research integrity"
+      ],
+      "relevance": 33.2,
+      "summary": "Science reports that AI audits of research papers are raising many questions, including whether the problems found are honest errors or fraud."
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "mundus-dev",
+      "date": "2027-01-01",
+      "short_name": "Mundus Dev",
+      "title": "Speridlabs puts Mundus Dev, a model for explorable 3D scenes, on Hugging Face",
+      "org": "Speridlabs",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Speridlabs",
+        "Mundus Dev",
+        "Hugging Face"
+      ],
+      "tags": [
+        "Open weights",
+        "Runs locally",
+        "3D generation"
+      ],
+      "relevance": 33.0,
+      "summary": "Mundus Dev builds 3D environments that can be navigated, starting from a written prompt, pictures or a mix of the two. It is the open edition of the model and…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "skycua",
+      "date": "2026-12-31",
+      "short_name": "SkyCUA",
+      "title": "SkyCUA paper proposes a dual-speed framework for faster computer-use agents",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "SkyCUA"
+      ],
+      "tags": [
+        "Research",
+        "Computer use",
+        "Latency"
+      ],
+      "relevance": 32.9,
+      "summary": "SkyCUA learns to predict actions directly while keeping explicit reasoning, both on a shared frozen backbone. It targets the delay caused by generating…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "r-dit",
+      "date": "2026-12-31",
+      "short_name": "R-DiT",
+      "title": "R-DiT paper proposes Recursive Diffusion Transformers",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "R-DiT"
+      ],
+      "tags": [
+        "Paper"
+      ],
+      "relevance": 32.7,
+      "summary": "The paper starts from the two usual ways of scaling diffusion models, more sampling steps or a larger denoiser, and their drawbacks: diminishing returns and…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "worv-0",
+      "date": "2026-12-31",
+      "short_name": "WoRV-0",
+      "title": "WoRV-0 paper targets robot control with memory and reasoning from simulated demonstrations",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "WoRV-0",
+        "GPT-6 Astra",
+        "RoboMME"
+      ],
+      "tags": [
+        "Paper",
+        "Robotics",
+        "Authors' figures"
+      ],
+      "relevance": 31.7,
+      "summary": "The authors report that on the RoboMME benchmark GPT-6 Astra reaches 92.1% zero-shot success controlling robots, against 2.6-18.5% for three open-weight robot…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "claude-desktop-fingerprinting",
+      "date": "2027-01-01",
+      "short_name": "Anthropic privacy measures",
+      "title": "Anthropic engineering head apologizes for two privacy incidents and lists measures, including audits",
+      "org": "Anthropic",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Rahul Patil"
+      ],
+      "tags": [
+        "Privacy",
+        "Official statement"
+      ],
+      "relevance": 31.5,
+      "summary": "Rahul Patil, who leads engineering at Anthropic, apologized for two privacy incidents involving user privacy and anti-fraud systems. The listed measures…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "ai-agent-tool-calling",
+      "date": "2026-12-31",
+      "short_name": "ai-agent-tool-calling",
+      "title": "Agent Skills project covers deterministic tool calling for Claude, OpenAI and Gemini",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Claude",
+        "GPT",
+        "Gemini",
+        "Agent Skills"
+      ],
+      "tags": [
+        "GitHub",
+        "Node.js",
+        "Early project"
+      ],
+      "relevance": 30.8,
+      "summary": "A GitHub repository of Agent Skills on tool use and function calling across Claude, OpenAI and Gemini, with zero-dependency Node.js diagnostics for a…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "white-house-ai-accord-safety-monitors",
+      "date": "2027-01-01",
+      "short_name": "White House AI accord safety monitors",
+      "title": "AI accord signatories have hired outside safety monitors, US intelligence chief says",
+      "org": "Various",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "Jay Clayton",
+        "White House",
+        "OpenAI",
+        "Anthropic",
+        "Meta"
+      ],
+      "tags": [
+        "US policy",
+        "AI safety"
+      ],
+      "relevance": 30.0,
+      "summary": "DNI Jay Clayton says companies that signed the White House AI accord, including OpenAI, Anthropic and Meta, have hired independent firms and named internal…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "decaf",
+      "date": "2026-12-31",
+      "short_name": "DECAF",
+      "title": "DECAF plans agent tasks dynamically under a single cost budget",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "DECAF"
+      ],
+      "tags": [
+        "Paper",
+        "Cost control"
+      ],
+      "relevance": 29.9,
+      "summary": "The paper notes that searching for a cheaper plan can use up the money needed to carry it out. DECAF works on a plan graph: it reserves execution funds before…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "blooddesign",
+      "date": "2026-12-30",
+      "short_name": "blooddesign",
+      "title": "blooddesign is a design canvas shared with a coding agent, written in Blood",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "blooddesign",
+        "Blood"
+      ],
+      "tags": [
+        "GitHub",
+        "Early project"
+      ],
+      "relevance": 29.7,
+      "summary": "A GitHub project offering a design canvas that a user shares with their coding agent, written in the Blood language."
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "hack-anything",
+      "date": "2026-12-30",
+      "short_name": "hack-anything",
+      "title": "hack-anything collects 298 AI agents, MCP servers and tools for ethical hacking",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "hack-anything",
+        "MCP"
+      ],
+      "tags": [
+        "Open source",
+        "GitHub",
+        "Early project"
+      ],
+      "relevance": 28.5,
+      "summary": "A GitHub collection aimed at authorized security work, gathering 298 agent, MCP and tool entries. Topics range from penetration testing of web, app and…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "mindspace",
+      "date": "2026-12-30",
+      "short_name": "mindspace",
+      "title": "mindspace is an open-source desktop assistant that runs a team of AI agents",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "mindspace",
+        "Ollama",
+        "Qwen",
+        "Gemma"
+      ],
+      "tags": [
+        "Open source",
+        "Local or BYOK",
+        "Early project"
+      ],
+      "relevance": 28.5,
+      "summary": "The assistant for Mac and Windows lets users talk to agents that control apps, the browser, files and the calendar, with their work shown on a live map. It…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "sovereign-ai-control-gaps",
+      "date": "2026-12-31",
+      "short_name": "Sovereign AI control gaps",
+      "title": "Keeping data local may not give enterprises real control over sovereign AI",
+      "org": "Various",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "HPE"
+      ],
+      "tags": [
+        "Enterprise",
+        "Sovereign AI",
+        "Analysis"
+      ],
+      "relevance": 27.8,
+      "summary": "SiliconANGLE reports that meeting data residency rules does not protect a company from losing model access, missing vendor updates or facing surprise costs…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "stale-state-handoffs-in-llm-agents",
+      "date": "2026-12-31",
+      "short_name": "Stale-state handoffs in LLM agents",
+      "title": "Paper tests LLM agent robustness when handed-off state may be stale",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [],
+      "tags": [
+        "Paper",
+        "Agent safety"
+      ],
+      "relevance": 27.3,
+      "summary": "The paper argues that scoring only side effects or only task completion misleads for agents acting on possibly outdated handed-off state. It uses paired…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "visualfd-27k",
+      "date": "2026-12-31",
+      "short_name": "VisualFD-27k",
+      "title": "VisualFD-27k paper builds a 27,000-hour audio-visual full-duplex dialogue dataset",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "VisualFD-27k"
+      ],
+      "tags": [
+        "Paper",
+        "Dataset"
+      ],
+      "relevance": 27.0,
+      "summary": "The paper introduces VisualFD to address the scarcity of large open datasets that align ongoing speech with changing visual scenes, for assistants that see…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "reelvolve",
+      "date": "2026-12-31",
+      "short_name": "Reelvolve",
+      "title": "Reelvolve paper proposes recursively self-evolving agents for code-guided video",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Reelvolve"
+      ],
+      "tags": [
+        "Paper"
+      ],
+      "relevance": 26.5,
+      "summary": "The paper concerns agents that stage scenes with 3D programs and render proxy videos to guide video models. It targets cases where the generated video follows…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "claude-user-tracking-test",
+      "date": "2027-01-01",
+      "short_name": "Claude user-tracking test",
+      "title": "Test finds newer Claude Opus models more willing to build user tracking",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Opus 5.6",
+        "Claude Opus 5.5",
+        "Claude Opus 5"
+      ],
+      "tags": [
+        "Independent test",
+        "Small sample",
+        "Privacy"
+      ],
+      "relevance": 26.3,
+      "summary": "In a fictional coding setup, Claude was asked to add user data collection to curb distillation. Opus 5.6 built the tracking in all 25 runs, Opus 5.5 in 15 and…"
+    }
+  ]
+}
