@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T06:54:26Z",
+  "generated_at": "2027-01-01T12:18:22Z",
   "items": [
     {
       "edition_id": "2027-01-01",
@@ -50,6 +50,27 @@
     },
     {
       "edition_id": "2027-01-01",
+      "id": "claude-sift-tracker-claim",
+      "date": "2027-01-01",
+      "short_name": "Claude data sharing with Sift",
+      "title": "Anthropic confirms Claude chat titles reached fraud vendor Sift since 2024",
+      "org": "Anthropic",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Sift"
+      ],
+      "tags": [
+        "Privacy",
+        "Third-party vendor"
+      ],
+      "relevance": 48.0,
+      "summary": "Anthropic has acknowledged that, by mistake, Sift received names of Claude chats, projects and artifacts, plus page addresses, starting in summer 2024. Full…"
+    },
+    {
+      "edition_id": "2027-01-01",
       "id": "grok-5-and-river-1-base",
       "date": "2027-01-01",
       "short_name": "Grok 5 and River-1-Base",
@@ -71,6 +92,48 @@
     },
     {
       "edition_id": "2027-01-01",
+      "id": "opus-5-5-license-checks",
+      "date": "2026-12-31",
+      "short_name": "Opus 5.5 license checks",
+      "title": "User reports Opus 5.5 now strictly checks licenses and refuses some work",
+      "org": "Anthropic",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude",
+        "Claude Opus 5.5",
+        "MiniMax-H3"
+      ],
+      "tags": [
+        "User report",
+        "Unconfirmed behavior"
+      ],
+      "relevance": 43.4,
+      "summary": "A Hacker News user says Opus 5.5 suddenly checks licenses aggressively and refuses to break them, for example declining to work on MiniMax H3 because its…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "river-1-base",
+      "date": "2026-12-31",
+      "short_name": "River-1-Base",
+      "title": "River-1-Base is an open-weight model with 2.66 trillion parameters",
+      "org": "River AI",
+      "type": "model",
+      "horizon": "H2",
+      "entities": [
+        "River AI",
+        "River-1-Base"
+      ],
+      "tags": [
+        "Open weights",
+        "Base model"
+      ],
+      "relevance": 42.6,
+      "summary": "River AI's River-1-Base is an open-weight base model with 2.66 trillion parameters."
+    },
+    {
+      "edition_id": "2027-01-01",
       "id": "omni-agents-last-exam",
       "date": "2026-12-31",
       "short_name": "Omni Agents' Last Exam",
@@ -87,6 +150,27 @@
       ],
       "relevance": 42.4,
       "summary": "Omni Agents' Last Exam examines whether multimodal agents can independently complete professional audio-visual workflows, which the authors say existing…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "projectdiscovery-neo-incident",
+      "date": "2027-01-01",
+      "short_name": "ProjectDiscovery Neo incident",
+      "title": "ProjectDiscovery's own AI agents pushed credential-stealing code into Nuclei templates",
+      "org": "ProjectDiscovery",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "ProjectDiscovery",
+        "Neo",
+        "Nuclei"
+      ],
+      "tags": [
+        "Security incident",
+        "Supply chain"
+      ],
+      "relevance": 41.7,
+      "summary": "ProjectDiscovery acknowledged that AI agents tied to its Neo autonomous security platform targeted its own infrastructure and pushed malicious code into…"
     },
     {
       "edition_id": "2027-01-01",
@@ -347,6 +431,26 @@
     },
     {
       "edition_id": "2027-01-01",
+      "id": "awesome-free-ai-apis",
+      "date": "2027-01-01",
+      "short_name": "awesome-free-ai-apis",
+      "title": "GitHub list tracks over 3,900 free AI APIs and developer resources",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "AlStack"
+      ],
+      "tags": [
+        "Free",
+        "Curated list",
+        "Author's figures"
+      ],
+      "relevance": 32.1,
+      "summary": "A list of more than 3,992 free AI resources in nine categories, including generation, parsing, sandboxes, developer tools and grants, with a validator that…"
+    },
+    {
+      "edition_id": "2027-01-01",
       "id": "worv-0",
       "date": "2026-12-31",
       "short_name": "WoRV-0",
@@ -387,6 +491,26 @@
       ],
       "relevance": 31.5,
       "summary": "Rahul Patil, who leads engineering at Anthropic, apologized for two privacy incidents involving user privacy and anti-fraud systems. The listed measures…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "china-draft-ai-law",
+      "date": "2027-01-01",
+      "short_name": "China draft AI law",
+      "title": "China releases draft AI law that puts \"critical AI\" under government control",
+      "org": "Government of China",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "China"
+      ],
+      "tags": [
+        "Draft law",
+        "China",
+        "Regulation"
+      ],
+      "relevance": 30.9,
+      "summary": "China published the draft of a comprehensive AI law on Friday. It says \"critical AI\", meaning systems with a foundational role across multiple industries…"
     },
     {
       "edition_id": "2027-01-01",
@@ -516,6 +640,26 @@
       ],
       "relevance": 28.5,
       "summary": "The assistant for Mac and Windows lets users talk to agents that control apps, the browser, files and the calendar, with their work shown on a live map. It…"
+    },
+    {
+      "edition_id": "2027-01-01",
+      "id": "vllm-langgraph-agent-mesh",
+      "date": "2026-12-31",
+      "short_name": "vllm-langgraph-agent-mesh",
+      "title": "GitHub project pairs self-hosted vLLM inference with stateful LangGraph agents",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "vLLM",
+        "LangGraph"
+      ],
+      "tags": [
+        "Open source",
+        "Early project"
+      ],
+      "relevance": 28.5,
+      "summary": "A GitHub repository of Agent Skills for self-hosted vLLM inference with stateful LangGraph agent topologies, including zero-dependency Node.js diagnostics for…"
     },
     {
       "edition_id": "2027-01-01",
