@@ -1,7 +1,599 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T19:21:50Z",
+  "generated_at": "2027-01-02T06:48:25Z",
   "items": [
+    {
+      "edition_id": "2027-01-02",
+      "id": "ask-hn-avoiding-ai-lock-in",
+      "date": "2027-01-01",
+      "short_name": "Ask HN: avoiding AI lock-in",
+      "title": "Hacker News thread collects ways to avoid lock-in to one AI coding vendor",
+      "org": "Various",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "Anthropic",
+        "Claude"
+      ],
+      "tags": [
+        "Community discussion",
+        "Vendor lock-in"
+      ],
+      "relevance": 44.6,
+      "summary": "A Hacker News post asks which tools people use to avoid AI lock-in, arguing that coding agents are now critical business infrastructure. It cites Anthropic's…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "2026-in-llms",
+      "date": "2027-01-02",
+      "short_name": "2026 in LLMs",
+      "title": "Simon Willison reviews 2026 in LLMs as the year of tools in a loop",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "Simon Willison",
+        "Anthropic"
+      ],
+      "tags": [
+        "Year in review",
+        "Free"
+      ],
+      "relevance": 44.3,
+      "summary": "The year-end review says AI labs found a business model, agents became a useful category of software, and software development was transformed almost beyond…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "webprogrambench",
+      "date": "2027-01-01",
+      "short_name": "webProgramBench",
+      "title": "webProgramBench tests whether coding agents can rebuild live web apps from scratch",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "webProgramBench"
+      ],
+      "tags": [
+        "Benchmark",
+        "Coding agents"
+      ],
+      "relevance": 41.6,
+      "summary": "The benchmark asks coding agents to reconstruct complete applications by interacting with live ones as black boxes. The authors argue that existing software…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "preemptive-prompter",
+      "date": "2027-01-02",
+      "short_name": "Preemptive Prompter",
+      "title": "Preemptive Prompter is a 2.95 MB model that scores when to start answering a draft",
+      "org": "ecogpt",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Preemptive Prompter",
+        "ecogpt"
+      ],
+      "tags": [
+        "On-device",
+        "Hugging Face"
+      ],
+      "relevance": 36.8,
+      "summary": "The 1.1M-parameter model scores a question while it is being typed, so an app can start work early, cancel on edits and show the answer only after Send. It…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "paddock",
+      "date": "2027-01-01",
+      "short_name": "Paddock",
+      "title": "Paddock is an open-source platform for self-improving, always-on agents",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "Paddock"
+      ],
+      "tags": [
+        "Open source",
+        "Early project",
+        "Author's claims"
+      ],
+      "relevance": 34.9,
+      "summary": "A GitHub project offering a platform to build agents that run continuously and improve themselves at scale. It describes itself as the top open-source option…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "metaenv",
+      "date": "2027-01-01",
+      "short_name": "MetaEnv",
+      "title": "MetaEnv paper proposes adapting environments to suit AI agents",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "MetaEnv",
+        "Agentic World Optimization"
+      ],
+      "tags": [
+        "Paper",
+        "Agents"
+      ],
+      "relevance": 34.6,
+      "summary": "The paper argues that, besides adapting agents to the world, the world itself can be adapted to support them better. It introduces an optimization approach…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "reconviagen-agent",
+      "date": "2027-01-01",
+      "short_name": "ReconViaGen-Agent",
+      "title": "ReconViaGen-Agent aims to improve editable 3D scene reconstruction with open-weight VLMs",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "ReconViaGen-Agent"
+      ],
+      "tags": [
+        "Paper",
+        "3D"
+      ],
+      "relevance": 34.5,
+      "summary": "The paper addresses rebuilding indoor scenes as executable programs with editable objects, materials and lights. It notes that open-weight vision-language…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "abforge",
+      "date": "2027-01-01",
+      "short_name": "ABForge",
+      "title": "ABForge paper aims to improve how LLMs design ablation experiments",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "ABForge"
+      ],
+      "tags": [
+        "Paper"
+      ],
+      "relevance": 34.3,
+      "summary": "The paper treats ablation design as two problems for language models: picking which part of a method to examine, and building a fair comparison that isolates…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "neo-flash-and-neo-lite",
+      "date": "2027-01-01",
+      "short_name": "Neo-Flash and Neo-Lite",
+      "title": "Arcee releases open-weight Neo-Flash (426B) and Neo-Lite (206B) base models",
+      "org": "Arcee AI",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Arcee AI",
+        "Neo-Flash",
+        "Neo-Lite",
+        "Trinity"
+      ],
+      "tags": [
+        "Open weights",
+        "Base model",
+        "Vendor's figures"
+      ],
+      "relevance": 32.3,
+      "summary": "The US company published two base models: Neo-Flash, with 426B parameters, trained in about 19 days, and Neo-Lite, with 206B parameters, trained on 65T…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "agnes-3-1-pro",
+      "date": "2027-01-02",
+      "short_name": "Agnes 3.1 Pro",
+      "title": "Agnes 3.1 Pro, a multimodal MoE model, is published on Hugging Face",
+      "org": "Agnes AI",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Agnes AI",
+        "Agnes 3.1 Pro",
+        "Hugging Face"
+      ],
+      "tags": [
+        "Downloadable weights",
+        "Check license"
+      ],
+      "relevance": 31.1,
+      "summary": "Agnes AI has released a mixture-of-experts model that handles visual input. Its stated uses include coding with agents, office documents, scientific reasoning…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "resolveai-support-copilot",
+      "date": "2027-01-02",
+      "short_name": "ResolveAI Support Copilot",
+      "title": "GitHub project offers a real-time copilot for resolving customer support tickets",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "ResolveAI Support Copilot"
+      ],
+      "tags": [
+        "Open source",
+        "Early project"
+      ],
+      "relevance": 30.3,
+      "summary": "This repository combines machine learning to sort tickets and forecast missed service deadlines with retrieval that cites its sources. Reply drafts come from…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "langgraph-rag-workflows",
+      "date": "2026-12-31",
+      "short_name": "langgraph-rag-workflows",
+      "title": "GitHub project covers stateful LangGraph agents and hybrid RAG pipelines",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "LangGraph"
+      ],
+      "tags": [
+        "GitHub",
+        "Early project"
+      ],
+      "relevance": 30.1,
+      "summary": "A GitHub repository on stateful agent orchestration with LangGraph and hybrid RAG pipelines."
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "china-draft-ai-law",
+      "date": "2027-01-02",
+      "short_name": "China draft AI law",
+      "title": "China's draft AI law would let Beijing shut down AI systems and targets extreme risks",
+      "org": "Government of China",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "China"
+      ],
+      "tags": [
+        "Draft law",
+        "China",
+        "Regulation"
+      ],
+      "relevance": 30.0,
+      "summary": "The draft includes measures against extreme risks, such as models escaping human control or launching cyberattacks on their own, and would give Beijing power…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "ask-hn-careers-after-ai",
+      "date": "2027-01-01",
+      "short_name": "Ask HN: careers after AI",
+      "title": "Hacker News debates which career to move to if AI replaces developers",
+      "org": "Various",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "Hacker News"
+      ],
+      "tags": [
+        "Community discussion"
+      ],
+      "relevance": 29.4,
+      "summary": "An Ask HN thread, repeated after 11 months, asks developers what they will switch to when AI replaces them. It drew nearly 1,000 comments."
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "helios-ade",
+      "date": "2026-12-31",
+      "short_name": "Helios ADE",
+      "title": "Helios ADE brings multiple coding agents into one chat across machines",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Helios ADE"
+      ],
+      "tags": [
+        "GitHub",
+        "Early project"
+      ],
+      "relevance": 29.3,
+      "summary": "Helios is an environment for working with several coding agents in a single chat. Its author built it to avoid switching applications, moving context by hand…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "roboitt",
+      "date": "2027-01-01",
+      "short_name": "RoboITT",
+      "title": "RoboITT uses replayed robot failures and human takeovers to improve VLA policies",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "RoboITT"
+      ],
+      "tags": [
+        "Paper",
+        "Robotics",
+        "Post-training"
+      ],
+      "relevance": 29.0,
+      "summary": "The paper proposes a way to further train robot control models from their failures. A failed run is replayed and a takeover steps in at two points: before the…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "silentdiff",
+      "date": "2027-01-01",
+      "short_name": "SilentDiff",
+      "title": "SilentDiff audits what a coding agent changed against what was asked",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "SilentDiff"
+      ],
+      "tags": [
+        "Code review",
+        "Early project"
+      ],
+      "relevance": 28.5,
+      "summary": "SilentDiff is a tool for comparing the changes an AI coding agent made with the changes it was asked to make."
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "yonder",
+      "date": "2027-01-01",
+      "short_name": "Yonder",
+      "title": "Yonder syncs code in real time over SSH to remote dev boxes",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Yonder"
+      ],
+      "tags": [
+        "Open source",
+        "Developer tool"
+      ],
+      "relevance": 26.6,
+      "summary": "Yonder is a tool for fast code synchronization over SSH. Its author built it so that coding agents can offload GPU rendering and tests to remote development…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "dreamone",
+      "date": "2027-01-01",
+      "short_name": "DreamOne",
+      "title": "DreamOne paper uses video-only imagination to self-improve world-action models for robots",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "DreamOne"
+      ],
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "relevance": 26.3,
+      "summary": "The paper aims to transfer the video knowledge of physical interaction and language held by world-action models into robot actions, especially to generalize…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "workflou",
+      "date": "2027-01-01",
+      "short_name": "Workflou",
+      "title": "Workflou offers a visual view of how a vibe-coded app works",
+      "org": "Workflou",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Workflou"
+      ],
+      "tags": [],
+      "relevance": 26.1,
+      "summary": "A tool shown on Hacker News for visualizing how an app built by vibe coding works."
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "kimi-jailbreak-proxy",
+      "date": "2027-01-01",
+      "short_name": "kimi-jailbreak-proxy",
+      "title": "GitHub proxy retries Kimi requests to get around refusals",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Kimi K3.1 Pro",
+        "Kimi K3.2 Flash",
+        "opencode"
+      ],
+      "tags": [
+        "Open source",
+        "Jailbreak",
+        "Security risk"
+      ],
+      "relevance": 25.7,
+      "summary": "An OpenAI-compatible local proxy for Kimi K3.1 Pro and K3.2 Flash that detects refusals and retries requests. It also supports opencode."
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "causalmix",
+      "date": "2027-01-01",
+      "short_name": "CausalMix",
+      "title": "CausalMix benchmarks causal discovery that combines data with language model knowledge",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "CausalMix"
+      ],
+      "tags": [
+        "Paper",
+        "Benchmark"
+      ],
+      "relevance": 25.6,
+      "summary": "The paper asks whether adding language models' prior knowledge about variables and causal mechanisms to numerical methods improves the recovery of causal…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "dyalith",
+      "date": "2027-01-01",
+      "short_name": "dyalith",
+      "title": "dyalith is a Rust AI inference engine that works without CUDA or Python",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "dyalith",
+        "NVIDIA",
+        "Rust"
+      ],
+      "tags": [
+        "Open source",
+        "Early project",
+        "Vendor's figures"
+      ],
+      "relevance": 25.5,
+      "summary": "This GitHub project runs inference close to the hardware with no external Rust dependencies, aiming for bit-exact results. It ships hundreds of audited GPU…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "eu-copyright-review-for-ai-training",
+      "date": "2027-01-02",
+      "short_name": "EU copyright review for AI training",
+      "title": "EU weighs copyright changes to give rights holders more leverage with AI labs",
+      "org": "European Commission",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "European Commission",
+        "European Union"
+      ],
+      "tags": [
+        "EU",
+        "Regulation",
+        "Copyright"
+      ],
+      "relevance": 25.5,
+      "summary": "The European Commission plans to revisit EU copyright law with an eye to AI training data. Officials want creators such as publishers and musicians to…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "ajax-9b",
+      "date": "2027-01-02",
+      "short_name": "Ajax-9B",
+      "title": "PewDiePie publishes Ajax-9B, a Qwen 3.5 fine-tune for web search and agent tasks",
+      "org": "PewDiePie",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Ajax-9B",
+        "Odysseus",
+        "Qwen",
+        "PewDiePie"
+      ],
+      "tags": [
+        "Open weights",
+        "Odysseus only"
+      ],
+      "relevance": 25.4,
+      "summary": "Ajax is a fine-tune of Qwen 3.5 9B aimed at web search and agent tasks. It was trained for the tools in Odysseus, and its makers do not recommend using it in…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "rednote-ai-push",
+      "date": "2027-01-02",
+      "short_name": "RedNote AI push",
+      "title": "RedNote consolidates its AI teams and releases open-weight models",
+      "org": "RedNote",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "RedNote",
+        "dots3-note"
+      ],
+      "tags": [
+        "China",
+        "Open weights"
+      ],
+      "relevance": 25.3,
+      "summary": "The Chinese lifestyle app maker is quietly expanding in AI, merging its internal AI teams and releasing open-weight models such as dots3-note."
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "reflex-rua",
+      "date": "2027-01-01",
+      "short_name": "Reflex-RUA",
+      "title": "Reflex-RUA aims to make robot-controlling agents faster and cheaper",
+      "org": "Various",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Reflex-RUA"
+      ],
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "relevance": 25.0,
+      "summary": "The paper addresses the cost and delay of calling a large vision-language model at every robot control step. It pairs a frontier model with fast action…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "octonary-cubic",
+      "date": "2027-01-01",
+      "short_name": "octonary-cubic",
+      "title": "Project uses public AI agents to write Lean proofs for smaller theories",
+      "org": "Independent research",
+      "type": "research",
+      "horizon": "H3",
+      "entities": [
+        "Lean",
+        "Anthropic"
+      ],
+      "tags": [
+        "Open source",
+        "Early stage",
+        "Author's claims"
+      ],
+      "relevance": 24.9,
+      "summary": "A GitHub project shared on Hacker News creates Lean proofs for more minor theories using publicly available agents. Its author says recent large proofs bring…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "pitchbook-2026-venture-data",
+      "date": "2027-01-01",
+      "short_name": "PitchBook 2026 venture data",
+      "title": "US startups raised a record $618.5B in 2026, with AI taking 80%, PitchBook says",
+      "org": "PitchBook",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "PitchBook",
+        "Blue Origin"
+      ],
+      "tags": [
+        "US",
+        "Record funding"
+      ],
+      "relevance": 24.7,
+      "summary": "PitchBook counts a record $618.5B raised by US startups in 2026, nearly double the 2025 total, with over 40% of it in the first quarter. AI startups accounted…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "science-signals",
+      "date": "2026-12-31",
+      "short_name": "Science Signals",
+      "title": "Science Signals uses AI to pick five important science papers each day",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "Science Signals"
+      ],
+      "tags": [
+        "Web app"
+      ],
+      "relevance": 24.7,
+      "summary": "A website that has AI go through a couple thousand newly released science papers daily and select the five it rates most important."
+    },
     {
       "edition_id": "2027-01-01",
       "id": "grok-5",

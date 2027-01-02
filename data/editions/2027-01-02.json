@@ -1,0 +1,1102 @@
+{
+  "schema_version": 3,
+  "edition_id": "2027-01-02",
+  "published_at": "2027-01-02T07:48:25+01:00",
+  "window": {
+    "from": "2027-01-01",
+    "to": "2027-01-02"
+  },
+  "weights": {
+    "coverage": 0.25,
+    "traction": 0.2,
+    "fit": 0.25,
+    "applicability": 0.15,
+    "impact": 0.15
+  },
+  "items": [
+    {
+      "id": "ask-hn-avoiding-ai-lock-in",
+      "short_name": "Ask HN: avoiding AI lock-in",
+      "title": "Hacker News thread collects ways to avoid lock-in to one AI coding vendor",
+      "org": "Various",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Community discussion",
+        "Vendor lock-in"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude"
+      ],
+      "summary": "A Hacker News post asks which tools people use to avoid AI lock-in, arguing that coding agents are now critical business infrastructure. It cites Anthropic's recent troubles and drew over 400 comments.",
+      "why": "Vendor portability is a design concern for teams that depend on coding agents, and the thread gathers practitioners' approaches.",
+      "scores": {
+        "coverage": 0,
+        "traction": 83,
+        "fit": 55,
+        "applicability": 60,
+        "impact": 35
+      },
+      "penalty": 0,
+      "relevance": 44.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://news.ycombinator.com/item?id=51147014"
+        }
+      ]
+    },
+    {
+      "id": "2026-in-llms",
+      "short_name": "2026 in LLMs",
+      "title": "Simon Willison reviews 2026 in LLMs as the year of tools in a loop",
+      "org": "Independent research",
+      "date": "2027-01-02",
+      "date_label": "Jan 2",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Year in review",
+        "Free"
+      ],
+      "entities": [
+        "Simon Willison",
+        "Anthropic"
+      ],
+      "summary": "The year-end review says AI labs found a business model, agents became a useful category of software, and software development was transformed almost beyond recognition.",
+      "why": "It gives a broad, practitioner's view of the year's shifts, useful for planning systems built around agents.",
+      "scores": {
+        "coverage": 0,
+        "traction": 50,
+        "fit": 68,
+        "applicability": 75,
+        "impact": 40
+      },
+      "penalty": 0,
+      "relevance": 44.3,
+      "cluster_size": 2,
+      "sources": [
+        {
+          "name": "Simon Willison's Weblog",
+          "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
+        }
+      ]
+    },
+    {
+      "id": "webprogrambench",
+      "short_name": "webProgramBench",
+      "title": "webProgramBench tests whether coding agents can rebuild live web apps from scratch",
+      "org": "Various",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Benchmark",
+        "Coding agents"
+      ],
+      "entities": [
+        "webProgramBench"
+      ],
+      "summary": "The benchmark asks coding agents to reconstruct complete applications by interacting with live ones as black boxes. The authors argue that existing software benchmarks assess only parts of building a full application.",
+      "why": "It probes a harder capability than bug fixing, useful for judging how far agents can be trusted to build whole apps.",
+      "scores": {
+        "coverage": 0,
+        "traction": 79,
+        "fit": 60,
+        "applicability": 30,
+        "impact": 42
+      },
+      "penalty": 0,
+      "relevance": 41.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.44359"
+        }
+      ]
+    },
+    {
+      "id": "preemptive-prompter",
+      "short_name": "Preemptive Prompter",
+      "title": "Preemptive Prompter is a 2.95 MB model that scores when to start answering a draft",
+      "org": "ecogpt",
+      "date": "2027-01-02",
+      "date_label": "Jan 2 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "On-device",
+        "Hugging Face"
+      ],
+      "entities": [
+        "Preemptive Prompter",
+        "ecogpt"
+      ],
+      "summary": "The 1.1M-parameter model scores a question while it is being typed, so an app can start work early, cancel on edits and show the answer only after Send. It runs on the device, including in JavaScript and Swift.",
+      "why": "It offers a cheap way to cut perceived latency in chat interfaces.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 60,
+        "applicability": 75,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 36.8,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/ecogpt/preemptive-prompter"
+        }
+      ]
+    },
+    {
+      "id": "paddock",
+      "short_name": "Paddock",
+      "title": "Paddock is an open-source platform for self-improving, always-on agents",
+      "org": "Independent research",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "Early project",
+        "Author's claims"
+      ],
+      "entities": [
+        "Paddock"
+      ],
+      "summary": "A GitHub project offering a platform to build agents that run continuously and improve themselves at scale. It describes itself as the top open-source option for this.",
+      "why": "Always-on agents are an emerging architecture pattern, and this is an open project to evaluate for it.",
+      "scores": {
+        "coverage": 0,
+        "traction": 89,
+        "fit": 55,
+        "applicability": 65,
+        "impact": 24
+      },
+      "penalty": 10,
+      "relevance": 34.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/wenfengwang/paddock"
+        }
+      ]
+    },
+    {
+      "id": "metaenv",
+      "short_name": "MetaEnv",
+      "title": "MetaEnv paper proposes adapting environments to suit AI agents",
+      "org": "Various",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Agents"
+      ],
+      "entities": [
+        "MetaEnv",
+        "Agentic World Optimization"
+      ],
+      "summary": "The paper argues that, besides adapting agents to the world, the world itself can be adapted to support them better. It introduces an optimization approach called Agentic World Optimization.",
+      "why": "Designing tools and environments around agents could matter as much as improving the agents themselves.",
+      "scores": {
+        "coverage": 0,
+        "traction": 98,
+        "fit": 55,
+        "applicability": 25,
+        "impact": 50
+      },
+      "penalty": 10,
+      "relevance": 34.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.39189"
+        }
+      ]
+    },
+    {
+      "id": "reconviagen-agent",
+      "short_name": "ReconViaGen-Agent",
+      "title": "ReconViaGen-Agent aims to improve editable 3D scene reconstruction with open-weight VLMs",
+      "org": "Various",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "3D"
+      ],
+      "entities": [
+        "ReconViaGen-Agent"
+      ],
+      "summary": "The paper addresses rebuilding indoor scenes as executable programs with editable objects, materials and lights. It notes that open-weight vision-language models still trail closed ones in geometric accuracy.",
+      "why": "It targets the gap between open and closed models for agent-driven 3D scene creation.",
+      "scores": {
+        "coverage": 0,
+        "traction": 88,
+        "fit": 35,
+        "applicability": 20,
+        "impact": 34
+      },
+      "penalty": 0,
+      "relevance": 34.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.48539"
+        }
+      ]
+    },
+    {
+      "id": "abforge",
+      "short_name": "ABForge",
+      "title": "ABForge paper aims to improve how LLMs design ablation experiments",
+      "org": "Independent research",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper"
+      ],
+      "entities": [
+        "ABForge"
+      ],
+      "summary": "The paper treats ablation design as two problems for language models: picking which part of a method to examine, and building a fair comparison that isolates it from everything else.",
+      "why": "Better experimental reasoning would make research agents more reliable at showing which components of a system actually drive its results.",
+      "scores": {
+        "coverage": 0,
+        "traction": 83,
+        "fit": 36,
+        "applicability": 22,
+        "impact": 36
+      },
+      "penalty": 0,
+      "relevance": 34.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.49973"
+        }
+      ]
+    },
+    {
+      "id": "neo-flash-and-neo-lite",
+      "short_name": "Neo-Flash and Neo-Lite",
+      "title": "Arcee releases open-weight Neo-Flash (426B) and Neo-Lite (206B) base models",
+      "org": "Arcee AI",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Open weights",
+        "Base model",
+        "Vendor's figures"
+      ],
+      "entities": [
+        "Arcee AI",
+        "Neo-Flash",
+        "Neo-Lite",
+        "Trinity"
+      ],
+      "summary": "The US company published two base models: Neo-Flash, with 426B parameters, trained in about 19 days, and Neo-Lite, with 206B parameters, trained on 65T tokens. Arcee also describes changes to its training pipeline since the Trinity family.",
+      "why": "Large US-made open-weight base models widen the options for teams that post-train or self-host.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 67,
+        "applicability": 72,
+        "impact": 58
+      },
+      "penalty": 10,
+      "relevance": 32.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Arcee AI · via Techmeme",
+          "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base"
+        }
+      ]
+    },
+    {
+      "id": "agnes-3-1-pro",
+      "short_name": "Agnes 3.1 Pro",
+      "title": "Agnes 3.1 Pro, a multimodal MoE model, is published on Hugging Face",
+      "org": "Agnes AI",
+      "date": "2027-01-02",
+      "date_label": "Jan 2 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Downloadable weights",
+        "Check license"
+      ],
+      "entities": [
+        "Agnes AI",
+        "Agnes 3.1 Pro",
+        "Hugging Face"
+      ],
+      "summary": "Agnes AI has released a mixture-of-experts model that handles visual input. Its stated uses include coding with agents, office documents, scientific reasoning and creating 3D content.",
+      "why": "It adds another downloadable candidate for agent and document workloads, though its license and performance need checking before adoption.",
+      "scores": {
+        "coverage": 0,
+        "traction": 58,
+        "fit": 58,
+        "applicability": 65,
+        "impact": 35
+      },
+      "penalty": 10,
+      "relevance": 31.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro"
+        }
+      ]
+    },
+    {
+      "id": "resolveai-support-copilot",
+      "short_name": "ResolveAI Support Copilot",
+      "title": "GitHub project offers a real-time copilot for resolving customer support tickets",
+      "org": "Independent research",
+      "date": "2027-01-02",
+      "date_label": "Jan 2",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Early project"
+      ],
+      "entities": [
+        "ResolveAI Support Copilot"
+      ],
+      "summary": "This repository combines machine learning to sort tickets and forecast missed service deadlines with retrieval that cites its sources. Reply drafts come from a locally run language model and need a person's sign-off.",
+      "why": "It is a compact reference for designing support automation that keeps inference local and people in control of replies.",
+      "scores": {
+        "coverage": 0,
+        "traction": 46,
+        "fit": 40,
+        "applicability": 62,
+        "impact": 12
+      },
+      "penalty": 0,
+      "relevance": 30.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/Murali-krishna-srinivas/resolveai-support-copilot"
+        }
+      ]
+    },
+    {
+      "id": "langgraph-rag-workflows",
+      "short_name": "langgraph-rag-workflows",
+      "title": "GitHub project covers stateful LangGraph agents and hybrid RAG pipelines",
+      "org": "Independent research",
+      "date": "2026-12-31",
+      "date_label": "Dec 31",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "GitHub",
+        "Early project"
+      ],
+      "entities": [
+        "LangGraph"
+      ],
+      "summary": "A GitHub repository on stateful agent orchestration with LangGraph and hybrid RAG pipelines.",
+      "why": "It may serve as a reference for combining agent state management with retrieval.",
+      "scores": {
+        "coverage": 0,
+        "traction": 68,
+        "fit": 28,
+        "applicability": 55,
+        "impact": 8
+      },
+      "penalty": 0,
+      "relevance": 30.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/DustArrowStable/langgraph-rag-workflows"
+        }
+      ]
+    },
+    {
+      "id": "china-draft-ai-law",
+      "follow_up_of": "china-draft-ai-law",
+      "short_name": "China draft AI law",
+      "title": "China's draft AI law would let Beijing shut down AI systems and targets extreme risks",
+      "org": "Government of China",
+      "date": "2027-01-02",
+      "date_label": "Jan 2",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Draft law",
+        "China",
+        "Regulation"
+      ],
+      "entities": [
+        "China"
+      ],
+      "summary": "The draft includes measures against extreme risks, such as models escaping human control or launching cyberattacks on their own, and would give Beijing power to shut down AI systems. It stops short of requiring independent safety testing.",
+      "why": "Shutdown powers and loss-of-control rules could shape how AI systems must be built and run for the Chinese market.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 45,
+        "applicability": 10,
+        "impact": 75
+      },
+      "penalty": 0,
+      "relevance": 30.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "The Guardian · via Techmeme",
+          "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact"
+        }
+      ]
+    },
+    {
+      "id": "ask-hn-careers-after-ai",
+      "short_name": "Ask HN: careers after AI",
+      "title": "Hacker News debates which career to move to if AI replaces developers",
+      "org": "Various",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "Community discussion"
+      ],
+      "entities": [
+        "Hacker News"
+      ],
+      "summary": "An Ask HN thread, repeated after 11 months, asks developers what they will switch to when AI replaces them. It drew nearly 1,000 comments.",
+      "why": "The volume of replies signals how strongly developers are weighing AI's effect on their jobs.",
+      "scores": {
+        "coverage": 0,
+        "traction": 87,
+        "fit": 25,
+        "applicability": 8,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 29.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://news.ycombinator.com/item?id=51146328"
+        }
+      ]
+    },
+    {
+      "id": "helios-ade",
+      "short_name": "Helios ADE",
+      "title": "Helios ADE brings multiple coding agents into one chat across machines",
+      "org": "Independent research",
+      "date": "2026-12-31",
+      "date_label": "Dec 31",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "GitHub",
+        "Early project"
+      ],
+      "entities": [
+        "Helios ADE"
+      ],
+      "summary": "Helios is an environment for working with several coding agents in a single chat. Its author built it to avoid switching applications, moving context by hand and juggling development across machines.",
+      "why": "Using different agents for different tasks creates a need for shared context and multi-machine control.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 45,
+        "applicability": 65,
+        "impact": 15
+      },
+      "penalty": 0,
+      "relevance": 29.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/viditvidit/helios-ade"
+        }
+      ]
+    },
+    {
+      "id": "roboitt",
+      "short_name": "RoboITT",
+      "title": "RoboITT uses replayed robot failures and human takeovers to improve VLA policies",
+      "org": "Independent research",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Robotics",
+        "Post-training"
+      ],
+      "entities": [
+        "RoboITT"
+      ],
+      "summary": "The paper proposes a way to further train robot control models from their failures. A failed run is replayed and a takeover steps in at two points: before the first visible mistake, to show how to avoid it, and in reaction to it.",
+      "why": "It points to a way of turning robot failures, which alone show no better action, into corrective training data for vision-language-action models.",
+      "scores": {
+        "coverage": 0,
+        "traction": 60,
+        "fit": 35,
+        "applicability": 15,
+        "impact": 40
+      },
+      "penalty": 0,
+      "relevance": 29.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.51119"
+        }
+      ]
+    },
+    {
+      "id": "silentdiff",
+      "short_name": "SilentDiff",
+      "title": "SilentDiff audits what a coding agent changed against what was asked",
+      "org": "Independent research",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Code review",
+        "Early project"
+      ],
+      "entities": [
+        "SilentDiff"
+      ],
+      "summary": "SilentDiff is a tool for comparing the changes an AI coding agent made with the changes it was asked to make.",
+      "why": "Catching unrequested edits is a useful control in agent-assisted development.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 48,
+        "applicability": 55,
+        "impact": 15
+      },
+      "penalty": 0,
+      "relevance": 28.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://cozec.github.io/silentdiff/"
+        }
+      ]
+    },
+    {
+      "id": "yonder",
+      "short_name": "Yonder",
+      "title": "Yonder syncs code in real time over SSH to remote dev boxes",
+      "org": "Independent research",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Developer tool"
+      ],
+      "entities": [
+        "Yonder"
+      ],
+      "summary": "Yonder is a tool for fast code synchronization over SSH. Its author built it so that coding agents can offload GPU rendering and tests to remote development machines, which need the changed code for every command.",
+      "why": "It addresses a practical bottleneck when coding agents run GPU work on remote machines.",
+      "scores": {
+        "coverage": 0,
+        "traction": 69,
+        "fit": 42,
+        "applicability": 70,
+        "impact": 12
+      },
+      "penalty": 10,
+      "relevance": 26.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/calebj0seph/yonder"
+        }
+      ]
+    },
+    {
+      "id": "dreamone",
+      "short_name": "DreamOne",
+      "title": "DreamOne paper uses video-only imagination to self-improve world-action models for robots",
+      "org": "Various",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "entities": [
+        "DreamOne"
+      ],
+      "summary": "The paper aims to transfer the video knowledge of physical interaction and language held by world-action models into robot actions, especially to generalize to tasks not seen before.",
+      "why": "Self-improvement from imagined video could reduce how much robot action data is needed for new tasks.",
+      "scores": {
+        "coverage": 0,
+        "traction": 93,
+        "fit": 30,
+        "applicability": 20,
+        "impact": 48
+      },
+      "penalty": 10,
+      "relevance": 26.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.51192"
+        }
+      ]
+    },
+    {
+      "id": "workflou",
+      "short_name": "Workflou",
+      "title": "Workflou offers a visual view of how a vibe-coded app works",
+      "org": "Workflou",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [],
+      "entities": [
+        "Workflou"
+      ],
+      "summary": "A tool shown on Hacker News for visualizing how an app built by vibe coding works.",
+      "why": "Understanding generated code is a growing need for teams that build with AI.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 40,
+        "applicability": 55,
+        "impact": 12
+      },
+      "penalty": 0,
+      "relevance": 26.1,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://workflou.com/"
+        }
+      ]
+    },
+    {
+      "id": "kimi-jailbreak-proxy",
+      "short_name": "kimi-jailbreak-proxy",
+      "title": "GitHub proxy retries Kimi requests to get around refusals",
+      "org": "Independent research",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "Jailbreak",
+        "Security risk"
+      ],
+      "entities": [
+        "Kimi K3.1 Pro",
+        "Kimi K3.2 Flash",
+        "opencode"
+      ],
+      "summary": "An OpenAI-compatible local proxy for Kimi K3.1 Pro and K3.2 Flash that detects refusals and retries requests. It also supports opencode.",
+      "why": "It shows that refusal behavior can be targeted by simple retry pipelines, so applications should not rely on model refusals as their only safeguard.",
+      "scores": {
+        "coverage": 0,
+        "traction": 82,
+        "fit": 32,
+        "applicability": 55,
+        "impact": 20
+      },
+      "penalty": 10,
+      "relevance": 25.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/wellmade-play/kimi-jailbreak-proxy"
+        }
+      ]
+    },
+    {
+      "id": "causalmix",
+      "short_name": "CausalMix",
+      "title": "CausalMix benchmarks causal discovery that combines data with language model knowledge",
+      "org": "Independent research",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Benchmark"
+      ],
+      "entities": [
+        "CausalMix"
+      ],
+      "summary": "The paper asks whether adding language models' prior knowledge about variables and causal mechanisms to numerical methods improves the recovery of causal graphs. It presents a benchmark for this hybrid approach.",
+      "why": "Helps judge when an LLM's prior knowledge should be trusted alongside data in causal analysis pipelines.",
+      "scores": {
+        "coverage": 0,
+        "traction": 48,
+        "fit": 32,
+        "applicability": 20,
+        "impact": 33
+      },
+      "penalty": 0,
+      "relevance": 25.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.47348"
+        }
+      ]
+    },
+    {
+      "id": "dyalith",
+      "short_name": "dyalith",
+      "title": "dyalith is a Rust AI inference engine that works without CUDA or Python",
+      "org": "Independent research",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Open source",
+        "Early project",
+        "Vendor's figures"
+      ],
+      "entities": [
+        "dyalith",
+        "NVIDIA",
+        "Rust"
+      ],
+      "summary": "This GitHub project runs inference close to the hardware with no external Rust dependencies, aiming for bit-exact results. It ships hundreds of audited GPU kernels covering ten NVIDIA architectures, from Pascal to Blackwell.",
+      "why": "A dependency-free, reproducible inference stack could interest teams that need auditable deployments or still run older NVIDIA GPUs.",
+      "scores": {
+        "coverage": 0,
+        "traction": 54,
+        "fit": 48,
+        "applicability": 58,
+        "impact": 27
+      },
+      "penalty": 10,
+      "relevance": 25.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/dyalith/dyalith"
+        }
+      ]
+    },
+    {
+      "id": "eu-copyright-review-for-ai-training",
+      "short_name": "EU copyright review for AI training",
+      "title": "EU weighs copyright changes to give rights holders more leverage with AI labs",
+      "org": "European Commission",
+      "date": "2027-01-02",
+      "date_label": "Jan 2",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "EU",
+        "Regulation",
+        "Copyright"
+      ],
+      "entities": [
+        "European Commission",
+        "European Union"
+      ],
+      "summary": "The European Commission plans to revisit EU copyright law with an eye to AI training data. Officials want creators such as publishers and musicians to negotiate with AI developers from a stronger position and get fair terms.",
+      "why": "Changes to EU copyright rules could affect which data models may be trained on, and at what cost, for providers serving Europe.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 35,
+        "applicability": 10,
+        "impact": 62
+      },
+      "penalty": 0,
+      "relevance": 25.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Financial Times · via Techmeme",
+          "url": "https://www.ft.com/content/cdfa4334-6bc9-40e4-bce1-748165357bf0"
+        }
+      ]
+    },
+    {
+      "id": "ajax-9b",
+      "short_name": "Ajax-9B",
+      "title": "PewDiePie publishes Ajax-9B, a Qwen 3.5 fine-tune for web search and agent tasks",
+      "org": "PewDiePie",
+      "date": "2027-01-02",
+      "date_label": "Jan 2 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Open weights",
+        "Odysseus only"
+      ],
+      "entities": [
+        "Ajax-9B",
+        "Odysseus",
+        "Qwen",
+        "PewDiePie"
+      ],
+      "summary": "Ajax is a fine-tune of Qwen 3.5 9B aimed at web search and agent tasks. It was trained for the tools in Odysseus, and its makers do not recommend using it in other apps.",
+      "why": "It is an example of a small local model tuned to the tools of one specific agent app.",
+      "scores": {
+        "coverage": 0,
+        "traction": 42,
+        "fit": 45,
+        "applicability": 75,
+        "impact": 30
+      },
+      "penalty": 10,
+      "relevance": 25.4,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/pewdsiepie/Ajax-9B"
+        }
+      ]
+    },
+    {
+      "id": "rednote-ai-push",
+      "short_name": "RedNote AI push",
+      "title": "RedNote consolidates its AI teams and releases open-weight models",
+      "org": "RedNote",
+      "date": "2027-01-02",
+      "date_label": "Jan 2",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "China",
+        "Open weights"
+      ],
+      "entities": [
+        "RedNote",
+        "dots3-note"
+      ],
+      "summary": "The Chinese lifestyle app maker is quietly expanding in AI, merging its internal AI teams and releasing open-weight models such as dots3-note.",
+      "why": "Another Chinese consumer app company is becoming a source of open-weight models.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 35,
+        "applicability": 28,
+        "impact": 42
+      },
+      "penalty": 0,
+      "relevance": 25.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "South China Morning Post · via Techmeme",
+          "url": "https://www.scmp.com/tech/tech-trends/article/3379950/chinas-lifestyle-app-rednote-quietly-makes-ai-push-dots-models"
+        }
+      ]
+    },
+    {
+      "id": "reflex-rua",
+      "short_name": "Reflex-RUA",
+      "title": "Reflex-RUA aims to make robot-controlling agents faster and cheaper",
+      "org": "Various",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Paper",
+        "Robotics"
+      ],
+      "entities": [
+        "Reflex-RUA"
+      ],
+      "summary": "The paper addresses the cost and delay of calling a large vision-language model at every robot control step. It pairs a frontier model with fast action policies, using co-evolved wrappers and a mixture of policies.",
+      "why": "Splitting work between slow large models and fast policies is a useful pattern for real-time agents.",
+      "scores": {
+        "coverage": 0,
+        "traction": 74,
+        "fit": 45,
+        "applicability": 18,
+        "impact": 42
+      },
+      "penalty": 10,
+      "relevance": 25.0,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "url": "https://huggingface.co/papers/2612.47935"
+        }
+      ]
+    },
+    {
+      "id": "octonary-cubic",
+      "short_name": "octonary-cubic",
+      "title": "Project uses public AI agents to write Lean proofs for smaller theories",
+      "org": "Independent research",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "research",
+      "horizon": "H3",
+      "tags": [
+        "Open source",
+        "Early stage",
+        "Author's claims"
+      ],
+      "entities": [
+        "Lean",
+        "Anthropic"
+      ],
+      "summary": "A GitHub project shared on Hacker News creates Lean proofs for more minor theories using publicly available agents. Its author says recent large proofs bring tools that can unblock many other open problems.",
+      "why": "It suggests publicly available agents are being applied to formal verification beyond the headline proofs of big labs.",
+      "scores": {
+        "coverage": 0,
+        "traction": 61,
+        "fit": 35,
+        "applicability": 55,
+        "impact": 38
+      },
+      "penalty": 10,
+      "relevance": 24.9,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://github.com/rubberduckmaths/octonary-cubic"
+        }
+      ]
+    },
+    {
+      "id": "pitchbook-2026-venture-data",
+      "short_name": "PitchBook 2026 venture data",
+      "title": "US startups raised a record $618.5B in 2026, with AI taking 80%, PitchBook says",
+      "org": "PitchBook",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "US",
+        "Record funding"
+      ],
+      "entities": [
+        "PitchBook",
+        "Blue Origin"
+      ],
+      "summary": "PitchBook counts a record $618.5B raised by US startups in 2026, nearly double the 2025 total, with over 40% of it in the first quarter. AI startups accounted for 80% of the funding.",
+      "why": "The concentration of venture money in AI shapes which vendors and platforms have the resources to keep building.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 28,
+        "applicability": 8,
+        "impact": 70
+      },
+      "penalty": 0,
+      "relevance": 24.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GeekWire · via Techmeme",
+          "url": "https://www.geekwire.com/2027/blue-origins-10b-round-drove-more-than-half-the-growth-in-u-s-venture-funding-in-q4/"
+        }
+      ]
+    },
+    {
+      "id": "science-signals",
+      "short_name": "Science Signals",
+      "title": "Science Signals uses AI to pick five important science papers each day",
+      "org": "Independent research",
+      "date": "2026-12-31",
+      "date_label": "Dec 31",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Web app"
+      ],
+      "entities": [
+        "Science Signals"
+      ],
+      "summary": "A website that has AI go through a couple thousand newly released science papers daily and select the five it rates most important.",
+      "why": "It is an example of AI used to filter a large daily stream of information.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 28,
+        "applicability": 68,
+        "impact": 10
+      },
+      "penalty": 0,
+      "relevance": 24.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · Show HN",
+          "url": "https://sciencesignals.com/"
+        }
+      ]
+    }
+  ],
+  "more_coverage": [
+    {
+      "id": "river-1-base",
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/riverai-org/River-1-Base"
+        }
+      ]
+    }
+  ]
+}
