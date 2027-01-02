@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T06:48:25Z",
+  "generated_at": "2027-01-02T12:32:45Z",
   "entities": [
     {
       "name": "Claude",
@@ -122,6 +122,13 @@
       "family": null
     },
     {
+      "name": "Blood",
+      "count": 6,
+      "first_seen": "2026-12-26",
+      "last_seen": "2027-01-02",
+      "family": null
+    },
+    {
       "name": "Claude Opus 5.6",
       "count": 6,
       "first_seen": "2026-12-22",
@@ -164,10 +171,10 @@
       "family": null
     },
     {
-      "name": "Blood",
+      "name": "China",
       "count": 5,
-      "first_seen": "2026-12-26",
-      "last_seen": "2027-01-01",
+      "first_seen": "2026-12-28",
+      "last_seen": "2027-01-02",
       "family": null
     },
     {
@@ -220,9 +227,9 @@
       "family": "GPT"
     },
     {
-      "name": "China",
+      "name": "Google DeepMind",
       "count": 4,
-      "first_seen": "2026-12-28",
+      "first_seen": "2026-12-21",
       "last_seen": "2027-01-02",
       "family": null
     },
@@ -304,13 +311,6 @@
       "family": null
     },
     {
-      "name": "Google DeepMind",
-      "count": 3,
-      "first_seen": "2026-12-21",
-      "last_seen": "2026-12-28",
-      "family": null
-    },
-    {
       "name": "llama.cpp",
       "count": 3,
       "first_seen": "2026-12-23",
@@ -360,11 +360,25 @@
       "family": null
     },
     {
+      "name": "Simon Willison",
+      "count": 3,
+      "first_seen": "2026-12-27",
+      "last_seen": "2027-01-02",
+      "family": null
+    },
+    {
       "name": "Skydive",
       "count": 3,
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-30",
       "family": "GPT"
+    },
+    {
+      "name": "Telegram",
+      "count": 3,
+      "first_seen": "2026-12-24",
+      "last_seen": "2027-01-02",
+      "family": null
     },
     {
       "name": "vLLM",
@@ -399,6 +413,13 @@
       "count": 2,
       "first_seen": "2026-12-22",
       "last_seen": "2026-12-23",
+      "family": null
+    },
+    {
+      "name": "Apple Silicon",
+      "count": 2,
+      "first_seen": "2026-12-28",
+      "last_seen": "2027-01-02",
       "family": null
     },
     {
@@ -654,9 +675,9 @@
       "family": null
     },
     {
-      "name": "Simon Willison",
+      "name": "SpaceXSI",
       "count": 2,
-      "first_seen": "2026-12-27",
+      "first_seen": "2027-01-01",
       "last_seen": "2027-01-02",
       "family": null
     },
@@ -672,13 +693,6 @@
       "count": 2,
       "first_seen": "2026-12-29",
       "last_seen": "2026-12-31",
-      "family": null
-    },
-    {
-      "name": "Telegram",
-      "count": 2,
-      "first_seen": "2026-12-24",
-      "last_seen": "2026-12-30",
       "family": null
     },
     {
@@ -1008,13 +1022,6 @@
       "count": 1,
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-26",
-      "family": null
-    },
-    {
-      "name": "Apple Silicon",
-      "count": 1,
-      "first_seen": "2026-12-28",
-      "last_seen": "2026-12-28",
       "family": null
     },
     {
@@ -2024,6 +2031,13 @@
       "first_seen": "2026-12-21",
       "last_seen": "2026-12-21",
       "family": "GPT"
+    },
+    {
+      "name": "Grok",
+      "count": 1,
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "family": null
     },
     {
       "name": "Grok 4.7",
@@ -3076,6 +3090,13 @@
       "family": null
     },
     {
+      "name": "NVIDIA DGX Spark",
+      "count": 1,
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "family": null
+    },
+    {
       "name": "Odysseus",
       "count": 1,
       "first_seen": "2027-01-02",
@@ -3353,6 +3374,13 @@
       "count": 1,
       "first_seen": "2026-12-23",
       "last_seen": "2026-12-23",
+      "family": null
+    },
+    {
+      "name": "polydash",
+      "count": 1,
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "family": null
     },
     {
@@ -3944,13 +3972,6 @@
       "family": null
     },
     {
-      "name": "SpaceXSI",
-      "count": 1,
-      "first_seen": "2027-01-01",
-      "last_seen": "2027-01-01",
-      "family": null
-    },
-    {
       "name": "Spatial Coding First Exam",
       "count": 1,
       "first_seen": "2026-12-26",
@@ -4021,6 +4042,13 @@
       "family": null
     },
     {
+      "name": "superblood",
+      "count": 1,
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "family": null
+    },
+    {
       "name": "Superintelligence 1",
       "count": 1,
       "first_seen": "2026-12-27",
@@ -4053,6 +4081,13 @@
       "count": 1,
       "first_seen": "2026-12-24",
       "last_seen": "2026-12-24",
+      "family": null
+    },
+    {
+      "name": "Sébastien Krier",
+      "count": 1,
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
       "family": null
     },
     {

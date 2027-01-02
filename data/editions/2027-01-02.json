@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "edition_id": "2027-01-02",
-  "published_at": "2027-01-02T07:48:25+01:00",
+  "published_at": "2027-01-02T13:32:45+01:00",
   "window": {
     "from": "2027-01-01",
     "to": "2027-01-02"
@@ -122,6 +122,52 @@
       ]
     },
     {
+      "id": "ajax-9b",
+      "short_name": "Ajax-9B",
+      "title": "PewDiePie publishes Ajax-9B, a Qwen 3.5 fine-tune for web search and agent tasks",
+      "org": "PewDiePie",
+      "date": "2027-01-02",
+      "date_label": "Jan 2 · trending",
+      "type": "model",
+      "horizon": "H1",
+      "tags": [
+        "Open weights",
+        "Odysseus only"
+      ],
+      "entities": [
+        "Ajax-9B",
+        "Odysseus",
+        "Qwen",
+        "PewDiePie"
+      ],
+      "summary": "Ajax is a fine-tune of Qwen 3.5 9B aimed at web search and agent tasks. It was trained for the tools in Odysseus, and its makers do not recommend using it in other apps.",
+      "why": "It is an example of a small local model tuned to the tools of one specific agent app.",
+      "scores": {
+        "coverage": 60,
+        "traction": 42,
+        "fit": 45,
+        "applicability": 75,
+        "impact": 30
+      },
+      "penalty": 10,
+      "relevance": 40.4,
+      "cluster_size": 3,
+      "sources": [
+        {
+          "name": "Hugging Face · trending models",
+          "url": "https://huggingface.co/pewdsiepie/Ajax-9B"
+        },
+        {
+          "name": "Hacker News · front page",
+          "url": "https://data.pewdiepie.com/"
+        },
+        {
+          "name": "Tom's Hardware · AI",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/pewdiepie-releases-uncensored-ai-model-he-trained-at-home-free-to-run-on-your-own-pc-youtuber-says-openai-banned-him-at-least-a-dozen-more-times"
+        }
+      ]
+    },
+    {
       "id": "preemptive-prompter",
       "short_name": "Preemptive Prompter",
       "title": "Preemptive Prompter is a 2.95 MB model that scores when to start answering a draft",
@@ -156,6 +202,46 @@
           "url": "https://huggingface.co/ecogpt/preemptive-prompter"
         }
       ]
+    },
+    {
+      "id": "polydash",
+      "short_name": "polydash",
+      "title": "polydash monitors mixed NVIDIA and Apple Silicon clusters and advises on placement",
+      "org": "Independent research",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "tool",
+      "horizon": "H1",
+      "tags": [
+        "Open source",
+        "GitHub",
+        "Self-hosted",
+        "Early project"
+      ],
+      "entities": [
+        "polydash",
+        "NVIDIA DGX Spark",
+        "Apple Silicon"
+      ],
+      "summary": "This GitHub project shows live telemetry for clusters that mix DGX Spark, other Linux GPU machines and Apple Silicon. It also exposes an API that helps decide where workloads should go without changing anything on the cluster.",
+      "why": "Teams running local AI on mixed hardware could use one view to see capacity and choose where to run jobs.",
+      "scores": {
+        "coverage": 0,
+        "traction": 61,
+        "fit": 47,
+        "applicability": 68,
+        "impact": 14
+      },
+      "penalty": 0,
+      "relevance": 36.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/localarena/polydash"
+        }
+      ],
+      "added": "2027-01-02T13:32:45+01:00"
     },
     {
       "id": "paddock",
@@ -297,6 +383,43 @@
           "url": "https://huggingface.co/papers/2612.49973"
         }
       ]
+    },
+    {
+      "id": "grok-terms-of-use",
+      "short_name": "Grok terms of use",
+      "title": "Grok terms of use draw attention over irrevocable rights to users' work",
+      "org": "SpaceXSI",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "news",
+      "horizon": "H1",
+      "tags": [
+        "Terms of service",
+        "Check the terms"
+      ],
+      "entities": [
+        "Grok",
+        "SpaceXSI"
+      ],
+      "summary": "A Hacker News post says Grok's terms of service claim an irrevocable right to use, reproduce and redistribute users' work.",
+      "why": "Rights over submitted content affect whether a model service can be used with proprietary code or client data.",
+      "scores": {
+        "coverage": 0,
+        "traction": 40,
+        "fit": 60,
+        "applicability": 35,
+        "impact": 40
+      },
+      "penalty": 0,
+      "relevance": 34.3,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Hacker News · front page",
+          "url": "https://spacexsi.com/legal/terms-of-service"
+        }
+      ],
+      "added": "2027-01-02T13:32:45+01:00"
     },
     {
       "id": "neo-flash-and-neo-lite",
@@ -482,6 +605,45 @@
       ]
     },
     {
+      "id": "china-draft-ai-law-2",
+      "follow_up_of": "china-draft-ai-law",
+      "short_name": "China draft AI law",
+      "title": "China's draft AI law would shield open-source developers from some liability",
+      "org": "Government of China",
+      "date": "2027-01-02",
+      "date_label": "Jan 2",
+      "type": "news",
+      "horizon": "H3",
+      "tags": [
+        "China",
+        "Draft law",
+        "Open source",
+        "Regulation"
+      ],
+      "entities": [
+        "China"
+      ],
+      "summary": "China's proposed AI law would exempt open-source developers from some liability and aims to strengthen the domestic AI industry. It leaves important questions about copyright and AI training open.",
+      "why": "Liability rules for open-source AI affect how Chinese open-weight models are released and what risk their developers carry.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 48,
+        "applicability": 10,
+        "impact": 68
+      },
+      "penalty": 0,
+      "relevance": 29.7,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/chinas-proposed-ai-law-would-protect-open-source-developers-from-liability/"
+        }
+      ],
+      "added": "2027-01-02T13:32:45+01:00"
+    },
+    {
       "id": "ask-hn-careers-after-ai",
       "short_name": "Ask HN: careers after AI",
       "title": "Hacker News debates which career to move to if AI replaces developers",
@@ -620,6 +782,45 @@
           "url": "https://cozec.github.io/silentdiff/"
         }
       ]
+    },
+    {
+      "id": "superblood",
+      "short_name": "superblood",
+      "title": "superblood is a pre-alpha coding agent built to keep working through quota limits",
+      "org": "Independent research",
+      "date": "2027-01-01",
+      "date_label": "Jan 1",
+      "type": "tool",
+      "horizon": "H2",
+      "tags": [
+        "Pre-alpha",
+        "GitHub",
+        "Not safe for real keys"
+      ],
+      "entities": [
+        "superblood",
+        "Blood",
+        "Telegram"
+      ],
+      "summary": "This coding agent, written in Blood, handles 429 errors, blocks access to credential paths and takes approvals over Telegram. It works with any OpenAI-compatible model. The project says it is not yet safe for real keys.",
+      "why": "It combines rate-limit resilience, scoped tasks and secret redaction, patterns relevant to agents that run unattended.",
+      "scores": {
+        "coverage": 0,
+        "traction": 54,
+        "fit": 36,
+        "applicability": 35,
+        "impact": 10
+      },
+      "penalty": 0,
+      "relevance": 26.6,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "GitHub Search API",
+          "url": "https://github.com/yanstd888/superblood"
+        }
+      ],
+      "added": "2027-01-02T13:32:45+01:00"
     },
     {
       "id": "yonder",
@@ -872,42 +1073,76 @@
       ]
     },
     {
-      "id": "ajax-9b",
-      "short_name": "Ajax-9B",
-      "title": "PewDiePie publishes Ajax-9B, a Qwen 3.5 fine-tune for web search and agent tasks",
-      "org": "PewDiePie",
+      "id": "krier-on-controlling-ai",
+      "short_name": "Krier on controlling AI",
+      "title": "DeepMind's Sébastien Krier argues AI risk can be managed with engineering controls",
+      "org": "Google DeepMind",
       "date": "2027-01-02",
-      "date_label": "Jan 2 · trending",
-      "type": "model",
-      "horizon": "H1",
+      "date_label": "Jan 2",
+      "type": "source",
+      "horizon": "H3",
       "tags": [
-        "Open weights",
-        "Odysseus only"
+        "Opinion",
+        "AI safety"
       ],
       "entities": [
-        "Ajax-9B",
-        "Odysseus",
-        "Qwen",
-        "PewDiePie"
+        "Google DeepMind",
+        "Sébastien Krier"
       ],
-      "summary": "Ajax is a fine-tune of Qwen 3.5 9B aimed at web search and agent tasks. It was trained for the tools in Odysseus, and its makers do not recommend using it in other apps.",
-      "why": "It is an example of a small local model tuned to the tools of one specific agent app.",
+      "summary": "Sébastien Krier of Google DeepMind argues that AI should be treated as a controllable resource, not a rival species. He proposes managing risk by dividing responsibilities, restricting access and monitoring, instead of trying to read a model's mind.",
+      "why": "The controls he names map directly onto architecture choices for agent systems, such as least privilege and monitoring.",
       "scores": {
         "coverage": 0,
-        "traction": 42,
-        "fit": 45,
-        "applicability": 75,
-        "impact": 30
+        "traction": 30,
+        "fit": 42,
+        "applicability": 25,
+        "impact": 35
       },
-      "penalty": 10,
-      "relevance": 25.4,
+      "penalty": 0,
+      "relevance": 25.5,
       "cluster_size": 1,
       "sources": [
         {
-          "name": "Hugging Face · trending models",
-          "url": "https://huggingface.co/pewdsiepie/Ajax-9B"
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/why-ai-isnt-out-to-take-over-the-world-according-to-a-google-deepmind-researcher/"
         }
-      ]
+      ],
+      "added": "2027-01-02T13:32:45+01:00"
+    },
+    {
+      "id": "no-more-trivial-problems",
+      "short_name": "No more trivial problems",
+      "title": "Simon Willison: strong models make almost every programming task look “trivial”",
+      "org": "Independent research",
+      "date": "2027-01-02",
+      "date_label": "Jan 2",
+      "type": "source",
+      "horizon": "H1",
+      "tags": [
+        "Opinion"
+      ],
+      "entities": [
+        "Simon Willison"
+      ],
+      "summary": "Willison revisits his old quip that developers call a task trivial when they can see how to build it. He says the test has broken down, since today's most capable models put nearly everything in that category.",
+      "why": "It suggests that knowing how to build something no longer separates easy work from hard, which bears on how projects are estimated and chosen.",
+      "scores": {
+        "coverage": 0,
+        "traction": 30,
+        "fit": 42,
+        "applicability": 30,
+        "impact": 30
+      },
+      "penalty": 0,
+      "relevance": 25.5,
+      "cluster_size": 1,
+      "sources": [
+        {
+          "name": "Simon Willison's Weblog",
+          "url": "https://simonwillison.net/2027/Jan/2/trivial/"
+        }
+      ],
+      "added": "2027-01-02T13:32:45+01:00"
     },
     {
       "id": "rednote-ai-push",
@@ -1095,6 +1330,15 @@
         {
           "name": "Hugging Face · trending models",
           "url": "https://huggingface.co/riverai-org/River-1-Base"
+        }
+      ]
+    },
+    {
+      "id": "grok-5",
+      "sources": [
+        {
+          "name": "TestingCatalog",
+          "url": "https://www.testingcatalog.com/best-grok-5-outputs-from-the-limited-beta-so-far/"
         }
       ]
     }

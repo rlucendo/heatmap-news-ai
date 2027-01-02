@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T06:48:25Z",
+  "generated_at": "2027-01-02T12:32:45Z",
   "items": [
     {
       "edition_id": "2027-01-02",
@@ -63,6 +63,28 @@
     },
     {
       "edition_id": "2027-01-02",
+      "id": "ajax-9b",
+      "date": "2027-01-02",
+      "short_name": "Ajax-9B",
+      "title": "PewDiePie publishes Ajax-9B, a Qwen 3.5 fine-tune for web search and agent tasks",
+      "org": "PewDiePie",
+      "type": "model",
+      "horizon": "H1",
+      "entities": [
+        "Ajax-9B",
+        "Odysseus",
+        "Qwen",
+        "PewDiePie"
+      ],
+      "tags": [
+        "Open weights",
+        "Odysseus only"
+      ],
+      "relevance": 40.4,
+      "summary": "Ajax is a fine-tune of Qwen 3.5 9B aimed at web search and agent tasks. It was trained for the tools in Odysseus, and its makers do not recommend using it in…"
+    },
+    {
+      "edition_id": "2027-01-02",
       "id": "preemptive-prompter",
       "date": "2027-01-02",
       "short_name": "Preemptive Prompter",
@@ -80,6 +102,29 @@
       ],
       "relevance": 36.8,
       "summary": "The 1.1M-parameter model scores a question while it is being typed, so an app can start work early, cancel on edits and show the answer only after Send. It…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "polydash",
+      "date": "2027-01-01",
+      "short_name": "polydash",
+      "title": "polydash monitors mixed NVIDIA and Apple Silicon clusters and advises on placement",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H1",
+      "entities": [
+        "polydash",
+        "NVIDIA DGX Spark",
+        "Apple Silicon"
+      ],
+      "tags": [
+        "Open source",
+        "GitHub",
+        "Self-hosted",
+        "Early project"
+      ],
+      "relevance": 36.3,
+      "summary": "This GitHub project shows live telemetry for clusters that mix DGX Spark, other Linux GPU machines and Apple Silicon. It also exposes an API that helps decide…"
     },
     {
       "edition_id": "2027-01-02",
@@ -157,6 +202,26 @@
       ],
       "relevance": 34.3,
       "summary": "The paper treats ablation design as two problems for language models: picking which part of a method to examine, and building a fair comparison that isolates…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "grok-terms-of-use",
+      "date": "2027-01-01",
+      "short_name": "Grok terms of use",
+      "title": "Grok terms of use draw attention over irrevocable rights to users' work",
+      "org": "SpaceXSI",
+      "type": "news",
+      "horizon": "H1",
+      "entities": [
+        "Grok",
+        "SpaceXSI"
+      ],
+      "tags": [
+        "Terms of service",
+        "Check the terms"
+      ],
+      "relevance": 34.3,
+      "summary": "A Hacker News post says Grok's terms of service claim an irrevocable right to use, reproduce and redistribute users' work."
     },
     {
       "edition_id": "2027-01-02",
@@ -262,6 +327,27 @@
     },
     {
       "edition_id": "2027-01-02",
+      "id": "china-draft-ai-law-2",
+      "date": "2027-01-02",
+      "short_name": "China draft AI law",
+      "title": "China's draft AI law would shield open-source developers from some liability",
+      "org": "Government of China",
+      "type": "news",
+      "horizon": "H3",
+      "entities": [
+        "China"
+      ],
+      "tags": [
+        "China",
+        "Draft law",
+        "Open source",
+        "Regulation"
+      ],
+      "relevance": 29.7,
+      "summary": "China's proposed AI law would exempt open-source developers from some liability and aims to strengthen the domestic AI industry. It leaves important questions…"
+    },
+    {
+      "edition_id": "2027-01-02",
       "id": "ask-hn-careers-after-ai",
       "date": "2027-01-01",
       "short_name": "Ask HN: careers after AI",
@@ -335,6 +421,28 @@
       ],
       "relevance": 28.5,
       "summary": "SilentDiff is a tool for comparing the changes an AI coding agent made with the changes it was asked to make."
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "superblood",
+      "date": "2027-01-01",
+      "short_name": "superblood",
+      "title": "superblood is a pre-alpha coding agent built to keep working through quota limits",
+      "org": "Independent research",
+      "type": "tool",
+      "horizon": "H2",
+      "entities": [
+        "superblood",
+        "Blood",
+        "Telegram"
+      ],
+      "tags": [
+        "Pre-alpha",
+        "GitHub",
+        "Not safe for real keys"
+      ],
+      "relevance": 26.6,
+      "summary": "This coding agent, written in Blood, handles 429 errors, blocks access to credential paths and takes approvals over Telegram. It works with any…"
     },
     {
       "edition_id": "2027-01-02",
@@ -476,25 +584,41 @@
     },
     {
       "edition_id": "2027-01-02",
-      "id": "ajax-9b",
+      "id": "krier-on-controlling-ai",
       "date": "2027-01-02",
-      "short_name": "Ajax-9B",
-      "title": "PewDiePie publishes Ajax-9B, a Qwen 3.5 fine-tune for web search and agent tasks",
-      "org": "PewDiePie",
-      "type": "model",
-      "horizon": "H1",
+      "short_name": "Krier on controlling AI",
+      "title": "DeepMind's Sébastien Krier argues AI risk can be managed with engineering controls",
+      "org": "Google DeepMind",
+      "type": "source",
+      "horizon": "H3",
       "entities": [
-        "Ajax-9B",
-        "Odysseus",
-        "Qwen",
-        "PewDiePie"
+        "Google DeepMind",
+        "Sébastien Krier"
       ],
       "tags": [
-        "Open weights",
-        "Odysseus only"
+        "Opinion",
+        "AI safety"
       ],
-      "relevance": 25.4,
-      "summary": "Ajax is a fine-tune of Qwen 3.5 9B aimed at web search and agent tasks. It was trained for the tools in Odysseus, and its makers do not recommend using it in…"
+      "relevance": 25.5,
+      "summary": "Sébastien Krier of Google DeepMind argues that AI should be treated as a controllable resource, not a rival species. He proposes managing risk by dividing…"
+    },
+    {
+      "edition_id": "2027-01-02",
+      "id": "no-more-trivial-problems",
+      "date": "2027-01-02",
+      "short_name": "No more trivial problems",
+      "title": "Simon Willison: strong models make almost every programming task look “trivial”",
+      "org": "Independent research",
+      "type": "source",
+      "horizon": "H1",
+      "entities": [
+        "Simon Willison"
+      ],
+      "tags": [
+        "Opinion"
+      ],
+      "relevance": 25.5,
+      "summary": "Willison revisits his old quip that developers call a task trivial when they can see how to build it. He says the test has broken down, since today's most…"
     },
     {
       "edition_id": "2027-01-02",
